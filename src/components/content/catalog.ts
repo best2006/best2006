@@ -233,3 +233,22 @@ export function centerTitleKey(collection: PublicCenterCollection): UiKey {
 export function centerDescriptionKey(collection: PublicCenterCollection): UiKey {
 	return `center.${collection}.description`;
 }
+
+/**
+ * The label used in breadcrumbs stays in sync with the primary navigation
+ * wording instead of the longer page-title copy used by content centers.
+ */
+export function centerNavigationKey(collection: PublicCenterCollection): UiKey {
+	switch (collection) {
+		case "products":
+			return "nav.products";
+		case "cases":
+			return "nav.cases";
+		case "solutions":
+			return "nav.solutions";
+		case "services":
+			return "nav.services";
+		case "knowledge":
+			return "nav.knowledge";
+	}
+}

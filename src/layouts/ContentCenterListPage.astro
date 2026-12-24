@@ -18,6 +18,7 @@ import {
 import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
 import {
 	centerDescriptionKey,
+	centerNavigationKey,
 	centerTitleKey,
 	getContentCenter,
 	getTaxonomyRoute,
@@ -252,8 +253,8 @@ if (result?.status === "ready" && result.entries.length > 0) {
 }
 
 const breadcrumbs = [
-	{ name: t("common.home"), href: localizedPath(locale, "/") },
-	{ name: centerTitle, href: localizedPath(locale, center.listRoute) },
+	{ name: t("nav.home"), href: localizedPath(locale, "/") },
+	{ name: t(centerNavigationKey(centerId)), href: localizedPath(locale, center.listRoute) },
 ];
 
 const canonicalUrlPath = localizedPath(locale, cleanCanonicalPath);

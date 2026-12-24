@@ -30,6 +30,7 @@ import { toPublicCard } from "../components/content/card.ts";
 import { publicOptionLabel } from "../components/commercial/center-card-data.ts";
 import {
 	centerDescriptionKey,
+	centerNavigationKey,
 	centerTitleKey,
 	getContentCenter,
 	getFieldDefinition,
@@ -552,8 +553,8 @@ const jsonLd =
 		: [];
 
 const breadcrumbs = [
-	{ name: t("common.home"), href: localizedPath(locale, "/") },
-	{ name: centerTitle, href: localizedPath(locale, center.listRoute) },
+	{ name: t("nav.home"), href: localizedPath(locale, "/") },
+	{ name: t(centerNavigationKey(centerId)), href: localizedPath(locale, center.listRoute) },
 	...(entry && publicSlug ? [{ name: title, href: canonicalPath }] : []),
 ];
 

@@ -74,8 +74,8 @@ const pageHeading = result.query
 	? t("search.resultsFor", { query: result.query })
 	: t("search.title");
 const breadcrumbs = [
-	{ name: t("common.home"), href: localizedPath(locale, "/") },
-	{ name: t("search.title"), href: searchPath },
+	{ name: t("nav.home"), href: localizedPath(locale, "/") },
+	{ name: t("nav.search"), href: searchPath },
 ];
 const nextParams = new URLSearchParams();
 if (result.query) nextParams.set("q", result.query);

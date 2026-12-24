@@ -162,8 +162,8 @@ const contentRef = entry && publicSlug
 	: undefined;
 const canonicalPath = localizedPath(entry ? renderedLocale : locale, "/about/");
 const breadcrumbs = [
-	{ name: t("common.home"), href: localizedPath(locale, "/") },
-	{ name: t("about.title"), href: canonicalPath },
+	{ name: t("nav.home"), href: localizedPath(locale, "/") },
+	{ name: t("nav.about"), href: canonicalPath },
 ];
 const jsonLd = [
 	buildStructuredData({
