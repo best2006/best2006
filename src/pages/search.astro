@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import Breadcrumbs from "../components/common/Breadcrumbs.astro";
 import Pagination from "../components/common/Pagination.astro";
 import StatePanel from "../components/common/StatePanel.astro";
 import MediaFigure from "../components/content/MediaFigure.astro";
@@ -102,12 +101,11 @@ const firstHref =
 	canonicalPath={searchPath}
 >
 	<div class="site-container">
-		<Breadcrumbs items={breadcrumbs} label={t("common.breadcrumb")} />
 		<PageHero
-			eyebrow={t("home.eyebrow")}
 			title={t("search.title")}
 			description={t("search.description")}
 			compact
+			hideTitle
 		/>
 
 		<form class="filters-panel commercial-search-panel" method="get" action={searchPath} role="search">

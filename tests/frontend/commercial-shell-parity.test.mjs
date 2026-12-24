@@ -59,7 +59,7 @@ test("4322 Commercial shell keeps public entries in theme-owned components with 
 
 	const tabbar = readText("src/components/navigation/MobileTabbar.astro");
 	assert.match(tabbar, /data-mobile-nav-open/);
-	for (const tab of ["home", "products", "cases", "contact"]) {
+	for (const tab of ["products", "cases", "services", "knowledge"]) {
 		assert.match(tabbar, new RegExp(`\\b${tab}\\b`));
 	}
 	assert.match(tabbar, /isNavigationSectionHref/);

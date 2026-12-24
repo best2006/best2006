@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import Breadcrumbs from "../components/common/Breadcrumbs.astro";
 import TranslationFallbackNotice from "../components/common/TranslationFallbackNotice.astro";
 import PortableTextBody from "../components/content/PortableTextBody.astro";
 import CtaBand from "../components/commercial/CtaBand.astro";
@@ -99,7 +98,6 @@ const jsonLd = [
 	content={contentRef}
 >
 	<div class="site-container">
-		<Breadcrumbs items={breadcrumbs} label={t("common.breadcrumb")} />
 		<TranslationFallbackNotice
 			resolution={fallbackDescription}
 			missingLabel={t("fallback.missingTranslation")}
@@ -108,10 +106,9 @@ const jsonLd = [
 		<section class="commercial-page-hero commercial-legal-hero">
 			<div class="commercial-page-hero__pattern" aria-hidden="true"></div>
 			<div class="commercial-page-hero__content">
-				<p class="commercial-page-hero__eyebrow">{t("home.eyebrow")}</p>
 				<header class="page-header commercial-page-hero__header">
 					{isPreviewFixture && <span class="badge">{previewLabel}</span>}
-					<h1>{t("privacy.title")}</h1>
+					<h1 class="visually-hidden">{t("privacy.title")}</h1>
 					<p>{t("privacy.description")}</p>
 				</header>
 				<div class="commercial-page-hero__actions">

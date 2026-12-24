@@ -246,20 +246,20 @@ test("module visibility hides only affected entries and never rewrites category,
 test("mobile system tabs are locale-aware, module-filtered and independent of CMS menu IDs", () => {
 	const zh = resolveSystemTabs("zh-cn");
 	assert.deepEqual(zh.map((item) => [item.id, item.href]), [
-		["home", "/"],
 		["products", "/products/"],
 		["cases", "/cases/"],
-		["contact", "/contact/"],
+		["services", "/services/"],
+		["knowledge", "/knowledge/"],
 	]);
 
 	const ar = resolveSystemTabs("ar");
 	assert.deepEqual(ar.map((item) => [item.id, item.href]), [
-		["home", "/ar"],
 		["products", "/ar/products/"],
 		["cases", "/ar/cases/"],
-		["contact", "/ar/contact/"],
+		["services", "/ar/services/"],
+		["knowledge", "/ar/knowledge/"],
 	]);
-	assert.equal(ar[0]?.label, "الرئيسية");
+	assert.equal(ar[0]?.label, "المنتجات");
 
 	const productsHidden = resolveModuleRuntime().map((module) =>
 		module.contentCenters.includes("products")
@@ -270,9 +270,9 @@ test("mobile system tabs are locale-aware, module-filtered and independent of CM
 			: module,
 	);
 	assert.deepEqual(resolveSystemTabs("en", productsHidden).map((item) => item.id), [
-		"home",
 		"cases",
-		"contact",
+		"services",
+		"knowledge",
 	]);
 });
 

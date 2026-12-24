@@ -17,6 +17,7 @@ import Footer from "../components/navigation/Footer.astro";
 import MobileTabbar from "../components/navigation/MobileTabbar.astro";
 import FloatingRail from "../components/common/FloatingRail.astro";
 import InquiryDialog from "../components/forms/InquiryDialog.astro";
+import Breadcrumbs from "../components/common/Breadcrumbs.astro";
 import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
 import {
 	composePublicDocumentTitle,
@@ -338,6 +339,11 @@ const PreviewBanner =
 		/>
 		{PreviewBanner && <PreviewBanner locale={locale} />}
 		<main id="main-content" tabindex="-1">
+			{breadcrumbs.length > 0 && (
+				<div class="site-container commercial-breadcrumb-shell">
+					<Breadcrumbs items={breadcrumbs} label={t("common.breadcrumb")} />
+				</div>
+			)}
 			<slot />
 		</main>
 		<Footer

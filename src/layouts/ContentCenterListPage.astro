@@ -1,7 +1,6 @@
 ---
 import type { TaxonomyTerm } from "emdash";
 import Base from "./Base.astro";
-import Breadcrumbs from "../components/common/Breadcrumbs.astro";
 import Pagination from "../components/common/Pagination.astro";
 import StatePanel from "../components/common/StatePanel.astro";
 import CenterEntryCard from "../components/commercial/CenterEntryCard.astro";
@@ -400,9 +399,8 @@ const languageTargets =
 			title={pageHeading}
 			description={pageDescription}
 			contained
-		>
-			<Breadcrumbs slot="breadcrumbs" items={breadcrumbs} label={t("common.breadcrumb")} />
-		</PageHero>
+			hideTitle
+		/>
 
 		<div class="site-container commercial-list-main">
 

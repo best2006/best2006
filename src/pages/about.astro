@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
-import Breadcrumbs from "../components/common/Breadcrumbs.astro";
 import TranslationFallbackNotice from "../components/common/TranslationFallbackNotice.astro";
 import PortableTextBody from "../components/content/PortableTextBody.astro";
 import CtaBand from "../components/commercial/CtaBand.astro";
 import PageHero from "../components/commercial/PageHero.astro";
 import SectionHeader from "../components/commercial/SectionHeader.astro";
+import AboutCertificateCard from "../components/commercial/AboutCertificateCard.astro";
+import AboutEquipmentCard from "../components/commercial/AboutEquipmentCard.astro";
 import { cleanText, recordList } from "../components/commercial/center-card-data.ts";
 import { loadCommercialPageEntry } from "../components/commercial/public-source.ts";
 import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
@@ -121,12 +122,15 @@ const aboutCredentials = recordList(data.certifications ?? data.credentials)
 	.slice(0, 4);
 const certificates = companyResources.certificates;
 const equipment = companyResources.equipment;
+const visibleCertificates = certificates.slice(0, 4);
+const extraCertificates = certificates.slice(4);
+const visibleEquipment = equipment.slice(0, 6);
+const extraEquipment = equipment.slice(6);
 const aboutAnchors = [
 	{ id: "about-story", label: t("about.storyTitle") },
 	...(cultureItems.length > 0 ? [{ id: "about-culture", label: t("about.cultureTitle") }] : []),
 	...(teamItems.length > 0 ? [{ id: "about-team", label: t("about.teamTitle") }] : []),
 	...(aboutTimeline.length > 0 ? [{ id: "about-timeline", label: t("about.timelineTitle") }] : []),
-	{ id: "about-capabilities", label: t("about.modulesTitle") },
 	...(aboutCredentials.length > 0 || certificates.length > 0
 		? [{ id: "about-certificates", label: t("about.credentialsTitle") }]
 		: []),
@@ -169,14 +173,6 @@ const jsonLd = [
 		description: t("about.description"),
 	}),
 ].filter((item): item is Record<string, unknown> => item !== null);
-const capabilityIconPaths = [
-	"M4 5h16v14H4zM8 9h8M8 13h5",
-	"M4 17h16M6 17V8l6-4 6 4v9M9 12h6",
-	"M3 16h18M5 16V7h9v9M14 10h4l3 3v3",
-	"M12 3v18M3 12h18M7 7l10 10M17 7 7 17",
-	"m5 12 4 4L19 6M4 4h7M4 20h16",
-	"M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 1a3 3 0 1 0 0-6M21 20v-2a4 4 0 0 0-3-3.65",
-];
 ---
 
 <Base
@@ -191,8 +187,7 @@ const capabilityIconPaths = [
 	content={contentRef}
 >
 	<div class="precision-about-page">
-		<PageHero title={t("about.title")} description={t("about.description")} contained>
-			<Breadcrumbs slot="breadcrumbs" items={breadcrumbs} label={t("common.breadcrumb")} />
+		<PageHero title={t("about.title")} description={t("about.description")} contained hideTitle>
 			{isPreviewFixture && <span class="badge">{previewLabel}</span>}
 		</PageHero>
 
@@ -324,31 +319,6 @@ const capabilityIconPaths = [
 			)
 		}
 
-		<section class="precision-about-capabilities-section" id="about-capabilities" aria-labelledby="about-capabilities-title">
-			<div class="site-container">
-				<SectionHeader
-					id="about-capabilities-title"
-					title={t("about.modulesTitle")}
-					description={t("about.modulesBody")}
-				/>
-				<ul class="precision-about-capabilities__grid">
-					{centerLinks.map((center, index) => (
-						<li>
-							<a href={center.href}>
-								<span class="precision-about-capability__icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-										<path d={capabilityIconPaths[index % capabilityIconPaths.length]} />
-									</svg>
-								</span>
-								<strong>{center.title}</strong>
-								<p>{center.description}</p>
-							</a>
-						</li>
-					))}
-				</ul>
-			</div>
-		</section>
-
 		{
 			aboutCredentials.length > 0 && (
 				<section class="precision-about-credentials-section" aria-labelledby="about-credentials-title">
@@ -384,51 +354,26 @@ const capabilityIconPaths = [
 							description={t("about.credentialsBody")}
 						/>
 						<ul class="about-v2-certificate-grid">
-							{certificates.map((certificate) => (
-								<li class="about-v2-certificate-card">
-									{certificate.image && (
-										<a
-											class="about-v2-certificate-card__media"
-											href={certificate.image.src}
-											target="_blank"
-											rel="noopener noreferrer"
-											aria-label={`${certificate.title} — ${t("about.viewFile")}`}
-										>
-											<img
-												src={certificate.image.src}
-												alt={certificate.image.alt}
-												loading="lazy"
-												width="600"
-												height="400"
-											/>
-										</a>
-									)}
-									<div class="about-v2-certificate-card__body">
-										<h3>{certificate.title}</h3>
-										<ul class="about-v2-meta-list">
-											{certificate.certificateNo && (
-												<li><span>{t("about.certificateNo")}</span><strong>{certificate.certificateNo}</strong></li>
-											)}
-											{certificate.issuer && (
-												<li><span>{t("about.issuer")}</span><strong>{certificate.issuer}</strong></li>
-											)}
-											{certificate.validUntil && (
-												<li><span>{t("about.validUntil")}</span><strong>{certificate.validUntil}</strong></li>
-											)}
-											{certificate.relatedProduct && (
-												<li><span>{t("about.relatedProduct")}</span><strong>{certificate.relatedProduct}</strong></li>
-											)}
-										</ul>
-										{certificate.scope && <p>{certificate.scope}</p>}
-										{certificate.fileUrl && (
-											<a class="about-v2-file-link" href={certificate.fileUrl} target="_blank" rel="noopener noreferrer">
-												{t("about.viewFile")} <span aria-hidden="true">↗</span>
-											</a>
-										)}
-									</div>
-								</li>
+							{visibleCertificates.map((certificate) => (
+								<AboutCertificateCard certificate={certificate} locale={locale} />
 							))}
 						</ul>
+						{extraCertificates.length > 0 && (
+							<details class="about-v2-more">
+								<summary>
+									<span class="about-v2-more__open">{t("about.viewAllCertificates")}</span>
+									<span class="about-v2-more__close">{t("about.showLess")}</span>
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+										<path d="m6 9 6 6 6-6" />
+									</svg>
+								</summary>
+								<ul class="about-v2-certificate-grid about-v2-certificate-grid--extra">
+									{extraCertificates.map((certificate) => (
+										<AboutCertificateCard certificate={certificate} locale={locale} />
+									))}
+								</ul>
+							</details>
+						)}
 					</div>
 				</section>
 			)
@@ -444,38 +389,26 @@ const capabilityIconPaths = [
 							description={t("about.equipmentBody")}
 						/>
 						<ul class="about-v2-equipment__grid">
-							{equipment.map((item) => (
-								<li class="about-v2-equipment-card">
-									{item.image && (
-										<div class="about-v2-equipment-card__media">
-											<img
-												src={item.image.src}
-												alt={item.image.alt}
-												loading="lazy"
-												width="600"
-												height="400"
-											/>
-										</div>
-									)}
-									<div class="about-v2-equipment-card__body">
-										{item.model && <p class="about-v2-eyebrow">{item.model}</p>}
-										<h3>{item.title}</h3>
-										{item.capability && <p>{item.capability}</p>}
-										{(item.quantity || item.location) && (
-											<ul class="about-v2-meta-list">
-												{item.quantity && <li><span>{t("about.quantity")}</span><strong>× {item.quantity}</strong></li>}
-												{item.location && <li><span aria-hidden="true">◉</span><strong>{item.location}</strong></li>}
-											</ul>
-										)}
-										{item.fileUrl && (
-											<a class="about-v2-file-link" href={item.fileUrl} target="_blank" rel="noopener noreferrer">
-												{t("about.viewFile")} <span aria-hidden="true">↗</span>
-											</a>
-										)}
-									</div>
-								</li>
+							{visibleEquipment.map((item) => (
+								<AboutEquipmentCard equipment={item} locale={locale} />
 							))}
 						</ul>
+						{extraEquipment.length > 0 && (
+							<details class="about-v2-more">
+								<summary>
+									<span class="about-v2-more__open">{t("about.viewAllEquipment")}</span>
+									<span class="about-v2-more__close">{t("about.showLess")}</span>
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+										<path d="m6 9 6 6 6-6" />
+									</svg>
+								</summary>
+								<ul class="about-v2-equipment__grid about-v2-equipment__grid--extra">
+									{extraEquipment.map((item) => (
+										<AboutEquipmentCard equipment={item} locale={locale} />
+									))}
+								</ul>
+							</details>
+						)}
 					</div>
 				</section>
 			)
@@ -491,7 +424,7 @@ const capabilityIconPaths = [
 	</div>
 </Base>
 
-<style>
+<style is:global>
 	.about-v2-anchor {
 		border-block: 1px solid var(--color-border);
 		background: var(--color-surface);
@@ -649,7 +582,7 @@ const capabilityIconPaths = [
 	}
 
 	.about-v2-certificate-grid {
-		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
 	.about-v2-certificate-card {
@@ -737,12 +670,12 @@ const capabilityIconPaths = [
 	}
 
 	.about-v2-equipment__grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
 	.about-v2-equipment-card {
-		display: grid;
-		grid-template-columns: 220px minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		overflow: hidden;
 		border: 1px solid var(--color-border);
 		border-radius: 18px;
@@ -750,7 +683,8 @@ const capabilityIconPaths = [
 	}
 
 	.about-v2-equipment-card__media {
-		min-block-size: 100%;
+		min-block-size: 0;
+		aspect-ratio: 16 / 10;
 		background: var(--color-surface-muted);
 	}
 
@@ -761,10 +695,113 @@ const capabilityIconPaths = [
 		object-fit: cover;
 	}
 
+	.about-v2-equipment-card__body {
+		padding: 16px 18px 18px;
+		gap: 6px;
+	}
+
+	.about-v2-equipment-card .about-v2-eyebrow {
+		font-size: 11px;
+		line-height: 1.4;
+		letter-spacing: 0.08em;
+	}
+
+	.about-v2-equipment-card h3 {
+		font-size: 17px;
+		line-height: 1.4;
+	}
+
+	.about-v2-equipment-card p {
+		font-size: 13px;
+		line-height: 1.7;
+	}
+
+	.about-v2-certificate-card__body {
+		padding: 16px 18px 18px;
+		gap: 8px;
+	}
+
+	.about-v2-certificate-card h3 {
+		min-block-size: 2.9em;
+		font-size: 16px;
+		line-height: 1.45;
+	}
+
+	.about-v2-certificate-card .about-v2-meta-list li {
+		display: grid;
+		grid-template-columns: 4.6em minmax(0, 1fr);
+		gap: 8px;
+		align-items: start;
+		font-size: 11.5px;
+		line-height: 1.55;
+	}
+
+	.about-v2-certificate-card .about-v2-meta-list span {
+		color: var(--color-muted);
+	}
+
+	.about-v2-more {
+		margin-block-start: 18px;
+	}
+
+	.about-v2-more > summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-block-size: 2.75rem;
+		padding: 0.45rem 1rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: var(--color-surface);
+		color: var(--color-primary-text);
+		font-size: 13px;
+		font-weight: 650;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.about-v2-more > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.about-v2-more > summary svg {
+		inline-size: 1rem;
+		block-size: 1rem;
+		transition: transform 180ms ease;
+	}
+
+	.about-v2-more[open] > summary svg {
+		transform: rotate(180deg);
+	}
+
+	.about-v2-more__close {
+		display: none;
+	}
+
+	.about-v2-more[open] .about-v2-more__open {
+		display: none;
+	}
+
+	.about-v2-more[open] .about-v2-more__close {
+		display: inline;
+	}
+
+	.about-v2-more > .about-v2-certificate-grid,
+	.about-v2-more > .about-v2-equipment__grid {
+		margin-block-start: 18px;
+	}
+
 	@media (max-width: 900px) {
-		.about-v2-culture__grid,
-		.about-v2-equipment__grid {
+		.about-v2-culture__grid {
 			grid-template-columns: 1fr;
+		}
+
+		.about-v2-certificate-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.about-v2-equipment__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
 		.about-v2-team__grid {
@@ -773,12 +810,20 @@ const capabilityIconPaths = [
 	}
 
 	@media (max-width: 560px) {
+		.about-v2-certificate-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.about-v2-equipment__grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
 		.about-v2-team__grid {
 			grid-template-columns: 1fr;
 		}
 
 		.about-v2-equipment-card {
-			grid-template-columns: 1fr;
+			flex-direction: column;
 		}
 
 		.about-v2-equipment-card__media img {

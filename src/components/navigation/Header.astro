@@ -3,7 +3,7 @@ import { Image } from "emdash/ui";
 import type { Locale, MediaValue } from "../../lib/emdash/types.ts";
 import { createTranslator } from "../../i18n/index.ts";
 import type { ResolvedNavigation } from "./navigation.ts";
-import { isNavigationSectionHref } from "./navigation.ts";
+import { isNavigationSectionHref, resolveSystemTabs } from "./navigation.ts";
 import type { LanguageLink } from "../../i18n/routing.ts";
 import { localizedPath } from "../../lib/emdash/locales.ts";
 import ThemeControls from "../common/ThemeControls.astro";
@@ -28,7 +28,8 @@ const contactHref = localizedPath(locale, "/contact/");
 const inquiryHref = `${contactHref}#quotationForm`;
 const currentLanguage = languageLinks.find((link) => link.current) ?? languageLinks[0];
 const desktopNavItems = navigation.primary;
-const drawerItems = navigation.primary;
+const tabHrefs = new Set(resolveSystemTabs(locale).map((item) => item.href));
+const drawerItems = navigation.primary.filter((item) => !tabHrefs.has(item.href));
 const appearanceLabel = t("theme.preferences");
 ---
 
@@ -194,8 +195,7 @@ const appearanceLabel = t("theme.preferences");
 >
 	<div class="mobile-drawer__head">
 		<div class="precision-drawer__heading">
-			<span>{t("home.eyebrow")}</span>
-			<strong>{t("common.menu")}</strong>
+			<span>{t("common.morePages")}</span>
 		</div>
 		<button type="button" data-mobile-nav-close aria-label={t("common.menu")}>
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -203,25 +203,6 @@ const appearanceLabel = t("theme.preferences");
 			</svg>
 		</button>
 	</div>
-
-	<form class="mobile-search" method="get" action={searchHref} role="search">
-		<label class="visually-hidden" for="mobile-search-input">{t("search.title")}</label>
-		<span class="mobile-search__icon" aria-hidden="true">
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-				<circle cx="10.5" cy="10.5" r="6.5"></circle>
-				<path d="m16 16 4.2 4.2"></path>
-			</svg>
-		</span>
-		<input
-			id="mobile-search-input"
-			name="q"
-			type="search"
-			maxlength="120"
-			placeholder={t("search.placeholder")}
-			autocomplete="off"
-		/>
-		<button type="submit">{t("common.search")}</button>
-	</form>
 
 	{
 		drawerItems.length > 0 && (

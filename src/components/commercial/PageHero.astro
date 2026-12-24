@@ -5,9 +5,17 @@ interface Props {
 	description?: string | null;
 	compact?: boolean;
 	contained?: boolean;
+	hideTitle?: boolean;
 }
 
-const { eyebrow = "", title, description = null, compact = false, contained = false } = Astro.props;
+const {
+	eyebrow = "",
+	title,
+	description = null,
+	compact = false,
+	contained = false,
+	hideTitle = false,
+} = Astro.props;
 ---
 
 <section class:list={["commercial-page-hero", compact && "commercial-page-hero--compact"]}>
@@ -15,7 +23,7 @@ const { eyebrow = "", title, description = null, compact = false, contained = fa
 	<div class:list={["commercial-page-hero__content", contained && "site-container"]}>
 		<slot name="breadcrumbs" />
 		{eyebrow && <p class="commercial-page-hero__eyebrow">{eyebrow}</p>}
-		<h1>{title}</h1>
+		<h1 class={hideTitle ? "visually-hidden" : undefined}>{title}</h1>
 		{description && <p class="commercial-page-hero__description">{description}</p>}
 		<slot />
 	</div>

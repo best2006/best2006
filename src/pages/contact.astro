@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import Breadcrumbs from "../components/common/Breadcrumbs.astro";
 import { resolvePublicContactLinks } from "../components/common/public-enterprise.ts";
 import PageHero from "../components/commercial/PageHero.astro";
 import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
@@ -115,8 +114,7 @@ const jsonLd = [
 	jsonLd={jsonLd}
 >
 	<div class="site-container precision-contact-page commercial-contact-page">
-		<Breadcrumbs items={breadcrumbs} label={t("common.breadcrumb")} />
-		<PageHero title={t("contact.title")} description={t("contact.description")} />
+		<PageHero title={t("contact.title")} description={t("contact.description")} hideTitle />
 
 		<section class="contact-channel-cards" aria-label={t("contact.channelsTitle")}>
 			{contactChannels.length === 0 && (

@@ -1,7 +1,6 @@
 ---
 import type { TaxonomyTerm } from "emdash";
 import Base from "./Base.astro";
-import Breadcrumbs from "../components/common/Breadcrumbs.astro";
 import StatePanel from "../components/common/StatePanel.astro";
 import TranslationFallbackNotice from "../components/common/TranslationFallbackNotice.astro";
 import AttributeTable from "../components/content/AttributeTable.astro";
@@ -622,8 +621,6 @@ if (isPreviewFixture) {
 				mediaDisclaimer={signedDraftPreview.meta.mediaDisclaimer}
 			/>
 			)}
-		<Breadcrumbs items={breadcrumbs} label={t("common.breadcrumb")} />
-
 		{
 			lookup.status === "disabled" ? (
 				<StatePanel

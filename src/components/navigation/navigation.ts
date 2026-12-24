@@ -248,14 +248,15 @@ export function resolveNavigation(input: ResolveNavigationInput): ResolvedNaviga
 }
 
 const SYSTEM_TAB_DEFINITIONS = [
-	{ id: "home", href: "/", labelKey: "nav.home", center: null },
 	{ id: "products", href: "/products/", labelKey: "nav.products", center: "products" },
 	{ id: "cases", href: "/cases/", labelKey: "nav.cases", center: "cases" },
-	{ id: "contact", href: "/contact/", labelKey: "nav.contact", center: null },
+	{ id: "services", href: "/services/", labelKey: "nav.services", center: "services" },
+	{ id: "knowledge", href: "/knowledge/", labelKey: "nav.knowledge", center: "knowledge" },
 ] as const;
 
 /**
- * Fixed mobile system entries (home/products/cases/contact/menu). They do not
+ * Fixed mobile system entries (products/cases/services/knowledge, plus the menu
+ * opener in the tabbar component). They do not
  * depend on EmDash menu-item ULIDs and remain site functions rather than a
  * second editable primary menu. Center-backed entries still honor modules.
  */
