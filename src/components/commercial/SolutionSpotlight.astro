@@ -1,0 +1,74 @@
+---
+import type { ContentEntry, Locale } from "../../lib/emdash/types.ts";
+import SectionHeader from "./SectionHeader.astro";
+import { cleanText, publicFieldLabel, recordList } from "./center-card-data.ts";
+import { publicEntryPath } from "../content/routing.ts";
+import { createTranslator } from "../../i18n/index.ts";
+
+interface Props {
+	entry: ContentEntry<Record<string, unknown>>;
+	locale: Locale;
+}
+
+const { entry, locale } = Astro.props;
+const { t } = createTranslator(locale);
+const data = entry.data;
+const title = cleanText(data.title);
+const excerpt = cleanText(data.excerpt);
+const problem = cleanText(data.problem_statement);
+const definition = cleanText(data.solution_definition);
+const conditions = cleanText(data.applicable_conditions);
+const components = recordList(data.solution_components)
+	.map((item) => ({
+		label: cleanText(item.component_label),
+		note: cleanText(item.component_note),
+	}))
+	.filter((item) => item.label || item.note)
+	.slice(0, 6);
+const href = publicEntryPath("solutions", entry, locale) ?? undefined;
+const hasContent = Boolean(problem || definition || conditions || components.length > 0);
+---
+
+{
+	hasContent && (
+		<section class="commercial-solution-spotlight" aria-labelledby="solution-spotlight-title">
+			<SectionHeader
+				id="solution-spotlight-title"
+				eyebrow={t("common.viewDetails")}
+				title={title}
+			/>
+			<div class="commercial-solution-spotlight__grid">
+				<article class="commercial-solution-spotlight__card">
+					<span class="chip">{t("center.solutions.title")}</span>
+					{excerpt && <p>{excerpt}</p>}
+					{problem && (
+						<section>
+							<h3>{publicFieldLabel("solutions", "problem_statement", locale)}</h3>
+							<p>{problem}</p>
+						</section>
+					)}
+				</article>
+				<article class="commercial-solution-spotlight__card">
+					<span class="chip">{t("content.compositionTitle")}</span>
+					{definition && <p>{definition}</p>}
+					{components.length > 0 && (
+						<ul>
+							{components.map((item) => (
+								<li><span aria-hidden="true">✓</span><span><strong>{item.label}</strong>{item.note && <small>{item.note}</small>}</span></li>
+							))}
+						</ul>
+					)}
+					{conditions && (
+						<section>
+							<h3>{publicFieldLabel("solutions", "applicable_conditions", locale)}</h3>
+							<p>{conditions}</p>
+						</section>
+					)}
+					<a class="commercial-entry-card__cta" href={href} aria-disabled={href ? undefined : "true"}>
+						{t("common.viewDetails")}<span aria-hidden="true">→</span>
+					</a>
+				</article>
+			</div>
+		</section>
+	)
+}

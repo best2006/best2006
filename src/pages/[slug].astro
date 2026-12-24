@@ -1,0 +1,87 @@
+---
+import { getEmDashEntry, getSeoMeta, decodeSlug, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import TranslationFallbackNotice from "../components/common/TranslationFallbackNotice.astro";
+import {
+	publicEntryPath,
+	publicEntrySlug,
+} from "../components/content/routing.ts";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import {
+	createTranslator,
+	describeContentLocale,
+	normalizeUiLocale,
+} from "../i18n/index.ts";
+import { resolveRequestLocale } from "../i18n/routing.ts";
+import { localizedPath } from "../lib/emdash/locales.ts";
+
+const slug = decodeSlug(Astro.params.slug);
+const locale = resolveRequestLocale({
+	originPathname: Astro.originPathname,
+	currentLocale: Astro.currentLocale,
+	url: Astro.url,
+});
+const { t } = createTranslator(locale);
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const { entry: page, error, cacheHint, fallbackLocale } = await getEmDashEntry("pages", slug, {
+	locale,
+});
+if (error) throw error;
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+if (!page) {
+	return Astro.rewrite("/404");
+}
+const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+const publicSlug = page ? (publicEntrySlug(page) ?? slug) : slug;
+const fallbackDescription = describeContentLocale(locale, fallbackLocale);
+const renderedLocale = normalizeUiLocale(fallbackDescription.renderedLocale);
+const fallbackContentLang = fallbackDescription.isFallback
+	? fallbackDescription.renderedBcp47
+	: undefined;
+const fallbackContentDir = fallbackDescription.isFallback
+	? fallbackDescription.renderedDir
+	: undefined;
+const entryPath =
+	publicEntryPath("pages", page, locale) ?? localizedPath(locale, `/${publicSlug}/`);
+
+const seo = getSeoMeta(page, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: entryPath.replace(/\/$/, ""),
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={fallbackDescription.isFallback ? null : seo.canonical}
+	canonicalPath={
+		fallbackDescription.isFallback
+			? (publicEntryPath("pages", page, renderedLocale) ??
+				localizedPath(renderedLocale, `/${publicSlug}/`))
+			: null
+	}
+	locale={locale}
+	content={{ collection: "pages", id: page.data.id, slug: publicSlug }}
+>
+	<TranslationFallbackNotice
+		resolution={fallbackDescription}
+		missingLabel={t("fallback.missingTranslation")}
+		renderedInTemplate={t("fallback.renderedIn")}
+	/>
+	<article>
+		<h1 {...page.edit.title} lang={fallbackContentLang} dir={fallbackContentDir}>{page.data.title}</h1>
+
+		<div lang={fallbackContentLang} dir={fallbackContentDir}>
+			<PortableText value={page.data.content} />
+		</div>
+	</article>
+</Base>

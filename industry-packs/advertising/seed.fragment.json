@@ -1,0 +1,2537 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "zh-cn",
+  "meta": {
+    "name": "Advertising Industry Pack (schema fragment)",
+    "description": "Advertising V1.0 schema input: six collections, relations, taxonomies and controlled starter taxonomy terms (zh-cn). Schema-only: no content entries, no menus, no settings; compose with seed/base.seed.json. Taxonomies always apply; taxonomy terms apply only when includeContent is enabled (EmDash 1.8.0 apply.ts).",
+    "author": "Multi-Industry Theme"
+  },
+  "collections": [
+    {
+      "slug": "products",
+      "label": "产品",
+      "labelSingular": "产品",
+      "description": "对外产品与产品体系。参数筛选仅使用受控标量字段；main_images 与 detail_images 为两个独立 Repeater + image 字段。",
+      "urlPattern": "/products/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "sortOrder": 10,
+      "group": "content",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "产品名称",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "摘要",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "body",
+          "label": "正文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "cover",
+          "label": "封面图",
+          "type": "image"
+        },
+        {
+          "slug": "model_no",
+          "label": "型号",
+          "type": "string",
+          "searchable": true,
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "primary_module",
+          "label": "主业务模块",
+          "type": "select",
+          "defaultValue": "general",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "general",
+              "storefront",
+              "letters",
+              "lightbox",
+              "wayfinding",
+              "facility",
+              "printing",
+              "landscape",
+              "metal",
+              "display",
+              "site-pack"
+            ]
+          }
+        },
+        {
+          "slug": "material",
+          "label": "材质",
+          "type": "select",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "aluminum",
+              "stainless_steel",
+              "acrylic",
+              "galvanized_steel",
+              "pvc",
+              "wood",
+              "other"
+            ]
+          }
+        },
+        {
+          "slug": "light_source_type",
+          "label": "光源类型",
+          "type": "select",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "led_module",
+              "led_strip",
+              "led_neon_flex",
+              "backlit_led",
+              "frontlit_led",
+              "external_floodlight",
+              "none",
+              "other"
+            ]
+          }
+        },
+        {
+          "slug": "power_watt",
+          "label": "额定功率（W）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 100000
+          }
+        },
+        {
+          "slug": "input_voltage_v",
+          "label": "输入电压（V）",
+          "type": "select",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "12",
+              "24",
+              "36",
+              "48",
+              "110",
+              "220"
+            ]
+          }
+        },
+        {
+          "slug": "ip_rating",
+          "label": "防护等级",
+          "type": "select",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "IP20",
+              "IP44",
+              "IP54",
+              "IP65",
+              "IP66",
+              "IP67",
+              "IP68"
+            ]
+          }
+        },
+        {
+          "slug": "installation_method",
+          "label": "安装方式",
+          "type": "select",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "wall_mounted",
+              "roof_mounted",
+              "freestanding",
+              "hanging",
+              "embedded",
+              "adhesive",
+              "other"
+            ]
+          }
+        },
+        {
+          "slug": "width_min_mm",
+          "label": "最小宽度（mm）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "slug": "width_max_mm",
+          "label": "最大宽度（mm）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "slug": "height_min_mm",
+          "label": "最小高度（mm）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "slug": "height_max_mm",
+          "label": "最大高度（mm）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "slug": "thickness_mm",
+          "label": "厚度（mm）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 10000
+          }
+        },
+        {
+          "slug": "customizable",
+          "label": "支持定制",
+          "type": "boolean",
+          "defaultValue": false,
+          "indexed": true
+        },
+        {
+          "slug": "warranty_months",
+          "label": "质保期（月）",
+          "type": "integer",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 1200
+          }
+        },
+        {
+          "slug": "finish_options",
+          "label": "可选表面处理",
+          "type": "multiSelect",
+          "validation": {
+            "options": [
+              "brushed",
+              "mirror",
+              "painted",
+              "powder_coated",
+              "galvanized",
+              "anodized",
+              "raw"
+            ]
+          }
+        },
+        {
+          "slug": "certifications",
+          "label": "已获认证（仅核验后可公开）",
+          "type": "multiSelect",
+          "validation": {
+            "options": [
+              "ccc",
+              "ce",
+              "rohs",
+              "ul",
+              "iso9001"
+            ]
+          }
+        },
+        {
+          "slug": "parameter_notes",
+          "label": "参数补充说明",
+          "type": "text",
+          "validation": {
+            "maxLength": 4000
+          }
+        },
+        {
+          "slug": "usage_scenarios",
+          "label": "适用场景（用逗号或换行分隔）",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "highlights",
+          "label": "核心卖点（每行一条）",
+          "type": "text",
+          "validation": {
+            "maxLength": 1200
+          }
+        },
+        {
+          "slug": "main_images",
+          "label": "主图组（发布时 1–4 张）",
+          "type": "repeater",
+          "description": "独立主图 Repeater；保存时不强制最少数量，发布前由 beforePublish 策略校验至少 1 张、最多 4 张。",
+          "validation": {
+            "maxItems": 4,
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "图片",
+                "type": "image"
+              },
+              {
+                "slug": "alt",
+                "label": "替代文本",
+                "type": "string"
+              },
+              {
+                "slug": "caption",
+                "label": "图注",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "detail_images",
+          "label": "详情图组（最多 10 张）",
+          "type": "repeater",
+          "description": "独立详情图 Repeater；保存时不强制最少数量，发布前由 beforePublish 策略校验最多 10 张及内容规则要求的张数。",
+          "validation": {
+            "maxItems": 10,
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "图片",
+                "type": "image"
+              },
+              {
+                "slug": "alt",
+                "label": "替代文本",
+                "type": "string"
+              },
+              {
+                "slug": "caption",
+                "label": "图注",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "related_products",
+          "label": "关联产品",
+          "type": "reference",
+          "validation": {
+            "relation": "related_products",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "证据引用（内部）",
+          "type": "json"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_claim_status",
+          "label": "公开声明状态",
+          "type": "select",
+          "defaultValue": "pending_verification",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "pending_verification",
+              "public_approved",
+              "prohibited"
+            ]
+          }
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "content_origin",
+          "label": "内容来源类型",
+          "type": "select",
+          "defaultValue": "enterprise_authored",
+          "validation": {
+            "options": [
+              "enterprise_authored",
+              "ai_assisted_draft",
+              "template_draft",
+              "demo_draft"
+            ]
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO 标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO 描述",
+          "type": "text",
+          "validation": {
+            "maxLength": 320
+          }
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "label": "工程项目（内部）",
+      "labelSingular": "工程项目",
+      "description": "内部工程事实记录：项目编号、客户/地点等受控信息、证据/合同/授权、实际交付信息与关联案例。永不公开路由、搜索或 Sitemap；访问控制依赖服务端权限与审计，hidden 不是权限结论。",
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "sortOrder": 20,
+      "group": "internal",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "项目内部名称",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "project_no",
+          "label": "项目编号",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "project_status",
+          "label": "工程状态",
+          "type": "select",
+          "defaultValue": "lead",
+          "validation": {
+            "options": [
+              "lead",
+              "bidding",
+              "contracted",
+              "in_production",
+              "installing",
+              "completed",
+              "warranty",
+              "archived"
+            ]
+          }
+        },
+        {
+          "slug": "client_name",
+          "label": "客户名称（受控）",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "client_contact",
+          "label": "客户联系人（受控）",
+          "type": "text"
+        },
+        {
+          "slug": "site_province",
+          "label": "项目所在省/州",
+          "type": "string"
+        },
+        {
+          "slug": "site_city",
+          "label": "项目所在城市",
+          "type": "string"
+        },
+        {
+          "slug": "site_address",
+          "label": "项目详细地址（受控）",
+          "type": "text"
+        },
+        {
+          "slug": "internal_notes",
+          "label": "内部备注",
+          "type": "text"
+        },
+        {
+          "slug": "contract_refs",
+          "label": "合同引用（私有存储）",
+          "type": "json"
+        },
+        {
+          "slug": "authorization_refs",
+          "label": "授权文件引用（私有存储）",
+          "type": "json"
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "证据引用（私有存储）",
+          "type": "json"
+        },
+        {
+          "slug": "actual_scope",
+          "label": "实际交付范围",
+          "type": "text"
+        },
+        {
+          "slug": "actual_delivery",
+          "label": "实际交付情况",
+          "type": "text"
+        },
+        {
+          "slug": "delivery_completed_at",
+          "label": "交付完成日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "warranty_end_at",
+          "label": "质保截止日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "内部审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_reuse_status",
+          "label": "事实公开复用状态",
+          "type": "select",
+          "defaultValue": "prohibited",
+          "validation": {
+            "options": [
+              "prohibited",
+              "pending_verification",
+              "public_approved"
+            ]
+          }
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "cases",
+          "label": "关联公开案例（内部关联）",
+          "type": "reference",
+          "validation": {
+            "relation": "project_cases",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cases",
+      "label": "案例",
+      "labelSingular": "案例",
+      "description": "面向公众的案例表达。与内部工程项目（projects）分离；发布前必须关联有效 Project，或具备经批准的独立来源策略与证据，并完成脱敏、授权、审核。",
+      "urlPattern": "/cases/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "sortOrder": 30,
+      "group": "content",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "案例标题",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "摘要",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "cover",
+          "label": "封面图",
+          "type": "image"
+        },
+        {
+          "slug": "body",
+          "label": "正文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "primary_module",
+          "label": "主业务模块",
+          "type": "select",
+          "defaultValue": "general",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "general",
+              "storefront",
+              "letters",
+              "lightbox",
+              "wayfinding",
+              "facility",
+              "printing",
+              "landscape",
+              "metal",
+              "display",
+              "site-pack"
+            ]
+          }
+        },
+        {
+          "slug": "project",
+          "label": "关联工程项目（内部引用，最多 1 个）",
+          "type": "reference",
+          "description": "仅用于内部来源核验与关联计数；不得向匿名访客解析或暴露 Project 字段。为空时必须满足独立来源策略。",
+          "validation": {
+            "relation": "project_cases",
+            "relationSide": "child",
+            "multiple": false
+          }
+        },
+        {
+          "slug": "independent_source_approved",
+          "label": "独立来源策略已批准",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "independent_source_policy_ref",
+          "label": "独立来源策略批准记录引用",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "independent_source_evidence_refs",
+          "label": "独立来源证据引用",
+          "type": "json"
+        },
+        {
+          "slug": "public_client_name",
+          "label": "可公开客户名称（脱敏后）",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "redaction_completed",
+          "label": "人员/车牌/地址等脱敏已完成",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "image_authorization_refs",
+          "label": "图片授权引用",
+          "type": "json"
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "事实证据引用",
+          "type": "json"
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_claim_status",
+          "label": "公开声明状态",
+          "type": "select",
+          "defaultValue": "pending_verification",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "pending_verification",
+              "public_approved",
+              "prohibited"
+            ]
+          }
+        },
+        {
+          "slug": "content_origin",
+          "label": "内容来源类型",
+          "type": "select",
+          "defaultValue": "enterprise_authored",
+          "validation": {
+            "options": [
+              "enterprise_authored",
+              "ai_assisted_draft",
+              "template_draft",
+              "demo_draft"
+            ]
+          }
+        },
+        {
+          "slug": "related_cases",
+          "label": "关联案例",
+          "type": "reference",
+          "validation": {
+            "relation": "related_cases",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO 标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO 描述",
+          "type": "text",
+          "validation": {
+            "maxLength": 320
+          }
+        }
+      ]
+    },
+    {
+      "slug": "solutions",
+      "label": "解决方案",
+      "labelSingular": "解决方案",
+      "description": "场景/问题导向的解决方案：场景问题、方案定义、适用与排除条件、方案组成、关联内容与 CTA。首期使用 Portable Text 与结构化 Repeater，不启用任意拖拽 Blocks 页面编辑器。",
+      "urlPattern": "/solutions/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "sortOrder": 40,
+      "group": "content",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "方案标题",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "摘要",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "cover",
+          "label": "封面图",
+          "type": "image"
+        },
+        {
+          "slug": "body",
+          "label": "正文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "primary_module",
+          "label": "主业务模块",
+          "type": "select",
+          "defaultValue": "general",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "general",
+              "storefront",
+              "letters",
+              "lightbox",
+              "wayfinding",
+              "facility",
+              "printing",
+              "landscape",
+              "metal",
+              "display",
+              "site-pack"
+            ]
+          }
+        },
+        {
+          "slug": "problem_statement",
+          "label": "场景与问题",
+          "type": "text"
+        },
+        {
+          "slug": "solution_definition",
+          "label": "方案定义",
+          "type": "text"
+        },
+        {
+          "slug": "applicable_conditions",
+          "label": "适用条件",
+          "type": "text"
+        },
+        {
+          "slug": "exclusion_conditions",
+          "label": "排除条件",
+          "type": "text"
+        },
+        {
+          "slug": "solution_components",
+          "label": "方案组成",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 20,
+            "subFields": [
+              {
+                "slug": "component_label",
+                "label": "组成项",
+                "type": "string"
+              },
+              {
+                "slug": "component_note",
+                "label": "说明",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "cta_label",
+          "label": "CTA 文案",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "cta_url",
+          "label": "CTA 链接",
+          "type": "url"
+        },
+        {
+          "slug": "related_products",
+          "label": "关联产品",
+          "type": "reference",
+          "validation": {
+            "relation": "solution_products",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "related_cases",
+          "label": "关联案例",
+          "type": "reference",
+          "validation": {
+            "relation": "solution_cases",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "related_services",
+          "label": "关联服务",
+          "type": "reference",
+          "validation": {
+            "relation": "solution_services",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "证据引用",
+          "type": "json"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_claim_status",
+          "label": "公开声明状态",
+          "type": "select",
+          "defaultValue": "pending_verification",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "pending_verification",
+              "public_approved",
+              "prohibited"
+            ]
+          }
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "content_origin",
+          "label": "内容来源类型",
+          "type": "select",
+          "defaultValue": "enterprise_authored",
+          "validation": {
+            "options": [
+              "enterprise_authored",
+              "ai_assisted_draft",
+              "template_draft",
+              "demo_draft"
+            ]
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO 标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO 描述",
+          "type": "text",
+          "validation": {
+            "maxLength": 320
+          }
+        }
+      ]
+    },
+    {
+      "slug": "services",
+      "label": "服务",
+      "labelSingular": "服务",
+      "description": "工程服务和交付能力介绍：服务范围、流程阶段、交付物、角色、边界、售后与关联内容。服务承诺不得超出已核验企业能力。",
+      "urlPattern": "/services/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "sortOrder": 50,
+      "group": "content",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "服务名称",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "摘要",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "cover",
+          "label": "封面图",
+          "type": "image"
+        },
+        {
+          "slug": "body",
+          "label": "正文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "primary_module",
+          "label": "主业务模块",
+          "type": "select",
+          "defaultValue": "general",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "general",
+              "storefront",
+              "letters",
+              "lightbox",
+              "wayfinding",
+              "facility",
+              "printing",
+              "landscape",
+              "metal",
+              "display",
+              "site-pack"
+            ]
+          }
+        },
+        {
+          "slug": "service_scope",
+          "label": "服务范围",
+          "type": "text"
+        },
+        {
+          "slug": "process_stages",
+          "label": "服务流程阶段",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 20,
+            "subFields": [
+              {
+                "slug": "stage_name",
+                "label": "阶段名称",
+                "type": "string"
+              },
+              {
+                "slug": "stage_description",
+                "label": "阶段说明",
+                "type": "text"
+              },
+              {
+                "slug": "deliverable",
+                "label": "阶段交付物",
+                "type": "string"
+              },
+              {
+                "slug": "responsible_role",
+                "label": "责任角色",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "deliverables",
+          "label": "交付物",
+          "type": "text"
+        },
+        {
+          "slug": "roles",
+          "label": "角色分工",
+          "type": "text"
+        },
+        {
+          "slug": "boundaries",
+          "label": "服务边界与不包含事项",
+          "type": "text"
+        },
+        {
+          "slug": "after_sales",
+          "label": "售后与质保说明",
+          "type": "text"
+        },
+        {
+          "slug": "service_area",
+          "label": "服务区域（已核验）",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "cta_label",
+          "label": "CTA 文案",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "cta_url",
+          "label": "CTA 链接",
+          "type": "url"
+        },
+        {
+          "slug": "related_services",
+          "label": "关联服务",
+          "type": "reference",
+          "validation": {
+            "relation": "related_services",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "证据引用",
+          "type": "json"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_claim_status",
+          "label": "公开声明状态",
+          "type": "select",
+          "defaultValue": "pending_verification",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "pending_verification",
+              "public_approved",
+              "prohibited"
+            ]
+          }
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "content_origin",
+          "label": "内容来源类型",
+          "type": "select",
+          "defaultValue": "enterprise_authored",
+          "validation": {
+            "options": [
+              "enterprise_authored",
+              "ai_assisted_draft",
+              "template_draft",
+              "demo_draft"
+            ]
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO 标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO 描述",
+          "type": "text",
+          "validation": {
+            "maxLength": 320
+          }
+        }
+      ]
+    },
+    {
+      "slug": "knowledge",
+      "label": "知识",
+      "labelSingular": "知识",
+      "description": "专业知识内容：知识分类/共享标签、文章类型、正文、作者/来源/审核/更新、封面与关联内容。自动翻译/AI 内容只作为待审草稿，不虚构专家背书。",
+      "urlPattern": "/knowledge/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "sortOrder": 60,
+      "group": "content",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "标题",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "摘要",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "cover",
+          "label": "封面图",
+          "type": "image"
+        },
+        {
+          "slug": "body",
+          "label": "正文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "primary_module",
+          "label": "主业务模块",
+          "type": "select",
+          "defaultValue": "general",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "general",
+              "storefront",
+              "letters",
+              "lightbox",
+              "wayfinding",
+              "facility",
+              "printing",
+              "landscape",
+              "metal",
+              "display",
+              "site-pack"
+            ]
+          }
+        },
+        {
+          "slug": "article_type",
+          "label": "文章类型",
+          "type": "select",
+          "defaultValue": "other",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "selection_guide",
+              "material_knowledge",
+              "process_technology",
+              "design_technical_development",
+              "procurement_project",
+              "installation_acceptance",
+              "maintenance_troubleshooting",
+              "faq_explain",
+              "other"
+            ]
+          }
+        },
+        {
+          "type": "select",
+          "validation": {
+            "options": [
+              "concept",
+              "guide",
+              "comparison",
+              "technical",
+              "process",
+              "design",
+              "standard",
+              "troubleshooting",
+              "project"
+            ]
+          },
+          "indexed": true,
+          "slug": "content_format",
+          "label": "内容形式",
+          "defaultValue": "guide"
+        },
+        {
+          "slug": "author_name",
+          "label": "作者姓名（真实）",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "author_role",
+          "label": "作者角色/专长",
+          "type": "string",
+          "validation": {
+            "maxLength": 160
+          }
+        },
+        {
+          "slug": "sources",
+          "label": "参考来源",
+          "type": "json"
+        },
+        {
+          "slug": "related_knowledge",
+          "label": "关联知识",
+          "type": "reference",
+          "validation": {
+            "relation": "related_knowledge",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "事实证据引用",
+          "type": "json"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_claim_status",
+          "label": "公开声明状态",
+          "type": "select",
+          "defaultValue": "pending_verification",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "pending_verification",
+              "public_approved",
+              "prohibited"
+            ]
+          }
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "content_origin",
+          "label": "内容来源类型",
+          "type": "select",
+          "defaultValue": "enterprise_authored",
+          "validation": {
+            "options": [
+              "enterprise_authored",
+              "ai_assisted_draft",
+              "template_draft",
+              "demo_draft"
+            ]
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO 标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO 描述",
+          "type": "text",
+          "validation": {
+            "maxLength": 320
+          }
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "slug": "project_cases",
+      "parentCollection": "projects",
+      "childCollection": "cases",
+      "parentLabel": "关联案例",
+      "parentLabelSingular": "关联案例",
+      "childLabel": "工程项目",
+      "childLabelSingular": "工程项目",
+      "maxChildrenPerParent": null,
+      "maxParentsPerChild": 1
+    },
+    {
+      "slug": "related_products",
+      "parentCollection": "products",
+      "childCollection": "products",
+      "parentLabel": "关联产品",
+      "parentLabelSingular": "关联产品",
+      "childLabel": "被关联产品",
+      "childLabelSingular": "被关联产品",
+      "maxChildrenPerParent": 4,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "related_cases",
+      "parentCollection": "cases",
+      "childCollection": "cases",
+      "parentLabel": "关联案例",
+      "parentLabelSingular": "关联案例",
+      "childLabel": "被关联案例",
+      "childLabelSingular": "被关联案例",
+      "maxChildrenPerParent": 6,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "related_services",
+      "parentCollection": "services",
+      "childCollection": "services",
+      "parentLabel": "关联服务",
+      "parentLabelSingular": "关联服务",
+      "childLabel": "被关联服务",
+      "childLabelSingular": "被关联服务",
+      "maxChildrenPerParent": 4,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "related_knowledge",
+      "parentCollection": "knowledge",
+      "childCollection": "knowledge",
+      "parentLabel": "关联知识",
+      "parentLabelSingular": "关联知识",
+      "childLabel": "被关联知识",
+      "childLabelSingular": "被关联知识",
+      "maxChildrenPerParent": 6,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "solution_products",
+      "parentCollection": "solutions",
+      "childCollection": "products",
+      "parentLabel": "关联产品",
+      "parentLabelSingular": "关联产品",
+      "childLabel": "关联方案",
+      "childLabelSingular": "关联方案",
+      "maxChildrenPerParent": 12,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "solution_cases",
+      "parentCollection": "solutions",
+      "childCollection": "cases",
+      "parentLabel": "关联案例",
+      "parentLabelSingular": "关联案例",
+      "childLabel": "关联方案",
+      "childLabelSingular": "关联方案",
+      "maxChildrenPerParent": 8,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "solution_services",
+      "parentCollection": "solutions",
+      "childCollection": "services",
+      "parentLabel": "关联服务",
+      "parentLabelSingular": "关联服务",
+      "childLabel": "关联方案",
+      "childLabelSingular": "关联方案",
+      "maxChildrenPerParent": 8,
+      "maxParentsPerChild": null
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "product_category",
+      "label": "产品分类",
+      "labelSingular": "产品分类",
+      "hierarchical": true,
+      "collections": [
+        "products"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "storefront_signage",
+          "label": "门头招牌与商业门面"
+        },
+        {
+          "slug": "storefront_signage_letters",
+          "label": "发光字门头",
+          "parent": "storefront_signage"
+        },
+        {
+          "slug": "storefront_signage_lightbox",
+          "label": "灯箱门头",
+          "parent": "storefront_signage"
+        },
+        {
+          "slug": "storefront_signage_panel",
+          "label": "门头底板与饰面",
+          "parent": "storefront_signage"
+        },
+        {
+          "slug": "letters",
+          "label": "发光字与立体字"
+        },
+        {
+          "slug": "letters_backlit",
+          "label": "背发光字与背打光字",
+          "parent": "letters"
+        },
+        {
+          "slug": "letters_frontlit",
+          "label": "正面发光字",
+          "parent": "letters"
+        },
+        {
+          "slug": "letters_nonlit",
+          "label": "不发光立体字",
+          "parent": "letters"
+        },
+        {
+          "slug": "lightbox",
+          "label": "灯箱与软膜灯箱"
+        },
+        {
+          "slug": "lightbox_uv_soft_film",
+          "label": "UV 软膜灯箱",
+          "parent": "lightbox"
+        },
+        {
+          "slug": "lightbox_acrylic",
+          "label": "亚克力吸塑灯箱",
+          "parent": "lightbox"
+        },
+        {
+          "slug": "lightbox_ultra_thin",
+          "label": "超薄灯箱",
+          "parent": "lightbox"
+        },
+        {
+          "slug": "wayfinding",
+          "label": "标识导视与信息展示"
+        },
+        {
+          "slug": "wayfinding_directory",
+          "label": "楼层索引与总览标识",
+          "parent": "wayfinding"
+        },
+        {
+          "slug": "wayfinding_room_sign",
+          "label": "门牌与功能标识",
+          "parent": "wayfinding"
+        },
+        {
+          "slug": "wayfinding_safety",
+          "label": "安全与警示标识",
+          "parent": "wayfinding"
+        },
+        {
+          "slug": "outdoor_facility",
+          "label": "户外广告设施与大型标识"
+        },
+        {
+          "slug": "facility_pylon",
+          "label": "立式导视塔与精神堡垒",
+          "parent": "outdoor_facility"
+        },
+        {
+          "slug": "facility_billboard_frame",
+          "label": "户外大牌与钢结构标识",
+          "parent": "outdoor_facility"
+        },
+        {
+          "slug": "printing_display",
+          "label": "广告喷印与画面输出"
+        },
+        {
+          "slug": "printing_banner",
+          "label": "喷绘布与条幅",
+          "parent": "printing_display"
+        },
+        {
+          "slug": "printing_uv_flatbed",
+          "label": "UV 平板喷印",
+          "parent": "printing_display"
+        },
+        {
+          "slug": "printing_film",
+          "label": "车贴与装饰贴膜",
+          "parent": "printing_display"
+        },
+        {
+          "slug": "landscape_installation",
+          "label": "绿植墙与景观装置"
+        },
+        {
+          "slug": "metal_component",
+          "label": "金属装饰与建筑外立面构件"
+        },
+        {
+          "slug": "metal_veneer",
+          "label": "铝单板等金属饰面构件（装饰配套）",
+          "parent": "metal_component"
+        },
+        {
+          "slug": "metal_grille",
+          "label": "铝方通、格栅与金属格栅构件",
+          "parent": "metal_component"
+        },
+        {
+          "slug": "display_led",
+          "label": "显示与数字标识"
+        },
+        {
+          "slug": "display_led_screen",
+          "label": "LED 显示屏",
+          "parent": "display_led"
+        },
+        {
+          "slug": "display_digital_sign",
+          "label": "数字标识与信息屏",
+          "parent": "display_led"
+        },
+        {
+          "slug": "site_pack",
+          "label": "工地围挡与工程形象包装"
+        },
+        {
+          "slug": "site_pack_fence",
+          "label": "工地围挡与大门",
+          "parent": "site_pack"
+        },
+        {
+          "slug": "site_pack_branding",
+          "label": "工程形象与安全文明标识",
+          "parent": "site_pack"
+        },
+        {
+          "slug": "accessories",
+          "label": "配件与耗材"
+        }
+      ]
+    },
+    {
+      "name": "case_category",
+      "label": "应用场景分类",
+      "labelSingular": "应用场景分类",
+      "hierarchical": false,
+      "collections": [
+        "cases"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "store",
+          "label": "商业门店"
+        },
+        {
+          "slug": "mall",
+          "label": "商业综合体"
+        },
+        {
+          "slug": "office",
+          "label": "写字楼宇"
+        },
+        {
+          "slug": "park",
+          "label": "产业园区"
+        },
+        {
+          "slug": "hospital",
+          "label": "医疗空间"
+        },
+        {
+          "slug": "culture",
+          "label": "文旅与展览空间"
+        },
+        {
+          "slug": "campus",
+          "label": "校园"
+        },
+        {
+          "slug": "municipal",
+          "label": "市政公共空间"
+        },
+        {
+          "slug": "transport",
+          "label": "交通枢纽"
+        },
+        {
+          "slug": "site",
+          "label": "建筑工地"
+        }
+      ]
+    },
+    {
+      "name": "solution_category",
+      "label": "场景分类",
+      "labelSingular": "场景分类",
+      "hierarchical": false,
+      "collections": [
+        "solutions"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "store",
+          "label": "商业门店"
+        },
+        {
+          "slug": "mall",
+          "label": "商业综合体"
+        },
+        {
+          "slug": "office",
+          "label": "写字楼宇"
+        },
+        {
+          "slug": "park",
+          "label": "产业园区"
+        },
+        {
+          "slug": "hospital",
+          "label": "医疗空间"
+        },
+        {
+          "slug": "culture",
+          "label": "文旅与展览空间"
+        },
+        {
+          "slug": "campus",
+          "label": "校园"
+        },
+        {
+          "slug": "municipal",
+          "label": "市政公共空间"
+        },
+        {
+          "slug": "transport",
+          "label": "交通枢纽"
+        },
+        {
+          "slug": "site",
+          "label": "建筑工地"
+        }
+      ]
+    },
+    {
+      "name": "knowledge_category",
+      "label": "知识分类",
+      "labelSingular": "知识分类",
+      "hierarchical": true,
+      "collections": [
+        "knowledge"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "product_selection_application",
+          "label": "产品选型与应用"
+        },
+        {
+          "slug": "material_component",
+          "label": "材料与构件知识"
+        },
+        {
+          "slug": "making_process_technology",
+          "label": "制作工艺与技术"
+        },
+        {
+          "slug": "design_technical_development",
+          "label": "设计与技术深化"
+        },
+        {
+          "slug": "quote_procurement_project",
+          "label": "报价采购与项目管理"
+        },
+        {
+          "slug": "installation_acceptance",
+          "label": "安装施工与工程验收"
+        },
+        {
+          "slug": "maintenance_troubleshooting",
+          "label": "维护保养与故障处理"
+        },
+        {
+          "slug": "k01_01",
+          "label": "门头招牌与店铺标识",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_02",
+          "label": "发光字与照明标识",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_03",
+          "label": "灯箱与广告展示产品",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_04",
+          "label": "标识标牌与导视系统",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_05",
+          "label": "围挡与施工现场广告产品",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_06",
+          "label": "喷绘写真与UV输出产品",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_07",
+          "label": "非发光立体字与字牌",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_08",
+          "label": "宣传栏与展示设施",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_09",
+          "label": "户外大型标识与广告设施",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_10",
+          "label": "LED显示与信息展示产品",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_11",
+          "label": "户外照明产品",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_12",
+          "label": "建筑装饰板材与金属构件",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_13",
+          "label": "金属吊顶与装饰系统",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k02_01",
+          "label": "金属材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_02",
+          "label": "建筑装饰板材",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_03",
+          "label": "金属型材与构件",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_04",
+          "label": "亚克力与塑料材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_05",
+          "label": "广告喷印材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_06",
+          "label": "灯光与电气材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_07",
+          "label": "粘接与固定材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_08",
+          "label": "表面处理与防护材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k03_01",
+          "label": "广告画面输出工艺",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_02",
+          "label": "广告画面后加工",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_03",
+          "label": "字体与标识制作工艺",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_04",
+          "label": "金属切割与成型加工",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_05",
+          "label": "焊接与结构加工",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_06",
+          "label": "表面处理工艺",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_07",
+          "label": "灯箱与发光产品制作",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_08",
+          "label": "金属吊顶与装饰加工",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_09",
+          "label": "产品预组装与包装",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k04_01",
+          "label": "广告视觉与版式设计",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_02",
+          "label": "门头与店铺形象设计",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_03",
+          "label": "标识导视系统设计",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_04",
+          "label": "广告设施结构表达",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_05",
+          "label": "金属装饰与外立面深化",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_06",
+          "label": "灯光与显示系统设计",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_07",
+          "label": "施工图与节点深化",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_08",
+          "label": "多专业接口协调",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k05_01",
+          "label": "项目需求与范围管理",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_02",
+          "label": "工程量与材料管理",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_03",
+          "label": "制作质量控制",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_04",
+          "label": "施工质量控制",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_05",
+          "label": "项目进度与协调",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_06",
+          "label": "工程验收与交付",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_07",
+          "label": "变更与问题管理",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_08",
+          "label": "项目资料与档案",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_09",
+          "label": "报价组成与预算",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_10",
+          "label": "供应商与采购比价",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_11",
+          "label": "合同范围与交付管理",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k06_01",
+          "label": "现场勘查与测量",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_02",
+          "label": "基础与安装条件",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_03",
+          "label": "门头招牌施工",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_04",
+          "label": "发光字与灯箱安装",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_05",
+          "label": "标识标牌安装",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_06",
+          "label": "工地围挡施工配合",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_07",
+          "label": "楼顶大字与大型标识安装",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_08",
+          "label": "金属装饰与吊顶安装",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_09",
+          "label": "建筑外立面装饰配套施工",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_10",
+          "label": "LED与照明安装调试",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_11",
+          "label": "现场成品保护与收尾",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_12",
+          "label": "验收资料与交付",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k07_01",
+          "label": "既有设施现状评估",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_02",
+          "label": "门头与招牌更新改造",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_03",
+          "label": "发光字与灯箱维修",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_04",
+          "label": "标识导视系统更新",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_05",
+          "label": "围挡与户外设施维护",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_06",
+          "label": "金属装饰与吊顶改造",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_07",
+          "label": "外立面装饰维护",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_08",
+          "label": "LED与照明设施维护",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_09",
+          "label": "综合更新改造方法",
+          "parent": "maintenance_troubleshooting"
+        }
+      ]
+    },
+    {
+      "name": "service_category",
+      "label": "服务阶段",
+      "labelSingular": "服务阶段",
+      "hierarchical": false,
+      "collections": [
+        "services"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "s01",
+          "label": "前期与现场"
+        },
+        {
+          "slug": "s02",
+          "label": "设计深化"
+        },
+        {
+          "slug": "s03",
+          "label": "广告输出"
+        },
+        {
+          "slug": "s04",
+          "label": "制作加工"
+        },
+        {
+          "slug": "s05",
+          "label": "施工安装"
+        },
+        {
+          "slug": "s06",
+          "label": "验收交付"
+        },
+        {
+          "slug": "s07",
+          "label": "更新维护"
+        },
+        {
+          "slug": "s08",
+          "label": "项目统筹"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "label": "共享标签",
+      "labelSingular": "标签",
+      "hierarchical": false,
+      "collections": [
+        "products",
+        "cases",
+        "solutions",
+        "services",
+        "knowledge"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "storefront",
+          "label": "门头招牌"
+        },
+        {
+          "slug": "letter",
+          "label": "发光字"
+        },
+        {
+          "slug": "lightbox",
+          "label": "灯箱"
+        },
+        {
+          "slug": "wayfinding",
+          "label": "标识导视"
+        },
+        {
+          "slug": "monument",
+          "label": "精神堡垒"
+        },
+        {
+          "slug": "roof",
+          "label": "楼顶大字"
+        },
+        {
+          "slug": "led",
+          "label": "LED 显示屏"
+        },
+        {
+          "slug": "baffle",
+          "label": "铝方通"
+        },
+        {
+          "slug": "grille",
+          "label": "铝格栅"
+        },
+        {
+          "slug": "panel",
+          "label": "铝单板"
+        },
+        {
+          "slug": "hoarding",
+          "label": "工地围挡"
+        },
+        {
+          "slug": "steel",
+          "label": "不锈钢"
+        },
+        {
+          "slug": "aluminum",
+          "label": "铝材"
+        },
+        {
+          "slug": "acrylic",
+          "label": "亚克力"
+        },
+        {
+          "slug": "pvc",
+          "label": "PVC"
+        },
+        {
+          "slug": "galvanized",
+          "label": "镀锌板"
+        },
+        {
+          "slug": "soft_film",
+          "label": "软膜"
+        },
+        {
+          "slug": "board",
+          "label": "板材"
+        },
+        {
+          "slug": "uv",
+          "label": "UV 打印"
+        },
+        {
+          "slug": "printing",
+          "label": "写真喷绘"
+        },
+        {
+          "slug": "laser",
+          "label": "激光切割"
+        },
+        {
+          "slug": "welding",
+          "label": "焊接"
+        },
+        {
+          "slug": "bending",
+          "label": "折弯"
+        },
+        {
+          "slug": "brushed",
+          "label": "拉丝"
+        },
+        {
+          "slug": "spraying",
+          "label": "喷涂"
+        },
+        {
+          "slug": "surface",
+          "label": "表面处理"
+        },
+        {
+          "slug": "commercial_store",
+          "label": "商业门店"
+        },
+        {
+          "slug": "mall",
+          "label": "商场"
+        },
+        {
+          "slug": "park",
+          "label": "企业园区"
+        },
+        {
+          "slug": "facade",
+          "label": "建筑外立面"
+        },
+        {
+          "slug": "outdoor",
+          "label": "户外空间"
+        },
+        {
+          "slug": "indoor",
+          "label": "室内空间"
+        },
+        {
+          "slug": "site",
+          "label": "工地现场"
+        },
+        {
+          "slug": "waterproof",
+          "label": "防水"
+        },
+        {
+          "slug": "cooling",
+          "label": "散热"
+        },
+        {
+          "slug": "structure",
+          "label": "结构固定"
+        },
+        {
+          "slug": "high_altitude",
+          "label": "高空安装"
+        },
+        {
+          "slug": "safety",
+          "label": "施工安全"
+        },
+        {
+          "slug": "acceptance",
+          "label": "工程验收"
+        },
+        {
+          "slug": "repair",
+          "label": "故障维修"
+        },
+        {
+          "slug": "maintenance",
+          "label": "维护保养"
+        },
+        {
+          "slug": "quote",
+          "label": "工程报价"
+        },
+        {
+          "slug": "install",
+          "label": "安装"
+        },
+        {
+          "slug": "electrical",
+          "label": "电气"
+        },
+        {
+          "slug": "light_source",
+          "label": "光源"
+        },
+        {
+          "slug": "layout",
+          "label": "布点规划"
+        },
+        {
+          "slug": "approval",
+          "label": "审批"
+        },
+        {
+          "slug": "delivery",
+          "label": "施工交付"
+        },
+        {
+          "slug": "material",
+          "label": "材料"
+        },
+        {
+          "slug": "ceiling",
+          "label": "吊顶"
+        },
+        {
+          "slug": "custom",
+          "label": "定制"
+        },
+        {
+          "slug": "aluminum_alloy",
+          "label": "铝合金"
+        },
+        {
+          "slug": "stainless_steel",
+          "label": "不锈钢"
+        },
+        {
+          "slug": "energy_saving",
+          "label": "节能"
+        },
+        {
+          "slug": "engineering_delivery",
+          "label": "工程交付"
+        },
+        {
+          "slug": "safety_compliance",
+          "label": "安全合规"
+        }
+      ]
+    }
+  ]
+}

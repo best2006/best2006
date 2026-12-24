@@ -1,0 +1,42 @@
+{
+  "code": "P03",
+  "id": "lightbox",
+  "name": "灯箱与软膜灯箱",
+  "nameEn": "Lightboxes & Soft-Film Lightboxes",
+  "type": "core",
+  "summary": "UV 软膜灯箱、亚克力吸塑灯箱、超薄灯箱等灯箱产品与工程。",
+  "requiredCollections": [
+    "products",
+    "projects",
+    "cases",
+    "solutions",
+    "knowledge"
+  ],
+  "contentCenters": [
+    "products",
+    "cases",
+    "solutions",
+    "knowledge"
+  ],
+  "dependencies": [
+    "storefront"
+  ],
+  "defaultEnabled": true,
+  "defaultState": {
+    "supported": true,
+    "enabled": true,
+    "capabilityVerified": false,
+    "publicClaimAllowed": false
+  },
+  "enablementPolicy": {
+    "capabilityVerification": "before-public-claim",
+    "capabilityVerificationScope": "行业包支持不推断企业实际能力；依赖模块 storefront 必须处于 supported，企业启用状态独立管理。"
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "boundary": "仅覆盖灯箱与软膜灯箱产品、工程与内容表达；不推断企业生产能力。",
+  "publicRules": {
+    "hideEntryWhenDisabled": true,
+    "preserveAdminDataWhenDisabled": true,
+    "publicClaimRequiresVerifiedCapability": true
+  }
+}

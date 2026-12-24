@@ -1,0 +1,22 @@
+---
+interface Props {
+	firstHref?: string | null;
+	nextHref?: string | null;
+	labels: {
+		readonly first: string;
+		readonly next: string;
+		readonly ariaLabel: string;
+	};
+}
+
+const { firstHref = null, nextHref = null, labels } = Astro.props;
+---
+
+{
+	(firstHref || nextHref) && (
+		<nav class="pagination" aria-label={labels.ariaLabel}>
+			<div>{firstHref && <a class="button button--secondary" href={firstHref}>{labels.first}</a>}</div>
+			<div>{nextHref && <a class="button" href={nextHref}>{labels.next}</a>}</div>
+		</nav>
+	)
+}

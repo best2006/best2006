@@ -1,0 +1,42 @@
+{
+  "code": "P10",
+  "id": "site-pack",
+  "name": "工地围挡与工程形象包装",
+  "nameEn": "Construction Site Hoarding & Project Image Packaging",
+  "type": "core",
+  "summary": "工地围挡、大门、工程形象与安全文明标识等工程现场包装。",
+  "requiredCollections": [
+    "products",
+    "projects",
+    "cases",
+    "solutions",
+    "services"
+  ],
+  "contentCenters": [
+    "products",
+    "cases",
+    "solutions",
+    "services"
+  ],
+  "dependencies": [
+    "printing"
+  ],
+  "defaultEnabled": true,
+  "defaultState": {
+    "supported": true,
+    "enabled": true,
+    "capabilityVerified": false,
+    "publicClaimAllowed": false
+  },
+  "enablementPolicy": {
+    "capabilityVerification": "before-public-claim",
+    "capabilityVerificationScope": "行业包支持不推断企业实际能力；依赖模块 printing 必须处于 supported，企业启用状态独立管理。"
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "boundary": "覆盖工地围挡与工程形象包装；内部 Project 事实与公开 Case 必须分离，公开案例遵守 case-source-policy 与脱敏授权要求。",
+  "publicRules": {
+    "hideEntryWhenDisabled": true,
+    "preserveAdminDataWhenDisabled": true,
+    "publicClaimRequiresVerifiedCapability": true
+  }
+}

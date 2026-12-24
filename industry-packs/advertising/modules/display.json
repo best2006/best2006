@@ -1,0 +1,40 @@
+{
+  "code": "P09",
+  "id": "display",
+  "name": "LED 显示与数字标识",
+  "nameEn": "LED Displays & Digital Signage",
+  "type": "optional",
+  "summary": "LED 显示屏、数字标识与信息屏等显示类业务。旧规范键 digital-display 仅为迁移别名。",
+  "requiredCollections": [
+    "products",
+    "projects",
+    "cases",
+    "solutions"
+  ],
+  "contentCenters": [
+    "products",
+    "cases",
+    "solutions"
+  ],
+  "dependencies": [
+    "lightbox"
+  ],
+  "defaultEnabled": false,
+  "defaultState": {
+    "supported": true,
+    "enabled": false,
+    "capabilityVerified": false,
+    "publicClaimAllowed": false
+  },
+  "enablementPolicy": {
+    "capabilityVerification": "before-enable",
+    "capabilityVerificationScope": "需设备供应/系统集成能力核验后启用；依赖模块 lightbox 必须处于 supported，企业启用状态独立管理。"
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "boundary": "可选业务；仅覆盖 LED 显示与数字标识硬件/集成表达，不扩展为媒体广告投放或内容发布运营系统。",
+  "publicRules": {
+    "hideEntryWhenDisabled": true,
+    "preserveAdminDataWhenDisabled": true,
+    "publicClaimRequiresVerifiedCapability": true
+  }
+}

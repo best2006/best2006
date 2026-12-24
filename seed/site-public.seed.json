@@ -1,0 +1,1086 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "zh-cn",
+  "meta": {
+    "name": "Multi-Industry Theme — Public Navigation Menus",
+    "description": "Explicit first-initialization input for native EmDash menus: primary and footer menu groups in zh-cn, en, es, ru and ar. Menus only; contains no collections, content, settings, credentials or enterprise facts. After initialization the database rows are authoritative and managed in EmDash Admin.",
+    "author": "Multi-Industry Theme"
+  },
+  "menus": [
+    {
+      "id": "menu:primary:zh-cn",
+      "name": "primary",
+      "label": "主导航",
+      "locale": "zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "首页",
+          "url": "/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "产品中心",
+          "url": "/products/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "工程案例",
+          "url": "/cases/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "解决方案",
+          "url": "/solutions/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "服务项目",
+          "url": "/services/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "知识中心",
+          "url": "/knowledge/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "关于我们",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "联系我们",
+          "url": "/contact/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:primary:en",
+      "name": "primary",
+      "label": "Primary navigation",
+      "locale": "en",
+      "translationOf": "menu:primary:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Home",
+          "url": "/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Products",
+          "url": "/products/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Cases",
+          "url": "/cases/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Solutions",
+          "url": "/solutions/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Services",
+          "url": "/services/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Knowledge",
+          "url": "/knowledge/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "About",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Contact",
+          "url": "/contact/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:primary:es",
+      "name": "primary",
+      "label": "Navegación principal",
+      "locale": "es",
+      "translationOf": "menu:primary:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Inicio",
+          "url": "/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Productos",
+          "url": "/products/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Casos",
+          "url": "/cases/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Soluciones",
+          "url": "/solutions/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Servicios",
+          "url": "/services/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Conocimiento",
+          "url": "/knowledge/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Nosotros",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Contacto",
+          "url": "/contact/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:primary:ru",
+      "name": "primary",
+      "label": "Основная навигация",
+      "locale": "ru",
+      "translationOf": "menu:primary:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Главная",
+          "url": "/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Продукция",
+          "url": "/products/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Кейсы",
+          "url": "/cases/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Решения",
+          "url": "/solutions/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Услуги",
+          "url": "/services/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Знания",
+          "url": "/knowledge/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "О компании",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Контакты",
+          "url": "/contact/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:primary:ar",
+      "name": "primary",
+      "label": "التنقل الرئيسي",
+      "locale": "ar",
+      "translationOf": "menu:primary:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "الرئيسية",
+          "url": "/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "المنتجات",
+          "url": "/products/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "الحالات",
+          "url": "/cases/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "الحلول",
+          "url": "/solutions/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "الخدمات",
+          "url": "/services/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "المعرفة",
+          "url": "/knowledge/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "من نحن",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "اتصل بنا",
+          "url": "/contact/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-company:zh-cn",
+      "name": "footer-company",
+      "label": "企业",
+      "locale": "zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "关于我们",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "联系我们",
+          "url": "/contact/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-company:en",
+      "name": "footer-company",
+      "label": "Company",
+      "locale": "en",
+      "translationOf": "menu:footer-company:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "About",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Contact",
+          "url": "/contact/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-company:es",
+      "name": "footer-company",
+      "label": "Empresa",
+      "locale": "es",
+      "translationOf": "menu:footer-company:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Nosotros",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Contacto",
+          "url": "/contact/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-company:ru",
+      "name": "footer-company",
+      "label": "Компания",
+      "locale": "ru",
+      "translationOf": "menu:footer-company:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "О компании",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Контакты",
+          "url": "/contact/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-company:ar",
+      "name": "footer-company",
+      "label": "الشركة",
+      "locale": "ar",
+      "translationOf": "menu:footer-company:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "من نحن",
+          "url": "/about/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "اتصل بنا",
+          "url": "/contact/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-content:zh-cn",
+      "name": "footer-content",
+      "label": "内容中心",
+      "locale": "zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "产品中心",
+          "url": "/products/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "工程案例",
+          "url": "/cases/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "解决方案",
+          "url": "/solutions/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "服务项目",
+          "url": "/services/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "知识中心",
+          "url": "/knowledge/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-content:en",
+      "name": "footer-content",
+      "label": "Content",
+      "locale": "en",
+      "translationOf": "menu:footer-content:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Products",
+          "url": "/products/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Cases",
+          "url": "/cases/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Solutions",
+          "url": "/solutions/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Services",
+          "url": "/services/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Knowledge",
+          "url": "/knowledge/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-content:es",
+      "name": "footer-content",
+      "label": "Contenido",
+      "locale": "es",
+      "translationOf": "menu:footer-content:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Productos",
+          "url": "/products/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Casos",
+          "url": "/cases/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Soluciones",
+          "url": "/solutions/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Servicios",
+          "url": "/services/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Conocimiento",
+          "url": "/knowledge/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-content:ru",
+      "name": "footer-content",
+      "label": "Контент",
+      "locale": "ru",
+      "translationOf": "menu:footer-content:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Продукция",
+          "url": "/products/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Кейсы",
+          "url": "/cases/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Решения",
+          "url": "/solutions/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Услуги",
+          "url": "/services/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Знания",
+          "url": "/knowledge/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-content:ar",
+      "name": "footer-content",
+      "label": "المحتوى",
+      "locale": "ar",
+      "translationOf": "menu:footer-content:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "المنتجات",
+          "url": "/products/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "الحالات",
+          "url": "/cases/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "الحلول",
+          "url": "/solutions/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "الخدمات",
+          "url": "/services/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "المعرفة",
+          "url": "/knowledge/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-products:zh-cn",
+      "name": "footer-products",
+      "label": "产品分类",
+      "locale": "zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "门头招牌与商业门面",
+          "url": "/products/category/storefront_signage/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "发光字与立体字",
+          "url": "/products/category/letters/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "灯箱与软膜灯箱",
+          "url": "/products/category/lightbox/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "标识导视与信息展示",
+          "url": "/products/category/wayfinding/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "广告喷印与画面输出",
+          "url": "/products/category/printing_display/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "工地围挡与工程形象包装",
+          "url": "/products/category/site_pack/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-products:en",
+      "name": "footer-products",
+      "label": "Product categories",
+      "locale": "en",
+      "translationOf": "menu:footer-products:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Storefront signage and retail frontage",
+          "url": "/products/category/storefront_signage/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Illuminated and dimensional lettering",
+          "url": "/products/category/letters/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Lightboxes and stretch-film lightboxes",
+          "url": "/products/category/lightbox/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Wayfinding and information signage",
+          "url": "/products/category/wayfinding/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Advertising printing and graphic output",
+          "url": "/products/category/printing_display/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Construction hoarding and site branding",
+          "url": "/products/category/site_pack/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-products:es",
+      "name": "footer-products",
+      "label": "Categorías de producto",
+      "locale": "es",
+      "translationOf": "menu:footer-products:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Rotulación de fachada y escaparate comercial",
+          "url": "/products/category/storefront_signage/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Letras luminosas y volumétricas",
+          "url": "/products/category/letters/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Cajas de luz y cajas de película tensada",
+          "url": "/products/category/lightbox/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Señalización de orientación e información",
+          "url": "/products/category/wayfinding/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Impresión publicitaria y producción gráfica",
+          "url": "/products/category/printing_display/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Vallas de obra e imagen de proyecto",
+          "url": "/products/category/site_pack/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-products:ru",
+      "name": "footer-products",
+      "label": "Категории продуктов",
+      "locale": "ru",
+      "translationOf": "menu:footer-products:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Вывески и оформление витрин",
+          "url": "/products/category/storefront_signage/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Световые и объемные буквы",
+          "url": "/products/category/letters/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Лайтбоксы и световые панели",
+          "url": "/products/category/lightbox/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Навигационные и информационные указатели",
+          "url": "/products/category/wayfinding/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Рекламная печать и графический вывод",
+          "url": "/products/category/printing_display/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Строительные ограждения и оформление площадки",
+          "url": "/products/category/site_pack/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-products:ar",
+      "name": "footer-products",
+      "label": "فئات المنتجات",
+      "locale": "ar",
+      "translationOf": "menu:footer-products:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "لافتات الواجهات وواجهات المتاجر",
+          "url": "/products/category/storefront_signage/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "حروف مضيئة ومجسمة",
+          "url": "/products/category/letters/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "صناديق مضيئة وصناديق أفلام مشدودة",
+          "url": "/products/category/lightbox/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "لافتات الإرشاد والمعلومات",
+          "url": "/products/category/wayfinding/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "الطباعة الإعلانية وإخراج الرسومات",
+          "url": "/products/category/printing_display/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "أسوار مواقع البناء وهوية المشروع",
+          "url": "/products/category/site_pack/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-services:zh-cn",
+      "name": "footer-services",
+      "label": "工程服务",
+      "locale": "zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "勘测与深化设计",
+          "url": "/services/category/survey_design/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "制作加工",
+          "url": "/services/category/manufacturing/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "安装交付",
+          "url": "/services/category/installation_delivery/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "维护与售后",
+          "url": "/services/category/maintenance_after_sales/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "咨询与项目管理",
+          "url": "/services/category/consulting_project_management/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-services:en",
+      "name": "footer-services",
+      "label": "Engineering services",
+      "locale": "en",
+      "translationOf": "menu:footer-services:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Survey & detailed design",
+          "url": "/services/category/survey_design/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Manufacturing & fabrication",
+          "url": "/services/category/manufacturing/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Installation & delivery",
+          "url": "/services/category/installation_delivery/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Maintenance & after-sales",
+          "url": "/services/category/maintenance_after_sales/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Consulting & project management",
+          "url": "/services/category/consulting_project_management/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-services:es",
+      "name": "footer-services",
+      "label": "Servicios de ingeniería",
+      "locale": "es",
+      "translationOf": "menu:footer-services:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Levantamiento y diseño detallado",
+          "url": "/services/category/survey_design/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Fabricación y mecanizado",
+          "url": "/services/category/manufacturing/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Instalación y entrega",
+          "url": "/services/category/installation_delivery/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Mantenimiento y posventa",
+          "url": "/services/category/maintenance_after_sales/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Consultoría y gestión de proyectos",
+          "url": "/services/category/consulting_project_management/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-services:ru",
+      "name": "footer-services",
+      "label": "Инженерные услуги",
+      "locale": "ru",
+      "translationOf": "menu:footer-services:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Обследование и детальное проектирование",
+          "url": "/services/category/survey_design/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Производство и изготовление",
+          "url": "/services/category/manufacturing/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Монтаж и сдача",
+          "url": "/services/category/installation_delivery/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Обслуживание и послепродажная поддержка",
+          "url": "/services/category/maintenance_after_sales/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "Консалтинг и управление проектами",
+          "url": "/services/category/consulting_project_management/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-services:ar",
+      "name": "footer-services",
+      "label": "الخدمات الهندسية",
+      "locale": "ar",
+      "translationOf": "menu:footer-services:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "المسح والتصميم التفصيلي",
+          "url": "/services/category/survey_design/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "التصنيع والتشكيل",
+          "url": "/services/category/manufacturing/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "التركيب والتسليم",
+          "url": "/services/category/installation_delivery/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "الصيانة وما بعد البيع",
+          "url": "/services/category/maintenance_after_sales/",
+          "target": "_self"
+        },
+        {
+          "type": "custom",
+          "label": "الاستشارات وإدارة المشاريع",
+          "url": "/services/category/consulting_project_management/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-legal:zh-cn",
+      "name": "footer-legal",
+      "label": "法律",
+      "locale": "zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "隐私政策",
+          "url": "/privacy/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-legal:en",
+      "name": "footer-legal",
+      "label": "Legal",
+      "locale": "en",
+      "translationOf": "menu:footer-legal:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Privacy",
+          "url": "/privacy/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-legal:es",
+      "name": "footer-legal",
+      "label": "Legal",
+      "locale": "es",
+      "translationOf": "menu:footer-legal:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Privacidad",
+          "url": "/privacy/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-legal:ru",
+      "name": "footer-legal",
+      "label": "Правовая информация",
+      "locale": "ru",
+      "translationOf": "menu:footer-legal:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Конфиденциальность",
+          "url": "/privacy/",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "id": "menu:footer-legal:ar",
+      "name": "footer-legal",
+      "label": "قانوني",
+      "locale": "ar",
+      "translationOf": "menu:footer-legal:zh-cn",
+      "items": [
+        {
+          "type": "custom",
+          "label": "الخصوصية",
+          "url": "/privacy/",
+          "target": "_self"
+        }
+      ]
+    }
+  ]
+}

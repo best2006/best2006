@@ -1,0 +1,6450 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "zh-cn",
+  "meta": {
+    "name": "Multi-Industry Theme — 广告与广告工程 1.0.0",
+    "description": "Deterministic schema-only composition of seed/base.seed.json and industry-packs/advertising/seed.fragment.json. Emits no settings, menus, widgets, or content, so it does not reset existing Pages/Posts or CMS data.",
+    "author": "Multi-Industry Theme"
+  },
+  "collections": [
+    {
+      "slug": "products",
+      "label": "产品",
+      "labelSingular": "产品",
+      "description": "对外产品与产品体系。参数筛选仅使用受控标量字段；main_images 与 detail_images 为两个独立 Repeater + image 字段。",
+      "urlPattern": "/products/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "sortOrder": 10,
+      "group": "content",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "产品名称",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "摘要",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "body",
+          "label": "正文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "cover",
+          "label": "封面图",
+          "type": "image"
+        },
+        {
+          "slug": "model_no",
+          "label": "型号",
+          "type": "string",
+          "searchable": true,
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "primary_module",
+          "label": "主业务模块",
+          "type": "select",
+          "defaultValue": "general",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "general",
+              "storefront",
+              "letters",
+              "lightbox",
+              "wayfinding",
+              "facility",
+              "printing",
+              "landscape",
+              "metal",
+              "display",
+              "site-pack"
+            ]
+          }
+        },
+        {
+          "slug": "material",
+          "label": "材质",
+          "type": "select",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "aluminum",
+              "stainless_steel",
+              "acrylic",
+              "galvanized_steel",
+              "pvc",
+              "wood",
+              "other"
+            ]
+          }
+        },
+        {
+          "slug": "light_source_type",
+          "label": "光源类型",
+          "type": "select",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "led_module",
+              "led_strip",
+              "led_neon_flex",
+              "backlit_led",
+              "frontlit_led",
+              "external_floodlight",
+              "none",
+              "other"
+            ]
+          }
+        },
+        {
+          "slug": "power_watt",
+          "label": "额定功率（W）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 100000
+          }
+        },
+        {
+          "slug": "input_voltage_v",
+          "label": "输入电压（V）",
+          "type": "select",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "12",
+              "24",
+              "36",
+              "48",
+              "110",
+              "220"
+            ]
+          }
+        },
+        {
+          "slug": "ip_rating",
+          "label": "防护等级",
+          "type": "select",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "IP20",
+              "IP44",
+              "IP54",
+              "IP65",
+              "IP66",
+              "IP67",
+              "IP68"
+            ]
+          }
+        },
+        {
+          "slug": "installation_method",
+          "label": "安装方式",
+          "type": "select",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "wall_mounted",
+              "roof_mounted",
+              "freestanding",
+              "hanging",
+              "embedded",
+              "adhesive",
+              "other"
+            ]
+          }
+        },
+        {
+          "slug": "width_min_mm",
+          "label": "最小宽度（mm）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "slug": "width_max_mm",
+          "label": "最大宽度（mm）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "slug": "height_min_mm",
+          "label": "最小高度（mm）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "slug": "height_max_mm",
+          "label": "最大高度（mm）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 1000000
+          }
+        },
+        {
+          "slug": "thickness_mm",
+          "label": "厚度（mm）",
+          "type": "number",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 10000
+          }
+        },
+        {
+          "slug": "customizable",
+          "label": "支持定制",
+          "type": "boolean",
+          "defaultValue": false,
+          "indexed": true
+        },
+        {
+          "slug": "warranty_months",
+          "label": "质保期（月）",
+          "type": "integer",
+          "indexed": true,
+          "validation": {
+            "min": 0,
+            "max": 1200
+          }
+        },
+        {
+          "slug": "finish_options",
+          "label": "可选表面处理",
+          "type": "multiSelect",
+          "validation": {
+            "options": [
+              "brushed",
+              "mirror",
+              "painted",
+              "powder_coated",
+              "galvanized",
+              "anodized",
+              "raw"
+            ]
+          }
+        },
+        {
+          "slug": "certifications",
+          "label": "已获认证（仅核验后可公开）",
+          "type": "multiSelect",
+          "validation": {
+            "options": [
+              "ccc",
+              "ce",
+              "rohs",
+              "ul",
+              "iso9001"
+            ]
+          }
+        },
+        {
+          "slug": "parameter_notes",
+          "label": "参数补充说明",
+          "type": "text",
+          "validation": {
+            "maxLength": 4000
+          }
+        },
+        {
+          "slug": "usage_scenarios",
+          "label": "适用场景（用逗号或换行分隔）",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "highlights",
+          "label": "核心卖点（每行一条）",
+          "type": "text",
+          "validation": {
+            "maxLength": 1200
+          }
+        },
+        {
+          "slug": "main_images",
+          "label": "主图组（发布时 1–4 张）",
+          "type": "repeater",
+          "description": "独立主图 Repeater；保存时不强制最少数量，发布前由 beforePublish 策略校验至少 1 张、最多 4 张。",
+          "validation": {
+            "maxItems": 4,
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "图片",
+                "type": "image"
+              },
+              {
+                "slug": "alt",
+                "label": "替代文本",
+                "type": "string"
+              },
+              {
+                "slug": "caption",
+                "label": "图注",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "detail_images",
+          "label": "详情图组（最多 10 张）",
+          "type": "repeater",
+          "description": "独立详情图 Repeater；保存时不强制最少数量，发布前由 beforePublish 策略校验最多 10 张及内容规则要求的张数。",
+          "validation": {
+            "maxItems": 10,
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "图片",
+                "type": "image"
+              },
+              {
+                "slug": "alt",
+                "label": "替代文本",
+                "type": "string"
+              },
+              {
+                "slug": "caption",
+                "label": "图注",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "related_products",
+          "label": "关联产品",
+          "type": "reference",
+          "validation": {
+            "relation": "related_products",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "证据引用（内部）",
+          "type": "json"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_claim_status",
+          "label": "公开声明状态",
+          "type": "select",
+          "defaultValue": "pending_verification",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "pending_verification",
+              "public_approved",
+              "prohibited"
+            ]
+          }
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "content_origin",
+          "label": "内容来源类型",
+          "type": "select",
+          "defaultValue": "enterprise_authored",
+          "validation": {
+            "options": [
+              "enterprise_authored",
+              "ai_assisted_draft",
+              "template_draft",
+              "demo_draft"
+            ]
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO 标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO 描述",
+          "type": "text",
+          "validation": {
+            "maxLength": 320
+          }
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "label": "工程项目（内部）",
+      "labelSingular": "工程项目",
+      "description": "内部工程事实记录：项目编号、客户/地点等受控信息、证据/合同/授权、实际交付信息与关联案例。永不公开路由、搜索或 Sitemap；访问控制依赖服务端权限与审计，hidden 不是权限结论。",
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "sortOrder": 20,
+      "group": "internal",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "项目内部名称",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "project_no",
+          "label": "项目编号",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "project_status",
+          "label": "工程状态",
+          "type": "select",
+          "defaultValue": "lead",
+          "validation": {
+            "options": [
+              "lead",
+              "bidding",
+              "contracted",
+              "in_production",
+              "installing",
+              "completed",
+              "warranty",
+              "archived"
+            ]
+          }
+        },
+        {
+          "slug": "client_name",
+          "label": "客户名称（受控）",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "client_contact",
+          "label": "客户联系人（受控）",
+          "type": "text"
+        },
+        {
+          "slug": "site_province",
+          "label": "项目所在省/州",
+          "type": "string"
+        },
+        {
+          "slug": "site_city",
+          "label": "项目所在城市",
+          "type": "string"
+        },
+        {
+          "slug": "site_address",
+          "label": "项目详细地址（受控）",
+          "type": "text"
+        },
+        {
+          "slug": "internal_notes",
+          "label": "内部备注",
+          "type": "text"
+        },
+        {
+          "slug": "contract_refs",
+          "label": "合同引用（私有存储）",
+          "type": "json"
+        },
+        {
+          "slug": "authorization_refs",
+          "label": "授权文件引用（私有存储）",
+          "type": "json"
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "证据引用（私有存储）",
+          "type": "json"
+        },
+        {
+          "slug": "actual_scope",
+          "label": "实际交付范围",
+          "type": "text"
+        },
+        {
+          "slug": "actual_delivery",
+          "label": "实际交付情况",
+          "type": "text"
+        },
+        {
+          "slug": "delivery_completed_at",
+          "label": "交付完成日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "warranty_end_at",
+          "label": "质保截止日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "内部审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_reuse_status",
+          "label": "事实公开复用状态",
+          "type": "select",
+          "defaultValue": "prohibited",
+          "validation": {
+            "options": [
+              "prohibited",
+              "pending_verification",
+              "public_approved"
+            ]
+          }
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "cases",
+          "label": "关联公开案例（内部关联）",
+          "type": "reference",
+          "validation": {
+            "relation": "project_cases",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cases",
+      "label": "案例",
+      "labelSingular": "案例",
+      "description": "面向公众的案例表达。与内部工程项目（projects）分离；发布前必须关联有效 Project，或具备经批准的独立来源策略与证据，并完成脱敏、授权、审核。",
+      "urlPattern": "/cases/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "sortOrder": 30,
+      "group": "content",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "案例标题",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "摘要",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "cover",
+          "label": "封面图",
+          "type": "image"
+        },
+        {
+          "slug": "body",
+          "label": "正文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "primary_module",
+          "label": "主业务模块",
+          "type": "select",
+          "defaultValue": "general",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "general",
+              "storefront",
+              "letters",
+              "lightbox",
+              "wayfinding",
+              "facility",
+              "printing",
+              "landscape",
+              "metal",
+              "display",
+              "site-pack"
+            ]
+          }
+        },
+        {
+          "slug": "project",
+          "label": "关联工程项目（内部引用，最多 1 个）",
+          "type": "reference",
+          "description": "仅用于内部来源核验与关联计数；不得向匿名访客解析或暴露 Project 字段。为空时必须满足独立来源策略。",
+          "validation": {
+            "relation": "project_cases",
+            "relationSide": "child",
+            "multiple": false
+          }
+        },
+        {
+          "slug": "independent_source_approved",
+          "label": "独立来源策略已批准",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "independent_source_policy_ref",
+          "label": "独立来源策略批准记录引用",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "independent_source_evidence_refs",
+          "label": "独立来源证据引用",
+          "type": "json"
+        },
+        {
+          "slug": "public_client_name",
+          "label": "可公开客户名称（脱敏后）",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "redaction_completed",
+          "label": "人员/车牌/地址等脱敏已完成",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "slug": "image_authorization_refs",
+          "label": "图片授权引用",
+          "type": "json"
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "事实证据引用",
+          "type": "json"
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_claim_status",
+          "label": "公开声明状态",
+          "type": "select",
+          "defaultValue": "pending_verification",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "pending_verification",
+              "public_approved",
+              "prohibited"
+            ]
+          }
+        },
+        {
+          "slug": "content_origin",
+          "label": "内容来源类型",
+          "type": "select",
+          "defaultValue": "enterprise_authored",
+          "validation": {
+            "options": [
+              "enterprise_authored",
+              "ai_assisted_draft",
+              "template_draft",
+              "demo_draft"
+            ]
+          }
+        },
+        {
+          "slug": "related_cases",
+          "label": "关联案例",
+          "type": "reference",
+          "validation": {
+            "relation": "related_cases",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO 标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO 描述",
+          "type": "text",
+          "validation": {
+            "maxLength": 320
+          }
+        }
+      ]
+    },
+    {
+      "slug": "solutions",
+      "label": "解决方案",
+      "labelSingular": "解决方案",
+      "description": "场景/问题导向的解决方案：场景问题、方案定义、适用与排除条件、方案组成、关联内容与 CTA。首期使用 Portable Text 与结构化 Repeater，不启用任意拖拽 Blocks 页面编辑器。",
+      "urlPattern": "/solutions/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "sortOrder": 40,
+      "group": "content",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "方案标题",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "摘要",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "cover",
+          "label": "封面图",
+          "type": "image"
+        },
+        {
+          "slug": "body",
+          "label": "正文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "primary_module",
+          "label": "主业务模块",
+          "type": "select",
+          "defaultValue": "general",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "general",
+              "storefront",
+              "letters",
+              "lightbox",
+              "wayfinding",
+              "facility",
+              "printing",
+              "landscape",
+              "metal",
+              "display",
+              "site-pack"
+            ]
+          }
+        },
+        {
+          "slug": "problem_statement",
+          "label": "场景与问题",
+          "type": "text"
+        },
+        {
+          "slug": "solution_definition",
+          "label": "方案定义",
+          "type": "text"
+        },
+        {
+          "slug": "applicable_conditions",
+          "label": "适用条件",
+          "type": "text"
+        },
+        {
+          "slug": "exclusion_conditions",
+          "label": "排除条件",
+          "type": "text"
+        },
+        {
+          "slug": "solution_components",
+          "label": "方案组成",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 20,
+            "subFields": [
+              {
+                "slug": "component_label",
+                "label": "组成项",
+                "type": "string"
+              },
+              {
+                "slug": "component_note",
+                "label": "说明",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "cta_label",
+          "label": "CTA 文案",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "cta_url",
+          "label": "CTA 链接",
+          "type": "url"
+        },
+        {
+          "slug": "related_products",
+          "label": "关联产品",
+          "type": "reference",
+          "validation": {
+            "relation": "solution_products",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "related_cases",
+          "label": "关联案例",
+          "type": "reference",
+          "validation": {
+            "relation": "solution_cases",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "related_services",
+          "label": "关联服务",
+          "type": "reference",
+          "validation": {
+            "relation": "solution_services",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "证据引用",
+          "type": "json"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_claim_status",
+          "label": "公开声明状态",
+          "type": "select",
+          "defaultValue": "pending_verification",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "pending_verification",
+              "public_approved",
+              "prohibited"
+            ]
+          }
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "content_origin",
+          "label": "内容来源类型",
+          "type": "select",
+          "defaultValue": "enterprise_authored",
+          "validation": {
+            "options": [
+              "enterprise_authored",
+              "ai_assisted_draft",
+              "template_draft",
+              "demo_draft"
+            ]
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO 标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO 描述",
+          "type": "text",
+          "validation": {
+            "maxLength": 320
+          }
+        }
+      ]
+    },
+    {
+      "slug": "services",
+      "label": "服务",
+      "labelSingular": "服务",
+      "description": "工程服务和交付能力介绍：服务范围、流程阶段、交付物、角色、边界、售后与关联内容。服务承诺不得超出已核验企业能力。",
+      "urlPattern": "/services/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "sortOrder": 50,
+      "group": "content",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "服务名称",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "摘要",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "cover",
+          "label": "封面图",
+          "type": "image"
+        },
+        {
+          "slug": "body",
+          "label": "正文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "primary_module",
+          "label": "主业务模块",
+          "type": "select",
+          "defaultValue": "general",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "general",
+              "storefront",
+              "letters",
+              "lightbox",
+              "wayfinding",
+              "facility",
+              "printing",
+              "landscape",
+              "metal",
+              "display",
+              "site-pack"
+            ]
+          }
+        },
+        {
+          "slug": "service_scope",
+          "label": "服务范围",
+          "type": "text"
+        },
+        {
+          "slug": "process_stages",
+          "label": "服务流程阶段",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 20,
+            "subFields": [
+              {
+                "slug": "stage_name",
+                "label": "阶段名称",
+                "type": "string"
+              },
+              {
+                "slug": "stage_description",
+                "label": "阶段说明",
+                "type": "text"
+              },
+              {
+                "slug": "deliverable",
+                "label": "阶段交付物",
+                "type": "string"
+              },
+              {
+                "slug": "responsible_role",
+                "label": "责任角色",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "deliverables",
+          "label": "交付物",
+          "type": "text"
+        },
+        {
+          "slug": "roles",
+          "label": "角色分工",
+          "type": "text"
+        },
+        {
+          "slug": "boundaries",
+          "label": "服务边界与不包含事项",
+          "type": "text"
+        },
+        {
+          "slug": "after_sales",
+          "label": "售后与质保说明",
+          "type": "text"
+        },
+        {
+          "slug": "service_area",
+          "label": "服务区域（已核验）",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "cta_label",
+          "label": "CTA 文案",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "cta_url",
+          "label": "CTA 链接",
+          "type": "url"
+        },
+        {
+          "slug": "related_services",
+          "label": "关联服务",
+          "type": "reference",
+          "validation": {
+            "relation": "related_services",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "证据引用",
+          "type": "json"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_claim_status",
+          "label": "公开声明状态",
+          "type": "select",
+          "defaultValue": "pending_verification",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "pending_verification",
+              "public_approved",
+              "prohibited"
+            ]
+          }
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "content_origin",
+          "label": "内容来源类型",
+          "type": "select",
+          "defaultValue": "enterprise_authored",
+          "validation": {
+            "options": [
+              "enterprise_authored",
+              "ai_assisted_draft",
+              "template_draft",
+              "demo_draft"
+            ]
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO 标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO 描述",
+          "type": "text",
+          "validation": {
+            "maxLength": 320
+          }
+        }
+      ]
+    },
+    {
+      "slug": "knowledge",
+      "label": "知识",
+      "labelSingular": "知识",
+      "description": "专业知识内容：知识分类/共享标签、文章类型、正文、作者/来源/审核/更新、封面与关联内容。自动翻译/AI 内容只作为待审草稿，不虚构专家背书。",
+      "urlPattern": "/knowledge/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "sortOrder": 60,
+      "group": "content",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "标题",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "摘要",
+          "type": "text",
+          "validation": {
+            "maxLength": 600
+          }
+        },
+        {
+          "slug": "cover",
+          "label": "封面图",
+          "type": "image"
+        },
+        {
+          "slug": "body",
+          "label": "正文",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "primary_module",
+          "label": "主业务模块",
+          "type": "select",
+          "defaultValue": "general",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "general",
+              "storefront",
+              "letters",
+              "lightbox",
+              "wayfinding",
+              "facility",
+              "printing",
+              "landscape",
+              "metal",
+              "display",
+              "site-pack"
+            ]
+          }
+        },
+        {
+          "slug": "article_type",
+          "label": "文章类型",
+          "type": "select",
+          "defaultValue": "other",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "selection_guide",
+              "material_knowledge",
+              "process_technology",
+              "design_technical_development",
+              "procurement_project",
+              "installation_acceptance",
+              "maintenance_troubleshooting",
+              "faq_explain",
+              "other"
+            ]
+          }
+        },
+        {
+          "type": "select",
+          "validation": {
+            "options": [
+              "concept",
+              "guide",
+              "comparison",
+              "technical",
+              "process",
+              "design",
+              "standard",
+              "troubleshooting",
+              "project"
+            ]
+          },
+          "indexed": true,
+          "slug": "content_format",
+          "label": "内容形式",
+          "defaultValue": "guide"
+        },
+        {
+          "slug": "author_name",
+          "label": "作者姓名（真实）",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "author_role",
+          "label": "作者角色/专长",
+          "type": "string",
+          "validation": {
+            "maxLength": 160
+          }
+        },
+        {
+          "slug": "sources",
+          "label": "参考来源",
+          "type": "json"
+        },
+        {
+          "slug": "related_knowledge",
+          "label": "关联知识",
+          "type": "reference",
+          "validation": {
+            "relation": "related_knowledge",
+            "relationSide": "parent",
+            "multiple": true
+          }
+        },
+        {
+          "slug": "evidence_refs",
+          "label": "事实证据引用",
+          "type": "json"
+        },
+        {
+          "slug": "source_owner",
+          "label": "来源责任人",
+          "type": "string"
+        },
+        {
+          "slug": "reviewer",
+          "label": "审核人",
+          "type": "string"
+        },
+        {
+          "slug": "verified_at",
+          "label": "核验日期",
+          "type": "datetime"
+        },
+        {
+          "slug": "expires_at",
+          "label": "复核期限",
+          "type": "datetime"
+        },
+        {
+          "slug": "public_claim_status",
+          "label": "公开声明状态",
+          "type": "select",
+          "defaultValue": "pending_verification",
+          "indexed": true,
+          "validation": {
+            "options": [
+              "pending_verification",
+              "public_approved",
+              "prohibited"
+            ]
+          }
+        },
+        {
+          "slug": "authorization_scope",
+          "label": "授权用途与范围",
+          "type": "text"
+        },
+        {
+          "slug": "content_origin",
+          "label": "内容来源类型",
+          "type": "select",
+          "defaultValue": "enterprise_authored",
+          "validation": {
+            "options": [
+              "enterprise_authored",
+              "ai_assisted_draft",
+              "template_draft",
+              "demo_draft"
+            ]
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO 标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO 描述",
+          "type": "text",
+          "validation": {
+            "maxLength": 320
+          }
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "slug": "project_cases",
+      "parentCollection": "projects",
+      "childCollection": "cases",
+      "parentLabel": "关联案例",
+      "parentLabelSingular": "关联案例",
+      "childLabel": "工程项目",
+      "childLabelSingular": "工程项目",
+      "maxChildrenPerParent": null,
+      "maxParentsPerChild": 1
+    },
+    {
+      "slug": "related_products",
+      "parentCollection": "products",
+      "childCollection": "products",
+      "parentLabel": "关联产品",
+      "parentLabelSingular": "关联产品",
+      "childLabel": "被关联产品",
+      "childLabelSingular": "被关联产品",
+      "maxChildrenPerParent": 4,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "related_cases",
+      "parentCollection": "cases",
+      "childCollection": "cases",
+      "parentLabel": "关联案例",
+      "parentLabelSingular": "关联案例",
+      "childLabel": "被关联案例",
+      "childLabelSingular": "被关联案例",
+      "maxChildrenPerParent": 6,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "related_services",
+      "parentCollection": "services",
+      "childCollection": "services",
+      "parentLabel": "关联服务",
+      "parentLabelSingular": "关联服务",
+      "childLabel": "被关联服务",
+      "childLabelSingular": "被关联服务",
+      "maxChildrenPerParent": 4,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "related_knowledge",
+      "parentCollection": "knowledge",
+      "childCollection": "knowledge",
+      "parentLabel": "关联知识",
+      "parentLabelSingular": "关联知识",
+      "childLabel": "被关联知识",
+      "childLabelSingular": "被关联知识",
+      "maxChildrenPerParent": 6,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "solution_products",
+      "parentCollection": "solutions",
+      "childCollection": "products",
+      "parentLabel": "关联产品",
+      "parentLabelSingular": "关联产品",
+      "childLabel": "关联方案",
+      "childLabelSingular": "关联方案",
+      "maxChildrenPerParent": 12,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "solution_cases",
+      "parentCollection": "solutions",
+      "childCollection": "cases",
+      "parentLabel": "关联案例",
+      "parentLabelSingular": "关联案例",
+      "childLabel": "关联方案",
+      "childLabelSingular": "关联方案",
+      "maxChildrenPerParent": 8,
+      "maxParentsPerChild": null
+    },
+    {
+      "slug": "solution_services",
+      "parentCollection": "solutions",
+      "childCollection": "services",
+      "parentLabel": "关联服务",
+      "parentLabelSingular": "关联服务",
+      "childLabel": "关联方案",
+      "childLabelSingular": "关联方案",
+      "maxChildrenPerParent": 8,
+      "maxParentsPerChild": null
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "product_category",
+      "label": "产品分类",
+      "labelSingular": "产品分类",
+      "hierarchical": true,
+      "collections": [
+        "products"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "storefront_signage",
+          "label": "门头招牌与商业门面"
+        },
+        {
+          "slug": "storefront_signage_letters",
+          "label": "发光字门头",
+          "parent": "storefront_signage"
+        },
+        {
+          "slug": "storefront_signage_lightbox",
+          "label": "灯箱门头",
+          "parent": "storefront_signage"
+        },
+        {
+          "slug": "storefront_signage_panel",
+          "label": "门头底板与饰面",
+          "parent": "storefront_signage"
+        },
+        {
+          "slug": "letters",
+          "label": "发光字与立体字"
+        },
+        {
+          "slug": "letters_backlit",
+          "label": "背发光字与背打光字",
+          "parent": "letters"
+        },
+        {
+          "slug": "letters_frontlit",
+          "label": "正面发光字",
+          "parent": "letters"
+        },
+        {
+          "slug": "letters_nonlit",
+          "label": "不发光立体字",
+          "parent": "letters"
+        },
+        {
+          "slug": "lightbox",
+          "label": "灯箱与软膜灯箱"
+        },
+        {
+          "slug": "lightbox_uv_soft_film",
+          "label": "UV 软膜灯箱",
+          "parent": "lightbox"
+        },
+        {
+          "slug": "lightbox_acrylic",
+          "label": "亚克力吸塑灯箱",
+          "parent": "lightbox"
+        },
+        {
+          "slug": "lightbox_ultra_thin",
+          "label": "超薄灯箱",
+          "parent": "lightbox"
+        },
+        {
+          "slug": "wayfinding",
+          "label": "标识导视与信息展示"
+        },
+        {
+          "slug": "wayfinding_directory",
+          "label": "楼层索引与总览标识",
+          "parent": "wayfinding"
+        },
+        {
+          "slug": "wayfinding_room_sign",
+          "label": "门牌与功能标识",
+          "parent": "wayfinding"
+        },
+        {
+          "slug": "wayfinding_safety",
+          "label": "安全与警示标识",
+          "parent": "wayfinding"
+        },
+        {
+          "slug": "outdoor_facility",
+          "label": "户外广告设施与大型标识"
+        },
+        {
+          "slug": "facility_pylon",
+          "label": "立式导视塔与精神堡垒",
+          "parent": "outdoor_facility"
+        },
+        {
+          "slug": "facility_billboard_frame",
+          "label": "户外大牌与钢结构标识",
+          "parent": "outdoor_facility"
+        },
+        {
+          "slug": "printing_display",
+          "label": "广告喷印与画面输出"
+        },
+        {
+          "slug": "printing_banner",
+          "label": "喷绘布与条幅",
+          "parent": "printing_display"
+        },
+        {
+          "slug": "printing_uv_flatbed",
+          "label": "UV 平板喷印",
+          "parent": "printing_display"
+        },
+        {
+          "slug": "printing_film",
+          "label": "车贴与装饰贴膜",
+          "parent": "printing_display"
+        },
+        {
+          "slug": "landscape_installation",
+          "label": "绿植墙与景观装置"
+        },
+        {
+          "slug": "metal_component",
+          "label": "金属装饰与建筑外立面构件"
+        },
+        {
+          "slug": "metal_veneer",
+          "label": "铝单板等金属饰面构件（装饰配套）",
+          "parent": "metal_component"
+        },
+        {
+          "slug": "metal_grille",
+          "label": "铝方通、格栅与金属格栅构件",
+          "parent": "metal_component"
+        },
+        {
+          "slug": "display_led",
+          "label": "显示与数字标识"
+        },
+        {
+          "slug": "display_led_screen",
+          "label": "LED 显示屏",
+          "parent": "display_led"
+        },
+        {
+          "slug": "display_digital_sign",
+          "label": "数字标识与信息屏",
+          "parent": "display_led"
+        },
+        {
+          "slug": "site_pack",
+          "label": "工地围挡与工程形象包装"
+        },
+        {
+          "slug": "site_pack_fence",
+          "label": "工地围挡与大门",
+          "parent": "site_pack"
+        },
+        {
+          "slug": "site_pack_branding",
+          "label": "工程形象与安全文明标识",
+          "parent": "site_pack"
+        },
+        {
+          "slug": "accessories",
+          "label": "配件与耗材"
+        }
+      ]
+    },
+    {
+      "name": "case_category",
+      "label": "应用场景分类",
+      "labelSingular": "应用场景分类",
+      "hierarchical": false,
+      "collections": [
+        "cases"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "store",
+          "label": "商业门店"
+        },
+        {
+          "slug": "mall",
+          "label": "商业综合体"
+        },
+        {
+          "slug": "office",
+          "label": "写字楼宇"
+        },
+        {
+          "slug": "park",
+          "label": "产业园区"
+        },
+        {
+          "slug": "hospital",
+          "label": "医疗空间"
+        },
+        {
+          "slug": "culture",
+          "label": "文旅与展览空间"
+        },
+        {
+          "slug": "campus",
+          "label": "校园"
+        },
+        {
+          "slug": "municipal",
+          "label": "市政公共空间"
+        },
+        {
+          "slug": "transport",
+          "label": "交通枢纽"
+        },
+        {
+          "slug": "site",
+          "label": "建筑工地"
+        }
+      ]
+    },
+    {
+      "name": "solution_category",
+      "label": "场景分类",
+      "labelSingular": "场景分类",
+      "hierarchical": false,
+      "collections": [
+        "solutions"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "store",
+          "label": "商业门店"
+        },
+        {
+          "slug": "mall",
+          "label": "商业综合体"
+        },
+        {
+          "slug": "office",
+          "label": "写字楼宇"
+        },
+        {
+          "slug": "park",
+          "label": "产业园区"
+        },
+        {
+          "slug": "hospital",
+          "label": "医疗空间"
+        },
+        {
+          "slug": "culture",
+          "label": "文旅与展览空间"
+        },
+        {
+          "slug": "campus",
+          "label": "校园"
+        },
+        {
+          "slug": "municipal",
+          "label": "市政公共空间"
+        },
+        {
+          "slug": "transport",
+          "label": "交通枢纽"
+        },
+        {
+          "slug": "site",
+          "label": "建筑工地"
+        }
+      ]
+    },
+    {
+      "name": "knowledge_category",
+      "label": "知识分类",
+      "labelSingular": "知识分类",
+      "hierarchical": true,
+      "collections": [
+        "knowledge"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "product_selection_application",
+          "label": "产品选型与应用"
+        },
+        {
+          "slug": "material_component",
+          "label": "材料与构件知识"
+        },
+        {
+          "slug": "making_process_technology",
+          "label": "制作工艺与技术"
+        },
+        {
+          "slug": "design_technical_development",
+          "label": "设计与技术深化"
+        },
+        {
+          "slug": "quote_procurement_project",
+          "label": "报价采购与项目管理"
+        },
+        {
+          "slug": "installation_acceptance",
+          "label": "安装施工与工程验收"
+        },
+        {
+          "slug": "maintenance_troubleshooting",
+          "label": "维护保养与故障处理"
+        },
+        {
+          "slug": "k01_01",
+          "label": "门头招牌与店铺标识",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_02",
+          "label": "发光字与照明标识",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_03",
+          "label": "灯箱与广告展示产品",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_04",
+          "label": "标识标牌与导视系统",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_05",
+          "label": "围挡与施工现场广告产品",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_06",
+          "label": "喷绘写真与UV输出产品",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_07",
+          "label": "非发光立体字与字牌",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_08",
+          "label": "宣传栏与展示设施",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_09",
+          "label": "户外大型标识与广告设施",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_10",
+          "label": "LED显示与信息展示产品",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_11",
+          "label": "户外照明产品",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_12",
+          "label": "建筑装饰板材与金属构件",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k01_13",
+          "label": "金属吊顶与装饰系统",
+          "parent": "product_selection_application"
+        },
+        {
+          "slug": "k02_01",
+          "label": "金属材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_02",
+          "label": "建筑装饰板材",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_03",
+          "label": "金属型材与构件",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_04",
+          "label": "亚克力与塑料材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_05",
+          "label": "广告喷印材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_06",
+          "label": "灯光与电气材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_07",
+          "label": "粘接与固定材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k02_08",
+          "label": "表面处理与防护材料",
+          "parent": "material_component"
+        },
+        {
+          "slug": "k03_01",
+          "label": "广告画面输出工艺",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_02",
+          "label": "广告画面后加工",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_03",
+          "label": "字体与标识制作工艺",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_04",
+          "label": "金属切割与成型加工",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_05",
+          "label": "焊接与结构加工",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_06",
+          "label": "表面处理工艺",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_07",
+          "label": "灯箱与发光产品制作",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_08",
+          "label": "金属吊顶与装饰加工",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k03_09",
+          "label": "产品预组装与包装",
+          "parent": "making_process_technology"
+        },
+        {
+          "slug": "k04_01",
+          "label": "广告视觉与版式设计",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_02",
+          "label": "门头与店铺形象设计",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_03",
+          "label": "标识导视系统设计",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_04",
+          "label": "广告设施结构表达",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_05",
+          "label": "金属装饰与外立面深化",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_06",
+          "label": "灯光与显示系统设计",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_07",
+          "label": "施工图与节点深化",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k04_08",
+          "label": "多专业接口协调",
+          "parent": "design_technical_development"
+        },
+        {
+          "slug": "k05_01",
+          "label": "项目需求与范围管理",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_02",
+          "label": "工程量与材料管理",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_03",
+          "label": "制作质量控制",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_04",
+          "label": "施工质量控制",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_05",
+          "label": "项目进度与协调",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_06",
+          "label": "工程验收与交付",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_07",
+          "label": "变更与问题管理",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_08",
+          "label": "项目资料与档案",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_09",
+          "label": "报价组成与预算",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_10",
+          "label": "供应商与采购比价",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k05_11",
+          "label": "合同范围与交付管理",
+          "parent": "quote_procurement_project"
+        },
+        {
+          "slug": "k06_01",
+          "label": "现场勘查与测量",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_02",
+          "label": "基础与安装条件",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_03",
+          "label": "门头招牌施工",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_04",
+          "label": "发光字与灯箱安装",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_05",
+          "label": "标识标牌安装",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_06",
+          "label": "工地围挡施工配合",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_07",
+          "label": "楼顶大字与大型标识安装",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_08",
+          "label": "金属装饰与吊顶安装",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_09",
+          "label": "建筑外立面装饰配套施工",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_10",
+          "label": "LED与照明安装调试",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_11",
+          "label": "现场成品保护与收尾",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k06_12",
+          "label": "验收资料与交付",
+          "parent": "installation_acceptance"
+        },
+        {
+          "slug": "k07_01",
+          "label": "既有设施现状评估",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_02",
+          "label": "门头与招牌更新改造",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_03",
+          "label": "发光字与灯箱维修",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_04",
+          "label": "标识导视系统更新",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_05",
+          "label": "围挡与户外设施维护",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_06",
+          "label": "金属装饰与吊顶改造",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_07",
+          "label": "外立面装饰维护",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_08",
+          "label": "LED与照明设施维护",
+          "parent": "maintenance_troubleshooting"
+        },
+        {
+          "slug": "k07_09",
+          "label": "综合更新改造方法",
+          "parent": "maintenance_troubleshooting"
+        }
+      ]
+    },
+    {
+      "name": "service_category",
+      "label": "服务阶段",
+      "labelSingular": "服务阶段",
+      "hierarchical": false,
+      "collections": [
+        "services"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "s01",
+          "label": "前期与现场"
+        },
+        {
+          "slug": "s02",
+          "label": "设计深化"
+        },
+        {
+          "slug": "s03",
+          "label": "广告输出"
+        },
+        {
+          "slug": "s04",
+          "label": "制作加工"
+        },
+        {
+          "slug": "s05",
+          "label": "施工安装"
+        },
+        {
+          "slug": "s06",
+          "label": "验收交付"
+        },
+        {
+          "slug": "s07",
+          "label": "更新维护"
+        },
+        {
+          "slug": "s08",
+          "label": "项目统筹"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "label": "共享标签",
+      "labelSingular": "标签",
+      "hierarchical": false,
+      "collections": [
+        "products",
+        "cases",
+        "solutions",
+        "services",
+        "knowledge"
+      ],
+      "locale": "zh-cn",
+      "terms": [
+        {
+          "slug": "storefront",
+          "label": "门头招牌"
+        },
+        {
+          "slug": "letter",
+          "label": "发光字"
+        },
+        {
+          "slug": "lightbox",
+          "label": "灯箱"
+        },
+        {
+          "slug": "wayfinding",
+          "label": "标识导视"
+        },
+        {
+          "slug": "monument",
+          "label": "精神堡垒"
+        },
+        {
+          "slug": "roof",
+          "label": "楼顶大字"
+        },
+        {
+          "slug": "led",
+          "label": "LED 显示屏"
+        },
+        {
+          "slug": "baffle",
+          "label": "铝方通"
+        },
+        {
+          "slug": "grille",
+          "label": "铝格栅"
+        },
+        {
+          "slug": "panel",
+          "label": "铝单板"
+        },
+        {
+          "slug": "hoarding",
+          "label": "工地围挡"
+        },
+        {
+          "slug": "steel",
+          "label": "不锈钢"
+        },
+        {
+          "slug": "aluminum",
+          "label": "铝材"
+        },
+        {
+          "slug": "acrylic",
+          "label": "亚克力"
+        },
+        {
+          "slug": "pvc",
+          "label": "PVC"
+        },
+        {
+          "slug": "galvanized",
+          "label": "镀锌板"
+        },
+        {
+          "slug": "soft_film",
+          "label": "软膜"
+        },
+        {
+          "slug": "board",
+          "label": "板材"
+        },
+        {
+          "slug": "uv",
+          "label": "UV 打印"
+        },
+        {
+          "slug": "printing",
+          "label": "写真喷绘"
+        },
+        {
+          "slug": "laser",
+          "label": "激光切割"
+        },
+        {
+          "slug": "welding",
+          "label": "焊接"
+        },
+        {
+          "slug": "bending",
+          "label": "折弯"
+        },
+        {
+          "slug": "brushed",
+          "label": "拉丝"
+        },
+        {
+          "slug": "spraying",
+          "label": "喷涂"
+        },
+        {
+          "slug": "surface",
+          "label": "表面处理"
+        },
+        {
+          "slug": "commercial_store",
+          "label": "商业门店"
+        },
+        {
+          "slug": "mall",
+          "label": "商场"
+        },
+        {
+          "slug": "park",
+          "label": "企业园区"
+        },
+        {
+          "slug": "facade",
+          "label": "建筑外立面"
+        },
+        {
+          "slug": "outdoor",
+          "label": "户外空间"
+        },
+        {
+          "slug": "indoor",
+          "label": "室内空间"
+        },
+        {
+          "slug": "site",
+          "label": "工地现场"
+        },
+        {
+          "slug": "waterproof",
+          "label": "防水"
+        },
+        {
+          "slug": "cooling",
+          "label": "散热"
+        },
+        {
+          "slug": "structure",
+          "label": "结构固定"
+        },
+        {
+          "slug": "high_altitude",
+          "label": "高空安装"
+        },
+        {
+          "slug": "safety",
+          "label": "施工安全"
+        },
+        {
+          "slug": "acceptance",
+          "label": "工程验收"
+        },
+        {
+          "slug": "repair",
+          "label": "故障维修"
+        },
+        {
+          "slug": "maintenance",
+          "label": "维护保养"
+        },
+        {
+          "slug": "quote",
+          "label": "工程报价"
+        },
+        {
+          "slug": "install",
+          "label": "安装"
+        },
+        {
+          "slug": "electrical",
+          "label": "电气"
+        },
+        {
+          "slug": "light_source",
+          "label": "光源"
+        },
+        {
+          "slug": "layout",
+          "label": "布点规划"
+        },
+        {
+          "slug": "approval",
+          "label": "审批"
+        },
+        {
+          "slug": "delivery",
+          "label": "施工交付"
+        },
+        {
+          "slug": "material",
+          "label": "材料"
+        },
+        {
+          "slug": "ceiling",
+          "label": "吊顶"
+        },
+        {
+          "slug": "custom",
+          "label": "定制"
+        },
+        {
+          "slug": "aluminum_alloy",
+          "label": "铝合金"
+        },
+        {
+          "slug": "stainless_steel",
+          "label": "不锈钢"
+        },
+        {
+          "slug": "energy_saving",
+          "label": "节能"
+        },
+        {
+          "slug": "engineering_delivery",
+          "label": "工程交付"
+        },
+        {
+          "slug": "safety_compliance",
+          "label": "安全合规"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "products": [
+      {
+        "id": "cms-product-1",
+        "slug": "cms-product-01",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "不锈钢发光字",
+          "excerpt": "拉丝/镜面不锈钢围边，LED 光源，金属质感强、耐候性好。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-product-01-overview-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-overview-h-s",
+                  "marks": [],
+                  "text": "产品概述"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-01-overview",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-overview-s",
+                  "marks": [],
+                  "text": "拉丝/镜面不锈钢围边，LED 光源，金属质感强、耐候性好。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-01-structure-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-structure-h-s",
+                  "marks": [],
+                  "text": "结构与特点"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-01-structure",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-structure-s",
+                  "marks": [],
+                  "text": "不锈钢围边搭配发光面板，字面轮廓清晰，适合做门头主标识或建筑立面大字。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-01-material-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-material-h-s",
+                  "marks": [],
+                  "text": "材质、工艺与结构"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-01-material",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-material-s",
+                  "marks": [],
+                  "text": "字壳采用不锈钢，表面可做拉丝或镜面处理；内部配置 LED 模组，并预留检修与散热空间。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-01-scene-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-scene-h-s",
+                  "marks": [],
+                  "text": "适用场景"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-01-scene",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-scene-s",
+                  "marks": [],
+                  "text": "适用于门店门头、商业街区、产业园区与写字楼外墙等需要远距离识别的场景。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-01-install-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-install-h-s",
+                  "marks": [],
+                  "text": "制作与安装说明"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-01-install",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-install-s",
+                  "marks": [],
+                  "text": "制作前需确认字体、尺寸、电源位置与基层条件；现场安装后完成固定、收边与通电测试。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-01-note",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-01-note-s",
+                  "marks": [],
+                  "text": "以上内容为示例，可按项目实际需求替换和确认。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "不锈钢发光字",
+          "seo_description": "拉丝/镜面不锈钢围边，LED 光源，金属质感强、耐候性好。",
+          "primary_module": "letters",
+          "material": "stainless_steel",
+          "light_source_type": "frontlit_led",
+          "power_watt": 48,
+          "input_voltage_v": "24",
+          "ip_rating": "IP65",
+          "installation_method": "wall_mounted",
+          "width_min_mm": 300,
+          "width_max_mm": 1200,
+          "height_min_mm": 250,
+          "height_max_mm": 1000,
+          "thickness_mm": 40,
+          "customizable": true,
+          "warranty_months": 12,
+          "model_no": "CMS-DEMO-001",
+          "parameter_notes": "示例参数，正式发布前请由企业确认。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-product-1"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-glowing-led-letter-signage-close-up",
+            "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+            "filename": "glowing-led-letter-signage-close-up.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "发光字与灯箱案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "main_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-glowing-led-letter-signage-close-up-cms-product-01-main-1",
+                "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+                "filename": "glowing-led-letter-signage-close-up.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "发光字与灯箱案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "发光字与灯箱案例与工艺展示",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-modern-shop-front-signage-facade-cms-product-01-main-2",
+                "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+                "filename": "modern-shop-front-signage-facade.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "门头招牌案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "门头招牌案例与工艺展示",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-office-building-rooftop-signage-night-cms-product-01-main-3",
+                "src": "/images/best2006/office-building-rooftop-signage-night.jpg",
+                "filename": "office-building-rooftop-signage-night.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "写字楼楼顶发光大字夜景",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "写字楼楼顶发光大字夜景",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-worker-welding-metal-frame-workshop-cms-product-01-main-4",
+                "src": "/images/best2006/worker-welding-metal-frame-workshop.jpg",
+                "filename": "worker-welding-metal-frame-workshop.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "金属框架焊接现场",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "金属框架焊接现场",
+              "caption": "资料图片"
+            }
+          ],
+          "detail_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-led-module-assembly-workbench-cms-product-01-detail-1",
+                "src": "/images/best2006/led-module-assembly-workbench.jpg",
+                "filename": "led-module-assembly-workbench.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "发光字灯珠装配工作台",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "发光字灯珠装配工作台",
+              "caption": "LED 模组与字壳装配工位，展示灯珠排布与接线细节。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-building-facade-lighting-at-night-cms-product-01-detail-2",
+                "src": "/images/best2006/building-facade-lighting-at-night.jpg",
+                "filename": "building-facade-lighting-at-night.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "楼体亮化与夜间照明",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "楼体亮化与夜间照明",
+              "caption": "建筑立面夜间亮化效果与光源均匀度。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-modern-beverage-shop-storefront-signage-cms-product-01-detail-3",
+                "src": "/images/best2006/modern-beverage-shop-storefront-signage.jpg",
+                "filename": "modern-beverage-shop-storefront-signage.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "连锁门店招牌升级案例",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "连锁门店招牌升级案例",
+              "caption": "临街门店招牌与橱窗识别系统整体效果。"
+            }
+          ],
+          "highlights": "不锈钢围边，金属质感强\n正发光 LED，夜间识别清晰\n尺寸、字体与表面处理可定制\n支持复尺与安装对接",
+          "usage_scenarios": "门店门头，商业街区，产业园区，写字楼外墙"
+        },
+        "taxonomies": {
+          "product_category": [
+            "letters_frontlit"
+          ],
+          "tag": [
+            "steel",
+            "letter"
+          ]
+        }
+      },
+      {
+        "id": "cms-product-2",
+        "slug": "cms-product-02",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "亚克力发光字",
+          "excerpt": "透光均匀、色彩丰富，适用于连锁门店与商场招牌。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-product-02-overview-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-overview-h-s",
+                  "marks": [],
+                  "text": "产品概述"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-02-overview",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-overview-s",
+                  "marks": [],
+                  "text": "透光均匀、色彩丰富，适用于连锁门店与商场招牌。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-02-structure-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-structure-h-s",
+                  "marks": [],
+                  "text": "结构与特点"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-02-structure",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-structure-s",
+                  "marks": [],
+                  "text": "亚克力面板搭配字壳，面板透光柔和，适合室内形象墙与门店门头。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-02-material-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-material-h-s",
+                  "marks": [],
+                  "text": "材质、工艺与结构"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-02-material",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-material-s",
+                  "marks": [],
+                  "text": "面板采用亚克力，字壳可按预算选择不锈钢或铝边；内部配置 LED 模组，并预留检修口。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-02-scene-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-scene-h-s",
+                  "marks": [],
+                  "text": "适用场景"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-02-scene",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-scene-s",
+                  "marks": [],
+                  "text": "适用于连锁门店、商场专柜、企业前台与室内形象墙等近距离识别场景。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-02-install-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-install-h-s",
+                  "marks": [],
+                  "text": "制作与安装说明"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-02-install",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-install-s",
+                  "marks": [],
+                  "text": "制作前确认字体、面板颜色、发光形式与安装基层；安装完成后检查亮度、色温与线路接头。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-02-note",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-02-note-s",
+                  "marks": [],
+                  "text": "以上内容为示例，可按项目实际需求替换和确认。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "亚克力发光字",
+          "seo_description": "透光均匀、色彩丰富，适用于连锁门店与商场招牌。",
+          "primary_module": "letters",
+          "material": "acrylic",
+          "light_source_type": "frontlit_led",
+          "power_watt": 36,
+          "input_voltage_v": "12",
+          "ip_rating": "IP65",
+          "installation_method": "wall_mounted",
+          "width_min_mm": 300,
+          "width_max_mm": 1200,
+          "height_min_mm": 250,
+          "height_max_mm": 1000,
+          "thickness_mm": 35,
+          "customizable": true,
+          "warranty_months": 12,
+          "model_no": "CMS-DEMO-002",
+          "parameter_notes": "示例参数，正式发布前请由企业确认。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-product-2"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-glowing-led-letter-signage-close-up",
+            "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+            "filename": "glowing-led-letter-signage-close-up.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "发光字与灯箱案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "main_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-glowing-led-letter-signage-close-up-cms-product-02-main-1",
+                "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+                "filename": "glowing-led-letter-signage-close-up.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "发光字与灯箱案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "发光字与灯箱案例与工艺展示",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-modern-beverage-shop-storefront-signage-cms-product-02-main-2",
+                "src": "/images/best2006/modern-beverage-shop-storefront-signage.jpg",
+                "filename": "modern-beverage-shop-storefront-signage.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "连锁门店招牌升级案例",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "连锁门店招牌升级案例",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-led-module-assembly-workbench-cms-product-02-main-3",
+                "src": "/images/best2006/led-module-assembly-workbench.jpg",
+                "filename": "led-module-assembly-workbench.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "发光字灯珠装配工作台",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "发光字灯珠装配工作台",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-modern-shop-front-signage-facade-cms-product-02-main-4",
+                "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+                "filename": "modern-shop-front-signage-facade.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "门头招牌案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "门头招牌案例与工艺展示",
+              "caption": "资料图片"
+            }
+          ],
+          "detail_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-worker-welding-metal-frame-workshop-cms-product-02-detail-1",
+                "src": "/images/best2006/worker-welding-metal-frame-workshop.jpg",
+                "filename": "worker-welding-metal-frame-workshop.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "金属框架焊接现场",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "金属框架焊接现场",
+              "caption": "金属框架焊接加工现场，重点关注焊缝与结构牢固度。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-office-building-rooftop-signage-night-cms-product-02-detail-2",
+                "src": "/images/best2006/office-building-rooftop-signage-night.jpg",
+                "filename": "office-building-rooftop-signage-night.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "写字楼楼顶发光大字夜景",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "写字楼楼顶发光大字夜景",
+              "caption": "楼顶发光标识夜间效果，展示远视认读与楼体比例。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-building-facade-lighting-at-night-cms-product-02-detail-3",
+                "src": "/images/best2006/building-facade-lighting-at-night.jpg",
+                "filename": "building-facade-lighting-at-night.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "楼体亮化与夜间照明",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "楼体亮化与夜间照明",
+              "caption": "建筑立面夜间亮化效果与光源均匀度。"
+            }
+          ],
+          "highlights": "亚克力面板，透光均匀\n适合门店与室内形象墙\n颜色、厚度与字体可定制\n支持效果图确认",
+          "usage_scenarios": "连锁门店，商场专柜，企业前台，室内形象墙"
+        },
+        "taxonomies": {
+          "product_category": [
+            "letters_frontlit"
+          ],
+          "tag": [
+            "acrylic",
+            "letter"
+          ]
+        }
+      },
+      {
+        "id": "cms-product-3",
+        "slug": "cms-product-03",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "卡布灯箱",
+          "excerpt": "画面平整、四边开启换画便捷，适用于商场与门店。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-product-03-overview-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-overview-h-s",
+                  "marks": [],
+                  "text": "产品概述"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-03-overview",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-overview-s",
+                  "marks": [],
+                  "text": "画面平整、四边开启换画便捷，适用于商场与门店。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-03-structure-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-structure-h-s",
+                  "marks": [],
+                  "text": "结构与特点"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-03-structure",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-structure-s",
+                  "marks": [],
+                  "text": "卡布灯箱采用边框与绷布画面，画面平整，适合门头横向招牌与室内灯箱。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-03-material-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-material-h-s",
+                  "marks": [],
+                  "text": "材质、工艺与结构"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-03-material",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-material-s",
+                  "marks": [],
+                  "text": "边框可选铝合金，面板采用卡布或软膜；内部配置 LED 光源，画面可与灯箱结构分离方便更换。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-03-scene-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-scene-h-s",
+                  "marks": [],
+                  "text": "适用场景"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-03-scene",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-scene-s",
+                  "marks": [],
+                  "text": "适用于门店门头、橱窗展示、商场专柜与室内广告位等需要均匀亮面的场景。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-03-install-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-install-h-s",
+                  "marks": [],
+                  "text": "制作与安装说明"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-03-install",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-install-s",
+                  "marks": [],
+                  "text": "制作前确认画面尺寸、安装位置、边框颜色与电源条件；安装时保持布面张力并完成通电检查。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-03-note",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-03-note-s",
+                  "marks": [],
+                  "text": "以上内容为示例，可按项目实际需求替换和确认。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "卡布灯箱",
+          "seo_description": "画面平整、四边开启换画便捷，适用于商场与门店。",
+          "primary_module": "lightbox",
+          "material": "aluminum",
+          "light_source_type": "led_module",
+          "power_watt": 48,
+          "input_voltage_v": "24",
+          "ip_rating": "IP65",
+          "installation_method": "wall_mounted",
+          "width_min_mm": 600,
+          "width_max_mm": 2000,
+          "height_min_mm": 400,
+          "height_max_mm": 1600,
+          "thickness_mm": 100,
+          "customizable": true,
+          "warranty_months": 12,
+          "model_no": "CMS-DEMO-003",
+          "parameter_notes": "示例参数，正式发布前请由企业确认。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-product-3"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-modern-shop-front-signage-facade",
+            "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+            "filename": "modern-shop-front-signage-facade.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "门头招牌案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "main_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-modern-shop-front-signage-facade-cms-product-03-main-1",
+                "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+                "filename": "modern-shop-front-signage-facade.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "门头招牌案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "门头招牌案例与工艺展示",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-building-facade-lighting-at-night-cms-product-03-main-2",
+                "src": "/images/best2006/building-facade-lighting-at-night.jpg",
+                "filename": "building-facade-lighting-at-night.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "楼体亮化与夜间照明",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "楼体亮化与夜间照明",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-large-format-printing-workshop-machine-cms-product-03-main-3",
+                "src": "/images/best2006/large-format-printing-workshop-machine.jpg",
+                "filename": "large-format-printing-workshop-machine.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "喷绘写真与印刷设备",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "喷绘写真与印刷设备",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-modern-beverage-shop-storefront-signage-cms-product-03-main-4",
+                "src": "/images/best2006/modern-beverage-shop-storefront-signage.jpg",
+                "filename": "modern-beverage-shop-storefront-signage.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "连锁门店招牌升级案例",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "连锁门店招牌升级案例",
+              "caption": "资料图片"
+            }
+          ],
+          "detail_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-glowing-led-letter-signage-close-up-cms-product-03-detail-1",
+                "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+                "filename": "glowing-led-letter-signage-close-up.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "发光字与灯箱案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "发光字与灯箱案例与工艺展示",
+              "caption": "发光字灯珠与金属围边细节，可观察字面透光与收边工艺。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-led-module-assembly-workbench-cms-product-03-detail-2",
+                "src": "/images/best2006/led-module-assembly-workbench.jpg",
+                "filename": "led-module-assembly-workbench.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "发光字灯珠装配工作台",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "发光字灯珠装配工作台",
+              "caption": "LED 模组与字壳装配工位，展示灯珠排布与接线细节。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-office-building-rooftop-signage-night-cms-product-03-detail-3",
+                "src": "/images/best2006/office-building-rooftop-signage-night.jpg",
+                "filename": "office-building-rooftop-signage-night.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "写字楼楼顶发光大字夜景",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "写字楼楼顶发光大字夜景",
+              "caption": "楼顶发光标识夜间效果，展示远视认读与楼体比例。"
+            }
+          ],
+          "highlights": "卡布画面平整，亮度均匀\n换画方便，适合长期使用\n边框颜色与尺寸可定制\n支持 LED 光源配置",
+          "usage_scenarios": "门店门头，橱窗展示，商场专柜，室内广告位"
+        },
+        "taxonomies": {
+          "product_category": [
+            "lightbox_uv_soft_film"
+          ],
+          "tag": [
+            "lightbox",
+            "soft_film"
+          ]
+        }
+      },
+      {
+        "id": "cms-product-4",
+        "slug": "cms-product-04",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "立地导向标识",
+          "excerpt": "园区与综合体入口总平导览、人车分流指引。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-product-04-overview-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-overview-h-s",
+                  "marks": [],
+                  "text": "产品概述"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-04-overview",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-overview-s",
+                  "marks": [],
+                  "text": "园区与综合体入口总平导览、人车分流指引。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-04-structure-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-structure-h-s",
+                  "marks": [],
+                  "text": "结构与特点"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-04-structure",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-structure-s",
+                  "marks": [],
+                  "text": "立地导向标识采用独立基础与信息面板，适合设置于入口、路口和公共空间。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-04-material-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-material-h-s",
+                  "marks": [],
+                  "text": "材质、工艺与结构"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-04-material",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-material-s",
+                  "marks": [],
+                  "text": "面板可选铝板或金属板材，表面可做烤漆、丝印或贴膜，内容按导视系统统一规范。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-04-scene-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-scene-h-s",
+                  "marks": [],
+                  "text": "适用场景"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-04-scene",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-scene-s",
+                  "marks": [],
+                  "text": "适用于产业园区、商业综合体、医院、学校与公共场馆的入口及人行动线。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-04-install-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-install-h-s",
+                  "marks": [],
+                  "text": "制作与安装说明"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-04-install",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-install-s",
+                  "marks": [],
+                  "text": "制作前确认点位、信息内容、板面尺寸与基础条件；安装后检查垂直度、固定强度与视线高度。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-04-note",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-04-note-s",
+                  "marks": [],
+                  "text": "以上内容为示例，可按项目实际需求替换和确认。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "立地导向标识",
+          "seo_description": "园区与综合体入口总平导览、人车分流指引。",
+          "primary_module": "wayfinding",
+          "material": "aluminum",
+          "light_source_type": "none",
+          "power_watt": 0,
+          "input_voltage_v": "24",
+          "ip_rating": "IP65",
+          "installation_method": "freestanding",
+          "width_min_mm": 400,
+          "width_max_mm": 900,
+          "height_min_mm": 1400,
+          "height_max_mm": 2400,
+          "thickness_mm": 80,
+          "customizable": true,
+          "warranty_months": 12,
+          "model_no": "CMS-DEMO-004",
+          "parameter_notes": "示例参数，正式发布前请由企业确认。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-product-4"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-wayfinding-directional-signage-interior",
+            "src": "/images/best2006/wayfinding-directional-signage-interior.jpg",
+            "filename": "wayfinding-directional-signage-interior.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "标识标牌与导视案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "main_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-wayfinding-directional-signage-interior-cms-product-04-main-1",
+                "src": "/images/best2006/wayfinding-directional-signage-interior.jpg",
+                "filename": "wayfinding-directional-signage-interior.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "标识标牌与导视案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "标识标牌与导视案例与工艺展示",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-hospital-corridor-wayfinding-signage-cms-product-04-main-2",
+                "src": "/images/best2006/hospital-corridor-wayfinding-signage.jpg",
+                "filename": "hospital-corridor-wayfinding-signage.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "院区导视与科室牌场景",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "院区导视与科室牌场景",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-aerial-modern-glass-curtain-wall-office-campus-cms-product-04-main-3",
+                "src": "/images/best2006/aerial-modern-glass-curtain-wall-office-campus.jpg",
+                "filename": "aerial-modern-glass-curtain-wall-office-campus.jpg",
+                "provider": "local",
+                "width": 2400,
+                "height": 1200,
+                "alt": "园区与商业建筑全景",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "园区与商业建筑全景",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-modern-shop-front-signage-facade-cms-product-04-main-4",
+                "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+                "filename": "modern-shop-front-signage-facade.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "门头招牌案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "门头招牌案例与工艺展示",
+              "caption": "资料图片"
+            }
+          ],
+          "detail_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-worker-welding-metal-frame-workshop-cms-product-04-detail-1",
+                "src": "/images/best2006/worker-welding-metal-frame-workshop.jpg",
+                "filename": "worker-welding-metal-frame-workshop.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "金属框架焊接现场",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "金属框架焊接现场",
+              "caption": "金属框架焊接加工现场，重点关注焊缝与结构牢固度。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-construction-site-hoarding-banner-wall-cms-product-04-detail-2",
+                "src": "/images/best2006/construction-site-hoarding-banner-wall.jpg",
+                "filename": "construction-site-hoarding-banner-wall.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "工地围挡案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "工地围挡案例与工艺展示",
+              "caption": "工地围挡喷绘与现场包装的整体效果。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-store-renovation-construction-interior-cms-product-04-detail-3",
+                "src": "/images/best2006/store-renovation-construction-interior.jpg",
+                "filename": "store-renovation-construction-interior.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "店铺改造与现场施工",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "店铺改造与现场施工",
+              "caption": "门店改造施工现场与安装界面。"
+            }
+          ],
+          "highlights": "立地结构，信息层级清晰\n适合园区与公共空间入口\n内容、颜色与尺寸可定制\n支持现场测量定位",
+          "usage_scenarios": "产业园区，商业综合体，医院，公共场馆"
+        },
+        "taxonomies": {
+          "product_category": [
+            "wayfinding_directory"
+          ],
+          "tag": [
+            "wayfinding",
+            "aluminum"
+          ]
+        }
+      },
+      {
+        "id": "cms-product-5",
+        "slug": "cms-product-05",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "铝板门头招牌",
+          "excerpt": "铝单板折弯烤漆门头基底，可搭配发光字或灯箱组合。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-product-05-overview-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-overview-h-s",
+                  "marks": [],
+                  "text": "产品概述"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-05-overview",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-overview-s",
+                  "marks": [],
+                  "text": "铝单板折弯烤漆门头基底，可搭配发光字或灯箱组合。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-05-structure-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-structure-h-s",
+                  "marks": [],
+                  "text": "结构与特点"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-05-structure",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-structure-s",
+                  "marks": [],
+                  "text": "铝板门头招牌以金属板为底板，可叠加发光字、灯箱或品牌图形，整体感强。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-05-material-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-material-h-s",
+                  "marks": [],
+                  "text": "材质、工艺与结构"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-05-material",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-material-s",
+                  "marks": [],
+                  "text": "底板采用铝板，表面可做烤漆、喷涂或贴膜，边缘与收口按现场门头尺寸深化。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-05-scene-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-scene-h-s",
+                  "marks": [],
+                  "text": "适用场景"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-05-scene",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-scene-s",
+                  "marks": [],
+                  "text": "适用于连锁门店、企业门头、商业街铺与园区建筑入口等品牌展示场景。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-05-install-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-install-h-s",
+                  "marks": [],
+                  "text": "制作与安装说明"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-05-install",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-install-s",
+                  "marks": [],
+                  "text": "制作前进行门头复尺并确认基层、字体、灯光和电源位置；安装后进行接缝处理与亮灯检查。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-05-note",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-05-note-s",
+                  "marks": [],
+                  "text": "以上内容为示例，可按项目实际需求替换和确认。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "铝板门头招牌",
+          "seo_description": "铝单板折弯烤漆门头基底，可搭配发光字或灯箱组合。",
+          "primary_module": "storefront",
+          "material": "aluminum",
+          "light_source_type": "none",
+          "power_watt": 0,
+          "input_voltage_v": "24",
+          "ip_rating": "IP65",
+          "installation_method": "wall_mounted",
+          "width_min_mm": 800,
+          "width_max_mm": 3000,
+          "height_min_mm": 400,
+          "height_max_mm": 1400,
+          "thickness_mm": 30,
+          "customizable": true,
+          "warranty_months": 12,
+          "model_no": "CMS-DEMO-005",
+          "parameter_notes": "示例参数，正式发布前请由企业确认。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-product-5"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-modern-shop-front-signage-facade",
+            "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+            "filename": "modern-shop-front-signage-facade.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "门头招牌案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "main_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-modern-shop-front-signage-facade-cms-product-05-main-1",
+                "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+                "filename": "modern-shop-front-signage-facade.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "门头招牌案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "门头招牌案例与工艺展示",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-modern-beverage-shop-storefront-signage-cms-product-05-main-2",
+                "src": "/images/best2006/modern-beverage-shop-storefront-signage.jpg",
+                "filename": "modern-beverage-shop-storefront-signage.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "连锁门店招牌升级案例",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "连锁门店招牌升级案例",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-building-facade-lighting-at-night-cms-product-05-main-3",
+                "src": "/images/best2006/building-facade-lighting-at-night.jpg",
+                "filename": "building-facade-lighting-at-night.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "楼体亮化与夜间照明",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "楼体亮化与夜间照明",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-worker-welding-metal-frame-workshop-cms-product-05-main-4",
+                "src": "/images/best2006/worker-welding-metal-frame-workshop.jpg",
+                "filename": "worker-welding-metal-frame-workshop.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "金属框架焊接现场",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "金属框架焊接现场",
+              "caption": "资料图片"
+            }
+          ],
+          "detail_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-glowing-led-letter-signage-close-up-cms-product-05-detail-1",
+                "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+                "filename": "glowing-led-letter-signage-close-up.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "发光字与灯箱案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "发光字与灯箱案例与工艺展示",
+              "caption": "发光字灯珠与金属围边细节，可观察字面透光与收边工艺。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-led-module-assembly-workbench-cms-product-05-detail-2",
+                "src": "/images/best2006/led-module-assembly-workbench.jpg",
+                "filename": "led-module-assembly-workbench.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "发光字灯珠装配工作台",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "发光字灯珠装配工作台",
+              "caption": "LED 模组与字壳装配工位，展示灯珠排布与接线细节。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-large-format-printing-workshop-machine-cms-product-05-detail-3",
+                "src": "/images/best2006/large-format-printing-workshop-machine.jpg",
+                "filename": "large-format-printing-workshop-machine.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "喷绘写真与印刷设备",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "喷绘写真与印刷设备",
+              "caption": "大幅面喷绘输出设备与画面制作现场。"
+            }
+          ],
+          "highlights": "铝板底板，整体感与立体感强\n可搭配发光字与灯箱\n颜色、尺寸与排版可定制\n支持复尺深化与安装",
+          "usage_scenarios": "连锁门店，企业门头，商业街铺，园区入口"
+        },
+        "taxonomies": {
+          "product_category": [
+            "storefront_signage_panel"
+          ],
+          "tag": [
+            "storefront",
+            "panel",
+            "aluminum"
+          ]
+        }
+      },
+      {
+        "id": "cms-product-6",
+        "slug": "cms-product-06",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "户外喷绘 / 写真",
+          "excerpt": "大幅面耐候输出，适用于围挡、大型广告与活动现场。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-product-06-overview-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-overview-h-s",
+                  "marks": [],
+                  "text": "产品概述"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-06-overview",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-overview-s",
+                  "marks": [],
+                  "text": "大幅面耐候输出，适用于围挡、大型广告与活动现场。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-06-structure-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-structure-h-s",
+                  "marks": [],
+                  "text": "结构与特点"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-06-structure",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-structure-s",
+                  "marks": [],
+                  "text": "户外喷绘与写真通过大幅面输出，可用于围挡、海报、活动背景与临时标识画面。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-06-material-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-material-h-s",
+                  "marks": [],
+                  "text": "材质、工艺与结构"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-06-material",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-material-s",
+                  "marks": [],
+                  "text": "画面材质可选喷绘布、写真纸或 PP 材料，并按现场需要做覆膜和后加工处理。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-06-scene-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-scene-h-s",
+                  "marks": [],
+                  "text": "适用场景"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-06-scene",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-scene-s",
+                  "marks": [],
+                  "text": "适用于工地围挡、活动现场、展会布置、门店促销与临时广告画面。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-06-install-h",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-install-h-s",
+                  "marks": [],
+                  "text": "制作与安装说明"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-06-install",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-install-s",
+                  "marks": [],
+                  "text": "先确认成品尺寸、观看距离、材质与安装方式；围挡画面需考虑防风、固定与收边处理。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-product-06-note",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-product-06-note-s",
+                  "marks": [],
+                  "text": "以上内容为示例，可按项目实际需求替换和确认。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "户外喷绘 / 写真",
+          "seo_description": "大幅面耐候输出，适用于围挡、大型广告与活动现场。",
+          "primary_module": "printing",
+          "material": "pvc",
+          "light_source_type": "none",
+          "power_watt": 0,
+          "input_voltage_v": "24",
+          "ip_rating": "IP54",
+          "installation_method": "wall_mounted",
+          "width_min_mm": 600,
+          "width_max_mm": 3000,
+          "height_min_mm": 400,
+          "height_max_mm": 2000,
+          "thickness_mm": 2,
+          "customizable": true,
+          "warranty_months": 12,
+          "model_no": "CMS-DEMO-006",
+          "parameter_notes": "示例参数，正式发布前请由企业确认。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-product-6"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-construction-site-hoarding-banner-wall",
+            "src": "/images/best2006/construction-site-hoarding-banner-wall.jpg",
+            "filename": "construction-site-hoarding-banner-wall.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "工地围挡案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "main_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-construction-site-hoarding-banner-wall-cms-product-06-main-1",
+                "src": "/images/best2006/construction-site-hoarding-banner-wall.jpg",
+                "filename": "construction-site-hoarding-banner-wall.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "工地围挡案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "工地围挡案例与工艺展示",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-large-format-printing-workshop-machine-cms-product-06-main-2",
+                "src": "/images/best2006/large-format-printing-workshop-machine.jpg",
+                "filename": "large-format-printing-workshop-machine.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "喷绘写真与印刷设备",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "喷绘写真与印刷设备",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-store-renovation-construction-interior-cms-product-06-main-3",
+                "src": "/images/best2006/store-renovation-construction-interior.jpg",
+                "filename": "store-renovation-construction-interior.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "店铺改造与现场施工",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "店铺改造与现场施工",
+              "caption": "资料图片"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-modern-shop-front-signage-facade-cms-product-06-main-4",
+                "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+                "filename": "modern-shop-front-signage-facade.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "门头招牌案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "门头招牌案例与工艺展示",
+              "caption": "资料图片"
+            }
+          ],
+          "detail_images": [
+            {
+              "image": {
+                "id": "cms-media-best2006-glowing-led-letter-signage-close-up-cms-product-06-detail-1",
+                "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+                "filename": "glowing-led-letter-signage-close-up.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "发光字与灯箱案例与工艺展示",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "发光字与灯箱案例与工艺展示",
+              "caption": "发光字灯珠与金属围边细节，可观察字面透光与收边工艺。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-worker-welding-metal-frame-workshop-cms-product-06-detail-2",
+                "src": "/images/best2006/worker-welding-metal-frame-workshop.jpg",
+                "filename": "worker-welding-metal-frame-workshop.jpg",
+                "provider": "local",
+                "width": 1000,
+                "height": 750,
+                "alt": "金属框架焊接现场",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "金属框架焊接现场",
+              "caption": "金属框架焊接加工现场，重点关注焊缝与结构牢固度。"
+            },
+            {
+              "image": {
+                "id": "cms-media-best2006-office-building-rooftop-signage-night-cms-product-06-detail-3",
+                "src": "/images/best2006/office-building-rooftop-signage-night.jpg",
+                "filename": "office-building-rooftop-signage-night.jpg",
+                "provider": "local",
+                "width": 1200,
+                "height": 900,
+                "alt": "写字楼楼顶发光大字夜景",
+                "caption": "资料图片 · 本地转存自 best2006.cn"
+              },
+              "alt": "写字楼楼顶发光大字夜景",
+              "caption": "楼顶发光标识夜间效果，展示远视认读与楼体比例。"
+            }
+          ],
+          "highlights": "大幅面输出，色彩还原稳定\n适用于围挡、活动与临时广告\n材质、尺寸与覆膜可选\n支持按数量与工期报价",
+          "usage_scenarios": "工地围挡，活动现场，展会布置，门店促销"
+        },
+        "taxonomies": {
+          "product_category": [
+            "printing_banner"
+          ],
+          "tag": [
+            "printing",
+            "uv"
+          ]
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "cms-case-1",
+        "slug": "cms-case-01",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "某商业综合体标识导视系统项目",
+          "excerpt": "项目内容：导向标识、楼层索引、车库导视的制作与安装。实施范围：设计深化、加工制作、夜间分区安装。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-case-01-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-01-s1",
+                  "marks": [],
+                  "text": "项目内容：导向标识、楼层索引、车库导视的制作与安装。实施范围：设计深化、加工制作、夜间分区安装。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "某商业综合体标识导视系统项目",
+          "seo_description": "项目内容：导向标识、楼层索引、车库导视的制作与安装。实施范围：设计深化、加工制作、夜间分区安装。",
+          "primary_module": "wayfinding",
+          "independent_source_approved": true,
+          "independent_source_policy_ref": "cms-sample-content",
+          "independent_source_evidence_refs": [
+            "CMS 示例内容独立来源引用：template-demo-cms-case-1"
+          ],
+          "redaction_completed": true,
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-case-1"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-wayfinding-directional-signage-interior",
+            "src": "/images/best2006/wayfinding-directional-signage-interior.jpg",
+            "filename": "wayfinding-directional-signage-interior.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "标识标牌与导视案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "image_authorization_refs": [
+            "CMS 示例图片授权（演示数据）"
+          ]
+        },
+        "taxonomies": {
+          "case_category": [
+            "mall"
+          ]
+        }
+      },
+      {
+        "id": "cms-case-2",
+        "slug": "cms-case-02",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "连锁品牌门店招牌更新项目",
+          "excerpt": "项目内容：多门店门头招牌与 LED 发光字更新。实施范围：测量、制作、安装与旧招牌拆除。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-case-02-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-02-s1",
+                  "marks": [],
+                  "text": "项目内容：多门店门头招牌与 LED 发光字更新。实施范围：测量、制作、安装与旧招牌拆除。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "连锁品牌门店招牌更新项目",
+          "seo_description": "项目内容：多门店门头招牌与 LED 发光字更新。实施范围：测量、制作、安装与旧招牌拆除。",
+          "primary_module": "storefront",
+          "independent_source_approved": true,
+          "independent_source_policy_ref": "cms-sample-content",
+          "independent_source_evidence_refs": [
+            "CMS 示例内容独立来源引用：template-demo-cms-case-2"
+          ],
+          "redaction_completed": true,
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-case-2"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-modern-beverage-shop-storefront-signage",
+            "src": "/images/best2006/modern-beverage-shop-storefront-signage.jpg",
+            "filename": "modern-beverage-shop-storefront-signage.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "连锁门店招牌升级案例",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "image_authorization_refs": [
+            "CMS 示例图片授权（演示数据）"
+          ]
+        },
+        "taxonomies": {
+          "case_category": [
+            "store"
+          ]
+        }
+      },
+      {
+        "id": "cms-case-3",
+        "slug": "cms-case-03",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "产业园区围挡及现场包装项目",
+          "excerpt": "项目内容：招商围挡画面设计制作与现场安装维护。实施范围：画面输出、围挡安装、定期维护。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-case-03-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-03-s1",
+                  "marks": [],
+                  "text": "项目内容：招商围挡画面设计制作与现场安装维护。实施范围：画面输出、围挡安装、定期维护。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "产业园区围挡及现场包装项目",
+          "seo_description": "项目内容：招商围挡画面设计制作与现场安装维护。实施范围：画面输出、围挡安装、定期维护。",
+          "primary_module": "site-pack",
+          "independent_source_approved": true,
+          "independent_source_policy_ref": "cms-sample-content",
+          "independent_source_evidence_refs": [
+            "CMS 示例内容独立来源引用：template-demo-cms-case-3"
+          ],
+          "redaction_completed": true,
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-case-3"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-construction-site-hoarding-banner-wall",
+            "src": "/images/best2006/construction-site-hoarding-banner-wall.jpg",
+            "filename": "construction-site-hoarding-banner-wall.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "工地围挡案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "image_authorization_refs": [
+            "CMS 示例图片授权（演示数据）"
+          ]
+        },
+        "taxonomies": {
+          "case_category": [
+            "site"
+          ]
+        }
+      },
+      {
+        "id": "cms-case-4",
+        "slug": "cms-case-04",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "某医院院区导视与科室牌项目",
+          "excerpt": "现场情况：门诊动线复杂、老年患者识读需求高。交付结果：完成分级导视、科室牌与无障碍标识安装。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-case-04-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-04-s1",
+                  "marks": [],
+                  "text": "现场情况：门诊动线复杂、老年患者识读需求高。交付结果：完成分级导视、科室牌与无障碍标识安装。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "某医院院区导视与科室牌项目",
+          "seo_description": "现场情况：门诊动线复杂、老年患者识读需求高。交付结果：完成分级导视、科室牌与无障碍标识安装。",
+          "primary_module": "wayfinding",
+          "independent_source_approved": true,
+          "independent_source_policy_ref": "cms-sample-content",
+          "independent_source_evidence_refs": [
+            "CMS 示例内容独立来源引用：template-demo-cms-case-4"
+          ],
+          "redaction_completed": true,
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-case-4"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-hospital-corridor-wayfinding-signage",
+            "src": "/images/best2006/hospital-corridor-wayfinding-signage.jpg",
+            "filename": "hospital-corridor-wayfinding-signage.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "院区导视与科室牌场景",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "image_authorization_refs": [
+            "CMS 示例图片授权（演示数据）"
+          ]
+        },
+        "taxonomies": {
+          "case_category": [
+            "hospital"
+          ]
+        }
+      },
+      {
+        "id": "cms-case-5",
+        "slug": "cms-case-05",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "连锁茶饮门店门头与发光字更新项目",
+          "excerpt": "项目内容：门头招牌、不锈钢发光字、橱窗灯箱；覆盖测量、设计深化、工厂制作与夜间安装。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-case-05-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-05-s1",
+                  "marks": [],
+                  "text": "项目背景：连锁茶饮品牌在成都多家门店更新门头形象，需要统一字体、配色与夜间识别效果。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-case-05-b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-05-s2",
+                  "marks": [],
+                  "text": "实施内容：逐店复尺后确定门头尺寸、发光字排布与灯箱画面；工厂预制完成后按夜间时段进场安装。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-case-05-b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-05-s3",
+                  "marks": [],
+                  "text": "交付重点：统一字高、色温与亮度，完成亮灯测试、线路检查与门头收口。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "连锁茶饮门店门头与发光字更新项目",
+          "seo_description": "项目内容：门头招牌、不锈钢发光字、橱窗灯箱；覆盖测量、设计深化、工厂制作与夜间安装。",
+          "primary_module": "letters",
+          "independent_source_approved": true,
+          "independent_source_policy_ref": "cms-sample-content",
+          "independent_source_evidence_refs": [
+            "CMS 示例内容独立来源引用：cms-case-05"
+          ],
+          "redaction_completed": true,
+          "evidence_refs": [
+            "CMS 示例内容引用：cms-case-05"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-modern-beverage-shop-storefront-signage-cms-product-01-detail-3-expanded",
+            "src": "/images/best2006/modern-beverage-shop-storefront-signage.jpg",
+            "filename": "modern-beverage-shop-storefront-signage.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "连锁门店招牌升级案例",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "image_authorization_refs": [
+            "CMS 示例图片授权（演示数据）"
+          ]
+        },
+        "taxonomies": {
+          "case_category": [
+            "store"
+          ]
+        }
+      },
+      {
+        "id": "cms-case-6",
+        "slug": "cms-case-06",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "科创园区楼顶标识与夜间亮化项目",
+          "excerpt": "项目内容：楼顶大字、园区入口标识与建筑立面亮化；兼顾远距离识别与夜间视觉效果。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-case-06-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-06-s1",
+                  "marks": [],
+                  "text": "项目背景：科创园区新建楼宇需要设置可在主干道识别楼顶标识，并补充夜间建筑形象。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-case-06-b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-06-s2",
+                  "marks": [],
+                  "text": "实施内容：根据楼体高度和观看距离确定字高与结构，配合立面亮化分区布线，减少对办公时段的影响。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-case-06-b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-06-s3",
+                  "marks": [],
+                  "text": "交付重点：完成基础复核、吊装固定、灯具调试与夜间效果验收。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "科创园区楼顶标识与夜间亮化项目",
+          "seo_description": "项目内容：楼顶大字、园区入口标识与建筑立面亮化；兼顾远距离识别与夜间视觉效果。",
+          "primary_module": "wayfinding",
+          "independent_source_approved": true,
+          "independent_source_policy_ref": "cms-sample-content",
+          "independent_source_evidence_refs": [
+            "CMS 示例内容独立来源引用：cms-case-06"
+          ],
+          "redaction_completed": true,
+          "evidence_refs": [
+            "CMS 示例内容引用：cms-case-06"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-office-building-rooftop-signage-night-cms-product-01-main-3-expanded",
+            "src": "/images/best2006/office-building-rooftop-signage-night.jpg",
+            "filename": "office-building-rooftop-signage-night.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "写字楼楼顶发光大字夜景",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "image_authorization_refs": [
+            "CMS 示例图片授权（演示数据）"
+          ]
+        },
+        "taxonomies": {
+          "case_category": [
+            "park"
+          ]
+        }
+      },
+      {
+        "id": "cms-case-7",
+        "slug": "cms-case-07",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "商业街区节庆灯箱与橱窗改造项目",
+          "excerpt": "项目内容：街区入口灯箱、商铺橱窗、节庆主题画面与导视牌更新，统一商业街区视觉氛围。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-case-07-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-07-s1",
+                  "marks": [],
+                  "text": "项目背景：商业街区在节庆节点需要统一入口、公共通道与重点商铺的视觉画面。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-case-07-b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-07-s2",
+                  "marks": [],
+                  "text": "实施内容：围绕既有灯箱尺寸和街区动线设计主题画面，采用可替换画面结构，方便后续节庆更新。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-case-07-b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-07-s3",
+                  "marks": [],
+                  "text": "交付重点：灯箱画面平整度、亮度一致性与现场安装收口符合巡检要求。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "商业街区节庆灯箱与橱窗改造项目",
+          "seo_description": "项目内容：街区入口灯箱、商铺橱窗、节庆主题画面与导视牌更新，统一商业街区视觉氛围。",
+          "primary_module": "lightbox",
+          "independent_source_approved": true,
+          "independent_source_policy_ref": "cms-sample-content",
+          "independent_source_evidence_refs": [
+            "CMS 示例内容独立来源引用：cms-case-07"
+          ],
+          "redaction_completed": true,
+          "evidence_refs": [
+            "CMS 示例内容引用：cms-case-07"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-building-facade-lighting-at-night-cms-product-01-detail-2-expanded",
+            "src": "/images/best2006/building-facade-lighting-at-night.jpg",
+            "filename": "building-facade-lighting-at-night.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "楼体亮化与夜间照明",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "image_authorization_refs": [
+            "CMS 示例图片授权（演示数据）"
+          ]
+        },
+        "taxonomies": {
+          "case_category": [
+            "mall"
+          ]
+        }
+      },
+      {
+        "id": "cms-case-8",
+        "slug": "cms-case-08",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "制造企业入口金属形象墙项目",
+          "excerpt": "项目内容：入口金属形象墙、企业名称字牌与导向标识，结合门厅空间完成整体视觉提升。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-case-08-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-08-s1",
+                  "marks": [],
+                  "text": "项目背景：制造企业改造门厅入口，需要用金属质感形象墙呈现企业名称与品牌信息。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-case-08-b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-08-s2",
+                  "marks": [],
+                  "text": "实施内容：根据门厅尺寸进行排版与分缝深化，完成板材加工、文字安装与灯光配置。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-case-08-b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-case-08-s3",
+                  "marks": [],
+                  "text": "交付重点：控制板面平整度、字体间距与安装垂直度，并检查运输与现场保护。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "制造企业入口金属形象墙项目",
+          "seo_description": "项目内容：入口金属形象墙、企业名称字牌与导向标识，结合门厅空间完成整体视觉提升。",
+          "primary_module": "storefront",
+          "independent_source_approved": true,
+          "independent_source_policy_ref": "cms-sample-content",
+          "independent_source_evidence_refs": [
+            "CMS 示例内容独立来源引用：cms-case-08"
+          ],
+          "redaction_completed": true,
+          "evidence_refs": [
+            "CMS 示例内容引用：cms-case-08"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-store-renovation-construction-interior-cms-product-04-detail-3-expanded",
+            "src": "/images/best2006/store-renovation-construction-interior.jpg",
+            "filename": "store-renovation-construction-interior.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "店铺改造与现场施工",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "image_authorization_refs": [
+            "CMS 示例图片授权（演示数据）"
+          ]
+        },
+        "taxonomies": {
+          "case_category": [
+            "office"
+          ]
+        }
+      }
+    ],
+    "solutions": [
+      {
+        "id": "cms-solution-1",
+        "slug": "cms-solution-01",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "商业门店形象升级",
+          "excerpt": "面向连锁门店与新开门店：门头招牌、发光字、橱窗灯箱整体形象设计与更新。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-solution-01-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-01-s1",
+                  "marks": [],
+                  "text": "面向连锁门店与新开门店：门头招牌、发光字、橱窗灯箱整体形象设计与更新。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "商业门店形象升级",
+          "seo_description": "面向连锁门店与新开门店：门头招牌、发光字、橱窗灯箱整体形象设计与更新。",
+          "primary_module": "storefront",
+          "problem_statement": "多门店招牌样式不一、夜间识别弱",
+          "solution_definition": "面向连锁门店与新开门店：门头招牌、发光字、橱窗灯箱整体形象设计与更新。",
+          "applicable_conditions": "勘测 → 打样 → 分批安装",
+          "exclusion_conditions": "以项目现场条件和双方确认的范围为准。",
+          "solution_components": [
+            {
+              "component_label": "门头招牌",
+              "component_note": ""
+            },
+            {
+              "component_label": "发光字",
+              "component_note": ""
+            },
+            {
+              "component_label": "橱窗灯箱",
+              "component_note": ""
+            },
+            {
+              "component_label": "勘测安装",
+              "component_note": ""
+            }
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-solution-1"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-modern-beverage-shop-storefront-signage",
+            "src": "/images/best2006/modern-beverage-shop-storefront-signage.jpg",
+            "filename": "modern-beverage-shop-storefront-signage.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "连锁门店招牌升级案例",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "solution_category": [
+            "store"
+          ]
+        }
+      },
+      {
+        "id": "cms-solution-2",
+        "slug": "cms-solution-02",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "商场标识导视系统",
+          "excerpt": "面向商业综合体：导向标识、楼层索引、信息标识与车库导视的规划、制作与安装。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-solution-02-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-02-s1",
+                  "marks": [],
+                  "text": "面向商业综合体：导向标识、楼层索引、信息标识与车库导视的规划、制作与安装。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "商场标识导视系统",
+          "seo_description": "面向商业综合体：导向标识、楼层索引、信息标识与车库导视的规划、制作与安装。",
+          "primary_module": "wayfinding",
+          "problem_statement": "楼层多、动线复杂，顾客寻店寻车困难",
+          "solution_definition": "面向商业综合体：导向标识、楼层索引、信息标识与车库导视的规划、制作与安装。",
+          "applicable_conditions": "动线规划 →",
+          "exclusion_conditions": "以项目现场条件和双方确认的范围为准。",
+          "solution_components": [
+            {
+              "component_label": "导向标识",
+              "component_note": ""
+            },
+            {
+              "component_label": "楼层索引",
+              "component_note": ""
+            },
+            {
+              "component_label": "车库导视",
+              "component_note": ""
+            },
+            {
+              "component_label": "深化验收",
+              "component_note": ""
+            }
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-solution-2"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-wayfinding-directional-signage-interior",
+            "src": "/images/best2006/wayfinding-directional-signage-interior.jpg",
+            "filename": "wayfinding-directional-signage-interior.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "标识标牌与导视案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "solution_category": [
+            "mall"
+          ]
+        }
+      },
+      {
+        "id": "cms-solution-3",
+        "slug": "cms-solution-03",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "园区标识导视系统",
+          "excerpt": "面向产业园区、校园、医院：园区总平导览、楼栋导向与公共空间标识系统。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-solution-03-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-03-s1",
+                  "marks": [],
+                  "text": "面向产业园区、校园、医院：园区总平导览、楼栋导向与公共空间标识系统。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "园区标识导视系统",
+          "seo_description": "面向产业园区、校园、医院：园区总平导览、楼栋导向与公共空间标识系统。",
+          "primary_module": "wayfinding",
+          "problem_statement": "楼栋分散、访客与车辆分流不清",
+          "solution_definition": "面向产业园区、校园、医院：园区总平导览、楼栋导向与公共空间标识系统。",
+          "applicable_conditions": "踏勘 → 布点深化 → 分区交付 园区标识现场勘察项目管理 查看方案详情",
+          "exclusion_conditions": "以项目现场条件和双方确认的范围为准。",
+          "solution_components": [
+            {
+              "component_label": "总平导览",
+              "component_note": ""
+            },
+            {
+              "component_label": "楼栋导向",
+              "component_note": ""
+            },
+            {
+              "component_label": "停车场标识",
+              "component_note": ""
+            },
+            {
+              "component_label": "项目管理",
+              "component_note": ""
+            }
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-solution-3"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-aerial-modern-glass-curtain-wall-office-campus",
+            "src": "/images/best2006/aerial-modern-glass-curtain-wall-office-campus.jpg",
+            "filename": "aerial-modern-glass-curtain-wall-office-campus.jpg",
+            "provider": "local",
+            "width": 2400,
+            "height": 1200,
+            "alt": "园区与商业建筑全景",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "solution_category": [
+            "park"
+          ]
+        }
+      },
+      {
+        "id": "cms-solution-4",
+        "slug": "cms-solution-04",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "工地围挡与工程包装",
+          "excerpt": "面向地产与基建项目：围挡画面设计制作、现场品牌包装与安全文明画面。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-solution-04-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-04-s1",
+                  "marks": [],
+                  "text": "面向地产与基建项目：围挡画面设计制作、现场品牌包装与安全文明画面。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "工地围挡与工程包装",
+          "seo_description": "面向地产与基建项目：围挡画面设计制作、现场品牌包装与安全文明画面。",
+          "primary_module": "site-pack",
+          "problem_statement": "施工现场形象杂乱、画面易损需更换",
+          "solution_definition": "面向地产与基建项目：围挡画面设计制作、现场品牌包装与安全文明画面。",
+          "applicable_conditions": "测量 → 输出 →",
+          "exclusion_conditions": "以项目现场条件和双方确认的范围为准。",
+          "solution_components": [
+            {
+              "component_label": "围挡画面",
+              "component_note": ""
+            },
+            {
+              "component_label": "形象墙",
+              "component_note": ""
+            },
+            {
+              "component_label": "安全标识",
+              "component_note": ""
+            },
+            {
+              "component_label": "维护更换",
+              "component_note": ""
+            }
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-solution-4"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-construction-site-hoarding-banner-wall",
+            "src": "/images/best2006/construction-site-hoarding-banner-wall.jpg",
+            "filename": "construction-site-hoarding-banner-wall.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "工地围挡案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "solution_category": [
+            "site"
+          ]
+        }
+      },
+      {
+        "id": "cms-solution-5",
+        "slug": "cms-solution-05",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "连锁门店发光字统一升级方案",
+          "excerpt": "面向多门店品牌的发光字统一升级：从字体、字高、色温到安装标准建立可复制的门店形象。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-solution-05-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-05-s1",
+                  "marks": [],
+                  "text": "方案围绕字体、字高、色温与亮度建立统一标准，门店可按位置与预算选择不同材质。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-solution-05-b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-05-s2",
+                  "marks": [],
+                  "text": "实施前逐店复尺，确认门头基层、电源位置和安装高度，减少现场返工。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-solution-05-b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-05-s3",
+                  "marks": [],
+                  "text": "可结合旧招牌拆除、线路整理与夜间错峰安装，让门店在较短停业时间内完成更新。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "连锁门店发光字统一升级方案",
+          "seo_description": "面向多门店品牌的发光字统一升级：从字体、字高、色温到安装标准建立可复制的门店形象。",
+          "primary_module": "letters",
+          "problem_statement": "各门店字体、亮度与安装高度不一致，新店开业难以快速复制统一形象。",
+          "solution_definition": "通过标准字模、颜色与光源规范，结合门店现场复尺与分批安装，建立可复制的连锁门店发光字方案。",
+          "applicable_conditions": "适用于多门店旧招牌更新、新店开业和品牌形象统一改造。",
+          "exclusion_conditions": "涉及结构加固、吊装或属地审批时，需按项目另行确认。",
+          "solution_components": [
+            {
+              "component_label": "字体与字高规范",
+              "component_note": ""
+            },
+            {
+              "component_label": "LED 模组与电源",
+              "component_note": ""
+            },
+            {
+              "component_label": "门头基层与安装件",
+              "component_note": ""
+            },
+            {
+              "component_label": "分批安装计划",
+              "component_note": ""
+            }
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：cms-solution-05"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-glowing-led-letter-signage-close-up-expanded",
+            "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+            "filename": "glowing-led-letter-signage-close-up.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "发光字与灯箱案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "solution_category": [
+            "store"
+          ]
+        }
+      },
+      {
+        "id": "cms-solution-6",
+        "slug": "cms-solution-06",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "户外灯箱与橱窗展示方案",
+          "excerpt": "面向商场、商业街区与临街门店的灯箱和橱窗展示方案，兼顾画面亮度、换画效率与长期维护。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-solution-06-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-06-s1",
+                  "marks": [],
+                  "text": "灯箱结构、画面材质和光源亮度需要一起考虑，才能保证远近距离观看都清晰。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-solution-06-b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-06-s2",
+                  "marks": [],
+                  "text": "可根据节庆、促销或新品发布快速更换画面，保留灯箱主体与固定结构。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-solution-06-b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-06-s3",
+                  "marks": [],
+                  "text": "安装完成后检查亮度均匀性、边框收口与后期检修通道。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "户外灯箱与橱窗展示方案",
+          "seo_description": "面向商场、商业街区与临街门店的灯箱和橱窗展示方案，兼顾画面亮度、换画效率与长期维护。",
+          "primary_module": "lightbox",
+          "problem_statement": "橱窗与灯箱画面亮度不均、换画麻烦，难以跟上节庆和促销节奏。",
+          "solution_definition": "采用稳定的灯箱结构与可更换画面方案，按观看距离、橱窗尺寸和色温需求配置光源。",
+          "applicable_conditions": "适用于临街门店、商场专柜、商业街区与室内广告位的灯箱更新。",
+          "exclusion_conditions": "户外安装需结合墙体条件和安全检查，具体结构以现场复尺确认为准。",
+          "solution_components": [
+            {
+              "component_label": "灯箱框架",
+              "component_note": ""
+            },
+            {
+              "component_label": "可更换画面",
+              "component_note": ""
+            },
+            {
+              "component_label": "LED 光源",
+              "component_note": ""
+            },
+            {
+              "component_label": "安装与检修",
+              "component_note": ""
+            }
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：cms-solution-06"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-modern-shop-front-signage-facade-cms-product-01-main-2-expanded",
+            "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+            "filename": "modern-shop-front-signage-facade.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "门头招牌案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "solution_category": [
+            "mall"
+          ]
+        }
+      },
+      {
+        "id": "cms-solution-7",
+        "slug": "cms-solution-07",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "园区楼体亮化与建筑形象方案",
+          "excerpt": "面向产业园区与办公建筑的楼顶标识、入口识别和夜间亮化整体方案，建立清晰的夜间建筑轮廓。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-solution-07-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-07-s1",
+                  "marks": [],
+                  "text": "先根据建筑高度与主干道视角确定标识位置和字高，避免过亮或比例失调。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-solution-07-b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-07-s2",
+                  "marks": [],
+                  "text": "亮化与标识分区控制，可根据不同时段调整开灯模式，兼顾夜间识别和能耗。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-solution-07-b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-07-s3",
+                  "marks": [],
+                  "text": "实施前核对结构、电源和检修条件，安装后做夜间效果确认。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "园区楼体亮化与建筑形象方案",
+          "seo_description": "面向产业园区与办公建筑的楼顶标识、入口识别和夜间亮化整体方案，建立清晰的夜间建筑轮廓。",
+          "primary_module": "wayfinding",
+          "problem_statement": "厂区与办公楼夜间辨识度低，楼顶标识和入口导视各自分散。",
+          "solution_definition": "从建筑高度、观看距离和夜间动线出发，统一楼顶标识、入口形象与立面亮化的比例和亮度。",
+          "applicable_conditions": "适用于产业园区、企业厂区、写字楼和园区入口的形象提升。",
+          "exclusion_conditions": "结构和电气施工需由具备相应能力的专业团队配合，最终范围以现场勘察为准。",
+          "solution_components": [
+            {
+              "component_label": "楼顶标识",
+              "component_note": ""
+            },
+            {
+              "component_label": "入口招牌",
+              "component_note": ""
+            },
+            {
+              "component_label": "立面亮化",
+              "component_note": ""
+            },
+            {
+              "component_label": "夜间调试",
+              "component_note": ""
+            }
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：cms-solution-07"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-aerial-modern-glass-curtain-wall-office-campus-cms-product-04-main-3-expanded",
+            "src": "/images/best2006/aerial-modern-glass-curtain-wall-office-campus.jpg",
+            "filename": "aerial-modern-glass-curtain-wall-office-campus.jpg",
+            "provider": "local",
+            "width": 2400,
+            "height": 1200,
+            "alt": "园区与商业建筑全景",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "solution_category": [
+            "park"
+          ]
+        }
+      },
+      {
+        "id": "cms-solution-8",
+        "slug": "cms-solution-08",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "金属构件与建筑入口形象方案",
+          "excerpt": "采用铝板、不锈钢等金属材料，对建筑入口、企业名称墙和门厅导视进行一体化设计与制作。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-solution-08-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-08-s1",
+                  "marks": [],
+                  "text": "金属板材的颜色、分缝、折边和字体比例需要同步深化，才能形成统一的入口视觉效果。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-solution-08-b2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-08-s2",
+                  "marks": [],
+                  "text": "加工环节先做排版和打样确认，再进入切割、焊接、表面处理与现场安装。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cms-solution-08-b3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-solution-08-s3",
+                  "marks": [],
+                  "text": "现场安装重点检查平整度、照明和收口，确保细节与设计一致。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "金属构件与建筑入口形象方案",
+          "seo_description": "采用铝板、不锈钢等金属材料，对建筑入口、企业名称墙和门厅导视进行一体化设计与制作。",
+          "primary_module": "storefront",
+          "problem_statement": "企业入口缺乏统一形象，标识、门厅与导向分散，金属收口细节不统一。",
+          "solution_definition": "围绕入口界面统筹金属板材、文字标识和照明，形成完整的建筑入口与内部导视形象。",
+          "applicable_conditions": "适用于企业总部、工业园区办公入口、展厅与公共门厅的形象升级。",
+          "exclusion_conditions": "涉及结构、消防和审批的内容需结合项目专项确认。",
+          "solution_components": [
+            {
+              "component_label": "金属形象墙",
+              "component_note": ""
+            },
+            {
+              "component_label": "企业名称字",
+              "component_note": ""
+            },
+            {
+              "component_label": "入口标识",
+              "component_note": ""
+            },
+            {
+              "component_label": "门厅导视",
+              "component_note": ""
+            }
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：cms-solution-08"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-worker-welding-metal-frame-workshop-cms-product-01-main-4-expanded",
+            "src": "/images/best2006/worker-welding-metal-frame-workshop.jpg",
+            "filename": "worker-welding-metal-frame-workshop.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "金属框架焊接现场",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "solution_category": [
+            "office"
+          ]
+        }
+      }
+    ],
+    "services": [
+      {
+        "id": "cms-service-1",
+        "slug": "cms-service-01",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "现场勘察",
+          "excerpt": "对门头、立面、围挡、楼顶等现场进行测量与作业条件评估，输出勘察记录。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-service-01-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-service-01-s1",
+                  "marks": [],
+                  "text": "对门头、立面、围挡、楼顶等现场进行测量与作业条件评估，输出勘察记录。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "现场勘察",
+          "seo_description": "对门头、立面、围挡、楼顶等现场进行测量与作业条件评估，输出勘察记录。",
+          "primary_module": "storefront",
+          "service_scope": "对门头、立面、围挡、楼顶等现场进行测量与作业条件评估，输出勘察记录。",
+          "deliverables": "尺寸测量与结构条件确认\n安装环境与高空作业评估\n供电与照明条件勘查",
+          "boundaries": "具体服务边界以项目确认内容为准。",
+          "after_sales": "售后与质保以双方确认内容为准。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-service-1"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-store-renovation-construction-interior",
+            "src": "/images/best2006/store-renovation-construction-interior.jpg",
+            "filename": "store-renovation-construction-interior.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "店铺改造与现场施工",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "service_category": [
+            "s01"
+          ]
+        }
+      },
+      {
+        "id": "cms-service-2",
+        "slug": "cms-service-02",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "设计与技术深化",
+          "excerpt": "方案设计、施工图深化，结构与电气技术配合，输出可施工的深化图纸。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-service-02-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-service-02-s1",
+                  "marks": [],
+                  "text": "方案设计、施工图深化，结构与电气技术配合，输出可施工的深化图纸。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "设计与技术深化",
+          "seo_description": "方案设计、施工图深化，结构与电气技术配合，输出可施工的深化图纸。",
+          "primary_module": "storefront",
+          "service_scope": "方案设计、施工图深化，结构与电气技术配合，输出可施工的深化图纸。",
+          "deliverables": "概念方案与效果图\n施工图与节点深化\n结构/电气技术配合",
+          "boundaries": "具体服务边界以项目确认内容为准。",
+          "after_sales": "售后与质保以双方确认内容为准。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-service-2"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-brand-identity-design-studio-desk",
+            "src": "/images/best2006/brand-identity-design-studio-desk.jpg",
+            "filename": "brand-identity-design-studio-desk.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "策划设计与品牌视觉工作台",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "service_category": [
+            "s02"
+          ]
+        }
+      },
+      {
+        "id": "cms-service-3",
+        "slug": "cms-service-03",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "广告画面输出",
+          "excerpt": "喷绘、写真、UV 卷材/板材输出与覆膜裁切，按实际设备条件与工艺要求确定交付范围。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-service-03-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-service-03-s1",
+                  "marks": [],
+                  "text": "喷绘、写真、UV 卷材/板材输出与覆膜裁切，按实际设备条件与工艺要求确定交付范围。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "广告画面输出",
+          "seo_description": "喷绘、写真、UV 卷材/板材输出与覆膜裁切，按实际设备条件与工艺要求确定交付范围。",
+          "primary_module": "printing",
+          "service_scope": "喷绘、写真、UV 卷材/板材输出与覆膜裁切，按实际设备条件与工艺要求确定交付范围。",
+          "deliverables": "户外喷绘与室内写真\nUV 软膜与平板输出\n画面覆膜与后期加工",
+          "boundaries": "具体服务边界以项目确认内容为准。",
+          "after_sales": "售后与质保以双方确认内容为准。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-service-3"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-large-format-printing-workshop-machine",
+            "src": "/images/best2006/large-format-printing-workshop-machine.jpg",
+            "filename": "large-format-printing-workshop-machine.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "喷绘写真与印刷设备",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "service_category": [
+            "s03"
+          ]
+        }
+      },
+      {
+        "id": "cms-service-4",
+        "slug": "cms-service-04",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "运输与安装施工",
+          "excerpt": "成品运输、现场安装、焊接固定、电气接线与成品保护。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-service-04-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-service-04-s1",
+                  "marks": [],
+                  "text": "成品运输、现场安装、焊接固定、电气接线与成品保护。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "运输与安装施工",
+          "seo_description": "成品运输、现场安装、焊接固定、电气接线与成品保护。",
+          "primary_module": "storefront",
+          "service_scope": "成品运输、现场安装、焊接固定、电气接线与成品保护。",
+          "deliverables": "成品包装与运输\n高空与立面安装作业\n电气接线与亮灯调试",
+          "boundaries": "具体服务边界以项目确认内容为准。",
+          "after_sales": "售后与质保以双方确认内容为准。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-service-4"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-worker-welding-metal-frame-workshop",
+            "src": "/images/best2006/worker-welding-metal-frame-workshop.jpg",
+            "filename": "worker-welding-metal-frame-workshop.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "金属框架焊接现场",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "service_category": [
+            "s05"
+          ]
+        }
+      },
+      {
+        "id": "cms-service-5",
+        "slug": "cms-service-05",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "调试验收与交付",
+          "excerpt": "亮灯调试、整体验收、交付确认与竣工资料整理移交。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-service-05-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-service-05-s1",
+                  "marks": [],
+                  "text": "亮灯调试、整体验收、交付确认与竣工资料整理移交。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "调试验收与交付",
+          "seo_description": "亮灯调试、整体验收、交付确认与竣工资料整理移交。",
+          "primary_module": "storefront",
+          "service_scope": "亮灯调试、整体验收、交付确认与竣工资料整理移交。",
+          "deliverables": "功能与观感验收\n竣工资料与质保说明\n客户交付确认",
+          "boundaries": "具体服务边界以项目确认内容为准。",
+          "after_sales": "售后与质保以双方确认内容为准。",
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-service-5"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-office-building-rooftop-signage-night",
+            "src": "/images/best2006/office-building-rooftop-signage-night.jpg",
+            "filename": "office-building-rooftop-signage-night.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "写字楼楼顶发光大字夜景",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "service_category": [
+            "s06"
+          ]
+        }
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "cms-knowledge-1",
+        "slug": "cms-knowledge-01",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "发光字光源如何选择：LED 模组与灯带的适用场景",
+          "excerpt": "从亮度、功耗、防水等级与维护成本比较常用光源方案，附选型核对要点。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-knowledge-01-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-knowledge-01-s1",
+                  "marks": [],
+                  "text": "从亮度、功耗、防水等级与维护成本比较常用光源方案，附选型核对要点。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "发光字光源如何选择：LED 模组与灯带的适用场景",
+          "seo_description": "从亮度、功耗、防水等级与维护成本比较常用光源方案，附选型核对要点。",
+          "primary_module": "letters",
+          "article_type": "selection_guide",
+          "content_format": "guide",
+          "author_name": "CMS 示例内容",
+          "author_role": "演示数据",
+          "sources": [
+            "CMS 示例内容（非企业事实）"
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-knowledge-1"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-glowing-led-letter-signage-close-up",
+            "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+            "filename": "glowing-led-letter-signage-close-up.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "发光字与灯箱案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "product_selection_application",
+            "k01_02"
+          ],
+          "tag": [
+            "letter",
+            "light_source",
+            "maintenance"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-2",
+        "slug": "cms-knowledge-02",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "不锈钢发光字与亚克力发光字怎么选？",
+          "excerpt": "对比两种主流发光字的质感、耐候性、适用门头与预算差异，帮助快速排除不适合的工艺。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-knowledge-02-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-knowledge-02-s1",
+                  "marks": [],
+                  "text": "对比两种主流发光字的质感、耐候性、适用门头与预算差异，帮助快速排除不适合的工艺。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "不锈钢发光字与亚克力发光字怎么选？",
+          "seo_description": "对比两种主流发光字的质感、耐候性、适用门头与预算差异，帮助快速排除不适合的工艺。",
+          "primary_module": "letters",
+          "article_type": "selection_guide",
+          "content_format": "comparison",
+          "author_name": "CMS 示例内容",
+          "author_role": "演示数据",
+          "sources": [
+            "CMS 示例内容（非企业事实）"
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-knowledge-2"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-glowing-led-letter-signage-close-up",
+            "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+            "filename": "glowing-led-letter-signage-close-up.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "发光字与灯箱案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "product_selection_application",
+            "k01_02"
+          ],
+          "tag": [
+            "letter",
+            "steel",
+            "acrylic"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-3",
+        "slug": "cms-knowledge-03",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "户外灯箱的防水结构与散热设计",
+          "excerpt": "密封结构、排水设计与散热方式对灯箱寿命的影响。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-knowledge-03-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-knowledge-03-s1",
+                  "marks": [],
+                  "text": "密封结构、排水设计与散热方式对灯箱寿命的影响。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "户外灯箱的防水结构与散热设计",
+          "seo_description": "密封结构、排水设计与散热方式对灯箱寿命的影响。",
+          "primary_module": "lightbox",
+          "article_type": "process_technology",
+          "content_format": "technical",
+          "author_name": "CMS 示例内容",
+          "author_role": "演示数据",
+          "sources": [
+            "CMS 示例内容（非企业事实）"
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-knowledge-3"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-building-facade-lighting-at-night",
+            "src": "/images/best2006/building-facade-lighting-at-night.jpg",
+            "filename": "building-facade-lighting-at-night.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "楼体亮化与夜间照明",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "making_process_technology",
+            "k03_07"
+          ],
+          "tag": [
+            "lightbox",
+            "outdoor",
+            "waterproof",
+            "cooling"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-4",
+        "slug": "cms-knowledge-04",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "门头招牌报价包含哪些内容？",
+          "excerpt": "通常需结合尺寸、基层骨架、面板字壳、光源电源、安装运输与售后范围核算，不能只比较单字或单平方价格。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-knowledge-04-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-knowledge-04-s1",
+                  "marks": [],
+                  "text": "通常需结合尺寸、基层骨架、面板字壳、光源电源、安装运输与售后范围核算，不能只比较单字或单平方价格。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "门头招牌报价包含哪些内容？",
+          "seo_description": "通常需结合尺寸、基层骨架、面板字壳、光源电源、安装运输与售后范围核算，不能只比较单字或单平方价格。",
+          "primary_module": "storefront",
+          "article_type": "faq_explain",
+          "content_format": "guide",
+          "author_name": "CMS 示例内容",
+          "author_role": "演示数据",
+          "sources": [
+            "CMS 示例内容（非企业事实）"
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-knowledge-4"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-modern-shop-front-signage-facade",
+            "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+            "filename": "modern-shop-front-signage-facade.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "门头招牌案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "quote_procurement_project",
+            "k05_09"
+          ],
+          "tag": [
+            "storefront",
+            "quote",
+            "install"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-5",
+        "slug": "cms-knowledge-05",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "户外灯箱需要考虑哪些防水问题？",
+          "excerpt": "需结合箱体结构、密封方式、排水、电气防护与现场安装条件评估，最终方案以现场勘测结果为准。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-knowledge-05-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-knowledge-05-s1",
+                  "marks": [],
+                  "text": "需结合箱体结构、密封方式、排水、电气防护与现场安装条件评估，最终方案以现场勘测结果为准。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "户外灯箱需要考虑哪些防水问题？",
+          "seo_description": "需结合箱体结构、密封方式、排水、电气防护与现场安装条件评估，最终方案以现场勘测结果为准。",
+          "primary_module": "lightbox",
+          "article_type": "faq_explain",
+          "content_format": "guide",
+          "author_name": "CMS 示例内容",
+          "author_role": "演示数据",
+          "sources": [
+            "CMS 示例内容（非企业事实）"
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-knowledge-5"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-building-facade-lighting-at-night",
+            "src": "/images/best2006/building-facade-lighting-at-night.jpg",
+            "filename": "building-facade-lighting-at-night.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "楼体亮化与夜间照明",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "making_process_technology",
+            "k03_07"
+          ],
+          "tag": [
+            "lightbox",
+            "outdoor",
+            "waterproof",
+            "structure"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-6",
+        "slug": "cms-knowledge-06",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "楼顶大字安装需要哪些审批和条件？",
+          "excerpt": "各地管理要求不同，需确认物业、城管、结构安全和电气要求，必要时由专业机构配合评估。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "cms-knowledge-06-b1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cms-knowledge-06-s1",
+                  "marks": [],
+                  "text": "各地管理要求不同，需确认物业、城管、结构安全和电气要求，必要时由专业机构配合评估。"
+                }
+              ]
+            }
+          ],
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "seo_title": "楼顶大字安装需要哪些审批和条件？",
+          "seo_description": "各地管理要求不同，需确认物业、城管、结构安全和电气要求，必要时由专业机构配合评估。",
+          "primary_module": "wayfinding",
+          "article_type": "faq_explain",
+          "content_format": "guide",
+          "author_name": "CMS 示例内容",
+          "author_role": "演示数据",
+          "sources": [
+            "CMS 示例内容（非企业事实）"
+          ],
+          "evidence_refs": [
+            "CMS 示例内容引用：template-demo-cms-knowledge-6"
+          ],
+          "source_owner": "CMS 示例内容",
+          "reviewer": "演示内容审核",
+          "verified_at": "2026-12-22T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "cover": {
+            "id": "cms-media-best2006-office-building-rooftop-signage-night",
+            "src": "/images/best2006/office-building-rooftop-signage-night.jpg",
+            "filename": "office-building-rooftop-signage-night.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "写字楼楼顶发光大字夜景",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "installation_acceptance",
+            "k06_07"
+          ],
+          "tag": [
+            "roof",
+            "high_altitude",
+            "approval",
+            "safety"
+          ]
+        }
+      }
+    ]
+  }
+}

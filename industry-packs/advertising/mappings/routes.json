@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "description": "内容中心显式路由映射（路由 slug 的机器真源为 content-centers/*.json；本文件供组合器与前端路由生成器消费）。所有路由必须显式声明，禁止根级 catch-all 与 Project 公开路由。",
+  "reservedSystemRoutes": [
+    "/",
+    "/posts/",
+    "/posts/[slug]",
+    "/category/[slug]",
+    "/tag/[slug]",
+    "/[slug]",
+    "/search",
+    "/404",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/api/inquiry",
+    "/_emdash/*",
+    "/_emdash/api/*"
+  ],
+  "reservedNotes": [
+    "/[slug] 为 Starter 既有静态 Page 路由，不属于行业包，不得被行业内容路由占用或替换为 catch-all。",
+    "/tag/[slug] 为 Starter 既有文章标签路由；行业包共享标签聚合使用各自内容中心下的 /<center>/tag/[slug] 路径以避免冲突。",
+    "行业包路由不得声明 /projects、/projects/[slug] 或任何 Project 路由。"
+  ],
+  "forbiddenRoutePatterns": [
+    { "pattern": "/projects", "reason": "Project 永不公开、不生成公开路由。" },
+    { "pattern": "/projects/[slug]", "reason": "Project 永不公开、不生成公开路由。" },
+    { "pattern": "/projects/*", "reason": "Project 永不公开、不生成公开路由。" },
+    { "pattern": "/[[...slug]]", "reason": "禁止根级 catch-all 路由。" },
+    { "pattern": "/[slug]", "reason": "不得作为行业内容 catch-all；仅 Starter 既有静态 Page 路由可使用。" }
+  ],
+  "contentCenterRoutes": [
+    {
+      "center": "products",
+      "collection": "products",
+      "list": "/products/",
+      "detail": "/products/[slug]",
+      "taxonomyRoutes": [
+        { "taxonomy": "product_category", "list": "/products/category/[slug]", "indexable": "by-audit", "noindexByDefault": true },
+        { "taxonomy": "tag", "list": "/products/tag/[slug]", "indexable": false, "noindexByDefault": true }
+      ]
+    },
+    {
+      "center": "cases",
+      "collection": "cases",
+      "list": "/cases/",
+      "detail": "/cases/[slug]",
+      "taxonomyRoutes": [
+        { "taxonomy": "case_category", "list": "/cases/category/[slug]", "indexable": "by-audit", "noindexByDefault": true },
+        { "taxonomy": "tag", "list": "/cases/tag/[slug]", "indexable": false, "noindexByDefault": true }
+      ]
+    },
+    {
+      "center": "solutions",
+      "collection": "solutions",
+      "list": "/solutions/",
+      "detail": "/solutions/[slug]",
+      "taxonomyRoutes": [
+        { "taxonomy": "solution_category", "list": "/solutions/category/[slug]", "indexable": "by-audit", "noindexByDefault": true },
+        { "taxonomy": "tag", "list": "/solutions/tag/[slug]", "indexable": false, "noindexByDefault": true }
+      ]
+    },
+    {
+      "center": "services",
+      "collection": "services",
+      "list": "/services/",
+      "detail": "/services/[slug]",
+      "taxonomyRoutes": [
+        { "taxonomy": "service_category", "list": "/services/category/[slug]", "indexable": "by-audit", "noindexByDefault": true },
+        { "taxonomy": "tag", "list": "/services/tag/[slug]", "indexable": false, "noindexByDefault": true }
+      ]
+    },
+    {
+      "center": "knowledge",
+      "collection": "knowledge",
+      "list": "/knowledge/",
+      "detail": "/knowledge/[slug]",
+      "taxonomyRoutes": [
+        { "taxonomy": "knowledge_category", "list": "/knowledge/category/[slug]", "indexable": "by-audit", "noindexByDefault": true },
+        { "taxonomy": "tag", "list": "/knowledge/tag/[slug]", "indexable": false, "noindexByDefault": true }
+      ]
+    }
+  ],
+  "projectRoutes": [],
+  "surfaceRules": {
+    "search": "全站公开搜索只索引已发布且可公开的 products/cases/solutions/services/knowledge/pages/posts；不索引 projects。",
+    "sitemap": "Sitemap 只包含已发布且可公开的详情页与经审核的列表/分类页；不含 projects、草稿、预览、筛选参数页与普通标签聚合页。",
+    "parameterizedPages": "筛选参数组合与搜索结果默认 noindex。"
+  }
+}

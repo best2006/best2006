@@ -1,0 +1,794 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/common/Breadcrumbs.astro";
+import TranslationFallbackNotice from "../components/common/TranslationFallbackNotice.astro";
+import PortableTextBody from "../components/content/PortableTextBody.astro";
+import CtaBand from "../components/commercial/CtaBand.astro";
+import PageHero from "../components/commercial/PageHero.astro";
+import SectionHeader from "../components/commercial/SectionHeader.astro";
+import { cleanText, recordList } from "../components/commercial/center-card-data.ts";
+import { loadCommercialPageEntry } from "../components/commercial/public-source.ts";
+import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
+import {
+	centerDescriptionKey,
+	centerTitleKey,
+	getContentCenter,
+	PUBLIC_CENTER_COLLECTIONS,
+} from "../components/content/catalog.ts";
+import { publicEntrySlug } from "../components/content/routing.ts";
+import { getRobotsDirective } from "../components/seo/seo-policy.ts";
+import { buildStructuredData } from "../components/seo/structured-data.ts";
+import { loadCmsCompanyResources } from "../lib/content/cms-company-resources.ts";
+import type { ContentEntry } from "../lib/emdash/types.ts";
+import {
+	createTranslator,
+	describeContentLocale,
+	normalizeUiLocale,
+} from "../i18n/index.ts";
+import { resolveRequestLocale } from "../i18n/routing.ts";
+import { localizedPath } from "../lib/emdash/locales.ts";
+import {
+	isCenterVisible,
+	resolveModuleRuntime,
+} from "../theme/module-visibility.ts";
+
+const locale = resolveRequestLocale({
+	originPathname: Astro.originPathname,
+	currentLocale: Astro.currentLocale,
+	url: Astro.url,
+});
+const { t } = createTranslator(locale);
+const runtime = resolveModuleRuntime();
+const centerLinks = PUBLIC_CENTER_COLLECTIONS.filter((centerId) =>
+	isCenterVisible(centerId, runtime),
+).map((centerId) => ({
+	title: t(centerTitleKey(centerId)),
+	description: t(centerDescriptionKey(centerId)),
+	href: localizedPath(locale, getContentCenter(centerId).listRoute),
+}));
+const exploreHref = centerLinks[0]?.href ?? localizedPath(locale, "/contact/");
+let entry: ContentEntry<Record<string, unknown>> | null = null;
+let hadError = false;
+let cacheHint = undefined;
+let fallbackLocale: string | undefined;
+try {
+	const lookup = await loadCommercialPageEntry("about", locale);
+	entry = lookup.entry;
+	cacheHint = lookup.cacheHint;
+	fallbackLocale = lookup.fallbackLocale;
+	hadError = Boolean(lookup.error);
+} catch {
+	hadError = true;
+}
+const companyResources = PREVIEW_FIXTURE_ENABLED
+	? {
+			certificates: [],
+			equipment: [],
+			cacheHint: { tags: [] },
+		}
+	: await loadCmsCompanyResources();
+
+if (Astro.cache?.enabled) {
+	if (PREVIEW_FIXTURE_ENABLED || hadError) Astro.cache.set(false);
+	else {
+		if (cacheHint) Astro.cache.set(cacheHint);
+		Astro.cache.set(companyResources.cacheHint);
+	}
+}
+
+const data = entry?.data ?? {};
+const aboutHeadline = cleanText(data.headline) || t("about.title");
+const storyImageSource =
+	data.story_image && typeof data.story_image === "object" && !Array.isArray(data.story_image)
+		? (data.story_image as Record<string, unknown>)
+		: null;
+const storyImage =
+	storyImageSource && typeof storyImageSource.src === "string" && storyImageSource.src
+		? { src: storyImageSource.src, alt: cleanText(storyImageSource.alt) || aboutHeadline }
+		: null;
+const cultureItems = [
+	{ label: t("about.mission"), text: cleanText(data.mission) },
+	{ label: t("about.vision"), text: cleanText(data.vision) },
+	{ label: t("about.values"), text: cleanText(data.values) },
+].filter((item) => item.text);
+const teamItems = recordList(data.team)
+	.map((item) => ({
+		title: cleanText(item.role) || cleanText(item.title),
+		description: cleanText(item.description),
+	}))
+	.filter((item) => item.title || item.description);
+const aboutFacts = recordList(data.facts)
+	.map((fact) => ({ value: cleanText(fact.value), label: cleanText(fact.label) }))
+	.filter((fact) => fact.value && fact.label)
+	.slice(0, 4);
+const aboutTimeline = recordList(data.timeline)
+	.map((item) => ({
+		period: cleanText(item.year) || cleanText(item.period) || cleanText(item.date),
+		title: cleanText(item.title),
+		description: cleanText(item.description),
+	}))
+	.filter((item) => item.period || item.title || item.description)
+	.slice(0, 6);
+const timelineSplit = Math.ceil(aboutTimeline.length / 2);
+const timelineColumns = [aboutTimeline.slice(0, timelineSplit), aboutTimeline.slice(timelineSplit)];
+const aboutCredentials = recordList(data.certifications ?? data.credentials)
+	.map((item) => ({
+		title: cleanText(item.title) || cleanText(item.name),
+		issuer: cleanText(item.issuer),
+		description: cleanText(item.description),
+	}))
+	.filter((item) => item.title || item.issuer || item.description)
+	.slice(0, 4);
+const certificates = companyResources.certificates;
+const equipment = companyResources.equipment;
+const aboutAnchors = [
+	{ id: "about-story", label: t("about.storyTitle") },
+	...(cultureItems.length > 0 ? [{ id: "about-culture", label: t("about.cultureTitle") }] : []),
+	...(teamItems.length > 0 ? [{ id: "about-team", label: t("about.teamTitle") }] : []),
+	...(aboutTimeline.length > 0 ? [{ id: "about-timeline", label: t("about.timelineTitle") }] : []),
+	{ id: "about-capabilities", label: t("about.modulesTitle") },
+	...(aboutCredentials.length > 0 || certificates.length > 0
+		? [{ id: "about-certificates", label: t("about.credentialsTitle") }]
+		: []),
+	...(equipment.length > 0 ? [{ id: "about-equipment", label: t("about.equipmentTitle") }] : []),
+];
+const publicSlug = entry ? publicEntrySlug(entry) : null;
+const fallbackDescription = describeContentLocale(locale, fallbackLocale);
+const renderedLocale = normalizeUiLocale(fallbackDescription.renderedLocale);
+const fallbackContentLang = fallbackDescription.isFallback
+	? fallbackDescription.renderedBcp47
+	: undefined;
+const fallbackContentDir = fallbackDescription.isFallback
+	? fallbackDescription.renderedDir
+	: undefined;
+const previewEnabled = import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1";
+const isPreviewFixture = previewEnabled && entry?.data.preview_fixture === true;
+let previewLabel = "";
+if (isPreviewFixture) {
+	previewLabel = (await import("../components/commercial/preview-copy.ts")).getPreviewCopy(locale)[
+		"preview.badge"
+	];
+}
+const contentRef = entry && publicSlug
+	? {
+			collection: "pages",
+			id: typeof data.id === "string" && data.id ? data.id : entry.id,
+			slug: publicSlug,
+		}
+	: undefined;
+const canonicalPath = localizedPath(entry ? renderedLocale : locale, "/about/");
+const breadcrumbs = [
+	{ name: t("common.home"), href: localizedPath(locale, "/") },
+	{ name: t("about.title"), href: canonicalPath },
+];
+const jsonLd = [
+	buildStructuredData({
+		type: "about",
+		url: canonicalPath,
+		name: t("about.title"),
+		description: t("about.description"),
+	}),
+].filter((item): item is Record<string, unknown> => item !== null);
+const capabilityIconPaths = [
+	"M4 5h16v14H4zM8 9h8M8 13h5",
+	"M4 17h16M6 17V8l6-4 6 4v9M9 12h6",
+	"M3 16h18M5 16V7h9v9M14 10h4l3 3v3",
+	"M12 3v18M3 12h18M7 7l10 10M17 7 7 17",
+	"m5 12 4 4L19 6M4 4h7M4 20h16",
+	"M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 1a3 3 0 1 0 0-6M21 20v-2a4 4 0 0 0-3-3.65",
+];
+---
+
+<Base
+	title={t("about.title")}
+	description={t("about.description")}
+	locale={locale}
+	robots={getRobotsDirective({ kind: "fixed" })}
+	noCache={hadError || PREVIEW_FIXTURE_ENABLED}
+	breadcrumbs={breadcrumbs}
+	canonicalPath={canonicalPath}
+	jsonLd={jsonLd}
+	content={contentRef}
+>
+	<div class="precision-about-page">
+		<PageHero title={t("about.title")} description={t("about.description")} contained>
+			<Breadcrumbs slot="breadcrumbs" items={breadcrumbs} label={t("common.breadcrumb")} />
+			{isPreviewFixture && <span class="badge">{previewLabel}</span>}
+		</PageHero>
+
+		<nav class="about-v2-anchor" aria-label={t("about.pageNav")}>
+			<div class="site-container about-v2-anchor__inner">
+				{aboutAnchors.map((anchor) => (
+					<a href={`#${anchor.id}`}>{anchor.label}</a>
+				))}
+			</div>
+		</nav>
+
+		<div class="site-container precision-about-fallback">
+			<TranslationFallbackNotice
+				resolution={fallbackDescription}
+				missingLabel={t("fallback.missingTranslation")}
+				renderedInTemplate={t("fallback.renderedIn")}
+			/>
+		</div>
+
+		<section class="precision-about-story-section" id="about-story">
+			<div class="site-container precision-about-story-grid">
+				<section class="prose commercial-about-story">
+					<header class="precision-about-story__head">
+						<h2>{aboutHeadline}</h2>
+					</header>
+					<p class="precision-about-story__lead">{t("about.description")}</p>
+					{
+						entry && typeof data.content !== "undefined" ? (
+							<PortableTextBody
+								value={data.content}
+								contentLang={fallbackContentLang}
+								contentDir={fallbackContentDir}
+							/>
+						) : (
+							<p>{t("about.placeholder")}</p>
+						)
+					}
+				</section>
+				<div class="about-v2-story__aside">
+					{storyImage && (
+						<figure class="about-v2-story__image">
+							<img src={storyImage.src} alt={storyImage.alt} loading="lazy" width="1200" height="900" />
+						</figure>
+					)}
+					{aboutFacts.length > 0 && (
+						<ul class="precision-about-stat-list" aria-label={t("about.factsTitle")}>
+							{aboutFacts.map((fact) => (
+								<li><strong>{fact.value}</strong><span>{fact.label}</span></li>
+							))}
+						</ul>
+					)}
+				</div>
+			</div>
+		</section>
+
+		{
+			cultureItems.length > 0 && (
+				<section class="about-v2-culture" id="about-culture" aria-labelledby="about-culture-title">
+					<div class="site-container">
+						<SectionHeader
+							id="about-culture-title"
+							title={t("about.cultureTitle")}
+							description={t("about.cultureBody")}
+						/>
+						<ul class="about-v2-culture__grid">
+							{cultureItems.map((item, index) => (
+								<li>
+									<span class="about-v2-culture__index" aria-hidden="true">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<h3>{item.label}</h3>
+									<p>{item.text}</p>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)
+		}
+
+		{
+			teamItems.length > 0 && (
+				<section class="about-v2-team" id="about-team" aria-labelledby="about-team-title">
+					<div class="site-container">
+						<SectionHeader
+							id="about-team-title"
+							title={t("about.teamTitle")}
+							description={t("about.teamBody")}
+						/>
+						<ul class="about-v2-team__grid">
+							{teamItems.map((item, index) => (
+								<li>
+									<span class="about-v2-team__index" aria-hidden="true">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<h3>{item.title}</h3>
+									<p>{item.description}</p>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)
+		}
+
+		{
+			aboutTimeline.length > 0 && (
+				<section class="precision-about-timeline-section" id="about-timeline" aria-labelledby="about-timeline-title">
+					<div class="site-container">
+						<SectionHeader
+							id="about-timeline-title"
+							title={t("about.timelineTitle")}
+						/>
+						<div class="precision-about-timeline-grid">
+							{timelineColumns.map((column) => (
+								<ol class="precision-about-timeline">
+									{column.map((item) => (
+										<li>
+											{item.period && <span>{item.period}</span>}
+											{item.title && <strong>{item.title}</strong>}
+											{item.description && <p>{item.description}</p>}
+										</li>
+									))}
+								</ol>
+							))}
+						</div>
+					</div>
+				</section>
+			)
+		}
+
+		<section class="precision-about-capabilities-section" id="about-capabilities" aria-labelledby="about-capabilities-title">
+			<div class="site-container">
+				<SectionHeader
+					id="about-capabilities-title"
+					title={t("about.modulesTitle")}
+					description={t("about.modulesBody")}
+				/>
+				<ul class="precision-about-capabilities__grid">
+					{centerLinks.map((center, index) => (
+						<li>
+							<a href={center.href}>
+								<span class="precision-about-capability__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+										<path d={capabilityIconPaths[index % capabilityIconPaths.length]} />
+									</svg>
+								</span>
+								<strong>{center.title}</strong>
+								<p>{center.description}</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		{
+			aboutCredentials.length > 0 && (
+				<section class="precision-about-credentials-section" aria-labelledby="about-credentials-title">
+					<div class="site-container">
+						<SectionHeader
+							id="about-credentials-title"
+							title={t("about.credentialsTitle")}
+						/>
+						<ul class="precision-about-credential-grid">
+							{aboutCredentials.map((item) => (
+								<li>
+									<span class="precision-about-credential__icon" aria-hidden="true">
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6" /><path d="m8 14-1 7 5-3 5 3-1-7M9 9l2 2 4-4" /></svg>
+									</span>
+									{item.title && <strong>{item.title}</strong>}
+									{item.issuer && <span>{item.issuer}</span>}
+									{item.description && <p>{item.description}</p>}
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)
+		}
+
+		{
+			certificates.length > 0 && (
+				<section class="about-v2-certificates" id="about-certificates" aria-labelledby="about-certificates-title">
+					<div class="site-container">
+						<SectionHeader
+							id="about-certificates-title"
+							title={t("about.credentialsTitle")}
+							description={t("about.credentialsBody")}
+						/>
+						<ul class="about-v2-certificate-grid">
+							{certificates.map((certificate) => (
+								<li class="about-v2-certificate-card">
+									{certificate.image && (
+										<a
+											class="about-v2-certificate-card__media"
+											href={certificate.image.src}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={`${certificate.title} — ${t("about.viewFile")}`}
+										>
+											<img
+												src={certificate.image.src}
+												alt={certificate.image.alt}
+												loading="lazy"
+												width="600"
+												height="400"
+											/>
+										</a>
+									)}
+									<div class="about-v2-certificate-card__body">
+										<h3>{certificate.title}</h3>
+										<ul class="about-v2-meta-list">
+											{certificate.certificateNo && (
+												<li><span>{t("about.certificateNo")}</span><strong>{certificate.certificateNo}</strong></li>
+											)}
+											{certificate.issuer && (
+												<li><span>{t("about.issuer")}</span><strong>{certificate.issuer}</strong></li>
+											)}
+											{certificate.validUntil && (
+												<li><span>{t("about.validUntil")}</span><strong>{certificate.validUntil}</strong></li>
+											)}
+											{certificate.relatedProduct && (
+												<li><span>{t("about.relatedProduct")}</span><strong>{certificate.relatedProduct}</strong></li>
+											)}
+										</ul>
+										{certificate.scope && <p>{certificate.scope}</p>}
+										{certificate.fileUrl && (
+											<a class="about-v2-file-link" href={certificate.fileUrl} target="_blank" rel="noopener noreferrer">
+												{t("about.viewFile")} <span aria-hidden="true">↗</span>
+											</a>
+										)}
+									</div>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)
+		}
+
+		{
+			equipment.length > 0 && (
+				<section class="about-v2-equipment" id="about-equipment" aria-labelledby="about-equipment-title">
+					<div class="site-container">
+						<SectionHeader
+							id="about-equipment-title"
+							title={t("about.equipmentTitle")}
+							description={t("about.equipmentBody")}
+						/>
+						<ul class="about-v2-equipment__grid">
+							{equipment.map((item) => (
+								<li class="about-v2-equipment-card">
+									{item.image && (
+										<div class="about-v2-equipment-card__media">
+											<img
+												src={item.image.src}
+												alt={item.image.alt}
+												loading="lazy"
+												width="600"
+												height="400"
+											/>
+										</div>
+									)}
+									<div class="about-v2-equipment-card__body">
+										{item.model && <p class="about-v2-eyebrow">{item.model}</p>}
+										<h3>{item.title}</h3>
+										{item.capability && <p>{item.capability}</p>}
+										{(item.quantity || item.location) && (
+											<ul class="about-v2-meta-list">
+												{item.quantity && <li><span>{t("about.quantity")}</span><strong>× {item.quantity}</strong></li>}
+												{item.location && <li><span aria-hidden="true">◉</span><strong>{item.location}</strong></li>}
+											</ul>
+										)}
+										{item.fileUrl && (
+											<a class="about-v2-file-link" href={item.fileUrl} target="_blank" rel="noopener noreferrer">
+												{t("about.viewFile")} <span aria-hidden="true">↗</span>
+											</a>
+										)}
+									</div>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)
+		}
+
+		<div class="site-container precision-home-cta">
+			<CtaBand
+				locale={locale}
+				secondaryHref={exploreHref}
+				secondaryLabel={t("home.explore")}
+			/>
+		</div>
+	</div>
+</Base>
+
+<style>
+	.about-v2-anchor {
+		border-block: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.about-v2-anchor__inner {
+		display: flex;
+		gap: 8px;
+		overflow-x: auto;
+		padding-block: 14px;
+		scrollbar-width: thin;
+	}
+
+	.about-v2-anchor a {
+		flex: none;
+		padding: 8px 14px;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		color: var(--color-text);
+		font-size: 13px;
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.about-v2-anchor a:hover {
+		border-color: var(--color-action-bg);
+		color: var(--color-primary-text);
+	}
+
+	#about-story,
+	#about-culture,
+	#about-team,
+	#about-timeline,
+	#about-capabilities,
+	#about-certificates,
+	#about-equipment {
+		scroll-margin-block-start: 110px;
+	}
+
+	.about-v2-story__aside {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		min-inline-size: 0;
+	}
+
+	.about-v2-story__image {
+		margin: 0;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: 18px;
+		background: var(--color-surface-muted);
+	}
+
+	.about-v2-story__image img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.about-v2-culture {
+		padding-block: clamp(44px, 6vw, 86px);
+		background: var(--color-surface-muted);
+	}
+
+	.about-v2-culture__grid,
+	.about-v2-certificate-grid,
+	.about-v2-equipment__grid {
+		display: grid;
+		gap: 18px;
+		margin: 24px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.about-v2-culture__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.about-v2-culture__grid li {
+		padding: 28px;
+		border: 1px solid var(--color-border);
+		border-radius: 18px;
+		background: var(--color-surface);
+	}
+
+	.about-v2-culture__index,
+	.about-v2-eyebrow {
+		color: var(--color-primary-text);
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.about-v2-culture__grid h3 {
+		margin: 10px 0 8px;
+		font-size: 20px;
+	}
+
+	.about-v2-culture__grid p {
+		margin: 0;
+		color: var(--color-muted);
+		line-height: 1.8;
+	}
+
+	.about-v2-team {
+		padding-block: clamp(44px, 6vw, 86px);
+	}
+
+	.about-v2-team__grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px;
+		margin: 24px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.about-v2-team__grid li {
+		padding: 24px;
+		border: 1px solid var(--color-border);
+		border-radius: 18px;
+		background: var(--color-surface);
+	}
+
+	.about-v2-team__index {
+		color: var(--color-primary-text);
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	.about-v2-team__grid h3 {
+		margin: 10px 0 6px;
+		font-size: 18px;
+	}
+
+	.about-v2-team__grid p {
+		margin: 0;
+		color: var(--color-muted);
+		line-height: 1.75;
+	}
+
+	.about-v2-certificates,
+	.about-v2-equipment {
+		padding-block: clamp(44px, 6vw, 86px);
+	}
+
+	.about-v2-certificates {
+		background: var(--color-surface-muted);
+	}
+
+	.about-v2-certificate-grid {
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	}
+
+	.about-v2-certificate-card {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: 18px;
+		background: var(--color-surface);
+	}
+
+	.about-v2-certificate-card__media {
+		display: block;
+		background: var(--color-surface-muted);
+	}
+
+	.about-v2-certificate-card__media img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+
+	.about-v2-certificate-card__body,
+	.about-v2-equipment-card__body {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 22px;
+	}
+
+	.about-v2-certificate-card h3,
+	.about-v2-equipment-card h3 {
+		margin: 0;
+		font-size: 19px;
+		line-height: 1.45;
+	}
+
+	.about-v2-certificate-card p,
+	.about-v2-equipment-card p {
+		margin: 0;
+		color: var(--color-muted);
+		line-height: 1.75;
+	}
+
+	.about-v2-meta-list {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.about-v2-meta-list li {
+		display: flex;
+		gap: 8px;
+		align-items: baseline;
+		font-size: 12px;
+		line-height: 1.6;
+	}
+
+	.about-v2-meta-list span {
+		flex: none;
+		color: var(--color-muted);
+	}
+
+	.about-v2-meta-list strong {
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+
+	.about-v2-file-link {
+		align-self: flex-start;
+		margin-block-start: auto;
+		color: var(--color-primary-text);
+		font-size: 13px;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.about-v2-file-link:hover {
+		text-decoration: underline;
+	}
+
+	.about-v2-equipment__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.about-v2-equipment-card {
+		display: grid;
+		grid-template-columns: 220px minmax(0, 1fr);
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: 18px;
+		background: var(--color-surface);
+	}
+
+	.about-v2-equipment-card__media {
+		min-block-size: 100%;
+		background: var(--color-surface-muted);
+	}
+
+	.about-v2-equipment-card__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	@media (max-width: 900px) {
+		.about-v2-culture__grid,
+		.about-v2-equipment__grid {
+			grid-template-columns: 1fr;
+		}
+
+		.about-v2-team__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 560px) {
+		.about-v2-team__grid {
+			grid-template-columns: 1fr;
+		}
+
+		.about-v2-equipment-card {
+			grid-template-columns: 1fr;
+		}
+
+		.about-v2-equipment-card__media img {
+			aspect-ratio: 16 / 9;
+		}
+
+		.about-v2-culture__grid li,
+		.about-v2-certificate-card__body,
+		.about-v2-equipment-card__body {
+			padding: 20px;
+		}
+	}
+</style>

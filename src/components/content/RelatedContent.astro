@@ -1,0 +1,43 @@
+---
+import type { Locale } from "../../lib/emdash/types.ts";
+import type { PublicRelationGroup } from "./public-query.ts";
+import { createTranslator } from "../../i18n/index.ts";
+import type { UiKey } from "../../i18n/dictionaries.ts";
+import ContentCard from "./ContentCard.astro";
+
+interface Props {
+	groups: readonly PublicRelationGroup[];
+	locale: Locale;
+	title: string;
+}
+
+const { groups, locale, title } = Astro.props;
+const { t } = createTranslator(locale);
+---
+
+{
+	groups.length > 0 && (
+		<section class="detail-sections" aria-labelledby="related-content-title">
+			<h2 id="related-content-title">{title}</h2>
+			{groups.map((group) => (
+				<section aria-labelledby={`related-${group.field}`}>
+					<h3 id={`related-${group.field}`}>
+						{t(`center.${group.target}.title` as UiKey)}
+					</h3>
+					<ul class="content-grid">
+						{group.entries.map((entry) => (
+							<li>
+								<ContentCard
+									entry={entry}
+									centerId={group.target}
+									locale={locale}
+									variant="compact"
+								/>
+							</li>
+						))}
+					</ul>
+				</section>
+			))}
+		</section>
+	)
+}

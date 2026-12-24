@@ -1,0 +1,16 @@
+---
+import Page from "../../../products/tag/[slug].astro";
+import {
+	applyContentCenterResponseStatus,
+	prepareContentCenterListRoute,
+} from "../../../../components/content/route-preflight.ts";
+
+const preflight = await prepareContentCenterListRoute(Astro, {
+	centerId: "products",
+	archiveType: "tag",
+	taxonomyName: "tag",
+});
+applyContentCenterResponseStatus(Astro, preflight.status);
+---
+
+<Page preflight={preflight} />

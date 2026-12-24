@@ -1,0 +1,67 @@
+{
+  "id": "services",
+  "collection": "services",
+  "label": "服务中心",
+  "route": "/services",
+  "listRoute": "/services/",
+  "detailRoute": "/services/[slug]",
+  "listTemplate": "content-center/list",
+  "detailTemplate": "content-center/detail",
+  "taxonomies": [
+    "service_category",
+    "tag"
+  ],
+  "taxonomyRoutes": [
+    {
+      "taxonomy": "service_category",
+      "listRoute": "/services/category/[slug]",
+      "indexable": "by-audit",
+      "noindexByDefault": true
+    },
+    {
+      "taxonomy": "tag",
+      "listRoute": "/services/tag/[slug]",
+      "indexable": false,
+      "noindexByDefault": true
+    }
+  ],
+  "filterFields": [
+    "primary_module"
+  ],
+  "excludedFilterFields": [
+    "process_stages",
+    "related_services",
+    "evidence_refs"
+  ],
+  "excludedFilterReason": "Repeater/关系/JSON 字段不作为普通标量索引或通用成员筛选。",
+  "moduleIds": [
+    "storefront",
+    "printing",
+    "site-pack",
+    "metal"
+  ],
+  "locales": [
+    "zh-cn",
+    "en",
+    "es",
+    "ru",
+    "ar"
+  ],
+  "indexable": true,
+  "indexPolicy": {
+    "detailIndexable": "仅已发布、已核验能力且公开声明已审核的服务详情页可索引",
+    "listIndexable": true,
+    "filteredOrSearchNoindex": true,
+    "tagAggregationNoindex": true,
+    "categoryAggregation": "by-audit"
+  },
+  "pagination": {
+    "mode": "cursor",
+    "defaultLimit": 12,
+    "maxLimit": 48
+  },
+  "publicOnly": true,
+  "publishedOnly": true,
+  "publicDataOnly": true,
+  "publishGate": "public_claim_status == 'public_approved' and capabilityVerified for any capability-gated claim"
+}

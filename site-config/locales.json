@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "status": "placeholder-defaults",
+  "defaultLocale": "zh-cn",
+  "prefixDefaultLocale": false,
+  "enabledLocales": [
+    {
+      "code": "zh-cn",
+      "bcp47": "zh-CN",
+      "nativeLabel": "简体中文",
+      "dir": "ltr",
+      "routePrefix": "",
+      "fallbackChain": [],
+      "translationStatus": "source-locale"
+    },
+    {
+      "code": "en",
+      "bcp47": "en",
+      "nativeLabel": "English",
+      "dir": "ltr",
+      "routePrefix": "/en",
+      "fallbackChain": [
+        "zh-cn"
+      ],
+      "translationStatus": "provider-content-translation"
+    },
+    {
+      "code": "es",
+      "bcp47": "es",
+      "nativeLabel": "Español",
+      "dir": "ltr",
+      "routePrefix": "/es",
+      "fallbackChain": [
+        "en",
+        "zh-cn"
+      ],
+      "translationStatus": "provider-content-translation"
+    },
+    {
+      "code": "ru",
+      "bcp47": "ru",
+      "nativeLabel": "Русский",
+      "dir": "ltr",
+      "routePrefix": "/ru",
+      "fallbackChain": [
+        "en",
+        "zh-cn"
+      ],
+      "translationStatus": "provider-content-translation"
+    },
+    {
+      "code": "ar",
+      "bcp47": "ar",
+      "nativeLabel": "العربية",
+      "dir": "rtl",
+      "routePrefix": "/ar",
+      "fallbackChain": [
+        "en",
+        "zh-cn"
+      ],
+      "translationStatus": "provider-content-translation"
+    }
+  ],
+  "translationPolicy": {
+    "contentOwner": "emdash",
+    "uiOwner": "theme-static-dictionaries",
+    "renderLocaleMustBeAnnotatedOnFallback": true,
+    "missingTranslationIsNotTranslated": true,
+    "emitFalseHreflang": false
+  },
+  "note": "Enabling a locale does not mean every CMS entry has an approved translation."
+}

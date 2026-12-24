@@ -1,0 +1,48 @@
+{
+  "code": "P08",
+  "id": "metal",
+  "name": "金属装饰与建筑外立面构件",
+  "nameEn": "Metal Decoration & Building Facade Components",
+  "type": "conditional",
+  "summary": "铝单板、铝方通、格栅等金属装饰构件与建筑外立面装饰配套。旧规范键 metal-facade 仅为迁移别名。",
+  "requiredCollections": [
+    "products",
+    "projects",
+    "cases",
+    "solutions",
+    "knowledge"
+  ],
+  "contentCenters": [
+    "products",
+    "cases",
+    "solutions",
+    "knowledge",
+    "services"
+  ],
+  "dependencies": [
+    "storefront"
+  ],
+  "defaultEnabled": false,
+  "defaultState": {
+    "supported": true,
+    "enabled": false,
+    "capabilityVerified": false,
+    "publicClaimAllowed": false
+  },
+  "enablementPolicy": {
+    "capabilityVerification": "before-enable",
+    "capabilityVerificationScope": "启用前必须完成企业能力核验与公开许可；涉及幕墙或外立面结构安全、专业承包资质的表述必须有证据并通过审核。"
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "boundary": "责任边界：仅限金属装饰与建筑外立面装饰配套构件（如铝单板、铝方通、格栅等装饰性构件）的供应/加工/安装配套表达；必须与专业幕墙设计、施工或总承包责任严格区分。没有证据和资质审核时，不得宣称专业幕墙设计、施工或总承包能力，不得使用未经核验的幕墙工程业绩、资质或性能声明；行业内幕墙责任以合同与资质范围为准。",
+  "publicRules": {
+    "hideEntryWhenDisabled": true,
+    "preserveAdminDataWhenDisabled": true,
+    "publicClaimRequiresVerifiedCapability": true,
+    "prohibitedUnverifiedClaims": [
+      "专业幕墙设计资质或能力",
+      "专业幕墙施工或总承包业绩",
+      "未经证据核验的幕墙性能、防火或结构安全声明"
+    ]
+  }
+}

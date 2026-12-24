@@ -1,0 +1,196 @@
+{
+  "id": "projects",
+  "label": "工程项目（内部）",
+  "public": false,
+  "taxonomies": [],
+  "tagTaxonomy": null,
+  "collection": {
+    "slug": "projects",
+    "label": "工程项目（内部）",
+    "labelSingular": "工程项目",
+    "description": "内部工程事实记录：项目编号、客户/地点等受控信息、证据/合同/授权、实际交付信息与关联案例。永不公开路由、搜索或 Sitemap；访问控制依赖服务端权限与审计，hidden 不是权限结论。",
+    "routable": false,
+    "supports": ["drafts", "revisions"],
+    "sortOrder": 20,
+    "group": "internal",
+    "titleField": "title",
+    "fields": [
+      {
+        "slug": "title",
+        "label": "项目内部名称",
+        "type": "string",
+        "required": true,
+        "validation": { "minLength": 1, "maxLength": 200 }
+      },
+      {
+        "slug": "project_no",
+        "label": "项目编号",
+        "type": "string",
+        "validation": { "maxLength": 80 }
+      },
+      {
+        "slug": "project_status",
+        "label": "工程状态",
+        "type": "select",
+        "defaultValue": "lead",
+        "validation": {
+          "options": [
+            "lead",
+            "bidding",
+            "contracted",
+            "in_production",
+            "installing",
+            "completed",
+            "warranty",
+            "archived"
+          ]
+        }
+      },
+      {
+        "slug": "client_name",
+        "label": "客户名称（受控）",
+        "type": "string",
+        "validation": { "maxLength": 200 }
+      },
+      {
+        "slug": "client_contact",
+        "label": "客户联系人（受控）",
+        "type": "text"
+      },
+      {
+        "slug": "site_province",
+        "label": "项目所在省/州",
+        "type": "string"
+      },
+      {
+        "slug": "site_city",
+        "label": "项目所在城市",
+        "type": "string"
+      },
+      {
+        "slug": "site_address",
+        "label": "项目详细地址（受控）",
+        "type": "text"
+      },
+      {
+        "slug": "internal_notes",
+        "label": "内部备注",
+        "type": "text"
+      },
+      {
+        "slug": "contract_refs",
+        "label": "合同引用（私有存储）",
+        "type": "json"
+      },
+      {
+        "slug": "authorization_refs",
+        "label": "授权文件引用（私有存储）",
+        "type": "json"
+      },
+      {
+        "slug": "evidence_refs",
+        "label": "证据引用（私有存储）",
+        "type": "json"
+      },
+      {
+        "slug": "actual_scope",
+        "label": "实际交付范围",
+        "type": "text"
+      },
+      {
+        "slug": "actual_delivery",
+        "label": "实际交付情况",
+        "type": "text"
+      },
+      {
+        "slug": "delivery_completed_at",
+        "label": "交付完成日期",
+        "type": "datetime"
+      },
+      {
+        "slug": "warranty_end_at",
+        "label": "质保截止日期",
+        "type": "datetime"
+      },
+      {
+        "slug": "source_owner",
+        "label": "来源责任人",
+        "type": "string"
+      },
+      {
+        "slug": "reviewer",
+        "label": "内部审核人",
+        "type": "string"
+      },
+      {
+        "slug": "verified_at",
+        "label": "核验日期",
+        "type": "datetime"
+      },
+      {
+        "slug": "expires_at",
+        "label": "复核期限",
+        "type": "datetime"
+      },
+      {
+        "slug": "public_reuse_status",
+        "label": "事实公开复用状态",
+        "type": "select",
+        "defaultValue": "prohibited",
+        "validation": {
+          "options": ["prohibited", "pending_verification", "public_approved"]
+        }
+      },
+      {
+        "slug": "authorization_scope",
+        "label": "授权用途与范围",
+        "type": "text"
+      },
+      {
+        "slug": "cases",
+        "label": "关联公开案例（内部关联）",
+        "type": "reference",
+        "validation": {
+          "relation": "project_cases",
+          "relationSide": "parent",
+          "multiple": true
+        }
+      }
+    ]
+  },
+  "governance": {
+    "access": "internal-only-server-side-acl",
+    "publicRoute": false,
+    "publicSearch": false,
+    "publicSitemap": false,
+    "publicReferenceResolution": false,
+    "hiddenUsedAsPermission": false,
+    "serverSidePermissionRequired": true,
+    "privateEvidenceStorageRequired": true,
+    "auditRequired": true,
+    "auditEvents": [
+      "project.read",
+      "project.create",
+      "project.update",
+      "project.publish_state_change",
+      "project.media_access",
+      "project.export"
+    ],
+    "previewTokenSufficient": false,
+    "notes": [
+      "projects 集合省略 hidden（或即使 hidden 为 true）只影响后台侧栏/快捷入口，不影响 API、MCP、hooks 或直接 /content/:collection URL 的可达性；因此访问控制必须在服务端完成。",
+      "匿名公开查询、搜索、Sitemap、公开引用解析、公开缓存和公开媒体路径都必须排除 projects 与任何 project 数据。",
+      "客户/地点/合同/授权/证据属于受控信息；私有证据必须存独立私有 Bucket，经服务端鉴权读取、no-store、并记录审计。",
+      "Project 不是 Case 的别名；不得把 Project 直接改为公开状态或创建公开路由。"
+    ],
+    "governanceFile": "governance/projects-access.json"
+  },
+  "publishPolicy": {
+    "hook": "internal lifecycle only; never public",
+    "rules": [
+      { "id": "projects.project_no", "rule": "non-empty unique project_no enforced by application/plugin validation (not by EmDash unique:true)" },
+      { "id": "projects.audit", "rule": "every create/update/publish-state-change/read-of-private-media/export writes an audit record" },
+      { "id": "projects.public_reuse", "rule": "public_reuse_status may only become public_approved with verified evidence and authorization_scope; this does not make the Project public" }
+    ]
+  }
+}

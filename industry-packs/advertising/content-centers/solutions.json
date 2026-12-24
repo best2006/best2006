@@ -1,0 +1,33 @@
+{
+  "id": "solutions",
+  "collection": "solutions",
+  "label": "解决方案中心",
+  "route": "/solutions",
+  "listRoute": "/solutions/",
+  "detailRoute": "/solutions/[slug]",
+  "listTemplate": "content-center/list",
+  "detailTemplate": "content-center/detail",
+  "taxonomies": ["solution_category", "tag"],
+  "taxonomyRoutes": [
+    { "taxonomy": "solution_category", "listRoute": "/solutions/category/[slug]", "indexable": "by-audit", "noindexByDefault": true },
+    { "taxonomy": "tag", "listRoute": "/solutions/tag/[slug]", "indexable": false, "noindexByDefault": true }
+  ],
+  "filterFields": ["primary_module"],
+  "excludedFilterFields": ["solution_components", "related_products", "related_cases", "related_services", "evidence_refs"],
+  "excludedFilterReason": "Repeater/关系/JSON 字段不作为普通标量索引或通用成员筛选。",
+  "moduleIds": ["storefront", "letters", "lightbox", "wayfinding", "facility", "printing", "landscape", "metal", "display", "site-pack"],
+  "locales": ["zh-cn", "en", "es", "ru", "ar"],
+  "indexable": true,
+  "indexPolicy": {
+    "detailIndexable": "仅已发布且公开声明已审核的方案详情页可索引",
+    "listIndexable": true,
+    "filteredOrSearchNoindex": true,
+    "tagAggregationNoindex": true,
+    "categoryAggregation": "by-audit"
+  },
+  "pagination": { "mode": "cursor", "defaultLimit": 12, "maxLimit": 48 },
+  "publicOnly": true,
+  "publishedOnly": true,
+  "publicDataOnly": true,
+  "publishGate": "public_claim_status == 'public_approved'"
+}

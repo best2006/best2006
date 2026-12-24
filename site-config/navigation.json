@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "status": "placeholder-defaults",
+  "primary": [
+    {
+      "id": "home",
+      "labelKey": "nav.home",
+      "href": "/"
+    },
+    {
+      "id": "products",
+      "labelKey": "nav.products",
+      "href": "/products/",
+      "center": "products"
+    },
+    {
+      "id": "cases",
+      "labelKey": "nav.cases",
+      "href": "/cases/",
+      "center": "cases"
+    },
+    {
+      "id": "solutions",
+      "labelKey": "nav.solutions",
+      "href": "/solutions/",
+      "center": "solutions"
+    },
+    {
+      "id": "services",
+      "labelKey": "nav.services",
+      "href": "/services/",
+      "center": "services"
+    },
+    {
+      "id": "knowledge",
+      "labelKey": "nav.knowledge",
+      "href": "/knowledge/",
+      "center": "knowledge"
+    },
+    {
+      "id": "about",
+      "labelKey": "nav.about",
+      "href": "/about/"
+    },
+    {
+      "id": "contact",
+      "labelKey": "nav.contact",
+      "href": "/contact/"
+    }
+  ],
+  "utility": [
+    {
+      "id": "search",
+      "labelKey": "nav.search",
+      "href": "/search/"
+    }
+  ],
+  "footerGroups": [
+    {
+      "id": "company",
+      "labelKey": "footer.company",
+      "items": [
+        {
+          "id": "about",
+          "labelKey": "nav.about",
+          "href": "/about/"
+        },
+        {
+          "id": "contact",
+          "labelKey": "nav.contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "labelKey": "footer.explore",
+      "items": [
+        {
+          "id": "products",
+          "labelKey": "nav.products",
+          "href": "/products/",
+          "center": "products"
+        },
+        {
+          "id": "cases",
+          "labelKey": "nav.cases",
+          "href": "/cases/",
+          "center": "cases"
+        },
+        {
+          "id": "solutions",
+          "labelKey": "nav.solutions",
+          "href": "/solutions/",
+          "center": "solutions"
+        },
+        {
+          "id": "services",
+          "labelKey": "nav.services",
+          "href": "/services/",
+          "center": "services"
+        },
+        {
+          "id": "knowledge",
+          "labelKey": "nav.knowledge",
+          "href": "/knowledge/",
+          "center": "knowledge"
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "labelKey": "footer.productCategories",
+      "items": [
+        {
+          "id": "products",
+          "labelKey": "nav.products",
+          "href": "/products/",
+          "center": "products"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "labelKey": "footer.engineeringServices",
+      "items": [
+        {
+          "id": "services",
+          "labelKey": "nav.services",
+          "href": "/services/",
+          "center": "services"
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "labelKey": "footer.legal",
+      "items": [
+        {
+          "id": "privacy",
+          "labelKey": "nav.privacy",
+          "href": "/privacy/"
+        }
+      ]
+    }
+  ],
+  "note": "Explicit development fallback. Production primary and footer menus come from EmDash; module visibility hides entries while rendering without deleting CMS data or URLs."
+}

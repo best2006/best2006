@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "status": "placeholder-defaults",
+  "siteUrl": null,
+  "titleSeparator": " | ",
+  "robots": {
+    "default": "index, follow",
+    "search": "noindex, follow",
+    "filtered": "noindex, follow",
+    "tag": "noindex, follow",
+    "categoryDefault": "noindex, follow",
+    "notFound": "noindex, nofollow",
+    "error": "noindex, nofollow"
+  },
+  "indexing": {
+    "categoryPolicy": "noindex-by-default",
+    "auditedIndexableCategories": [],
+    "searchIndexable": false,
+    "tagArchivesIndexable": false,
+    "filteredListsIndexable": false
+  },
+  "structuredData": {
+    "enabled": true,
+    "localBusiness": false,
+    "offers": false,
+    "ratings": false,
+    "reviews": false,
+    "certifications": false
+  },
+  "sitemap": {
+    "provider": "public-query-adapter",
+    "adapterRoutes": [
+      "/sitemap.xml",
+      "/sitemap-[collection].xml"
+    ],
+    "claimGate": "Five industry collections require public_claim_status == public_approved",
+    "excludedCollections": [
+      "projects"
+    ],
+    "includeTagArchives": false,
+    "includeSearch": false,
+    "includeFilteredVariants": false
+  },
+  "note": "Verification tokens, analytics identifiers, and API credentials are secrets or deployment settings and are intentionally absent."
+}

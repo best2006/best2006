@@ -1,0 +1,26 @@
+---
+interface Props {
+	eyebrow?: string;
+	title: string;
+	description?: string | null;
+	align?: "start" | "center";
+	level?: "h1" | "h2";
+	id?: string;
+}
+
+const {
+	eyebrow = "",
+	title,
+	description = null,
+	align = "start",
+	level = "h2",
+	id,
+} = Astro.props;
+---
+
+<header class:list={["commercial-section-head", `commercial-section-head--${align}`]}>
+	{eyebrow && <p class="commercial-section-head__eyebrow">{eyebrow}</p>}
+	{level === "h1" ? <h1 id={id}>{title}</h1> : <h2 id={id}>{title}</h2>}
+	{description && <p class="commercial-section-head__description">{description}</p>}
+	<slot />
+</header>

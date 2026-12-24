@@ -1,0 +1,251 @@
+{
+  "id": "tag",
+  "optional": false,
+  "governance": {
+    "owner": "enterprise-editorial",
+    "hierarchyRule": "共享扁平标签（hierarchical:false），跨五类公开内容复用；不得创建子标签或承担主导航目录。",
+    "synonymRule": "同义词、大小写、重复与无意义标签必须按 governance/taxonomy-governance.json 控制；稳定 slug 使用小写 snake_case。",
+    "initialTermsRule": "初始词条为受控起步词典，不含企业事实；可按治理规则增删，但不得批量制造低质量标签聚合页。",
+    "indexRule": "普通标签聚合页默认 noindex。"
+  },
+  "seed": {
+    "name": "tag",
+    "label": "共享标签",
+    "labelSingular": "标签",
+    "hierarchical": false,
+    "collections": [
+      "products",
+      "cases",
+      "solutions",
+      "services",
+      "knowledge"
+    ],
+    "locale": "zh-cn",
+    "terms": [
+      {
+        "slug": "storefront",
+        "label": "门头招牌"
+      },
+      {
+        "slug": "letter",
+        "label": "发光字"
+      },
+      {
+        "slug": "lightbox",
+        "label": "灯箱"
+      },
+      {
+        "slug": "wayfinding",
+        "label": "标识导视"
+      },
+      {
+        "slug": "monument",
+        "label": "精神堡垒"
+      },
+      {
+        "slug": "roof",
+        "label": "楼顶大字"
+      },
+      {
+        "slug": "led",
+        "label": "LED 显示屏"
+      },
+      {
+        "slug": "baffle",
+        "label": "铝方通"
+      },
+      {
+        "slug": "grille",
+        "label": "铝格栅"
+      },
+      {
+        "slug": "panel",
+        "label": "铝单板"
+      },
+      {
+        "slug": "hoarding",
+        "label": "工地围挡"
+      },
+      {
+        "slug": "steel",
+        "label": "不锈钢"
+      },
+      {
+        "slug": "aluminum",
+        "label": "铝材"
+      },
+      {
+        "slug": "acrylic",
+        "label": "亚克力"
+      },
+      {
+        "slug": "pvc",
+        "label": "PVC"
+      },
+      {
+        "slug": "galvanized",
+        "label": "镀锌板"
+      },
+      {
+        "slug": "soft_film",
+        "label": "软膜"
+      },
+      {
+        "slug": "board",
+        "label": "板材"
+      },
+      {
+        "slug": "uv",
+        "label": "UV 打印"
+      },
+      {
+        "slug": "printing",
+        "label": "写真喷绘"
+      },
+      {
+        "slug": "laser",
+        "label": "激光切割"
+      },
+      {
+        "slug": "welding",
+        "label": "焊接"
+      },
+      {
+        "slug": "bending",
+        "label": "折弯"
+      },
+      {
+        "slug": "brushed",
+        "label": "拉丝"
+      },
+      {
+        "slug": "spraying",
+        "label": "喷涂"
+      },
+      {
+        "slug": "surface",
+        "label": "表面处理"
+      },
+      {
+        "slug": "commercial_store",
+        "label": "商业门店"
+      },
+      {
+        "slug": "mall",
+        "label": "商场"
+      },
+      {
+        "slug": "park",
+        "label": "企业园区"
+      },
+      {
+        "slug": "facade",
+        "label": "建筑外立面"
+      },
+      {
+        "slug": "outdoor",
+        "label": "户外空间"
+      },
+      {
+        "slug": "indoor",
+        "label": "室内空间"
+      },
+      {
+        "slug": "site",
+        "label": "工地现场"
+      },
+      {
+        "slug": "waterproof",
+        "label": "防水"
+      },
+      {
+        "slug": "cooling",
+        "label": "散热"
+      },
+      {
+        "slug": "structure",
+        "label": "结构固定"
+      },
+      {
+        "slug": "high_altitude",
+        "label": "高空安装"
+      },
+      {
+        "slug": "safety",
+        "label": "施工安全"
+      },
+      {
+        "slug": "acceptance",
+        "label": "工程验收"
+      },
+      {
+        "slug": "repair",
+        "label": "故障维修"
+      },
+      {
+        "slug": "maintenance",
+        "label": "维护保养"
+      },
+      {
+        "slug": "quote",
+        "label": "工程报价"
+      },
+      {
+        "slug": "install",
+        "label": "安装"
+      },
+      {
+        "slug": "electrical",
+        "label": "电气"
+      },
+      {
+        "slug": "light_source",
+        "label": "光源"
+      },
+      {
+        "slug": "layout",
+        "label": "布点规划"
+      },
+      {
+        "slug": "approval",
+        "label": "审批"
+      },
+      {
+        "slug": "delivery",
+        "label": "施工交付"
+      },
+      {
+        "slug": "material",
+        "label": "材料"
+      },
+      {
+        "slug": "ceiling",
+        "label": "吊顶"
+      },
+      {
+        "slug": "custom",
+        "label": "定制"
+      },
+      {
+        "slug": "aluminum_alloy",
+        "label": "铝合金"
+      },
+      {
+        "slug": "stainless_steel",
+        "label": "不锈钢"
+      },
+      {
+        "slug": "energy_saving",
+        "label": "节能"
+      },
+      {
+        "slug": "engineering_delivery",
+        "label": "工程交付"
+      },
+      {
+        "slug": "safety_compliance",
+        "label": "安全合规"
+      }
+    ]
+  }
+}

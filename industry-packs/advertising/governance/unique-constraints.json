@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "description": "唯一性需求与 1.8.0 能力边界说明。EmDash 1.8.0 中字段 unique:true 仅作为字段元数据/标记存在，不保证创建唯一索引或防重复写入；不得依赖 unique:true 实现业务唯一性。本包 schema 中不设置任何 unique:true。",
+  "verifiedSource": "node_modules/emdash/src/schema/registry.ts（field.unique 仅作为字段标记读取/存储）、src/schema/zod-generator.ts（unique 不生成唯一性校验或唯一索引）",
+  "constraints": [
+    {
+      "id": "products.model_no",
+      "scope": ["products"],
+      "field": "model_no",
+      "rule": "企业内非空 model_no 唯一（空值不参与）",
+      "enforcement": ["plugin/application validation on create/update/publish", "controlled migration check", "optional non-unique lookup index"],
+      "emDashUnique": false
+    },
+    {
+      "id": "projects.project_no",
+      "scope": ["projects"],
+      "field": "project_no",
+      "rule": "企业内非空 project_no 唯一（空值不参与）",
+      "enforcement": ["plugin/application validation on create/update", "controlled migration check"],
+      "emDashUnique": false
+    },
+    {
+      "id": "taxonomy.term_slug",
+      "scope": ["product_category", "case_category", "solution_category", "knowledge_category", "service_category", "tag"],
+      "field": "slug",
+      "rule": "同一 Taxonomy 内 slug 唯一（EmDash 按 (slug, locale) 约束，原生行为）",
+      "enforcement": ["emdash-native-taxonomy-term-uniqueness"],
+      "emDashUnique": "native-term-slug-per-locale"
+    },
+    {
+      "id": "content.slug_per_locale",
+      "scope": ["products", "cases", "solutions", "services", "knowledge", "pages", "posts"],
+      "field": "slug",
+      "rule": "同一 Collection 同一 locale 内 slug 唯一（EmDash 原生 slug 唯一约束）",
+      "enforcement": ["emdash-native-slug-uniqueness"],
+      "emDashUnique": "native-slug-per-locale"
+    },
+    {
+      "id": "tag.canonical",
+      "scope": ["tag"],
+      "field": "label",
+      "rule": "标签必须按 governance/taxonomy-governance.json 做同义词/大小写/重复收敛；标签创建前由编辑流程或应用校验检查规范名。",
+      "enforcement": ["taxonomy-governance", "plugin/application validation"],
+      "emDashUnique": false
+    }
+  ],
+  "nonGuarantees": [
+    "不依赖 EmDash 1.8.0 unique:true 防重复。",
+    "不依赖 multiSelect min/max 做数量校验（1.8.0 zod 生成未强制 min/max）。",
+    "不把重复值、空值或占位符当作可接受的唯一值。"
+  ]
+}

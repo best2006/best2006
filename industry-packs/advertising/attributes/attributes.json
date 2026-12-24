@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "conventions": {
+    "idRule": "小写 ASCII、数字和连字符；发布后稳定，不复用旧 ID 表示新语义。",
+    "dataTypes": ["string", "number", "integer", "boolean", "datetime", "enum", "multi-enum", "range", "measurement", "reference"],
+    "publicStatuses": ["public", "conditional", "internal"],
+    "unitRule": "有量纲的属性必须声明 unit，且 unit 必须存在于 dictionaries/units.json。",
+    "scalarFirst": "可筛选/可比较属性优先存储为受控标量字段（string/number/integer/boolean/datetime/select）。",
+    "nonScalarRule": "multi-enum、Repeater、JSON、Blocks 等非标量字段一律 filterable:false、comparable:false，不假设可做普通索引或通用成员筛选；本条目不依赖 EmDash 1.8.0 的 unique:true 或 multiSelect min/max。",
+    "publicRule": "public:public 表示字段值可公开；conditional 表示仅在证据核验、授权与公开审批后公开；internal 表示仅内部使用。"
+  },
+  "attributes": [
+    {
+      "id": "primary-module",
+      "label": "主业务模块",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "primary_module",
+      "enumValues": ["general", "storefront", "letters", "lightbox", "wayfinding", "facility", "printing", "landscape", "metal", "display", "site-pack"],
+      "appliesTo": ["products", "cases", "solutions", "services", "knowledge"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "primary_module", "fieldType": "select", "indexed": true },
+        { "collection": "cases", "field": "primary_module", "fieldType": "select", "indexed": true },
+        { "collection": "solutions", "field": "primary_module", "fieldType": "select", "indexed": true },
+        { "collection": "services", "field": "primary_module", "fieldType": "select", "indexed": true },
+        { "collection": "knowledge", "field": "primary_module", "fieldType": "select", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false,
+      "notes": "用于模块可见性过滤：模块关闭时其入口内容在前台隐藏，但后台数据保留。"
+    },
+    {
+      "id": "material",
+      "label": "材质",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "material",
+      "enumValues": ["aluminum", "stainless_steel", "acrylic", "galvanized_steel", "pvc", "wood", "other"],
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "material", "fieldType": "select", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false
+    },
+    {
+      "id": "light-source-type",
+      "label": "光源类型",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "light_source_type",
+      "enumValues": ["led_module", "led_strip", "led_neon_flex", "backlit_led", "frontlit_led", "external_floodlight", "none", "other"],
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "light_source_type", "fieldType": "select", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false
+    },
+    {
+      "id": "power-watt",
+      "label": "额定功率",
+      "dataType": "measurement",
+      "unit": "W",
+      "enumDictionary": null,
+      "enumValues": null,
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "power_watt", "fieldType": "number", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false,
+      "notes": "范围筛选按标量 number 字段执行；数据库字符串比较，数值范围筛选需验证查询计划后使用。"
+    },
+    {
+      "id": "input-voltage",
+      "label": "输入电压",
+      "dataType": "enum",
+      "unit": "V",
+      "enumDictionary": "input_voltage_v",
+      "enumValues": ["12", "24", "36", "48", "110", "220"],
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "input_voltage_v", "fieldType": "select", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false
+    },
+    {
+      "id": "ip-rating",
+      "label": "外壳防护等级",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "ip_rating",
+      "enumValues": ["IP20", "IP44", "IP54", "IP65", "IP66", "IP67", "IP68"],
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "ip_rating", "fieldType": "select", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false,
+      "notes": "等级值必须有核验证据支持；不得无依据宣称。"
+    },
+    {
+      "id": "installation-method",
+      "label": "安装方式",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "installation_method",
+      "enumValues": ["wall_mounted", "roof_mounted", "freestanding", "hanging", "embedded", "adhesive", "other"],
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "installation_method", "fieldType": "select", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false
+    },
+    {
+      "id": "width-range",
+      "label": "宽度范围",
+      "dataType": "range",
+      "unit": "mm",
+      "enumDictionary": null,
+      "enumValues": null,
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar-range", "fields": [
+        { "collection": "products", "field": "width_min_mm", "fieldType": "number", "indexed": true },
+        { "collection": "products", "field": "width_max_mm", "fieldType": "number", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false,
+      "notes": "范围拆为两个受控标量字段，用于范围筛选与比较；不把范围自由文本当作稳定筛选值。"
+    },
+    {
+      "id": "height-range",
+      "label": "高度范围",
+      "dataType": "range",
+      "unit": "mm",
+      "enumDictionary": null,
+      "enumValues": null,
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar-range", "fields": [
+        { "collection": "products", "field": "height_min_mm", "fieldType": "number", "indexed": true },
+        { "collection": "products", "field": "height_max_mm", "fieldType": "number", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false
+    },
+    {
+      "id": "thickness",
+      "label": "厚度",
+      "dataType": "measurement",
+      "unit": "mm",
+      "enumDictionary": null,
+      "enumValues": null,
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "thickness_mm", "fieldType": "number", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false
+    },
+    {
+      "id": "customizable",
+      "label": "支持定制",
+      "dataType": "boolean",
+      "unit": null,
+      "enumDictionary": null,
+      "enumValues": null,
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "customizable", "fieldType": "boolean", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false
+    },
+    {
+      "id": "warranty-months",
+      "label": "质保期",
+      "dataType": "integer",
+      "unit": "month",
+      "enumDictionary": null,
+      "enumValues": null,
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "warranty_months", "fieldType": "integer", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false,
+      "notes": "质保月数属于高风险事实，需 evidence_refs 与授权范围支持。"
+    },
+    {
+      "id": "finish-options",
+      "label": "可选表面处理",
+      "dataType": "multi-enum",
+      "unit": null,
+      "enumDictionary": "finish_options",
+      "enumValues": ["brushed", "mirror", "painted", "powder_coated", "galvanized", "anodized", "raw"],
+      "appliesTo": ["products"],
+      "storage": { "kind": "multiSelect", "fields": [
+        { "collection": "products", "field": "finish_options", "fieldType": "multiSelect", "indexed": false }
+      ] },
+      "filterable": false,
+      "comparable": false,
+      "public": "public",
+      "requiredForPublish": false,
+      "notes": "非标量；不设置也不依赖 multiSelect min/max，不作为索引或成员筛选字段；仅按值数组整体渲染与等值比较由应用层处理。"
+    },
+    {
+      "id": "certifications",
+      "label": "已获认证（仅核验后可公开）",
+      "dataType": "multi-enum",
+      "unit": null,
+      "enumDictionary": "certifications",
+      "enumValues": ["ccc", "ce", "rohs", "ul", "iso9001"],
+      "appliesTo": ["products"],
+      "storage": { "kind": "multiSelect", "fields": [
+        { "collection": "products", "field": "certifications", "fieldType": "multiSelect", "indexed": false }
+      ] },
+      "filterable": false,
+      "comparable": false,
+      "public": "conditional",
+      "requiredForPublish": false,
+      "notes": "高风险事实：仅当每项认证都有已核验 evidence_ref 且 authorization_scope 允许公开展示时才可公开；不参与筛选索引。"
+    },
+    {
+      "id": "model-no",
+      "label": "型号",
+      "dataType": "string",
+      "unit": null,
+      "enumDictionary": null,
+      "enumValues": null,
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "model_no", "fieldType": "string", "indexed": false }
+      ] },
+      "filterable": false,
+      "comparable": false,
+      "public": "public",
+      "requiredForPublish": false,
+      "notes": "型号唯一性由插件/应用校验或受控迁移保证；不依赖 EmDash 1.8.0 的 unique:true。"
+    },
+    {
+      "id": "parameter-notes",
+      "label": "参数补充说明",
+      "dataType": "string",
+      "unit": null,
+      "enumDictionary": null,
+      "enumValues": null,
+      "appliesTo": ["products"],
+      "storage": { "kind": "text", "fields": [
+        { "collection": "products", "field": "parameter_notes", "fieldType": "text", "indexed": false }
+      ] },
+      "filterable": false,
+      "comparable": false,
+      "public": "public",
+      "requiredForPublish": false,
+      "notes": "自由文本仅用于说明，不作为稳定筛选值。"
+    }
+  ]
+}

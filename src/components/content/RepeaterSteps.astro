@@ -1,0 +1,35 @@
+---
+import type { TextDirection } from "../../lib/emdash/types.ts";
+
+interface Props {
+	title: string;
+	items: readonly {
+		readonly stageName: string;
+		readonly stageDescription: string;
+		readonly deliverable: string;
+		readonly responsibleRole: string;
+	}[];
+	contentLang?: string;
+	contentDir?: TextDirection;
+}
+
+const { title, items, contentLang, contentDir } = Astro.props;
+---
+
+{
+	items.length > 0 && (
+		<section class="detail-panel">
+			<h2>{title}</h2>
+			<ol class="step-list" lang={contentLang} dir={contentDir}>
+				{items.map((item) => (
+					<li>
+						<h3>{item.stageName}</h3>
+						{item.stageDescription && <p>{item.stageDescription}</p>}
+						{item.deliverable && <p>{item.deliverable}</p>}
+						{item.responsibleRole && <p class="field-hint">{item.responsibleRole}</p>}
+					</li>
+				))}
+			</ol>
+		</section>
+	)
+}

@@ -1,0 +1,358 @@
+---
+import type { Locale } from "../../lib/emdash/types.ts";
+import { localizedPath } from "../../lib/emdash/locales.ts";
+import { createTranslator } from "../../i18n/index.ts";
+import {
+	DEFAULT_INQUIRY_POLICY_VERSION,
+	getClientFormMessages,
+	INQUIRY_ENDPOINT,
+	INQUIRY_TYPES,
+	sanitizeSubjectRef,
+	type InquirySubjectRef,
+	type InquiryType,
+} from "./inquiry.ts";
+
+interface Props {
+	locale: Locale;
+	mode?: "contact" | "inquiry";
+	subjectRef?: InquirySubjectRef | null;
+	subjectLabel?: string | null;
+	policyVersion?: string;
+}
+
+const {
+	locale,
+	mode = "contact",
+	subjectRef: subjectRefInput = null,
+	subjectLabel = null,
+	policyVersion = DEFAULT_INQUIRY_POLICY_VERSION,
+} = Astro.props;
+const { t } = createTranslator(locale);
+const subjectRef = sanitizeSubjectRef(subjectRefInput);
+const defaultInquiryType: InquiryType =
+	subjectRef?.collection === "products" ? "product" : subjectRef ? "project" : "contact";
+const privacyHref = localizedPath(locale, "/privacy/");
+const prefix = mode === "inquiry" ? "inquiry-detail" : "inquiry-contact";
+const messages = getClientFormMessages(locale);
+---
+
+<form
+	class="form-panel precision-form-panel"
+	method="post"
+	action={INQUIRY_ENDPOINT}
+	data-inquiry-form
+	data-mode={mode}
+	data-policy-version={policyVersion}
+	data-subject-collection={subjectRef?.collection}
+	data-subject-id={subjectRef?.id}
+	data-messages={JSON.stringify(messages)}
+>
+	<div class="form-panel__head">
+		<h2>{mode === "inquiry" ? t("form.inquiryTitle") : t("form.contactTitle")}</h2>
+		<p class="field-hint">
+			{mode === "inquiry" ? t("form.inquiryDescription") : t("form.contactDescription")}
+		</p>
+		{subjectLabel && (
+			<p class="field-hint form-context">{t("form.inquiryContext", { title: subjectLabel })}</p>
+		)}
+	</div>
+
+	{
+		mode === "contact" ? (
+			<div class="form-field form-field--full">
+				<label for={`${prefix}-type`}>{t("form.type")}</label>
+				<select id={`${prefix}-type`} name="inquiryType" required aria-required="true">
+					{INQUIRY_TYPES.map((type) => (
+						<option value={type} selected={type === defaultInquiryType}>
+							{t(`form.type.${type}` as "form.type.contact" | "form.type.product" | "form.type.project")}
+						</option>
+					))}
+				</select>
+				<span class="field-error" data-error-for="inquiryType"></span>
+			</div>
+		) : (
+			<>
+				<input type="hidden" name="inquiryType" value={defaultInquiryType} />
+				<p class="field-hint">
+					{t(`form.type.${defaultInquiryType}` as "form.type.contact" | "form.type.product" | "form.type.project")}
+				</p>
+			</>
+		)
+	}
+
+	<div class="form-grid">
+		<div class="form-field">
+			<label for={`${prefix}-name`}>{t("form.name")} *</label>
+			<input
+				id={`${prefix}-name`}
+				name="name"
+				type="text"
+				autocomplete="name"
+				required
+				aria-required="true"
+				aria-describedby={`${prefix}-name-error`}
+			/>
+			<span class="field-error" id={`${prefix}-name-error`} data-error-for="name"></span>
+		</div>
+
+		<div class="form-field">
+			<label for={`${prefix}-contact`}>{t("form.contact")} *</label>
+			<input
+				id={`${prefix}-contact`}
+				name="contact"
+				type="text"
+				autocomplete="email"
+				required
+				aria-required="true"
+				aria-describedby={`${prefix}-contact-hint ${prefix}-contact-error`}
+			/>
+			<span class="field-hint" id={`${prefix}-contact-hint`}>{t("form.contactHint")}</span>
+			<span class="field-error" id={`${prefix}-contact-error`} data-error-for="contact"></span>
+		</div>
+
+		<div class="form-field">
+			<label for={`${prefix}-company`}>{t("form.company")}</label>
+			<input
+				id={`${prefix}-company`}
+				name="company"
+				type="text"
+				autocomplete="organization"
+				aria-describedby={`${prefix}-company-hint ${prefix}-company-error`}
+			/>
+			<span class="field-hint" id={`${prefix}-company-hint`}>{t("form.companyHint")}</span>
+			<span class="field-error" id={`${prefix}-company-error`} data-error-for="company"></span>
+		</div>
+
+		<div class="form-field form-field--full">
+			<label for={`${prefix}-message`}>{t("form.message")} *</label>
+			<textarea
+				id={`${prefix}-message`}
+				name="message"
+				required
+				aria-required="true"
+				aria-describedby={`${prefix}-message-hint ${prefix}-message-error`}
+			></textarea>
+			<span class="field-hint" id={`${prefix}-message-hint`}>{t("form.messageHint")}</span>
+			<span class="field-error" id={`${prefix}-message-error`} data-error-for="message"></span>
+		</div>
+	</div>
+
+	<div class="honeypot" aria-hidden="true">
+		<label for={`${prefix}-website`}>{t("form.website")}</label>
+		<input
+			id={`${prefix}-website`}
+			name="website"
+			type="text"
+			tabindex="-1"
+			autocomplete="off"
+		/>
+	</div>
+
+	<div class="consent-row precision-consent">
+		<input
+			id={`${prefix}-consent`}
+			name="consent"
+			type="checkbox"
+			value="accepted"
+			required
+			aria-required="true"
+			aria-labelledby={`${prefix}-consent-label`}
+			aria-describedby={`${prefix}-consent-error`}
+		/>
+		<div>
+			<label id={`${prefix}-consent-label`} for={`${prefix}-consent`}>{t("form.consentLabel")}</label>
+			<a href={privacyHref}>{t("form.privacyLink")}</a>
+			<span class="field-error" id={`${prefix}-consent-error`} data-error-for="consent"></span>
+		</div>
+	</div>
+
+	<input type="hidden" name="policyVersion" value={policyVersion} />
+
+	<div class="form-actions">
+		<button type="submit" data-submit-button>{t("form.submit")}</button>
+	</div>
+	<div class="form-status" role="status" aria-live="polite" tabindex="-1" data-form-status></div>
+</form>
+
+<script>
+	import {
+		buildInquiryPayload,
+		INQUIRY_ENDPOINT,
+		INQUIRY_TYPES,
+		mapInquiryResponse,
+		mapNetworkFailure,
+		sanitizeSubjectRef,
+		type ClientFormMessages,
+		type InquirySubmissionResult,
+		type InquiryType,
+	} from "./inquiry.ts";
+
+	function parseMessages(form: any): ClientFormMessages | null {
+		try {
+			const value = JSON.parse(form.dataset.messages ?? "");
+			return value && typeof value === "object" ? (value as ClientFormMessages) : null;
+		} catch {
+			return null;
+		}
+	}
+
+	function errorMessageFor(
+		result: Extract<InquirySubmissionResult, { kind: "error" }>,
+		messages: ClientFormMessages,
+	): string {
+		switch (result.formErrorKey) {
+			case "form.error.consent":
+				return messages.consent;
+			case "form.error.rate":
+				return messages.rate;
+			case "form.error.network":
+				return messages.network;
+			case "form.error.validation":
+				return messages.validation;
+			default:
+				return messages.submission;
+		}
+	}
+
+	function clearFieldErrors(form: any) {
+		for (const element of Array.from(form.querySelectorAll("[data-error-for]")) as any[]) {
+			element.textContent = "";
+		}
+		for (const field of Array.from(form.querySelectorAll("[aria-invalid]")) as any[]) {
+			field.removeAttribute("aria-invalid");
+		}
+	}
+
+	function setStatus(
+		form: any,
+		kind: "info" | "success" | "error",
+		title: string,
+		body: string,
+	) {
+		const status = form.querySelector("[data-form-status]") as any;
+		if (!status) return;
+		const tone = kind === "error" ? "danger" : kind;
+		status.className = `form-status notice notice--${tone}`;
+		status.replaceChildren();
+		const strong = document.createElement("strong");
+		strong.textContent = title;
+		const paragraph = document.createElement("p");
+		paragraph.textContent = body;
+		status.append(strong, paragraph);
+	}
+
+	function setLoading(form: any, loading: boolean, messages: ClientFormMessages) {
+		const button = form.querySelector("[data-submit-button]") as any;
+		form.setAttribute("aria-busy", loading ? "true" : "false");
+		if (button) {
+			button.disabled = loading;
+			button.textContent = loading ? messages.submitting : button.dataset.idleLabel ?? button.textContent ?? "";
+		}
+	}
+
+	function renderFieldErrors(
+		form: any,
+		result: Extract<InquirySubmissionResult, { kind: "error" }>,
+		messages: ClientFormMessages,
+	) {
+		let firstInvalid: any = null;
+		for (const field of Object.keys(result.fieldErrors)) {
+			const error = form.querySelector(`[data-error-for="${field}"]`) as any;
+			const control = form.elements.namedItem(field);
+			const message = messages.fieldErrors[field] ?? messages.validation;
+			if (error) error.textContent = message;
+			if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement || control instanceof HTMLSelectElement) {
+				control.setAttribute("aria-invalid", "true");
+				if (error?.id && !control.getAttribute("aria-describedby")?.includes(error.id)) {
+					const existing = control.getAttribute("aria-describedby");
+					control.setAttribute("aria-describedby", existing ? `${existing} ${error.id}` : error.id);
+				}
+				firstInvalid ??= control;
+			} else if (error && !firstInvalid) {
+				if (!error.hasAttribute("tabindex")) error.setAttribute("tabindex", "-1");
+				firstInvalid = error;
+			}
+		}
+		return firstInvalid;
+	}
+
+	const forms = Array.from(document.querySelectorAll("[data-inquiry-form]")) as unknown as any[];
+	for (const form of forms) {
+		const messages = parseMessages(form);
+		const submitButton = form.querySelector("[data-submit-button]") as any;
+		if (submitButton) submitButton.dataset.idleLabel = submitButton.textContent ?? "";
+		if (!messages) continue;
+
+		form.addEventListener("submit", async (event: any) => {
+			event.preventDefault();
+			clearFieldErrors(form);
+			setLoading(form, true, messages);
+			const status = form.querySelector("[data-form-status]") as any;
+			if (status) {
+				status.className = "form-status notice notice--info";
+				status.textContent = messages.submitting;
+			}
+
+			const formData = new FormData(form);
+			const inquiryTypeRaw = String(formData.get("inquiryType") ?? "contact");
+			const inquiryType: InquiryType = (INQUIRY_TYPES as readonly string[]).includes(inquiryTypeRaw)
+				? (inquiryTypeRaw as InquiryType)
+				: "contact";
+			const subjectRef = sanitizeSubjectRef({
+				collection: form.dataset.subjectCollection,
+				id: form.dataset.subjectId,
+			});
+
+			let result: InquirySubmissionResult;
+			try {
+				const payload = buildInquiryPayload({
+					name: String(formData.get("name") ?? ""),
+					contact: String(formData.get("contact") ?? ""),
+					company: String(formData.get("company") ?? ""),
+					inquiryType,
+					subjectRef,
+					message: String(formData.get("message") ?? ""),
+					consentAccepted: formData.get("consent") === "accepted",
+					policyVersion: String(formData.get("policyVersion") ?? form.dataset.policyVersion ?? ""),
+					website: String(formData.get("website") ?? ""),
+				});
+
+				const response = await fetch(INQUIRY_ENDPOINT, {
+					method: "POST",
+					credentials: "same-origin",
+					headers: {
+						Accept: "application/json",
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify(payload),
+				});
+				let body: unknown = null;
+				try {
+					body = await response.json();
+				} catch {
+					body = null;
+				}
+				result = mapInquiryResponse(response.status, body);
+			} catch {
+				result = mapNetworkFailure();
+			}
+
+			setLoading(form, false, messages);
+			if (result.kind === "success") {
+				const body = messages.successBody.replace("{submissionId}", result.submissionId);
+				setStatus(form, "success", messages.successTitle, body);
+				for (const error of Array.from(form.querySelectorAll("[data-error-for]")) as any[]) {
+					error.textContent = "";
+				}
+				form.reset();
+				const statusEl = form.querySelector("[data-form-status]") as any;
+				statusEl?.focus();
+				return;
+			}
+
+			setStatus(form, "error", messages.errorTitle, errorMessageFor(result, messages));
+			const firstInvalid = renderFieldErrors(form, result, messages);
+			(firstInvalid ?? (form.querySelector("[data-form-status]") as any))?.focus();
+		});
+	}
+</script>

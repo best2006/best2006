@@ -1,0 +1,67 @@
+---
+import type { Locale } from "../../lib/emdash/types.ts";
+import { createTranslator } from "../../i18n/index.ts";
+import type { HomeModulesSection } from "../../lib/content/public-home.ts";
+import { resolveLocalizedText } from "./home/home-data.ts";
+
+interface ModuleCard {
+	readonly id: string;
+	readonly label: string;
+	readonly href: string;
+	readonly description: string;
+}
+
+interface Props {
+	locale: Locale;
+	modules: readonly ModuleCard[];
+	section?: HomeModulesSection | null;
+}
+
+const { locale, modules, section = null } = Astro.props;
+const { t } = createTranslator(locale);
+const heading = resolveLocalizedText(section?.heading, t("home.overviewTitle"));
+const subheading = section?.subheading?.text?.trim() || null;
+const moduleIconPaths = [
+	"M4 19h16M6 16V8l6-4 6 4v8M9 12h6",
+	"M3 16h18M5 16V7h9v9M14 10h4l3 3v3M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
+	"M4 5h16v14H4zM8 9h8M8 13h5M8 17h3",
+	"M4 17h16M6 17V8l6-4 6 4v9M9 12h6",
+];
+---
+
+{
+	modules.length > 0 && (
+		<section class="precision-capabilities" aria-labelledby="home-module-grid-title">
+			<div class="site-container">
+				<header class="precision-section-head">
+					<h2 id="home-module-grid-title">{heading}</h2>
+					{subheading && <p class="precision-section-head__description">{subheading}</p>}
+				</header>
+
+				<ul class="precision-capabilities__grid">
+					{
+						modules.map((module, index) => (
+							<li>
+								<a href={module.href} data-home-module={module.id}>
+									<span class="precision-capabilities__media" aria-hidden="true">
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+											<path d={moduleIconPaths[index % moduleIconPaths.length]} />
+										</svg>
+									</span>
+									<div class="precision-capabilities__body">
+										<h3>{module.label}</h3>
+										<p class="precision-capabilities__meta">{module.description}</p>
+										<span class="precision-capabilities__link">
+											{t("content.viewAll")}
+											<span class="precision-arrow" aria-hidden="true">→</span>
+										</span>
+									</div>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+	)
+}

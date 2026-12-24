@@ -1,0 +1,90 @@
+---
+import type { PublicAttributeRow } from "./attributes.ts";
+import type { TextDirection } from "../../lib/emdash/types.ts";
+
+interface Props {
+	rows: readonly PublicAttributeRow[];
+	title: string;
+	emptyLabel: string;
+	yesLabel: string;
+	noLabel: string;
+	contentLang?: string;
+	contentDir?: TextDirection;
+	variant?: "table" | "grid";
+	headingLevel?: "h2" | "h3";
+	headingId?: string;
+}
+
+const {
+	rows,
+	title,
+	emptyLabel,
+	yesLabel,
+	noLabel,
+	contentLang,
+	contentDir,
+	variant = "table",
+	headingLevel = "h2",
+	headingId = "attributes-title",
+} = Astro.props;
+
+function displayValue(row: PublicAttributeRow): string {
+	if (row.valueType === "boolean") return row.value === "true" ? yesLabel : noLabel;
+	return row.value;
+}
+---
+
+<section
+	class:list={["detail-panel", variant === "grid" && "detail-panel--parameters"]}
+	aria-labelledby={headingId}
+>
+	{headingLevel === "h3" ? (
+		<h3 id={headingId}>{title}</h3>
+	) : (
+		<h2 id={headingId}>{title}</h2>
+	)}
+	{
+		rows.length === 0 ? (
+			<p class="field-hint">{emptyLabel}</p>
+		) : variant === "grid" ? (
+			<dl class="product-parameter-grid">
+				{rows.map((row) => (
+					<div class="product-parameter-grid__item">
+						<dt>{row.label}</dt>
+						<dd
+							lang={row.valueType === "text" ? contentLang : undefined}
+							dir={row.valueType === "text" ? contentDir : undefined}
+						>
+							{displayValue(row)}
+						</dd>
+					</div>
+				))}
+			</dl>
+		) : (
+			<table class="attribute-table">
+				<caption class="visually-hidden">{title}</caption>
+				<tbody>
+					{rows.map((row) => (
+						<tr>
+							<th scope="row">{row.label}</th>
+							<td
+								lang={row.valueType === "text" ? contentLang : undefined}
+								dir={row.valueType === "text" ? contentDir : undefined}
+							>
+								{
+									row.valueType === "number" ||
+									row.valueType === "enum" ||
+									row.valueType === "multi-enum" ? (
+										<bdi>{displayValue(row)}</bdi>
+									) : (
+										displayValue(row)
+									)
+								}
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		)
+	}
+</section>

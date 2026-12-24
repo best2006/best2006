@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "description": "受控单位词典。属性单位必须引用本词典的 unit id，不得把单位混入自由文本。",
+  "units": [
+    { "id": "mm", "symbol": "mm", "dimension": "length", "label": "毫米", "baseUnit": "m", "factorToBase": 0.001 },
+    { "id": "cm", "symbol": "cm", "dimension": "length", "label": "厘米", "baseUnit": "m", "factorToBase": 0.01 },
+    { "id": "m", "symbol": "m", "dimension": "length", "label": "米", "baseUnit": "m", "factorToBase": 1 },
+    { "id": "m2", "symbol": "m²", "dimension": "area", "label": "平方米", "baseUnit": "m2", "factorToBase": 1 },
+    { "id": "W", "symbol": "W", "dimension": "power", "label": "瓦特", "baseUnit": "W", "factorToBase": 1 },
+    { "id": "kW", "symbol": "kW", "dimension": "power", "label": "千瓦", "baseUnit": "W", "factorToBase": 1000 },
+    { "id": "V", "symbol": "V", "dimension": "voltage", "label": "伏特", "baseUnit": "V", "factorToBase": 1 },
+    { "id": "A", "symbol": "A", "dimension": "current", "label": "安培", "baseUnit": "A", "factorToBase": 1 },
+    { "id": "lm", "symbol": "lm", "dimension": "luminous_flux", "label": "流明", "baseUnit": "lm", "factorToBase": 1 },
+    { "id": "K", "symbol": "K", "dimension": "color_temperature", "label": "开尔文", "baseUnit": "K", "factorToBase": 1 },
+    { "id": "cd_m2", "symbol": "cd/m²", "dimension": "luminance", "label": "坎德拉每平方米", "baseUnit": "cd/m2", "factorToBase": 1 },
+    { "id": "kg", "symbol": "kg", "dimension": "mass", "label": "千克", "baseUnit": "kg", "factorToBase": 1 },
+    { "id": "month", "symbol": "月", "dimension": "duration", "label": "月", "baseUnit": "month", "factorToBase": 1 },
+    { "id": "hour", "symbol": "h", "dimension": "duration", "label": "小时", "baseUnit": "hour", "factorToBase": 1 },
+    { "id": "deg", "symbol": "°", "dimension": "angle", "label": "度", "baseUnit": "deg", "factorToBase": 1 },
+    { "id": "percent", "symbol": "%", "dimension": "ratio", "label": "百分比", "baseUnit": "percent", "factorToBase": 1 },
+    { "id": "CNY", "symbol": "元", "dimension": "currency", "label": "人民币", "baseUnit": "CNY", "factorToBase": 1 }
+  ]
+}

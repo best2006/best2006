@@ -1,0 +1,220 @@
+{
+  "id": "services",
+  "label": "服务",
+  "public": true,
+  "taxonomies": ["service_category", "tag"],
+  "tagTaxonomy": "tag",
+  "collection": {
+    "slug": "services",
+    "label": "服务",
+    "labelSingular": "服务",
+    "description": "工程服务和交付能力介绍：服务范围、流程阶段、交付物、角色、边界、售后与关联内容。服务承诺不得超出已核验企业能力。",
+    "urlPattern": "/services/{slug}",
+    "routable": true,
+    "supports": ["drafts", "revisions", "preview", "search", "seo"],
+    "sortOrder": 50,
+    "group": "content",
+    "titleField": "title",
+    "fields": [
+      {
+        "slug": "title",
+        "label": "服务名称",
+        "type": "string",
+        "required": true,
+        "searchable": true,
+        "validation": { "minLength": 1, "maxLength": 200 }
+      },
+      {
+        "slug": "excerpt",
+        "label": "摘要",
+        "type": "text",
+        "validation": { "maxLength": 600 }
+      },
+      {
+        "slug": "cover",
+        "label": "封面图",
+        "type": "image"
+      },
+      {
+        "slug": "body",
+        "label": "正文",
+        "type": "portableText",
+        "searchable": true
+      },
+      {
+        "slug": "primary_module",
+        "label": "主业务模块",
+        "type": "select",
+        "defaultValue": "general",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "general",
+            "storefront",
+            "letters",
+            "lightbox",
+            "wayfinding",
+            "facility",
+            "printing",
+            "landscape",
+            "metal",
+            "display",
+            "site-pack"
+          ]
+        }
+      },
+      {
+        "slug": "service_scope",
+        "label": "服务范围",
+        "type": "text"
+      },
+      {
+        "slug": "process_stages",
+        "label": "服务流程阶段",
+        "type": "repeater",
+        "validation": {
+          "maxItems": 20,
+          "subFields": [
+            { "slug": "stage_name", "label": "阶段名称", "type": "string" },
+            { "slug": "stage_description", "label": "阶段说明", "type": "text" },
+            { "slug": "deliverable", "label": "阶段交付物", "type": "string" },
+            { "slug": "responsible_role", "label": "责任角色", "type": "string" }
+          ]
+        }
+      },
+      {
+        "slug": "deliverables",
+        "label": "交付物",
+        "type": "text"
+      },
+      {
+        "slug": "roles",
+        "label": "角色分工",
+        "type": "text"
+      },
+      {
+        "slug": "boundaries",
+        "label": "服务边界与不包含事项",
+        "type": "text"
+      },
+      {
+        "slug": "after_sales",
+        "label": "售后与质保说明",
+        "type": "text"
+      },
+      {
+        "slug": "service_area",
+        "label": "服务区域（已核验）",
+        "type": "string",
+        "validation": { "maxLength": 200 }
+      },
+      {
+        "slug": "cta_label",
+        "label": "CTA 文案",
+        "type": "string",
+        "validation": { "maxLength": 80 }
+      },
+      {
+        "slug": "cta_url",
+        "label": "CTA 链接",
+        "type": "url"
+      },
+      {
+        "slug": "related_services",
+        "label": "关联服务",
+        "type": "reference",
+        "validation": {
+          "relation": "related_services",
+          "relationSide": "parent",
+          "multiple": true
+        }
+      },
+      {
+        "slug": "evidence_refs",
+        "label": "证据引用",
+        "type": "json"
+      },
+      {
+        "slug": "source_owner",
+        "label": "来源责任人",
+        "type": "string"
+      },
+      {
+        "slug": "reviewer",
+        "label": "审核人",
+        "type": "string"
+      },
+      {
+        "slug": "verified_at",
+        "label": "核验日期",
+        "type": "datetime"
+      },
+      {
+        "slug": "expires_at",
+        "label": "复核期限",
+        "type": "datetime"
+      },
+      {
+        "slug": "public_claim_status",
+        "label": "公开声明状态",
+        "type": "select",
+        "defaultValue": "pending_verification",
+        "indexed": true,
+        "validation": {
+          "options": ["pending_verification", "public_approved", "prohibited"]
+        }
+      },
+      {
+        "slug": "authorization_scope",
+        "label": "授权用途与范围",
+        "type": "text"
+      },
+      {
+        "slug": "content_origin",
+        "label": "内容来源类型",
+        "type": "select",
+        "defaultValue": "enterprise_authored",
+        "validation": {
+          "options": [
+            "enterprise_authored",
+            "ai_assisted_draft",
+            "template_draft",
+            "demo_draft"
+          ]
+        }
+      },
+      {
+        "slug": "seo_title",
+        "label": "SEO 标题",
+        "type": "string",
+        "validation": { "maxLength": 120 }
+      },
+      {
+        "slug": "seo_description",
+        "label": "SEO 描述",
+        "type": "text",
+        "validation": { "maxLength": 320 }
+      }
+    ]
+  },
+  "governance": {
+    "access": "public-after-publish-and-approval",
+    "evidenceRequiredForPublish": true,
+    "publicClaimStatusMustBe": "public_approved",
+    "draftIncompleteAllowed": true,
+    "notes": [
+      "流程阶段使用受控 Repeater（字符串/文本子字段），不假设可筛选或可比较。",
+      "服务承诺、服务区域、响应与质保说明不得超出已核验企业能力；金属装饰服务不得宣称专业幕墙设计、施工或总承包。"
+    ]
+  },
+  "publishPolicy": {
+    "hook": "content:beforePublish",
+    "alsoOn": ["content:beforeSchedule"],
+    "rules": [
+      { "id": "services.public_claim_status", "rule": "public_claim_status == 'public_approved'" },
+      { "id": "services.evidence", "rule": "evidence_refs non-empty; reviewer and verified_at present; expires_at absent or in the future" },
+      { "id": "services.capability", "rule": "service scope, service_area, after_sales and process stages stay within verified capability evidence; capability-gated modules require capabilityVerified" },
+      { "id": "services.content_origin", "rule": "content_origin in ['template_draft','demo_draft','ai_assisted_draft'] requires reviewer approval before publish" }
+    ]
+  }
+}

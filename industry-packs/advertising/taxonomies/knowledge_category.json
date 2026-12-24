@@ -1,0 +1,400 @@
+{
+  "id": "knowledge_category",
+  "optional": false,
+  "governance": {
+    "owner": "enterprise-editorial",
+    "hierarchyRule": "层级分类（hierarchical:true）；首期七个一级分类来自 PRD/02 规范，二级分类按 demo 内容扩展。",
+    "renameRule": "机器 slug 稳定；显示名称可翻译。七个一级 slug 为稳定接口，发布后不得改名或复用。",
+    "emptyCategoryRule": "不得为了填满分类制造低质量文章；空分类允许存在。"
+  },
+  "seed": {
+    "name": "knowledge_category",
+    "label": "知识分类",
+    "labelSingular": "知识分类",
+    "hierarchical": true,
+    "collections": [
+      "knowledge"
+    ],
+    "locale": "zh-cn",
+    "terms": [
+      {
+        "slug": "product_selection_application",
+        "label": "产品选型与应用"
+      },
+      {
+        "slug": "material_component",
+        "label": "材料与构件知识"
+      },
+      {
+        "slug": "making_process_technology",
+        "label": "制作工艺与技术"
+      },
+      {
+        "slug": "design_technical_development",
+        "label": "设计与技术深化"
+      },
+      {
+        "slug": "quote_procurement_project",
+        "label": "报价采购与项目管理"
+      },
+      {
+        "slug": "installation_acceptance",
+        "label": "安装施工与工程验收"
+      },
+      {
+        "slug": "maintenance_troubleshooting",
+        "label": "维护保养与故障处理"
+      },
+      {
+        "slug": "k01_01",
+        "label": "门头招牌与店铺标识",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_02",
+        "label": "发光字与照明标识",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_03",
+        "label": "灯箱与广告展示产品",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_04",
+        "label": "标识标牌与导视系统",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_05",
+        "label": "围挡与施工现场广告产品",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_06",
+        "label": "喷绘写真与UV输出产品",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_07",
+        "label": "非发光立体字与字牌",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_08",
+        "label": "宣传栏与展示设施",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_09",
+        "label": "户外大型标识与广告设施",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_10",
+        "label": "LED显示与信息展示产品",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_11",
+        "label": "户外照明产品",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_12",
+        "label": "建筑装饰板材与金属构件",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k01_13",
+        "label": "金属吊顶与装饰系统",
+        "parent": "product_selection_application"
+      },
+      {
+        "slug": "k02_01",
+        "label": "金属材料",
+        "parent": "material_component"
+      },
+      {
+        "slug": "k02_02",
+        "label": "建筑装饰板材",
+        "parent": "material_component"
+      },
+      {
+        "slug": "k02_03",
+        "label": "金属型材与构件",
+        "parent": "material_component"
+      },
+      {
+        "slug": "k02_04",
+        "label": "亚克力与塑料材料",
+        "parent": "material_component"
+      },
+      {
+        "slug": "k02_05",
+        "label": "广告喷印材料",
+        "parent": "material_component"
+      },
+      {
+        "slug": "k02_06",
+        "label": "灯光与电气材料",
+        "parent": "material_component"
+      },
+      {
+        "slug": "k02_07",
+        "label": "粘接与固定材料",
+        "parent": "material_component"
+      },
+      {
+        "slug": "k02_08",
+        "label": "表面处理与防护材料",
+        "parent": "material_component"
+      },
+      {
+        "slug": "k03_01",
+        "label": "广告画面输出工艺",
+        "parent": "making_process_technology"
+      },
+      {
+        "slug": "k03_02",
+        "label": "广告画面后加工",
+        "parent": "making_process_technology"
+      },
+      {
+        "slug": "k03_03",
+        "label": "字体与标识制作工艺",
+        "parent": "making_process_technology"
+      },
+      {
+        "slug": "k03_04",
+        "label": "金属切割与成型加工",
+        "parent": "making_process_technology"
+      },
+      {
+        "slug": "k03_05",
+        "label": "焊接与结构加工",
+        "parent": "making_process_technology"
+      },
+      {
+        "slug": "k03_06",
+        "label": "表面处理工艺",
+        "parent": "making_process_technology"
+      },
+      {
+        "slug": "k03_07",
+        "label": "灯箱与发光产品制作",
+        "parent": "making_process_technology"
+      },
+      {
+        "slug": "k03_08",
+        "label": "金属吊顶与装饰加工",
+        "parent": "making_process_technology"
+      },
+      {
+        "slug": "k03_09",
+        "label": "产品预组装与包装",
+        "parent": "making_process_technology"
+      },
+      {
+        "slug": "k04_01",
+        "label": "广告视觉与版式设计",
+        "parent": "design_technical_development"
+      },
+      {
+        "slug": "k04_02",
+        "label": "门头与店铺形象设计",
+        "parent": "design_technical_development"
+      },
+      {
+        "slug": "k04_03",
+        "label": "标识导视系统设计",
+        "parent": "design_technical_development"
+      },
+      {
+        "slug": "k04_04",
+        "label": "广告设施结构表达",
+        "parent": "design_technical_development"
+      },
+      {
+        "slug": "k04_05",
+        "label": "金属装饰与外立面深化",
+        "parent": "design_technical_development"
+      },
+      {
+        "slug": "k04_06",
+        "label": "灯光与显示系统设计",
+        "parent": "design_technical_development"
+      },
+      {
+        "slug": "k04_07",
+        "label": "施工图与节点深化",
+        "parent": "design_technical_development"
+      },
+      {
+        "slug": "k04_08",
+        "label": "多专业接口协调",
+        "parent": "design_technical_development"
+      },
+      {
+        "slug": "k05_01",
+        "label": "项目需求与范围管理",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k05_02",
+        "label": "工程量与材料管理",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k05_03",
+        "label": "制作质量控制",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k05_04",
+        "label": "施工质量控制",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k05_05",
+        "label": "项目进度与协调",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k05_06",
+        "label": "工程验收与交付",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k05_07",
+        "label": "变更与问题管理",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k05_08",
+        "label": "项目资料与档案",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k05_09",
+        "label": "报价组成与预算",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k05_10",
+        "label": "供应商与采购比价",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k05_11",
+        "label": "合同范围与交付管理",
+        "parent": "quote_procurement_project"
+      },
+      {
+        "slug": "k06_01",
+        "label": "现场勘查与测量",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_02",
+        "label": "基础与安装条件",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_03",
+        "label": "门头招牌施工",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_04",
+        "label": "发光字与灯箱安装",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_05",
+        "label": "标识标牌安装",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_06",
+        "label": "工地围挡施工配合",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_07",
+        "label": "楼顶大字与大型标识安装",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_08",
+        "label": "金属装饰与吊顶安装",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_09",
+        "label": "建筑外立面装饰配套施工",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_10",
+        "label": "LED与照明安装调试",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_11",
+        "label": "现场成品保护与收尾",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k06_12",
+        "label": "验收资料与交付",
+        "parent": "installation_acceptance"
+      },
+      {
+        "slug": "k07_01",
+        "label": "既有设施现状评估",
+        "parent": "maintenance_troubleshooting"
+      },
+      {
+        "slug": "k07_02",
+        "label": "门头与招牌更新改造",
+        "parent": "maintenance_troubleshooting"
+      },
+      {
+        "slug": "k07_03",
+        "label": "发光字与灯箱维修",
+        "parent": "maintenance_troubleshooting"
+      },
+      {
+        "slug": "k07_04",
+        "label": "标识导视系统更新",
+        "parent": "maintenance_troubleshooting"
+      },
+      {
+        "slug": "k07_05",
+        "label": "围挡与户外设施维护",
+        "parent": "maintenance_troubleshooting"
+      },
+      {
+        "slug": "k07_06",
+        "label": "金属装饰与吊顶改造",
+        "parent": "maintenance_troubleshooting"
+      },
+      {
+        "slug": "k07_07",
+        "label": "外立面装饰维护",
+        "parent": "maintenance_troubleshooting"
+      },
+      {
+        "slug": "k07_08",
+        "label": "LED与照明设施维护",
+        "parent": "maintenance_troubleshooting"
+      },
+      {
+        "slug": "k07_09",
+        "label": "综合更新改造方法",
+        "parent": "maintenance_troubleshooting"
+      }
+    ]
+  }
+}

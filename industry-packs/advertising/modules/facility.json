@@ -1,0 +1,39 @@
+{
+  "code": "P05",
+  "id": "facility",
+  "name": "户外广告设施与大型标识",
+  "nameEn": "Outdoor Advertising Facilities & Large-Scale Signage",
+  "type": "conditional",
+  "summary": "立式导视塔、精神堡垒、户外大牌与大型钢结构标识。旧规范键 outdoor-facility 仅为迁移别名。",
+  "requiredCollections": [
+    "products",
+    "projects",
+    "cases",
+    "solutions"
+  ],
+  "contentCenters": [
+    "products",
+    "cases",
+    "solutions",
+    "knowledge"
+  ],
+  "dependencies": [],
+  "defaultEnabled": false,
+  "defaultState": {
+    "supported": true,
+    "enabled": false,
+    "capabilityVerified": false,
+    "publicClaimAllowed": false
+  },
+  "enablementPolicy": {
+    "capabilityVerification": "before-enable",
+    "capabilityVerificationScope": "启用前必须完成企业能力核验与公开许可；涉及户外设施结构安全、审批或安装资质的事实须有证据，不得无证据宣称。"
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "boundary": "仅覆盖户外广告设施与大型标识的制作、供应与安装交付；不包含媒体广告位库存、广告投放排期、上下刊、监播等广告媒体经营系统。",
+  "publicRules": {
+    "hideEntryWhenDisabled": true,
+    "preserveAdminDataWhenDisabled": true,
+    "publicClaimRequiresVerifiedCapability": true
+  }
+}

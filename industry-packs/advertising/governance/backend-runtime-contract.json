@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "implementationScope": "BE-02 backend follow-up",
+  "nativePlugin": {
+    "id": "advertising-governance",
+    "version": "1.0.0",
+    "entrypoint": "src/plugins/advertising-governance/plugin.ts",
+    "format": "native",
+    "capabilities": ["hooks.content-policy:register", "content:read"],
+    "hooks": {
+      "content:beforePublish": "Evaluate the complete publish policy and return { cancel: true, reason } on failure.",
+      "content:beforeSchedule": "Apply the same policy at schedule time; EmDash runs beforePublish again when due.",
+      "content:beforeSave": "Deliberately absent. Incomplete drafts remain saveable."
+    },
+    "projectCaseRelationPort": {
+      "purpose": "Trusted read-only project_cases relation input for Case beforePublish and beforeSchedule.",
+      "pluginFactoryOption": "projectCaseRelationResolver",
+      "resolverInterface": {
+        "name": "ProjectCaseRelationResolver",
+        "method": "resolve(input: ProjectCaseRelationInput): Promise<ProjectCaseRelationResolution>",
+        "readOnly": true
+      },
+      "hostSourceInterface": {
+        "name": "ProjectCaseRelationSource",
+        "factory": "createProjectCaseRelationResolver(source)",
+        "methods": {
+          "listLinkedProjectGroups(caseTranslationGroup: string)": "Read-only query of real project_cases relation edges for the Case translation group. Return [] only when the query succeeded and no edge exists.",
+          "getProjectSnapshot(projectGroup: string, caseLocale: string | null)": "Resolve one relation parent_group to the Project content record used for publish validation; return null when it cannot be resolved."
+        }
+      },
+      "input": {
+        "relation": "project_cases",
+        "caseEntryId": "event.content.id",
+        "caseTranslationGroup": "event.content.translationGroup; required non-empty identifier because relation edges are keyed by translation group",
+        "caseLocale": "event.content.locale or null",
+        "caseSlug": "event.content.slug or null"
+      },
+      "output": {
+        "none": "{ status: 'none' }",
+        "linked": "{ status: 'linked', project: { id, status, data } }",
+        "error": "{ status: 'error', code?: string }"
+      },
+      "semantics": {
+        "none": "Authoritative zero-linked-Project result. Only this result allows the independent-source branch to proceed; a Case with no source still fails strict XOR.",
+        "linked": "Exactly one real project_cases edge resolved to a valid Project snapshot. Policy re-validates public reuse status, evidence, reviewer, source owner, verification/expiry, archived state and authorization scope.",
+        "error": "Any resolver error, thrown exception, invalid return, invalid Project snapshot, more than one linked Project, or missing translation group is fail closed for both Project-linked and independent Cases.",
+        "missingPort": "A missing resolver is unavailable/error, never equivalent to none. Every Case publish/schedule fails closed until the host supplies the port.",
+        "forgery": "The plugin never reads content.data.project, client fields, or event.content.references to decide relation membership."
+      },
+      "hostIntegrationBoundary": "EmDash 1.8.0 policy events do not hydrate project_cases link ids and ctx.content.get exposes no relation API. Standard native descriptor options are JSON-serialized, so a function port cannot be passed through descriptor.options. The version/host integration owner must inject this port through a host-owned native entry/adapter or a host runtime change; BE-02 does not modify astro.config.mjs, EmDash core, or frozen src/lib/emdash/**."
+    },
+    "authorizationScopeGrammar": {
+      "purpose": "Public license check used at publish/schedule time.",
+      "required": [
+        "positive public-use token such as public or public_use",
+        "public channel token such as web, website, site, online, public_web, or public_site",
+        "the entry's supported locale or all-locales"
+      ],
+      "draftOriginApprovalMarker": "human_review_approved (or reviewer_approval_recorded / reviewed_approved)",
+      "detailImageExceptionMarker": "detail_images_exception_approved",
+      "denyTokens": ["no_public", "non_public", "private_only", "internal_only", "revoked", "denied", "prohibited"],
+      "supportedLocales": ["zh-cn", "en", "es", "ru", "ar"]
+    },
+    "projectRoutes": {
+      "projects/read": {
+        "private": true,
+        "method": "POST",
+        "permission": "content:read_drafts",
+        "additionalPolicy": "Admin or explicit per-Project grant; restricted fields stripped unless granted."
+      },
+      "projects/evidence/read": {
+        "private": true,
+        "method": "POST",
+        "permission": "content:read_drafts",
+        "additionalPolicy": "Admin or explicit grant with evidence_refs; independent private backend required; audit required before bytes are returned."
+      },
+      "projects/grants/put": {
+        "private": true,
+        "method": "POST",
+        "permission": "plugins:manage",
+        "additionalPolicy": "Admin role required inside the handler. Grant writes require ProjectAccessRepository.commitGrantWithAudit; the default plugin-storage adapter lacks atomic support and fails closed."
+      }
+    },
+    "storage": {
+      "project_access_grants": "Explicit user-to-Project grants and restricted-field allowlists.",
+      "project_audit_log": "Append-only attempts; records resource IDs and results, never restricted values or private bytes.",
+      "private_evidence_index": "Private backend metadata keyed by media id; never public MEDIA URLs.",
+      "projectGrantAuditCommit": {
+        "pluginFactoryOption": "projectAccessRepository",
+        "port": "ProjectAccessRepository.commitGrantWithAudit(input: { grant, audit })",
+        "success": "Returns { status: 'committed', auditId } only after the grant and success audit are durably visible together.",
+        "unsupportedOrFailure": "If the method is absent, returns unsupported, throws, or returns a mismatched audit proof, no separate putGrant fallback runs and the service returns generic 503 PROJECT_GRANT_COMMIT_FAILED without success.",
+        "defaultAdapter": "The plugin-storage adapter implements reads and ordinary audit append but intentionally does not implement commitGrantWithAudit; grant writes fail closed until a host-supplied projectAccessRepository provides an atomic composite backend.",
+        "atomicityBoundary": "No real D1 transaction, batch or two-phase compensation guarantee is verified or claimed by BE-02."
+      }
+    },
+    "emDash1_8RelationBoundary": {
+      "observation": "EmDash 1.8.0 content policy events expose effective content fields but do not hydrate project_cases link ids in content:beforePublish/beforeSchedule; the runtime policy check calls handleContentGet without reference hydration and ctx.content.get exposes no relation API.",
+      "implementedBehavior": "Case hooks consume only the injected trusted projectCaseRelationResolver port. The production policy no longer reads event.content.references or content.data.project. Missing port, resolver failure and invalid resolver output fail closed.",
+      "remainingIntegration": "Before production enablement, the host/version owner must implement ProjectCaseRelationSource against real relation edges and inject createProjectCaseRelationResolver(source) through host integration. No EmDash core or astro.config change is made by BE-02."
+    },
+    "wiringStatus": "Source implementation, port contract and direct hook/route regression only. astro.config.mjs and EmDash core are outside BE-02 ownership and were not edited; native plugin registration, relation port injection, transactional projectAccessRepository injection and native Project API ACL remain version/host integration steps."
+  },
+  "inquiryEndpoint": {
+    "path": "/api/inquiry",
+    "method": "POST",
+    "requestMediaType": "application/json",
+    "maxBodyBytes": 16384,
+    "responseHeaders": {
+      "cacheControl": "no-store, no-cache, must-revalidate, max-age=0",
+      "pragma": "no-cache",
+      "expires": "0",
+      "xContentTypeOptions": "nosniff",
+      "referrerPolicy": "no-referrer",
+      "vary": "Origin"
+    },
+    "sameOriginProtection": [
+      "Origin header must exactly equal request URL origin",
+      "Sec-Fetch-Site, when present, must be same-origin",
+      "Content-Type must be application/json"
+    ],
+    "statusCodes": {
+      "201": "Stored or silently discarded honeypot/spam; body is only { ok: true, submissionId }.",
+      "400": "VALIDATION_ERROR with generic field keys; no raw input or internal error text.",
+      "403": "CONSENT_OR_ORIGIN_REQUIRED for Origin/CSRF or missing/false consent.",
+      "405": "Non-POST method with Allow: POST.",
+      "413": "Bounded body limit exceeded, surfaced as generic form validation error.",
+      "429": "RATE_LIMITED with Retry-After.",
+      "503": "SUBMISSION_FAILED for storage, subject directory, limiter or other internal failure."
+    },
+    "subjectRef": {
+      "collections": ["products", "cases", "solutions", "services"],
+      "slugRule": "Lowercase ASCII hyphenated slug, max 120 characters; no locale prefix, slash, percent encoding, whitespace, uppercase or ULID-like identifier.",
+      "publicVerification": "Directory checks public visibility across supported locales; draft/scheduled/private/prohibited/pending/unapproved and missing subjects all map to the same generic subjectRef validation error."
+    },
+    "ports": {
+      "store": "InquirySubmissionStore (save + optional markNotification).",
+      "rateLimiter": "InquiryRateLimiter (client hash + fingerprint + timestamp).",
+      "notifier": "InquiryNotifier; default NoopInquiryNotifier returns not_configured and never reports sent.",
+      "subjectDirectory": "PublicSubjectDirectory with defense-in-depth public visibility re-check."
+    },
+    "productionBindingStatus": "Only bounded in-memory local adapters and sandbox/no-op notification doubles are verified. Durable production storage, distributed rate limiting and a real notification provider are not configured or claimed."
+  }
+}

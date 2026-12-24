@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "placeholder",
+  "allowedPlatforms": [
+    "wechat",
+    "weibo",
+    "douyin",
+    "xiaohongshu",
+    "bilibili",
+    "toutiao",
+    "linkedin",
+    "youtube",
+    "facebook",
+    "instagram",
+    "x"
+  ],
+  "accounts": [],
+  "note": "Add only official, verified account URLs. Empty by default; never generate placeholder social URLs or unauthenticated publishing."
+}

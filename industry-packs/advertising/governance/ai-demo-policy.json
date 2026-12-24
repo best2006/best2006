@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "principle": "DEMO、行业模板与 AI 生成/翻译内容永远不是已发布企业事实。它们只能进入企业草稿；企业能力、资质、客户、项目成果、设备、交期、价格与质保必须由企业人工核验后才能发布。",
+  "originValues": ["enterprise_authored", "ai_assisted_draft", "template_draft", "demo_draft"],
+  "rules": [
+    { "id": "origin.required", "rule": "每一条内容必须记录 content_origin；默认 enterprise_authored，但模板/AI/DEMO 初始化必须显式写入对应来源类型。" },
+    { "id": "origin.draftOnly", "rule": "content_origin 为 template_draft / demo_draft / ai_assisted_draft 的内容在初始化和自动导入时只能以 draft 状态创建，不得直接 published 或 scheduled。" },
+    { "id": "origin.publishReview", "rule": "上述来源内容发布前必须由真实审核人核验事实、证据、授权并显式批准；public_claim_status 默认 pending_verification，禁止自动改为 public_approved。" },
+    { "id": "demo.notFact", "rule": "DEMO 占位内容不得直接发布为真实企业资料，不得进入生产初始化默认导入；模板中的占位文本必须由企业替换或保持草稿。" },
+    { "id": "ai.highRiskFacts", "rule": "AI 生成的产品描述、案例、参数、FAQ、知识内容涉及事实时必须有来源与证据并由企业核验；AI 不得虚构专家背书、客户、资质、参数、库存、价格或评价。" },
+    { "id": "ai.translation", "rule": "自动翻译只作为待审草稿或未验证翻译；缺译保留待验证，不写成已翻译，不输出虚假 hreflang。" },
+    { "id": "seed.defaultProductionContent", "rule": "生产初始化不自动导入示例内容；seed.fragment.json 不含 content，templates/enterprise-drafts.json 仅供显式草稿生成。" }
+  ],
+  "templateInput": {
+    "file": "templates/enterprise-drafts.json",
+    "targetStatus": "draft",
+    "productionImportByDefault": false,
+    "requiresExplicitImport": true,
+    "placeholderMarker": "TODO_VERIFY_BY_ENTERPRISE"
+  },
+  "provenanceRecord": {
+    "requiredFields": ["content_origin", "source_owner", "reviewer", "verified_at", "evidence_refs"],
+    "packSourceRecord": "初始化记录须保存 packId、packVersion、assetId、license/source、初始化时间与目标内容 ID；企业编辑后的内容属于企业独立数据，不与应用包反向实时绑定。"
+  }
+}

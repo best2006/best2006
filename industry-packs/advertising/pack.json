@@ -1,0 +1,1131 @@
+{
+  "id": "advertising",
+  "name": "广告与广告工程",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "status": "active",
+  "description": "Advertising V1.0 行业包唯一 Manifest 真源：定义广告工程 + 金属装饰 + 建筑外立面配套行业的六类内容模型、分类/属性、P01–P10 模块、内容中心、映射、资产与迁移输入。",
+  "compatibility": {
+    "theme": ">=1.0.0 <2.0.0",
+    "emdash": "1.8.0"
+  },
+  "locales": [
+    "zh-cn",
+    "en",
+    "es",
+    "ru",
+    "ar"
+  ],
+  "defaultLocale": "zh-cn",
+  "localeConfig": {
+    "file": "dictionaries/locales.json",
+    "defaultLocale": "zh-cn",
+    "prefixDefaultLocale": false,
+    "rtlLocales": [
+      "ar"
+    ],
+    "translationOwner": "emdash"
+  },
+  "contentTypes": [
+    {
+      "id": "products",
+      "slug": "products",
+      "label": "产品",
+      "public": true,
+      "file": "content-types/products.json",
+      "seedFragmentRef": "#/collections/products",
+      "routable": true,
+      "urlPattern": "/products/{slug}",
+      "taxonomies": [
+        "product_category",
+        "tag"
+      ],
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fieldCount": 37
+    },
+    {
+      "id": "projects",
+      "slug": "projects",
+      "label": "工程项目（内部）",
+      "public": false,
+      "file": "content-types/projects.json",
+      "seedFragmentRef": "#/collections/projects",
+      "routable": false,
+      "urlPattern": null,
+      "taxonomies": [],
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fieldCount": 23
+    },
+    {
+      "id": "cases",
+      "slug": "cases",
+      "label": "案例",
+      "public": true,
+      "file": "content-types/cases.json",
+      "seedFragmentRef": "#/collections/cases",
+      "routable": true,
+      "urlPattern": "/cases/{slug}",
+      "taxonomies": [
+        "case_category",
+        "tag"
+      ],
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fieldCount": 23
+    },
+    {
+      "id": "solutions",
+      "slug": "solutions",
+      "label": "解决方案",
+      "public": true,
+      "file": "content-types/solutions.json",
+      "seedFragmentRef": "#/collections/solutions",
+      "routable": true,
+      "urlPattern": "/solutions/{slug}",
+      "taxonomies": [
+        "solution_category",
+        "tag"
+      ],
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fieldCount": 25
+    },
+    {
+      "id": "services",
+      "slug": "services",
+      "label": "服务",
+      "public": true,
+      "file": "content-types/services.json",
+      "seedFragmentRef": "#/collections/services",
+      "routable": true,
+      "urlPattern": "/services/{slug}",
+      "taxonomies": [
+        "service_category",
+        "tag"
+      ],
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fieldCount": 25
+    },
+    {
+      "id": "knowledge",
+      "slug": "knowledge",
+      "label": "知识",
+      "public": true,
+      "file": "content-types/knowledge.json",
+      "seedFragmentRef": "#/collections/knowledge",
+      "routable": true,
+      "urlPattern": "/knowledge/{slug}",
+      "taxonomies": [
+        "knowledge_category",
+        "tag"
+      ],
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fieldCount": 21
+    }
+  ],
+  "taxonomies": [
+    {
+      "id": "product_category",
+      "name": "product_category",
+      "label": "产品分类",
+      "hierarchical": true,
+      "optional": false,
+      "collections": [
+        "products"
+      ],
+      "termCount": 34,
+      "defaultLocale": "zh-cn",
+      "file": "taxonomies/product_category.json",
+      "seedFragmentRef": "#/taxonomies/0"
+    },
+    {
+      "id": "case_category",
+      "name": "case_category",
+      "label": "应用场景分类",
+      "hierarchical": false,
+      "optional": false,
+      "collections": [
+        "cases"
+      ],
+      "termCount": 10,
+      "defaultLocale": "zh-cn",
+      "file": "taxonomies/case_category.json",
+      "seedFragmentRef": "#/taxonomies/1"
+    },
+    {
+      "id": "solution_category",
+      "name": "solution_category",
+      "label": "场景分类",
+      "hierarchical": false,
+      "optional": false,
+      "collections": [
+        "solutions"
+      ],
+      "termCount": 10,
+      "defaultLocale": "zh-cn",
+      "file": "taxonomies/solution_category.json",
+      "seedFragmentRef": "#/taxonomies/2"
+    },
+    {
+      "id": "knowledge_category",
+      "name": "knowledge_category",
+      "label": "知识分类",
+      "hierarchical": true,
+      "optional": false,
+      "collections": [
+        "knowledge"
+      ],
+      "termCount": 77,
+      "defaultLocale": "zh-cn",
+      "file": "taxonomies/knowledge_category.json",
+      "seedFragmentRef": "#/taxonomies/3"
+    },
+    {
+      "id": "service_category",
+      "name": "service_category",
+      "label": "服务阶段",
+      "hierarchical": false,
+      "optional": true,
+      "collections": [
+        "services"
+      ],
+      "termCount": 8,
+      "defaultLocale": "zh-cn",
+      "file": "taxonomies/service_category.json",
+      "seedFragmentRef": "#/taxonomies/4"
+    },
+    {
+      "id": "tag",
+      "name": "tag",
+      "label": "共享标签",
+      "hierarchical": false,
+      "optional": false,
+      "collections": [
+        "products",
+        "cases",
+        "solutions",
+        "services",
+        "knowledge"
+      ],
+      "termCount": 56,
+      "defaultLocale": "zh-cn",
+      "file": "taxonomies/tag.json",
+      "seedFragmentRef": "#/taxonomies/5"
+    }
+  ],
+  "attributes": [
+    {
+      "id": "primary-module",
+      "label": "主业务模块",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "primary_module",
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products",
+        "cases",
+        "solutions",
+        "services",
+        "knowledge"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "material",
+      "label": "材质",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "material",
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "light-source-type",
+      "label": "光源类型",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "light_source_type",
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "power-watt",
+      "label": "额定功率",
+      "dataType": "measurement",
+      "unit": "W",
+      "enumDictionary": null,
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "input-voltage",
+      "label": "输入电压",
+      "dataType": "enum",
+      "unit": "V",
+      "enumDictionary": "input_voltage_v",
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "ip-rating",
+      "label": "外壳防护等级",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "ip_rating",
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "installation-method",
+      "label": "安装方式",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "installation_method",
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "width-range",
+      "label": "宽度范围",
+      "dataType": "range",
+      "unit": "mm",
+      "enumDictionary": null,
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "height-range",
+      "label": "高度范围",
+      "dataType": "range",
+      "unit": "mm",
+      "enumDictionary": null,
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "thickness",
+      "label": "厚度",
+      "dataType": "measurement",
+      "unit": "mm",
+      "enumDictionary": null,
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "customizable",
+      "label": "支持定制",
+      "dataType": "boolean",
+      "unit": null,
+      "enumDictionary": null,
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "warranty-months",
+      "label": "质保期",
+      "dataType": "integer",
+      "unit": "month",
+      "enumDictionary": null,
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "finish-options",
+      "label": "可选表面处理",
+      "dataType": "multi-enum",
+      "unit": null,
+      "enumDictionary": "finish_options",
+      "filterable": false,
+      "comparable": false,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "certifications",
+      "label": "已获认证（仅核验后可公开）",
+      "dataType": "multi-enum",
+      "unit": null,
+      "enumDictionary": "certifications",
+      "filterable": false,
+      "comparable": false,
+      "public": "conditional",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "model-no",
+      "label": "型号",
+      "dataType": "string",
+      "unit": null,
+      "enumDictionary": null,
+      "filterable": false,
+      "comparable": false,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "parameter-notes",
+      "label": "参数补充说明",
+      "dataType": "string",
+      "unit": null,
+      "enumDictionary": null,
+      "filterable": false,
+      "comparable": false,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    }
+  ],
+  "modules": [
+    {
+      "code": "P01",
+      "id": "storefront",
+      "name": "门头招牌与商业门面",
+      "type": "core",
+      "defaultEnabled": true,
+      "dependencies": [],
+      "requiredCollections": [
+        "products",
+        "projects",
+        "cases",
+        "solutions",
+        "services",
+        "knowledge"
+      ],
+      "contentCenters": [
+        "products",
+        "cases",
+        "solutions",
+        "services",
+        "knowledge"
+      ],
+      "offBehavior": "hide-entry-preserve-data",
+      "file": "modules/storefront.json"
+    },
+    {
+      "code": "P02",
+      "id": "letters",
+      "name": "发光字与立体字",
+      "type": "core",
+      "defaultEnabled": true,
+      "dependencies": [
+        "storefront"
+      ],
+      "requiredCollections": [
+        "products",
+        "projects",
+        "cases",
+        "solutions",
+        "knowledge"
+      ],
+      "contentCenters": [
+        "products",
+        "cases",
+        "solutions",
+        "knowledge"
+      ],
+      "offBehavior": "hide-entry-preserve-data",
+      "file": "modules/letters.json"
+    },
+    {
+      "code": "P03",
+      "id": "lightbox",
+      "name": "灯箱与软膜灯箱",
+      "type": "core",
+      "defaultEnabled": true,
+      "dependencies": [
+        "storefront"
+      ],
+      "requiredCollections": [
+        "products",
+        "projects",
+        "cases",
+        "solutions",
+        "knowledge"
+      ],
+      "contentCenters": [
+        "products",
+        "cases",
+        "solutions",
+        "knowledge"
+      ],
+      "offBehavior": "hide-entry-preserve-data",
+      "file": "modules/lightbox.json"
+    },
+    {
+      "code": "P04",
+      "id": "wayfinding",
+      "name": "标识导视与信息展示",
+      "type": "core",
+      "defaultEnabled": true,
+      "dependencies": [],
+      "requiredCollections": [
+        "products",
+        "projects",
+        "cases",
+        "solutions",
+        "knowledge"
+      ],
+      "contentCenters": [
+        "products",
+        "cases",
+        "solutions",
+        "knowledge"
+      ],
+      "offBehavior": "hide-entry-preserve-data",
+      "file": "modules/wayfinding.json"
+    },
+    {
+      "code": "P05",
+      "id": "facility",
+      "name": "户外广告设施与大型标识",
+      "type": "conditional",
+      "defaultEnabled": false,
+      "dependencies": [],
+      "requiredCollections": [
+        "products",
+        "projects",
+        "cases",
+        "solutions"
+      ],
+      "contentCenters": [
+        "products",
+        "cases",
+        "solutions",
+        "knowledge"
+      ],
+      "offBehavior": "hide-entry-preserve-data",
+      "file": "modules/facility.json"
+    },
+    {
+      "code": "P06",
+      "id": "printing",
+      "name": "广告喷印与画面输出",
+      "type": "core",
+      "defaultEnabled": true,
+      "dependencies": [],
+      "requiredCollections": [
+        "products",
+        "projects",
+        "cases",
+        "services",
+        "knowledge"
+      ],
+      "contentCenters": [
+        "products",
+        "cases",
+        "services",
+        "knowledge"
+      ],
+      "offBehavior": "hide-entry-preserve-data",
+      "file": "modules/printing.json"
+    },
+    {
+      "code": "P07",
+      "id": "landscape",
+      "name": "绿植墙与景观装置",
+      "type": "optional",
+      "defaultEnabled": false,
+      "dependencies": [],
+      "requiredCollections": [
+        "products",
+        "projects",
+        "cases",
+        "solutions"
+      ],
+      "contentCenters": [
+        "products",
+        "cases",
+        "solutions"
+      ],
+      "offBehavior": "hide-entry-preserve-data",
+      "file": "modules/landscape.json"
+    },
+    {
+      "code": "P08",
+      "id": "metal",
+      "name": "金属装饰与建筑外立面构件",
+      "type": "conditional",
+      "defaultEnabled": false,
+      "dependencies": [
+        "storefront"
+      ],
+      "requiredCollections": [
+        "products",
+        "projects",
+        "cases",
+        "solutions",
+        "knowledge"
+      ],
+      "contentCenters": [
+        "products",
+        "cases",
+        "solutions",
+        "knowledge",
+        "services"
+      ],
+      "offBehavior": "hide-entry-preserve-data",
+      "file": "modules/metal.json"
+    },
+    {
+      "code": "P09",
+      "id": "display",
+      "name": "LED 显示与数字标识",
+      "type": "optional",
+      "defaultEnabled": false,
+      "dependencies": [
+        "lightbox"
+      ],
+      "requiredCollections": [
+        "products",
+        "projects",
+        "cases",
+        "solutions"
+      ],
+      "contentCenters": [
+        "products",
+        "cases",
+        "solutions"
+      ],
+      "offBehavior": "hide-entry-preserve-data",
+      "file": "modules/display.json"
+    },
+    {
+      "code": "P10",
+      "id": "site-pack",
+      "name": "工地围挡与工程形象包装",
+      "type": "core",
+      "defaultEnabled": true,
+      "dependencies": [
+        "printing"
+      ],
+      "requiredCollections": [
+        "products",
+        "projects",
+        "cases",
+        "solutions",
+        "services"
+      ],
+      "contentCenters": [
+        "products",
+        "cases",
+        "solutions",
+        "services"
+      ],
+      "offBehavior": "hide-entry-preserve-data",
+      "file": "modules/site-pack.json"
+    }
+  ],
+  "contentCenters": [
+    {
+      "id": "products",
+      "collection": "products",
+      "route": "/products",
+      "listRoute": "/products/",
+      "detailRoute": "/products/[slug]",
+      "listTemplate": "content-center/list",
+      "detailTemplate": "content-center/detail",
+      "taxonomies": [
+        "product_category",
+        "tag"
+      ],
+      "filterFields": [
+        "primary_module",
+        "material",
+        "light_source_type",
+        "power_watt",
+        "input_voltage_v",
+        "ip_rating",
+        "installation_method",
+        "width_min_mm",
+        "width_max_mm",
+        "height_min_mm",
+        "height_max_mm",
+        "thickness_mm",
+        "customizable",
+        "warranty_months"
+      ],
+      "locales": [
+        "zh-cn",
+        "en",
+        "es",
+        "ru",
+        "ar"
+      ],
+      "indexable": true,
+      "file": "content-centers/products.json"
+    },
+    {
+      "id": "cases",
+      "collection": "cases",
+      "route": "/cases",
+      "listRoute": "/cases/",
+      "detailRoute": "/cases/[slug]",
+      "listTemplate": "content-center/list",
+      "detailTemplate": "content-center/detail",
+      "taxonomies": [
+        "case_category",
+        "tag"
+      ],
+      "filterFields": [
+        "primary_module"
+      ],
+      "locales": [
+        "zh-cn",
+        "en",
+        "es",
+        "ru",
+        "ar"
+      ],
+      "indexable": true,
+      "file": "content-centers/cases.json"
+    },
+    {
+      "id": "solutions",
+      "collection": "solutions",
+      "route": "/solutions",
+      "listRoute": "/solutions/",
+      "detailRoute": "/solutions/[slug]",
+      "listTemplate": "content-center/list",
+      "detailTemplate": "content-center/detail",
+      "taxonomies": [
+        "solution_category",
+        "tag"
+      ],
+      "filterFields": [
+        "primary_module"
+      ],
+      "locales": [
+        "zh-cn",
+        "en",
+        "es",
+        "ru",
+        "ar"
+      ],
+      "indexable": true,
+      "file": "content-centers/solutions.json"
+    },
+    {
+      "id": "services",
+      "collection": "services",
+      "route": "/services",
+      "listRoute": "/services/",
+      "detailRoute": "/services/[slug]",
+      "listTemplate": "content-center/list",
+      "detailTemplate": "content-center/detail",
+      "taxonomies": [
+        "service_category",
+        "tag"
+      ],
+      "filterFields": [
+        "primary_module"
+      ],
+      "locales": [
+        "zh-cn",
+        "en",
+        "es",
+        "ru",
+        "ar"
+      ],
+      "indexable": true,
+      "file": "content-centers/services.json",
+      "moduleIds": [
+        "metal"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "collection": "knowledge",
+      "route": "/knowledge",
+      "listRoute": "/knowledge/",
+      "detailRoute": "/knowledge/[slug]",
+      "listTemplate": "content-center/list",
+      "detailTemplate": "content-center/detail",
+      "taxonomies": [
+        "knowledge_category",
+        "tag"
+      ],
+      "filterFields": [
+        "article_type",
+        "content_format",
+        "primary_module"
+      ],
+      "locales": [
+        "zh-cn",
+        "en",
+        "es",
+        "ru",
+        "ar"
+      ],
+      "indexable": true,
+      "file": "content-centers/knowledge.json",
+      "moduleIds": [
+        "facility"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "slug": "project_cases",
+      "parentCollection": "projects",
+      "childCollection": "cases",
+      "direction": "parent-to-child",
+      "fieldOnParent": "cases",
+      "fieldOnChild": "project",
+      "cardinality": {
+        "maxChildrenPerParent": null,
+        "maxParentsPerChild": 1
+      },
+      "public": false,
+      "publicResolution": "never",
+      "publishedTargetsOnly": true,
+      "draftTargetBehavior": "omit",
+      "description": "内部 Project 与公开 Case 的关联。一个 Project 可关联多个 Case；每个 Case 最多关联 1 个 Project。Project 端永不公开解析。"
+    },
+    {
+      "slug": "related_products",
+      "parentCollection": "products",
+      "childCollection": "products",
+      "direction": "parent-to-child",
+      "fieldOnParent": "related_products",
+      "fieldOnChild": null,
+      "cardinality": {
+        "maxChildrenPerParent": 4,
+        "maxParentsPerChild": null
+      },
+      "public": true,
+      "publicResolution": "published-targets-only",
+      "publishedTargetsOnly": true,
+      "draftTargetBehavior": "omit",
+      "description": "产品自关联的关联产品（父端字段 related_products）；仅解析已发布且可公开目标，草稿/撤回/无权目标省略。"
+    },
+    {
+      "slug": "related_cases",
+      "parentCollection": "cases",
+      "childCollection": "cases",
+      "direction": "parent-to-child",
+      "fieldOnParent": "related_cases",
+      "fieldOnChild": null,
+      "cardinality": {
+        "maxChildrenPerParent": 6,
+        "maxParentsPerChild": null
+      },
+      "public": true,
+      "publicResolution": "published-targets-only",
+      "publishedTargetsOnly": true,
+      "draftTargetBehavior": "omit",
+      "description": "案例自关联的关联案例；仅解析已发布且可公开目标。"
+    },
+    {
+      "slug": "related_services",
+      "parentCollection": "services",
+      "childCollection": "services",
+      "direction": "parent-to-child",
+      "fieldOnParent": "related_services",
+      "fieldOnChild": null,
+      "cardinality": {
+        "maxChildrenPerParent": 4,
+        "maxParentsPerChild": null
+      },
+      "public": true,
+      "publicResolution": "published-targets-only",
+      "publishedTargetsOnly": true,
+      "draftTargetBehavior": "omit",
+      "description": "服务自关联的关联服务；仅解析已发布且可公开目标。"
+    },
+    {
+      "slug": "related_knowledge",
+      "parentCollection": "knowledge",
+      "childCollection": "knowledge",
+      "direction": "parent-to-child",
+      "fieldOnParent": "related_knowledge",
+      "fieldOnChild": null,
+      "cardinality": {
+        "maxChildrenPerParent": 6,
+        "maxParentsPerChild": null
+      },
+      "public": true,
+      "publicResolution": "published-targets-only",
+      "publishedTargetsOnly": true,
+      "draftTargetBehavior": "omit",
+      "description": "知识自关联的关联知识；仅解析已发布且可公开目标。"
+    },
+    {
+      "slug": "solution_products",
+      "parentCollection": "solutions",
+      "childCollection": "products",
+      "direction": "parent-to-child",
+      "fieldOnParent": "related_products",
+      "fieldOnChild": null,
+      "cardinality": {
+        "maxChildrenPerParent": 12,
+        "maxParentsPerChild": null
+      },
+      "public": true,
+      "publicResolution": "published-targets-only",
+      "publishedTargetsOnly": true,
+      "draftTargetBehavior": "omit",
+      "description": "解决方案 → 产品的组成关联（solutions.related_products）；仅解析已发布且可公开产品。"
+    },
+    {
+      "slug": "solution_cases",
+      "parentCollection": "solutions",
+      "childCollection": "cases",
+      "direction": "parent-to-child",
+      "fieldOnParent": "related_cases",
+      "fieldOnChild": null,
+      "cardinality": {
+        "maxChildrenPerParent": 8,
+        "maxParentsPerChild": null
+      },
+      "public": true,
+      "publicResolution": "published-targets-only",
+      "publishedTargetsOnly": true,
+      "draftTargetBehavior": "omit",
+      "description": "解决方案 → 案例的关联（solutions.related_cases）；仅解析已发布且可公开案例。"
+    },
+    {
+      "slug": "solution_services",
+      "parentCollection": "solutions",
+      "childCollection": "services",
+      "direction": "parent-to-child",
+      "fieldOnParent": "related_services",
+      "fieldOnChild": null,
+      "cardinality": {
+        "maxChildrenPerParent": 8,
+        "maxParentsPerChild": null
+      },
+      "public": true,
+      "publicResolution": "published-targets-only",
+      "publishedTargetsOnly": true,
+      "draftTargetBehavior": "omit",
+      "description": "解决方案 → 服务的关联（solutions.related_services）；仅解析已发布且可公开服务。"
+    }
+  ],
+  "moduleKeyAliases": {
+    "outdoor-facility": "facility",
+    "metal-facade": "metal",
+    "digital-display": "display"
+  },
+  "mappings": [
+    {
+      "id": "routes",
+      "kind": "route-table",
+      "file": "mappings/routes.json",
+      "description": "内容中心显式路由、保留系统路由与禁用路由模式（无 Project 路由、无根级 catch-all）。"
+    },
+    {
+      "id": "components",
+      "kind": "component-mapping",
+      "file": "mappings/components.json",
+      "description": "实体到通用 List/Detail 模板与逻辑组件的映射；projects 无公开组件映射。"
+    }
+  ],
+  "assets": [
+    {
+      "id": "advertising.dictionary.enums",
+      "version": "1.0.0",
+      "source": "industry-pack:advertising",
+      "license": "project-internal-pack-asset",
+      "domain": "dictionary",
+      "files": [
+        "dictionaries/enums.json",
+        "dictionaries/units.json",
+        "dictionaries/display-aliases.json",
+        "dictionaries/tag-synonyms.json"
+      ],
+      "upgradePolicy": "additive-only-minor; breaking enum code changes require major version and migration"
+    },
+    {
+      "id": "advertising.locale-config",
+      "version": "1.0.0",
+      "source": "industry-pack:advertising",
+      "license": "project-internal-pack-asset",
+      "domain": "locale-input",
+      "files": [
+        "dictionaries/locales.json"
+      ],
+      "upgradePolicy": "compatible-minor-additions; default locale and prefix policy changes require major version"
+    },
+    {
+      "id": "advertising.taxonomy.starter-terms",
+      "version": "1.0.0",
+      "source": "industry-pack:advertising (PRD §6.3 / 02 §7.3 for knowledge first-phase categories)",
+      "license": "project-internal-pack-asset",
+      "domain": "taxonomy-input",
+      "files": [
+        "taxonomies/product_category.json",
+        "taxonomies/case_category.json",
+        "taxonomies/solution_category.json",
+        "taxonomies/knowledge_category.json",
+        "taxonomies/service_category.json",
+        "taxonomies/tag.json"
+      ],
+      "upgradePolicy": "additive-only; never overwrite enterprise-edited taxonomy terms; knowledge first-phase seven top-level slugs remain stable"
+    },
+    {
+      "id": "advertising.template.enterprise-drafts",
+      "version": "1.0.0",
+      "source": "industry-pack:advertising",
+      "license": "project-internal-pack-asset",
+      "domain": "content-template",
+      "files": [
+        "templates/enterprise-drafts.json"
+      ],
+      "upgradePolicy": "draft-only scaffolds; never auto-import into production; enterprise edits are independent data"
+    },
+    {
+      "id": "advertising.governance.policies",
+      "version": "1.0.0",
+      "source": "industry-pack:advertising",
+      "license": "project-internal-pack-asset",
+      "domain": "governance-input",
+      "files": [
+        "governance/projects-access.json",
+        "governance/case-source-policy.json",
+        "governance/publish-policy.json",
+        "governance/ai-demo-policy.json",
+        "governance/unique-constraints.json",
+        "governance/taxonomy-governance.json"
+      ],
+      "upgradePolicy": "enterprise may override to stricter rules; relaxation requires explicit approval and version bump"
+    }
+  ],
+  "migrations": [
+    {
+      "id": "module-key-aliases",
+      "kind": "alias-map",
+      "file": "migrations/module-key-aliases.json",
+      "description": "旧规范模块键 → 正式模块键只读迁移别名映射（outdoor-facility→facility、metal-facade→metal、digital-display→display）。"
+    },
+    {
+      "id": "plan",
+      "kind": "migration-plan",
+      "file": "migrations/plan.json",
+      "description": "V1.0 迁移计划与回滚策略声明；执行状态为 declared-not-executed。"
+    }
+  ],
+  "dictionaries": {
+    "enums": "dictionaries/enums.json",
+    "units": "dictionaries/units.json",
+    "locales": "dictionaries/locales.json",
+    "displayAliases": "dictionaries/display-aliases.json",
+    "tagSynonyms": "dictionaries/tag-synonyms.json"
+  },
+  "templates": {
+    "enterpriseDrafts": "templates/enterprise-drafts.json",
+    "draftOnly": true,
+    "productionImportByDefault": false
+  },
+  "governance": {
+    "publishHooks": [
+      "content:beforePublish",
+      "content:beforeSchedule",
+      "content:beforeUnpublish"
+    ],
+    "publishPolicy": "governance/publish-policy.json",
+    "projectsAccess": "governance/projects-access.json",
+    "caseSourcePolicy": "governance/case-source-policy.json",
+    "aiDemoPolicy": "governance/ai-demo-policy.json",
+    "uniqueConstraints": "governance/unique-constraints.json",
+    "taxonomyGovernance": "governance/taxonomy-governance.json"
+  }
+}

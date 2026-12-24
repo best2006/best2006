@@ -1,0 +1,492 @@
+{
+  "id": "products",
+  "label": "产品",
+  "public": true,
+  "taxonomies": [
+    "product_category",
+    "tag"
+  ],
+  "tagTaxonomy": "tag",
+  "collection": {
+    "slug": "products",
+    "label": "产品",
+    "labelSingular": "产品",
+    "description": "对外产品与产品体系。参数筛选仅使用受控标量字段；main_images 与 detail_images 为两个独立 Repeater + image 字段。",
+    "urlPattern": "/products/{slug}",
+    "routable": true,
+    "supports": [
+      "drafts",
+      "revisions",
+      "preview",
+      "search",
+      "seo"
+    ],
+    "sortOrder": 10,
+    "group": "content",
+    "titleField": "title",
+    "fields": [
+      {
+        "slug": "title",
+        "label": "产品名称",
+        "type": "string",
+        "required": true,
+        "searchable": true,
+        "validation": {
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      {
+        "slug": "excerpt",
+        "label": "摘要",
+        "type": "text",
+        "validation": {
+          "maxLength": 600
+        }
+      },
+      {
+        "slug": "body",
+        "label": "正文",
+        "type": "portableText",
+        "searchable": true
+      },
+      {
+        "slug": "cover",
+        "label": "封面图",
+        "type": "image"
+      },
+      {
+        "slug": "model_no",
+        "label": "型号",
+        "type": "string",
+        "searchable": true,
+        "validation": {
+          "maxLength": 120
+        }
+      },
+      {
+        "slug": "primary_module",
+        "label": "主业务模块",
+        "type": "select",
+        "defaultValue": "general",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "general",
+            "storefront",
+            "letters",
+            "lightbox",
+            "wayfinding",
+            "facility",
+            "printing",
+            "landscape",
+            "metal",
+            "display",
+            "site-pack"
+          ]
+        }
+      },
+      {
+        "slug": "material",
+        "label": "材质",
+        "type": "select",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "aluminum",
+            "stainless_steel",
+            "acrylic",
+            "galvanized_steel",
+            "pvc",
+            "wood",
+            "other"
+          ]
+        }
+      },
+      {
+        "slug": "light_source_type",
+        "label": "光源类型",
+        "type": "select",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "led_module",
+            "led_strip",
+            "led_neon_flex",
+            "backlit_led",
+            "frontlit_led",
+            "external_floodlight",
+            "none",
+            "other"
+          ]
+        }
+      },
+      {
+        "slug": "power_watt",
+        "label": "额定功率（W）",
+        "type": "number",
+        "indexed": true,
+        "validation": {
+          "min": 0,
+          "max": 100000
+        }
+      },
+      {
+        "slug": "input_voltage_v",
+        "label": "输入电压（V）",
+        "type": "select",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "12",
+            "24",
+            "36",
+            "48",
+            "110",
+            "220"
+          ]
+        }
+      },
+      {
+        "slug": "ip_rating",
+        "label": "防护等级",
+        "type": "select",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "IP20",
+            "IP44",
+            "IP54",
+            "IP65",
+            "IP66",
+            "IP67",
+            "IP68"
+          ]
+        }
+      },
+      {
+        "slug": "installation_method",
+        "label": "安装方式",
+        "type": "select",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "wall_mounted",
+            "roof_mounted",
+            "freestanding",
+            "hanging",
+            "embedded",
+            "adhesive",
+            "other"
+          ]
+        }
+      },
+      {
+        "slug": "width_min_mm",
+        "label": "最小宽度（mm）",
+        "type": "number",
+        "indexed": true,
+        "validation": {
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      {
+        "slug": "width_max_mm",
+        "label": "最大宽度（mm）",
+        "type": "number",
+        "indexed": true,
+        "validation": {
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      {
+        "slug": "height_min_mm",
+        "label": "最小高度（mm）",
+        "type": "number",
+        "indexed": true,
+        "validation": {
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      {
+        "slug": "height_max_mm",
+        "label": "最大高度（mm）",
+        "type": "number",
+        "indexed": true,
+        "validation": {
+          "min": 0,
+          "max": 1000000
+        }
+      },
+      {
+        "slug": "thickness_mm",
+        "label": "厚度（mm）",
+        "type": "number",
+        "indexed": true,
+        "validation": {
+          "min": 0,
+          "max": 10000
+        }
+      },
+      {
+        "slug": "customizable",
+        "label": "支持定制",
+        "type": "boolean",
+        "defaultValue": false,
+        "indexed": true
+      },
+      {
+        "slug": "warranty_months",
+        "label": "质保期（月）",
+        "type": "integer",
+        "indexed": true,
+        "validation": {
+          "min": 0,
+          "max": 1200
+        }
+      },
+      {
+        "slug": "finish_options",
+        "label": "可选表面处理",
+        "type": "multiSelect",
+        "validation": {
+          "options": [
+            "brushed",
+            "mirror",
+            "painted",
+            "powder_coated",
+            "galvanized",
+            "anodized",
+            "raw"
+          ]
+        }
+      },
+      {
+        "slug": "certifications",
+        "label": "已获认证（仅核验后可公开）",
+        "type": "multiSelect",
+        "validation": {
+          "options": [
+            "ccc",
+            "ce",
+            "rohs",
+            "ul",
+            "iso9001"
+          ]
+        }
+      },
+      {
+        "slug": "parameter_notes",
+        "label": "参数补充说明",
+        "type": "text",
+        "validation": {
+          "maxLength": 4000
+        }
+      },
+      {
+        "slug": "usage_scenarios",
+        "label": "适用场景（用逗号或换行分隔）",
+        "type": "text",
+        "validation": {
+          "maxLength": 600
+        }
+      },
+      {
+        "slug": "highlights",
+        "label": "核心卖点（每行一条）",
+        "type": "text",
+        "validation": {
+          "maxLength": 1200
+        }
+      },
+      {
+        "slug": "main_images",
+        "label": "主图组（发布时 1–4 张）",
+        "type": "repeater",
+        "description": "独立主图 Repeater；保存时不强制最少数量，发布前由 beforePublish 策略校验至少 1 张、最多 4 张。",
+        "validation": {
+          "maxItems": 4,
+          "subFields": [
+            {
+              "slug": "image",
+              "label": "图片",
+              "type": "image"
+            },
+            {
+              "slug": "alt",
+              "label": "替代文本",
+              "type": "string"
+            },
+            {
+              "slug": "caption",
+              "label": "图注",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "detail_images",
+        "label": "详情图组（最多 10 张）",
+        "type": "repeater",
+        "description": "独立详情图 Repeater；保存时不强制最少数量，发布前由 beforePublish 策略校验最多 10 张及内容规则要求的张数。",
+        "validation": {
+          "maxItems": 10,
+          "subFields": [
+            {
+              "slug": "image",
+              "label": "图片",
+              "type": "image"
+            },
+            {
+              "slug": "alt",
+              "label": "替代文本",
+              "type": "string"
+            },
+            {
+              "slug": "caption",
+              "label": "图注",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      {
+        "slug": "related_products",
+        "label": "关联产品",
+        "type": "reference",
+        "validation": {
+          "relation": "related_products",
+          "relationSide": "parent",
+          "multiple": true
+        }
+      },
+      {
+        "slug": "evidence_refs",
+        "label": "证据引用（内部）",
+        "type": "json"
+      },
+      {
+        "slug": "source_owner",
+        "label": "来源责任人",
+        "type": "string"
+      },
+      {
+        "slug": "reviewer",
+        "label": "审核人",
+        "type": "string"
+      },
+      {
+        "slug": "verified_at",
+        "label": "核验日期",
+        "type": "datetime"
+      },
+      {
+        "slug": "expires_at",
+        "label": "复核期限",
+        "type": "datetime"
+      },
+      {
+        "slug": "public_claim_status",
+        "label": "公开声明状态",
+        "type": "select",
+        "defaultValue": "pending_verification",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "pending_verification",
+            "public_approved",
+            "prohibited"
+          ]
+        }
+      },
+      {
+        "slug": "authorization_scope",
+        "label": "授权用途与范围",
+        "type": "text"
+      },
+      {
+        "slug": "content_origin",
+        "label": "内容来源类型",
+        "type": "select",
+        "defaultValue": "enterprise_authored",
+        "validation": {
+          "options": [
+            "enterprise_authored",
+            "ai_assisted_draft",
+            "template_draft",
+            "demo_draft"
+          ]
+        }
+      },
+      {
+        "slug": "seo_title",
+        "label": "SEO 标题",
+        "type": "string",
+        "validation": {
+          "maxLength": 120
+        }
+      },
+      {
+        "slug": "seo_description",
+        "label": "SEO 描述",
+        "type": "text",
+        "validation": {
+          "maxLength": 320
+        }
+      }
+    ]
+  },
+  "governance": {
+    "access": "public-after-publish-and-approval",
+    "evidenceRequiredForPublish": true,
+    "reviewerRequiredForPublish": true,
+    "publicClaimStatusMustBe": "public_approved",
+    "draftIncompleteAllowed": true,
+    "uniqueness": "model_no uniqueness is enforced by plugin/application validation, not by EmDash unique:true",
+    "notes": [
+      "参数只使用受控标量字段；multiSelect（finish_options、certifications）不参与普通索引或成员筛选。",
+      "未核验、证据过期或授权撤回时，public_claim_status 不得保持 public_approved。"
+    ]
+  },
+  "publishPolicy": {
+    "hook": "content:beforePublish",
+    "alsoOn": [
+      "content:beforeSchedule"
+    ],
+    "rules": [
+      {
+        "id": "products.public_claim_status",
+        "rule": "public_claim_status == 'public_approved'"
+      },
+      {
+        "id": "products.evidence",
+        "rule": "evidence_refs is non-empty array and reviewer/verified_at present and expires_at is absent or in the future"
+      },
+      {
+        "id": "products.main_images",
+        "rule": "main_images length >= 1 and <= 4 and every row has a valid image media id"
+      },
+      {
+        "id": "products.detail_images",
+        "rule": "detail_images length <= 10 and every row has a valid image media id; content rule requires >= 1 unless an approved exception is recorded in authorization_scope"
+      },
+      {
+        "id": "products.images_disjoint",
+        "rule": "main_images and detail_images remain separate groups; main_images[0] is the list cover unless cover is explicitly set"
+      },
+      {
+        "id": "products.certifications",
+        "rule": "every claimed certification in certifications has a matching verified evidence_ref and authorization_scope covering public display"
+      },
+      {
+        "id": "products.content_origin",
+        "rule": "content_origin in ['template_draft','demo_draft','ai_assisted_draft'] requires reviewer approval before publish"
+      }
+    ],
+    "saveTimeEnforcement": "none for image count/presence; drafts may be incomplete"
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "id": "knowledge",
+  "label": "知识",
+  "public": true,
+  "taxonomies": [
+    "knowledge_category",
+    "tag"
+  ],
+  "tagTaxonomy": "tag",
+  "collection": {
+    "slug": "knowledge",
+    "label": "知识",
+    "labelSingular": "知识",
+    "description": "专业知识内容：知识分类/共享标签、文章类型、正文、作者/来源/审核/更新、封面与关联内容。自动翻译/AI 内容只作为待审草稿，不虚构专家背书。",
+    "urlPattern": "/knowledge/{slug}",
+    "routable": true,
+    "supports": [
+      "drafts",
+      "revisions",
+      "preview",
+      "search",
+      "seo"
+    ],
+    "sortOrder": 60,
+    "group": "content",
+    "titleField": "title",
+    "fields": [
+      {
+        "slug": "title",
+        "label": "标题",
+        "type": "string",
+        "required": true,
+        "searchable": true,
+        "validation": {
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      {
+        "slug": "excerpt",
+        "label": "摘要",
+        "type": "text",
+        "validation": {
+          "maxLength": 600
+        }
+      },
+      {
+        "slug": "cover",
+        "label": "封面图",
+        "type": "image"
+      },
+      {
+        "slug": "body",
+        "label": "正文",
+        "type": "portableText",
+        "searchable": true
+      },
+      {
+        "slug": "primary_module",
+        "label": "主业务模块",
+        "type": "select",
+        "defaultValue": "general",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "general",
+            "storefront",
+            "letters",
+            "lightbox",
+            "wayfinding",
+            "facility",
+            "printing",
+            "landscape",
+            "metal",
+            "display",
+            "site-pack"
+          ]
+        }
+      },
+      {
+        "slug": "article_type",
+        "label": "文章类型",
+        "type": "select",
+        "defaultValue": "other",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "selection_guide",
+            "material_knowledge",
+            "process_technology",
+            "design_technical_development",
+            "procurement_project",
+            "installation_acceptance",
+            "maintenance_troubleshooting",
+            "faq_explain",
+            "other"
+          ]
+        }
+      },
+      {
+        "type": "select",
+        "validation": {
+          "options": [
+            "concept",
+            "guide",
+            "comparison",
+            "technical",
+            "process",
+            "design",
+            "standard",
+            "troubleshooting",
+            "project"
+          ]
+        },
+        "indexed": true,
+        "slug": "content_format",
+        "label": "内容形式",
+        "defaultValue": "guide"
+      },
+      {
+        "slug": "author_name",
+        "label": "作者姓名（真实）",
+        "type": "string",
+        "validation": {
+          "maxLength": 120
+        }
+      },
+      {
+        "slug": "author_role",
+        "label": "作者角色/专长",
+        "type": "string",
+        "validation": {
+          "maxLength": 160
+        }
+      },
+      {
+        "slug": "sources",
+        "label": "参考来源",
+        "type": "json"
+      },
+      {
+        "slug": "related_knowledge",
+        "label": "关联知识",
+        "type": "reference",
+        "validation": {
+          "relation": "related_knowledge",
+          "relationSide": "parent",
+          "multiple": true
+        }
+      },
+      {
+        "slug": "evidence_refs",
+        "label": "事实证据引用",
+        "type": "json"
+      },
+      {
+        "slug": "source_owner",
+        "label": "来源责任人",
+        "type": "string"
+      },
+      {
+        "slug": "reviewer",
+        "label": "审核人",
+        "type": "string"
+      },
+      {
+        "slug": "verified_at",
+        "label": "核验日期",
+        "type": "datetime"
+      },
+      {
+        "slug": "expires_at",
+        "label": "复核期限",
+        "type": "datetime"
+      },
+      {
+        "slug": "public_claim_status",
+        "label": "公开声明状态",
+        "type": "select",
+        "defaultValue": "pending_verification",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "pending_verification",
+            "public_approved",
+            "prohibited"
+          ]
+        }
+      },
+      {
+        "slug": "authorization_scope",
+        "label": "授权用途与范围",
+        "type": "text"
+      },
+      {
+        "slug": "content_origin",
+        "label": "内容来源类型",
+        "type": "select",
+        "defaultValue": "enterprise_authored",
+        "validation": {
+          "options": [
+            "enterprise_authored",
+            "ai_assisted_draft",
+            "template_draft",
+            "demo_draft"
+          ]
+        }
+      },
+      {
+        "slug": "seo_title",
+        "label": "SEO 标题",
+        "type": "string",
+        "validation": {
+          "maxLength": 120
+        }
+      },
+      {
+        "slug": "seo_description",
+        "label": "SEO 描述",
+        "type": "text",
+        "validation": {
+          "maxLength": 320
+        }
+      }
+    ]
+  },
+  "governance": {
+    "access": "public-after-publish-and-approval",
+    "evidenceRequiredForPublish": true,
+    "publicClaimStatusMustBe": "public_approved",
+    "draftIncompleteAllowed": true,
+    "translationPolicy": "Auto/AI translations and AI drafts stay draft/unverified until a human reviewer approves; missing translations are not recorded as translated.",
+    "notes": [
+      "不得虚构专家背书、资质、客户或参数；作者、审核人、来源必须真实可追溯。",
+      "知识分类首期七类；不得为了填满分类制造低质量文章。"
+    ]
+  },
+  "publishPolicy": {
+    "hook": "content:beforePublish",
+    "alsoOn": [
+      "content:beforeSchedule"
+    ],
+    "rules": [
+      {
+        "id": "knowledge.public_claim_status",
+        "rule": "public_claim_status == 'public_approved'"
+      },
+      {
+        "id": "knowledge.evidence",
+        "rule": "evidence_refs and sources non-empty; reviewer, verified_at present; expires_at absent or in the future"
+      },
+      {
+        "id": "knowledge.authorship",
+        "rule": "author_name and author_role reflect a real person or team; AI-generated drafts require human reviewer approval before publish"
+      },
+      {
+        "id": "knowledge.content_origin",
+        "rule": "content_origin in ['template_draft','demo_draft','ai_assisted_draft'] requires reviewer approval before publish"
+      }
+    ]
+  }
+}

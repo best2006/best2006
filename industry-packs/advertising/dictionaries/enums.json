@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "description": "Advertising V1.0 受控枚举词典。code 为稳定机器值（与 collections select/multiSelect validation.options 一一对应），label 为默认 zh-cn 显示文案；翻译由 EmDash 动态内容/词典翻译负责。",
+  "enums": [
+    {
+      "id": "primary_module",
+      "label": "主业务模块",
+      "options": [
+        {
+          "code": "general",
+          "label": "通用/未指定模块"
+        },
+        {
+          "code": "storefront",
+          "label": "P01 门头招牌与商业门面"
+        },
+        {
+          "code": "letters",
+          "label": "P02 发光字与立体字"
+        },
+        {
+          "code": "lightbox",
+          "label": "P03 灯箱与软膜灯箱"
+        },
+        {
+          "code": "wayfinding",
+          "label": "P04 标识导视与信息展示"
+        },
+        {
+          "code": "facility",
+          "label": "P05 户外广告设施与大型标识"
+        },
+        {
+          "code": "printing",
+          "label": "P06 广告喷印与画面输出"
+        },
+        {
+          "code": "landscape",
+          "label": "P07 绿植墙与景观装置"
+        },
+        {
+          "code": "metal",
+          "label": "P08 金属装饰与建筑外立面构件"
+        },
+        {
+          "code": "display",
+          "label": "P09 LED 显示与数字标识"
+        },
+        {
+          "code": "site-pack",
+          "label": "P10 工地围挡与工程形象包装"
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "label": "材质",
+      "options": [
+        {
+          "code": "aluminum",
+          "label": "铝及铝合金"
+        },
+        {
+          "code": "stainless_steel",
+          "label": "不锈钢"
+        },
+        {
+          "code": "acrylic",
+          "label": "亚克力"
+        },
+        {
+          "code": "galvanized_steel",
+          "label": "镀锌钢"
+        },
+        {
+          "code": "pvc",
+          "label": "PVC"
+        },
+        {
+          "code": "wood",
+          "label": "木材"
+        },
+        {
+          "code": "other",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "id": "light_source_type",
+      "label": "光源类型",
+      "options": [
+        {
+          "code": "led_module",
+          "label": "LED 模组"
+        },
+        {
+          "code": "led_strip",
+          "label": "LED 灯带"
+        },
+        {
+          "code": "led_neon_flex",
+          "label": "LED 柔性霓虹"
+        },
+        {
+          "code": "backlit_led",
+          "label": "背发光 LED"
+        },
+        {
+          "code": "frontlit_led",
+          "label": "正发光 LED"
+        },
+        {
+          "code": "external_floodlight",
+          "label": "外打光投光灯"
+        },
+        {
+          "code": "none",
+          "label": "无光源"
+        },
+        {
+          "code": "other",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "id": "input_voltage_v",
+      "label": "输入电压（V）",
+      "options": [
+        {
+          "code": "12",
+          "label": "DC 12 V"
+        },
+        {
+          "code": "24",
+          "label": "DC 24 V"
+        },
+        {
+          "code": "36",
+          "label": "DC 36 V"
+        },
+        {
+          "code": "48",
+          "label": "DC 48 V"
+        },
+        {
+          "code": "110",
+          "label": "AC 110 V"
+        },
+        {
+          "code": "220",
+          "label": "AC 220 V"
+        }
+      ]
+    },
+    {
+      "id": "ip_rating",
+      "label": "外壳防护等级（IEC 60529）",
+      "options": [
+        {
+          "code": "IP20",
+          "label": "IP20 室内防触指"
+        },
+        {
+          "code": "IP44",
+          "label": "IP44 防溅水"
+        },
+        {
+          "code": "IP54",
+          "label": "IP54 防尘防溅水"
+        },
+        {
+          "code": "IP65",
+          "label": "IP65 尘密防喷水"
+        },
+        {
+          "code": "IP66",
+          "label": "IP66 尘密防强烈喷水"
+        },
+        {
+          "code": "IP67",
+          "label": "IP67 尘密短时浸水"
+        },
+        {
+          "code": "IP68",
+          "label": "IP68 尘密持续浸水（按制造商条件）"
+        }
+      ]
+    },
+    {
+      "id": "installation_method",
+      "label": "安装方式",
+      "options": [
+        {
+          "code": "wall_mounted",
+          "label": "墙面安装"
+        },
+        {
+          "code": "roof_mounted",
+          "label": "屋顶/顶部安装"
+        },
+        {
+          "code": "freestanding",
+          "label": "落地独立安装"
+        },
+        {
+          "code": "hanging",
+          "label": "吊装"
+        },
+        {
+          "code": "embedded",
+          "label": "嵌入式安装"
+        },
+        {
+          "code": "adhesive",
+          "label": "粘贴安装"
+        },
+        {
+          "code": "other",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "id": "finish_options",
+      "label": "可选表面处理",
+      "options": [
+        {
+          "code": "brushed",
+          "label": "拉丝"
+        },
+        {
+          "code": "mirror",
+          "label": "镜面"
+        },
+        {
+          "code": "painted",
+          "label": "喷漆"
+        },
+        {
+          "code": "powder_coated",
+          "label": "粉末喷涂"
+        },
+        {
+          "code": "galvanized",
+          "label": "镀锌"
+        },
+        {
+          "code": "anodized",
+          "label": "阳极氧化"
+        },
+        {
+          "code": "raw",
+          "label": "本色/未处理"
+        }
+      ]
+    },
+    {
+      "id": "certifications",
+      "label": "已获认证（仅核验后可公开）",
+      "options": [
+        {
+          "code": "ccc",
+          "label": "CCC"
+        },
+        {
+          "code": "ce",
+          "label": "CE"
+        },
+        {
+          "code": "rohs",
+          "label": "RoHS"
+        },
+        {
+          "code": "ul",
+          "label": "UL"
+        },
+        {
+          "code": "iso9001",
+          "label": "ISO 9001"
+        }
+      ]
+    },
+    {
+      "id": "article_type",
+      "label": "知识文章类型",
+      "options": [
+        {
+          "code": "selection_guide",
+          "label": "选型指南"
+        },
+        {
+          "code": "material_knowledge",
+          "label": "材料/构件知识"
+        },
+        {
+          "code": "process_technology",
+          "label": "工艺/技术"
+        },
+        {
+          "code": "design_technical_development",
+          "label": "设计/技术深化"
+        },
+        {
+          "code": "procurement_project",
+          "label": "采购/项目管理"
+        },
+        {
+          "code": "installation_acceptance",
+          "label": "安装/验收"
+        },
+        {
+          "code": "maintenance_troubleshooting",
+          "label": "维护/故障处理"
+        },
+        {
+          "code": "faq_explain",
+          "label": "问答/解释"
+        },
+        {
+          "code": "other",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "id": "public_claim_status",
+      "label": "公开声明状态",
+      "options": [
+        {
+          "code": "pending_verification",
+          "label": "待核验"
+        },
+        {
+          "code": "public_approved",
+          "label": "可公开"
+        },
+        {
+          "code": "prohibited",
+          "label": "禁止公开"
+        }
+      ]
+    },
+    {
+      "id": "content_origin",
+      "label": "内容来源类型",
+      "options": [
+        {
+          "code": "enterprise_authored",
+          "label": "企业人工撰写"
+        },
+        {
+          "code": "ai_assisted_draft",
+          "label": "AI 辅助草稿"
+        },
+        {
+          "code": "template_draft",
+          "label": "行业包模板草稿"
+        },
+        {
+          "code": "demo_draft",
+          "label": "DEMO 示例草稿"
+        }
+      ]
+    },
+    {
+      "id": "project_status",
+      "label": "工程状态（内部）",
+      "options": [
+        {
+          "code": "lead",
+          "label": "线索"
+        },
+        {
+          "code": "bidding",
+          "label": "投标/报价"
+        },
+        {
+          "code": "contracted",
+          "label": "已签约"
+        },
+        {
+          "code": "in_production",
+          "label": "制作中"
+        },
+        {
+          "code": "installing",
+          "label": "安装中"
+        },
+        {
+          "code": "completed",
+          "label": "已完工"
+        },
+        {
+          "code": "warranty",
+          "label": "质保期内"
+        },
+        {
+          "code": "archived",
+          "label": "已归档"
+        }
+      ]
+    },
+    {
+      "id": "public_reuse_status",
+      "label": "事实公开复用状态（内部）",
+      "options": [
+        {
+          "code": "prohibited",
+          "label": "禁止复用"
+        },
+        {
+          "code": "pending_verification",
+          "label": "待核验"
+        },
+        {
+          "code": "public_approved",
+          "label": "可按授权范围复用"
+        }
+      ]
+    },
+    {
+      "id": "content_format",
+      "label": "内容形式",
+      "options": [
+        {
+          "code": "concept",
+          "label": "概念解释"
+        },
+        {
+          "code": "guide",
+          "label": "选型指南"
+        },
+        {
+          "code": "comparison",
+          "label": "比较分析"
+        },
+        {
+          "code": "technical",
+          "label": "技术说明"
+        },
+        {
+          "code": "process",
+          "label": "工艺流程"
+        },
+        {
+          "code": "design",
+          "label": "设计深化"
+        },
+        {
+          "code": "standard",
+          "label": "标准与规范"
+        },
+        {
+          "code": "troubleshooting",
+          "label": "故障排查"
+        },
+        {
+          "code": "project",
+          "label": "项目管理"
+        }
+      ]
+    }
+  ]
+}

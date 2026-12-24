@@ -1,0 +1,129 @@
+---
+import type { TaxonomyTerm } from "emdash";
+import type { ContentEntry, Locale } from "../../lib/emdash/types.ts";
+import type { PublicCenterCollection } from "../../lib/content/contracts.ts";
+import { toPublicCard } from "./card.ts";
+import { entryDataLocale, publicEntryPath } from "./routing.ts";
+import { createTranslator, describeContentLocale } from "../../i18n/index.ts";
+import { formatPublicDate } from "../../i18n/format.ts";
+import MediaFigure from "./MediaFigure.astro";
+
+interface Props {
+	entry: ContentEntry<Record<string, unknown>>;
+	centerId: PublicCenterCollection;
+	locale: Locale;
+	terms?: readonly TaxonomyTerm[];
+	variant?: "default" | "feature" | "editorial" | "wide" | "compact";
+	featured?: boolean;
+	index?: number;
+}
+
+const {
+	entry,
+	centerId,
+	locale,
+	terms = [],
+	variant = "default",
+	featured = false,
+	index = 0,
+} = Astro.props;
+const card = toPublicCard(entry, centerId);
+const href = publicEntryPath(centerId, entry, locale) ?? undefined;
+const { t } = createTranslator(locale);
+const published = formatPublicDate(card.publishedAt, locale);
+const actualLocale = entryDataLocale(entry.data);
+const fallbackDescription =
+	actualLocale && actualLocale !== locale
+		? describeContentLocale(locale, actualLocale)
+		: null;
+const fallbackContentLang =
+	fallbackDescription?.isFallback === true ? fallbackDescription.renderedBcp47 : undefined;
+const fallbackContentDir =
+	fallbackDescription?.isFallback === true ? fallbackDescription.renderedDir : undefined;
+const previewEnabled = import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1";
+const isPreviewFixture =
+	previewEnabled && entry.data.preview_fixture === true;
+let PreviewVisual:
+	| (typeof import("../commercial/PreviewVisual.astro"))["default"]
+	| null = null;
+let previewLabel = "";
+if (isPreviewFixture) {
+	const [visualModule, copyModule] = await Promise.all([
+		import("../commercial/PreviewVisual.astro"),
+		import("../commercial/preview-copy.ts"),
+	]);
+	PreviewVisual = visualModule.default;
+	previewLabel = copyModule.getPreviewCopy(locale)["preview.badge"];
+}
+---
+
+<article
+	class:list={[
+		"site-card",
+		"commercial-card",
+		`commercial-card--${variant}`,
+		featured && "commercial-card--featured",
+		"overflow-hidden",
+		isPreviewFixture && "commercial-card--preview",
+	]}
+>
+	<a class="card-link commercial-card__link" href={href} aria-disabled={href ? undefined : "true"}>
+		{
+			card.media && (
+				<div class="site-card__media commercial-card__media">
+					<span class="commercial-card__media-tag">{terms[0]?.label ?? t("home.eyebrow")}</span>
+					{isPreviewFixture && PreviewVisual && (
+						<div class="commercial-card__preview-visual">
+							<PreviewVisual
+								previewLabel={previewLabel}
+								eyebrow={terms[0]?.label ?? t("home.eyebrow")}
+								title={card.title}
+								index={index}
+							/>
+						</div>
+					)}
+					<div class:list={["commercial-card__media-native", isPreviewFixture && "is-preview-source"]}>
+						<MediaFigure
+							image={card.media}
+							alt={card.title}
+							contentLang={fallbackContentLang}
+							contentDir={fallbackContentDir}
+						/>
+					</div>
+				</div>
+			)
+		}
+		<div class="site-card__body commercial-card__body">
+			{isPreviewFixture && <span class="badge commercial-card__preview">{previewLabel}</span>}
+			<h2 lang={fallbackContentLang} dir={fallbackContentDir}>{card.title}</h2>
+			{card.excerpt && <p lang={fallbackContentLang} dir={fallbackContentDir}>{card.excerpt}</p>}
+			{
+				fallbackDescription?.isFallback && (
+					<span class="chip">
+						{t("fallback.renderedIn", { language: fallbackDescription.renderedLabel })}
+					</span>
+				)
+			}
+			{
+				terms.length > 0 && (
+					<ul class="chip-list commercial-card__tags" aria-label={t("content.tags")}>
+						{terms.slice(0, 4).map((term) => (
+							<li class="chip">{term.label}</li>
+						))}
+					</ul>
+				)
+			}
+			{
+				published && (
+					<time datetime={card.publishedAt?.toISOString()} class="field-hint commercial-card__published">
+						{t("content.publishedOn", { date: published })}
+					</time>
+				)
+			}
+			<span class="commercial-card__cta" aria-hidden="true">
+				{t("common.viewDetails")}
+				<span class="precision-arrow">→</span>
+			</span>
+		</div>
+	</a>
+</article>

@@ -1,0 +1,20 @@
+---
+import ContentCenterListPage from "../../layouts/ContentCenterListPage.astro";
+import {
+	applyContentCenterResponseStatus,
+	prepareContentCenterListRoute,
+	type ContentCenterListPreflight,
+} from "../../components/content/route-preflight.ts";
+
+interface Props {
+	preflight?: ContentCenterListPreflight;
+}
+
+const suppliedPreflight = (Astro.props as Props).preflight;
+const preflight =
+	suppliedPreflight ??
+	(await prepareContentCenterListRoute(Astro, { centerId: "knowledge" }));
+if (!suppliedPreflight) applyContentCenterResponseStatus(Astro, preflight.status);
+---
+
+<ContentCenterListPage centerId="knowledge" preflight={preflight} />

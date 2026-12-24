@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "description": "内容模板：仅用于显式生成企业草稿（status=draft），不包含任何已发布企业事实，生产初始化默认不导入。",
+  "assetId": "advertising.template.enterprise-drafts",
+  "productionImportByDefault": false,
+  "requiresExplicitImport": true,
+  "targetStatus": "draft",
+  "contentOrigin": "template_draft",
+  "placeholderMarker": "TODO_VERIFY_BY_ENTERPRISE",
+  "rules": [
+    "生成器只允许创建 draft 状态条目，禁止设置 published/scheduled。",
+    "content_origin 必须写入 template_draft（若由 AI 生成则写 ai_assisted_draft，若由 DEMO 导入则写 demo_draft）。",
+    "public_claim_status 保持 pending_verification，直到企业审核人核验证据与授权。",
+    "占位文本、空数组与 null 不得被当作真实企业参数、客户、案例或能力声明。",
+    "企业编辑后的内容属于企业独立数据，后续行业包升级不得覆盖企业正文、媒体、审核与授权。"
+  ],
+  "templates": [
+    {
+      "id": "template.products.scaffold",
+      "collection": "products",
+      "kind": "draft-scaffold",
+      "draft": {
+        "title": "TODO_VERIFY_BY_ENTERPRISE: 产品名称",
+        "excerpt": "TODO_VERIFY_BY_ENTERPRISE: 产品摘要",
+        "primary_module": "general",
+        "content_origin": "template_draft",
+        "public_claim_status": "pending_verification",
+        "main_images": [],
+        "detail_images": [],
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "template.projects.scaffold",
+      "collection": "projects",
+      "kind": "internal-draft-scaffold",
+      "draft": {
+        "title": "TODO_VERIFY_BY_ENTERPRISE: 项目内部名称",
+        "project_no": null,
+        "project_status": "lead",
+        "public_reuse_status": "prohibited",
+        "evidence_refs": [],
+        "contract_refs": [],
+        "authorization_refs": []
+      },
+      "note": "仅作为内部工程项目记录草稿骨架；不生成公开内容，不代表任何真实项目。"
+    },
+    {
+      "id": "template.cases.scaffold",
+      "collection": "cases",
+      "kind": "draft-scaffold",
+      "draft": {
+        "title": "TODO_VERIFY_BY_ENTERPRISE: 案例标题",
+        "excerpt": "TODO_VERIFY_BY_ENTERPRISE: 案例摘要",
+        "primary_module": "general",
+        "content_origin": "template_draft",
+        "public_claim_status": "pending_verification",
+        "redaction_completed": false,
+        "independent_source_approved": false,
+        "evidence_refs": [],
+        "image_authorization_refs": []
+      },
+      "note": "project 关系字段留空；发布前必须满足 governance/case-source-policy.json（有效 Project 或批准的独立来源）。"
+    },
+    {
+      "id": "template.solutions.scaffold",
+      "collection": "solutions",
+      "kind": "draft-scaffold",
+      "draft": {
+        "title": "TODO_VERIFY_BY_ENTERPRISE: 解决方案标题",
+        "excerpt": "TODO_VERIFY_BY_ENTERPRISE: 方案摘要",
+        "primary_module": "general",
+        "content_origin": "template_draft",
+        "public_claim_status": "pending_verification",
+        "solution_components": [],
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "template.services.scaffold",
+      "collection": "services",
+      "kind": "draft-scaffold",
+      "draft": {
+        "title": "TODO_VERIFY_BY_ENTERPRISE: 服务名称",
+        "excerpt": "TODO_VERIFY_BY_ENTERPRISE: 服务摘要",
+        "primary_module": "general",
+        "content_origin": "template_draft",
+        "public_claim_status": "pending_verification",
+        "process_stages": [],
+        "evidence_refs": []
+      }
+    },
+    {
+      "id": "template.knowledge.scaffold",
+      "collection": "knowledge",
+      "kind": "draft-scaffold",
+      "draft": {
+        "title": "TODO_VERIFY_BY_ENTERPRISE: 知识标题",
+        "excerpt": "TODO_VERIFY_BY_ENTERPRISE: 知识摘要",
+        "primary_module": "general",
+        "article_type": "other",
+        "content_origin": "template_draft",
+        "public_claim_status": "pending_verification",
+        "sources": [],
+        "evidence_refs": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+---
+interface Props {
+	verified: boolean;
+	label: string;
+}
+
+const { verified, label } = Astro.props;
+---
+
+{
+	verified === true && (
+		<span class="badge badge--verified" role="status">
+			{label}
+		</span>
+	)
+}

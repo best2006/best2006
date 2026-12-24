@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "description": "共享标签受控起步词典与同义词映射。同义词只用于治理与检索归并，不创建重复标签；所有 slug 必须存在于 taxonomies/tag.json 的初始词条或经治理新增。",
+  "policyFile": "governance/taxonomy-governance.json",
+  "canonicalTags": [
+    {
+      "slug": "outdoor",
+      "label": "户外",
+      "synonyms": [
+        "室外",
+        "露天"
+      ]
+    },
+    {
+      "slug": "custom",
+      "label": "定制",
+      "synonyms": [
+        "定做",
+        "非标定制"
+      ]
+    },
+    {
+      "slug": "aluminum_alloy",
+      "label": "铝合金",
+      "synonyms": [
+        "铝材",
+        "铝合金材质"
+      ]
+    },
+    {
+      "slug": "stainless_steel",
+      "label": "不锈钢",
+      "synonyms": [
+        "不锈钢材质"
+      ]
+    },
+    {
+      "slug": "energy_saving",
+      "label": "节能",
+      "synonyms": [
+        "低能耗"
+      ]
+    },
+    {
+      "slug": "waterproof",
+      "label": "防水",
+      "synonyms": [
+        "防潮防水"
+      ]
+    },
+    {
+      "slug": "engineering_delivery",
+      "label": "工程交付",
+      "synonyms": [
+        "工程安装交付"
+      ]
+    },
+    {
+      "slug": "safety_compliance",
+      "label": "安全合规",
+      "synonyms": [
+        "安全规范"
+      ]
+    },
+    {
+      "slug": "storefront",
+      "label": "门头招牌",
+      "synonyms": [
+        "门头招牌"
+      ]
+    },
+    {
+      "slug": "letter",
+      "label": "发光字",
+      "synonyms": [
+        "发光字"
+      ]
+    },
+    {
+      "slug": "lightbox",
+      "label": "灯箱",
+      "synonyms": [
+        "灯箱"
+      ]
+    },
+    {
+      "slug": "wayfinding",
+      "label": "标识导视",
+      "synonyms": [
+        "标识导视"
+      ]
+    },
+    {
+      "slug": "monument",
+      "label": "精神堡垒",
+      "synonyms": [
+        "精神堡垒"
+      ]
+    },
+    {
+      "slug": "roof",
+      "label": "楼顶大字",
+      "synonyms": [
+        "楼顶大字"
+      ]
+    },
+    {
+      "slug": "led",
+      "label": "LED 显示屏",
+      "synonyms": [
+        "LED 显示屏"
+      ]
+    },
+    {
+      "slug": "baffle",
+      "label": "铝方通",
+      "synonyms": [
+        "铝方通"
+      ]
+    },
+    {
+      "slug": "grille",
+      "label": "铝格栅",
+      "synonyms": [
+        "铝格栅"
+      ]
+    },
+    {
+      "slug": "panel",
+      "label": "铝单板",
+      "synonyms": [
+        "铝单板"
+      ]
+    },
+    {
+      "slug": "hoarding",
+      "label": "工地围挡",
+      "synonyms": [
+        "工地围挡"
+      ]
+    },
+    {
+      "slug": "steel",
+      "label": "不锈钢",
+      "synonyms": [
+        "不锈钢"
+      ]
+    },
+    {
+      "slug": "aluminum",
+      "label": "铝材",
+      "synonyms": [
+        "铝材"
+      ]
+    },
+    {
+      "slug": "acrylic",
+      "label": "亚克力",
+      "synonyms": [
+        "亚克力"
+      ]
+    },
+    {
+      "slug": "pvc",
+      "label": "PVC",
+      "synonyms": [
+        "PVC"
+      ]
+    },
+    {
+      "slug": "galvanized",
+      "label": "镀锌板",
+      "synonyms": [
+        "镀锌板"
+      ]
+    },
+    {
+      "slug": "soft_film",
+      "label": "软膜",
+      "synonyms": [
+        "软膜"
+      ]
+    },
+    {
+      "slug": "board",
+      "label": "板材",
+      "synonyms": [
+        "板材"
+      ]
+    },
+    {
+      "slug": "uv",
+      "label": "UV 打印",
+      "synonyms": [
+        "UV 打印"
+      ]
+    },
+    {
+      "slug": "printing",
+      "label": "写真喷绘",
+      "synonyms": [
+        "写真喷绘"
+      ]
+    },
+    {
+      "slug": "laser",
+      "label": "激光切割",
+      "synonyms": [
+        "激光切割"
+      ]
+    },
+    {
+      "slug": "welding",
+      "label": "焊接",
+      "synonyms": [
+        "焊接"
+      ]
+    },
+    {
+      "slug": "bending",
+      "label": "折弯",
+      "synonyms": [
+        "折弯"
+      ]
+    },
+    {
+      "slug": "brushed",
+      "label": "拉丝",
+      "synonyms": [
+        "拉丝"
+      ]
+    },
+    {
+      "slug": "spraying",
+      "label": "喷涂",
+      "synonyms": [
+        "喷涂"
+      ]
+    },
+    {
+      "slug": "surface",
+      "label": "表面处理",
+      "synonyms": [
+        "表面处理"
+      ]
+    },
+    {
+      "slug": "commercial_store",
+      "label": "商业门店",
+      "synonyms": [
+        "商业门店"
+      ]
+    },
+    {
+      "slug": "mall",
+      "label": "商场",
+      "synonyms": [
+        "商场"
+      ]
+    },
+    {
+      "slug": "park",
+      "label": "企业园区",
+      "synonyms": [
+        "企业园区"
+      ]
+    },
+    {
+      "slug": "facade",
+      "label": "建筑外立面",
+      "synonyms": [
+        "建筑外立面"
+      ]
+    },
+    {
+      "slug": "indoor",
+      "label": "室内空间",
+      "synonyms": [
+        "室内空间"
+      ]
+    },
+    {
+      "slug": "site",
+      "label": "工地现场",
+      "synonyms": [
+        "工地现场"
+      ]
+    },
+    {
+      "slug": "cooling",
+      "label": "散热",
+      "synonyms": [
+        "散热"
+      ]
+    },
+    {
+      "slug": "structure",
+      "label": "结构固定",
+      "synonyms": [
+        "结构固定"
+      ]
+    },
+    {
+      "slug": "high_altitude",
+      "label": "高空安装",
+      "synonyms": [
+        "高空安装"
+      ]
+    },
+    {
+      "slug": "safety",
+      "label": "施工安全",
+      "synonyms": [
+        "施工安全"
+      ]
+    },
+    {
+      "slug": "acceptance",
+      "label": "工程验收",
+      "synonyms": [
+        "工程验收"
+      ]
+    },
+    {
+      "slug": "repair",
+      "label": "故障维修",
+      "synonyms": [
+        "故障维修"
+      ]
+    },
+    {
+      "slug": "maintenance",
+      "label": "维护保养",
+      "synonyms": [
+        "维护保养"
+      ]
+    },
+    {
+      "slug": "quote",
+      "label": "工程报价",
+      "synonyms": [
+        "工程报价"
+      ]
+    },
+    {
+      "slug": "install",
+      "label": "安装",
+      "synonyms": [
+        "安装"
+      ]
+    },
+    {
+      "slug": "electrical",
+      "label": "电气",
+      "synonyms": [
+        "电气"
+      ]
+    },
+    {
+      "slug": "light_source",
+      "label": "光源",
+      "synonyms": [
+        "光源"
+      ]
+    },
+    {
+      "slug": "layout",
+      "label": "布点规划",
+      "synonyms": [
+        "布点规划"
+      ]
+    },
+    {
+      "slug": "approval",
+      "label": "审批",
+      "synonyms": [
+        "审批"
+      ]
+    },
+    {
+      "slug": "delivery",
+      "label": "施工交付",
+      "synonyms": [
+        "施工交付"
+      ]
+    },
+    {
+      "slug": "material",
+      "label": "材料",
+      "synonyms": [
+        "材料"
+      ]
+    },
+    {
+      "slug": "ceiling",
+      "label": "吊顶",
+      "synonyms": [
+        "吊顶"
+      ]
+    }
+  ],
+  "rules": [
+    "同义词命中后必须转换为规范 tag slug 再写入内容。",
+    "不得创建仅大小写、空格、全半角或同义词差异的重复标签。",
+    "标签不是产品参数，也不承担主导航目录。",
+    "普通标签聚合页默认 noindex。"
+  ]
+}

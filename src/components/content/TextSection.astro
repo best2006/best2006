@@ -1,0 +1,21 @@
+---
+import type { TextDirection } from "../../lib/emdash/types.ts";
+
+interface Props {
+	title: string;
+	text?: string | null;
+	contentLang?: string;
+	contentDir?: TextDirection;
+}
+
+const { title, text, contentLang, contentDir } = Astro.props;
+---
+
+{
+	text && (
+		<section class="detail-panel">
+			<h2>{title}</h2>
+			<p lang={contentLang} dir={contentDir}>{text}</p>
+		</section>
+	)
+}

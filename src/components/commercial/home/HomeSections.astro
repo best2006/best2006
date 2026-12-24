@@ -1,0 +1,306 @@
+---
+import type { Locale } from "../../../lib/emdash/types.ts";
+import { createTranslator } from "../../../i18n/index.ts";
+import { localizedPath } from "../../../lib/emdash/locales.ts";
+import {
+	centerDescriptionKey,
+	centerTitleKey,
+	getContentCenter,
+} from "../../content/catalog.ts";
+import HomeHero from "../HomeHero.astro";
+import HomeModuleGrid from "../HomeModuleGrid.astro";
+import CenterEntryCard from "../CenterEntryCard.astro";
+import SectionHeader from "../SectionHeader.astro";
+import ProcessSteps from "../ProcessSteps.astro";
+import CtaBand from "../CtaBand.astro";
+import HomeClientShowcase from "./HomeClientShowcase.astro";
+import type { CmsClientLogo } from "../../../lib/content/cms-client-logos.ts";
+import { toPublicCard } from "../../content/card.ts";
+import { publicEntryPath } from "../../content/routing.ts";
+import { cleanText, publicOptionLabel } from "../center-card-data.ts";
+import {
+	homeCenterModules,
+	homeCollectionLayoutClass,
+	homeSectionRenderer,
+	resolveHomeSectionAction,
+	resolveLocalizedText,
+	type HomePageData,
+} from "./home-data.ts";
+
+interface Props {
+	locale: Locale;
+	data: HomePageData;
+	clientLogos: readonly CmsClientLogo[];
+}
+
+const { locale, data, clientLogos } = Astro.props;
+const { t } = createTranslator(locale);
+const capabilityIconPaths = [
+	"M4 5h16v14H4zM8 9h8M8 13h5",
+	"M4 17h16M6 17V8l6-4 6 4v9M9 12h6",
+	"M3 16h18M5 16V7h9v9M14 10h4l3 3v3",
+	"M12 3v18M3 12h18M7 7l10 10M17 7 7 17",
+	"m5 12 4 4L19 6M4 4h7M4 20h16",
+];
+
+function collectionSectionClass(section: {
+	readonly component: string;
+	readonly center: "products" | "solutions" | "cases" | "knowledge" | "services";
+}): string[] {
+	const surface =
+		section.component === "home.products" ||
+		section.component === "home.solutions" ||
+		section.component === "home.knowledge"
+			? "precision-home-section--surface"
+			: "";
+	return [
+		"precision-home-section",
+		"home-collection-section",
+		`precision-home-${section.center}`,
+		`home-section--${section.component.replace("home.", "")}`,
+		surface,
+	];
+}
+---
+
+{
+	data.sections.map(({ section, entries, centers = [] }, index) => {
+		const renderer = homeSectionRenderer(section.component);
+		if (!renderer) return null;
+		const headingId = `home-${renderer}-${index}-title`;
+
+		if (section.component === "home.hero") {
+			return (
+				<HomeHero
+					locale={locale}
+					centers={data.visibleCenters}
+					section={section}
+				/>
+			);
+		}
+
+		if (section.component === "home.modules") {
+			return (
+				<HomeModuleGrid
+					locale={locale}
+					modules={homeCenterModules(centers)}
+					section={section}
+				/>
+			);
+		}
+
+		if (section.component === "home.capabilities") {
+			const heading = resolveLocalizedText(section.heading, t("about.modulesTitle"));
+			const description = resolveLocalizedText(section.subheading, t("about.modulesBody"));
+			return (
+				<section
+					class="precision-home-section precision-home-section--surface precision-home-capabilities"
+					aria-labelledby={headingId}
+				>
+					<div class="site-container">
+						<SectionHeader
+							id={headingId}
+							title={heading}
+							description={description}
+						/>
+						{
+							section.showCenterLinks && data.visibleCenters.length > 0 && (
+								<ul class="precision-about-capabilities__grid">
+									{data.visibleCenters.map((center, centerIndex) => (
+										<li>
+											<a href={center.href}>
+												<span class="precision-about-capability__icon" aria-hidden="true">
+													<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+														<path d={capabilityIconPaths[centerIndex % capabilityIconPaths.length]} />
+													</svg>
+												</span>
+												<strong>{center.title}</strong>
+												<p>{center.description}</p>
+											</a>
+										</li>
+									))}
+								</ul>
+							)
+						}
+					</div>
+				</section>
+			);
+		}
+
+		if (section.component === "home.cta") {
+			return (
+				<div class="site-container precision-home-cta">
+					<CtaBand locale={locale} section={section} />
+				</div>
+			);
+		}
+
+		const defaultTitle =
+			section.component === "home.services" && section.mode === "process"
+				? t("home.processTitle")
+				: section.component === "home.knowledge"
+					? t("home.knowledgeTitle")
+				: t(centerTitleKey(section.center));
+		const defaultDescription =
+			section.component === "home.services" && section.mode === "process"
+				? t("home.processBody")
+				: section.component === "home.knowledge"
+					? ""
+				: t(centerDescriptionKey(section.center));
+		const heading = resolveLocalizedText(section.heading, defaultTitle);
+		const description = resolveLocalizedText(section.subheading, defaultDescription);
+		const action = resolveHomeSectionAction(locale, section.cta, {
+			label: t("content.viewAll"),
+			href: localizedPath(locale, getContentCenter(section.center).listRoute),
+			variant: "text",
+		});
+		const layoutClass = homeCollectionLayoutClass(section.layout);
+
+		if (section.component === "home.knowledge") {
+			return (
+				<>
+				<section
+					class:list={collectionSectionClass(section)}
+					aria-labelledby={headingId}
+				>
+					<div class="site-container">
+						<SectionHeader
+							id={headingId}
+							title={heading}
+						/>
+						<ul class="home-knowledge-grid">
+							{entries.map((entry) => {
+								const card = toPublicCard(entry, "knowledge");
+								const format = cleanText(entry.data.content_format);
+								const badge = format
+									? publicOptionLabel("content_format", format, locale)
+									: card.articleType
+										? publicOptionLabel("article_type", card.articleType, locale)
+										: "";
+								const href = publicEntryPath("knowledge", entry, locale);
+								return (
+									<li>
+										<article class="home-knowledge-card">
+											{badge && <span class="home-knowledge-card__badge">{badge}</span>}
+											<h3><a href={href ?? undefined}>{card.title}</a></h3>
+											{card.excerpt && <p>{card.excerpt}</p>}
+											<a class="home-knowledge-card__link" href={href ?? undefined}>
+												{t("home.readArticle")}
+												<span aria-hidden="true">→</span>
+											</a>
+										</article>
+									</li>
+								);
+							})}
+						</ul>
+					</div>
+				</section>
+				{clientLogos.length > 0 && <HomeClientShowcase locale={locale} brands={clientLogos} />}
+			</>
+			);
+		}
+
+		if (section.component === "home.services") {
+			const showCards = section.mode === "featured" && entries.length > 0;
+			return (
+				<section
+					class:list={collectionSectionClass(section)}
+					aria-labelledby={headingId}
+				>
+					<div class="site-container">
+						<SectionHeader
+							id={headingId}
+							title={heading}
+							description={description}
+						>
+							{
+								section.mode === "featured" && (
+									<a
+										class="commercial-text-link home-section-action"
+										data-action-variant={action.variant}
+										href={action.href}
+									>
+										{action.label}
+										<span class="precision-arrow" aria-hidden="true">→</span>
+									</a>
+								)
+							}
+						</SectionHeader>
+						{section.showProcessSteps && <ProcessSteps locale={locale} />}
+						{
+							showCards && (
+								<ul
+									class:list={[
+										layoutClass,
+										section.showProcessSteps && "home-services__cards--after-steps",
+									]}
+								>
+									{entries.map((entry, entryIndex) => (
+										<li>
+											<CenterEntryCard
+												entry={entry}
+												centerId="services"
+												locale={locale}
+												index={entryIndex}
+											/>
+										</li>
+									))}
+								</ul>
+							)
+						}
+						{
+							section.mode === "process" && (
+								<div class="precision-home-section__action">
+									<a
+										class="button button--secondary home-section-action"
+										data-action-variant={action.variant}
+										href={action.href}
+									>
+										{action.label}
+										<span class="precision-arrow" aria-hidden="true">→</span>
+									</a>
+								</div>
+							)
+						}
+					</div>
+				</section>
+			);
+		}
+
+		return (
+			<section
+				class:list={collectionSectionClass(section)}
+				aria-labelledby={headingId}
+			>
+				<div class="site-container">
+					<SectionHeader
+						id={headingId}
+						title={heading}
+						description={description}
+					>
+						<a
+							class="commercial-text-link home-section-action"
+							data-action-variant={action.variant}
+							href={action.href}
+						>
+							{action.label}
+							<span class="precision-arrow" aria-hidden="true">→</span>
+						</a>
+					</SectionHeader>
+					<ul class={layoutClass}>
+						{entries.map((entry, entryIndex) => (
+							<li>
+								<CenterEntryCard
+									entry={entry}
+									centerId={section.center}
+									locale={locale}
+									index={entryIndex}
+								/>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		);
+	})
+}

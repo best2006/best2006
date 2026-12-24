@@ -1,0 +1,249 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/common/Breadcrumbs.astro";
+import { resolvePublicContactLinks } from "../components/common/public-enterprise.ts";
+import PageHero from "../components/commercial/PageHero.astro";
+import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
+import { getRobotsDirective } from "../components/seo/seo-policy.ts";
+import { buildStructuredData } from "../components/seo/structured-data.ts";
+import { createTranslator } from "../i18n/index.ts";
+import { resolveRequestLocale } from "../i18n/routing.ts";
+import { localizedPath } from "../lib/emdash/locales.ts";
+import { loadCmsSiteSettings } from "../lib/content/cms-site-settings.ts";
+import {
+	loadPublicSiteProfileWithCacheHint,
+	resolvePublicSiteProfile,
+} from "../lib/content/public-site-profile.ts";
+
+const locale = resolveRequestLocale({
+	originPathname: Astro.originPathname,
+	currentLocale: Astro.currentLocale,
+	url: Astro.url,
+});
+const { t } = createTranslator(locale);
+const previewCopy =
+	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1"
+		? (await import("../components/commercial/preview-copy.ts")).getPreviewCopy(locale)
+		: null;
+const profile = PREVIEW_FIXTURE_ENABLED
+	? resolvePublicSiteProfile({})
+	: (await loadPublicSiteProfileWithCacheHint()).data;
+const publicContact = resolvePublicContactLinks(profile.contact);
+const cmsSettings = (await loadCmsSiteSettings()).settings;
+const email = publicContact.email?.value ?? "";
+const phone = publicContact.phone?.value ?? "";
+const address = publicContact.address ?? "";
+const serviceHours = publicContact.serviceHours ?? "";
+const displayPhone =
+	phone || (PREVIEW_FIXTURE_ENABLED ? previewCopy?.["footer.previewPhone"] ?? "" : "");
+const displayEmail =
+	email || (PREVIEW_FIXTURE_ENABLED ? previewCopy?.["footer.previewEmail"] ?? "" : "");
+const displayAddress =
+	address || (PREVIEW_FIXTURE_ENABLED ? previewCopy?.["footer.previewAddress"] ?? "" : "");
+const displayHours =
+	serviceHours || (PREVIEW_FIXTURE_ENABLED ? previewCopy?.["footer.previewHours"] ?? "" : "");
+const northAmericaWhatsapp = cmsSettings?.contact.northAmericaWhatsapp ?? "";
+const middleEastWhatsapp = cmsSettings?.contact.middleEastWhatsapp ?? "";
+const northAmericaWhatsappDigits = northAmericaWhatsapp.replace(/\D/g, "");
+const middleEastWhatsappDigits = middleEastWhatsapp.replace(/\D/g, "");
+const telegramUrl = cmsSettings?.contact.telegramUrl ?? null;
+const telegramValue = telegramUrl
+	? (() => {
+			try {
+				const telegram = new URL(telegramUrl);
+				const handle = telegram.pathname.split("/").filter(Boolean).at(-1);
+				return handle ? `@${handle}` : telegram.hostname;
+			} catch {
+				return telegramUrl;
+			}
+		})()
+	: null;
+const overseasEmail = cmsSettings?.contact.overseasEmail ?? displayEmail;
+const overseasChannels = [
+	...(northAmericaWhatsappDigits
+		? [{ key: "north-america-whatsapp", region: t("contact.regionNorthAmerica"), label: "WhatsApp", value: northAmericaWhatsapp, href: `https://wa.me/${northAmericaWhatsappDigits}`, external: true }]
+		: []),
+	...(telegramUrl && telegramValue
+		? [{ key: "russia-telegram", region: t("contact.regionRussia"), label: "Telegram", value: telegramValue, href: telegramUrl, external: true }]
+		: []),
+	...(middleEastWhatsappDigits
+		? [{ key: "middle-east-whatsapp", region: t("contact.regionMiddleEast"), label: "WhatsApp", value: middleEastWhatsapp, href: `https://wa.me/${middleEastWhatsappDigits}`, external: true }]
+		: []),
+	...(overseasEmail
+		? [{ key: "overseas-email", region: t("contact.regionGlobal"), label: t("contact.email"), value: overseasEmail, href: `mailto:${overseasEmail}`, external: false }]
+		: []),
+];
+const contactChannels = [
+	{
+		key: "phone",
+		label: t("contact.phone"),
+		value: displayPhone,
+		href: publicContact.phone?.href ?? null,
+	},
+	{
+		key: "email",
+		label: t("contact.email"),
+		value: displayEmail,
+		href: publicContact.email?.href ?? null,
+	},
+	{ key: "address", label: t("contact.address"), value: displayAddress, href: null },
+	{ key: "hours", label: t("contact.hours"), value: displayHours, href: null },
+].filter((item) => Boolean(item.value));
+const canonicalPath = localizedPath(locale, "/contact/");
+const breadcrumbs = [
+	{ name: t("common.home"), href: localizedPath(locale, "/") },
+	{ name: t("contact.title"), href: canonicalPath },
+];
+const jsonLd = [
+	buildStructuredData({
+		type: "contact",
+		url: canonicalPath,
+		name: t("contact.title"),
+		description: t("contact.description"),
+	}),
+].filter((item): item is Record<string, unknown> => item !== null);
+---
+
+<Base
+	title={t("contact.title")}
+	description={t("contact.description")}
+	locale={locale}
+	robots={getRobotsDirective({ kind: "fixed" })}
+	noCache={PREVIEW_FIXTURE_ENABLED}
+	breadcrumbs={breadcrumbs}
+	canonicalPath={canonicalPath}
+	jsonLd={jsonLd}
+>
+	<div class="site-container precision-contact-page commercial-contact-page">
+		<Breadcrumbs items={breadcrumbs} label={t("common.breadcrumb")} />
+		<PageHero title={t("contact.title")} description={t("contact.description")} />
+
+		<section class="contact-channel-cards" aria-label={t("contact.channelsTitle")}>
+			{contactChannels.length === 0 && (
+				<p class="field-hint">{t("contact.channelsNotConfigured")}</p>
+			)}
+			{
+				contactChannels.map((channel) => (
+					<article class="contact-channel-card" data-contact-channel={channel.key}>
+						<span class="contact-channel-card__icon" aria-hidden="true">
+							{channel.key === "phone" && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+									<path d="M6.5 3.5h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" />
+								</svg>
+							)}
+							{channel.key === "email" && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+									<rect x="3" y="5" width="18" height="14" rx="2" />
+									<path d="m4 7 8 6 8-6" />
+								</svg>
+							)}
+							{channel.key === "address" && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+									<path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z" />
+									<circle cx="12" cy="10" r="2.2" />
+								</svg>
+							)}
+							{channel.key === "hours" && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+									<circle cx="12" cy="12" r="8.5" />
+									<path d="M12 7v5l3.2 2" />
+								</svg>
+							)}
+						</span>
+						<h2>{channel.label}</h2>
+						{channel.href ? (
+							<a href={channel.href}>{channel.value}</a>
+						) : (
+							<p>{channel.value}</p>
+						)}
+					</article>
+				))
+			}
+		</section>
+
+		<section class="contact-overseas" aria-labelledby="contact-overseas-title">
+			<div class="contact-overseas__copy">
+				<p class="commercial-section-head__eyebrow">Overseas / International</p>
+				<h2 id="contact-overseas-title">{t("contact.overseasTitle")}</h2>
+				<p>{t("contact.overseasBody")}</p>
+			</div>
+			<div class="contact-channel-cards contact-overseas__cards">
+				{overseasChannels.map((channel) => (
+					<article class="contact-channel-card" data-contact-channel={`overseas-${channel.key}`}>
+						<span class="contact-channel-card__region">{channel.region}</span>
+						<span class="contact-channel-card__icon" aria-hidden="true">
+							{channel.key.endsWith("whatsapp") && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+									<path d="M4 5h16v11H9l-5 4V5Z" />
+									<path d="M8.5 9.5h7M8.5 12.5h4" />
+								</svg>
+							)}
+							{channel.key === "russia-telegram" && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+									<path d="m20 4-3 15-5-4-4 3 1-6L20 4Z" />
+									<path d="m9 12 11-8" />
+								</svg>
+							)}
+							{channel.key === "overseas-email" && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+									<rect x="3" y="5" width="18" height="14" rx="2" />
+									<path d="m4 7 8 6 8-6" />
+								</svg>
+							)}
+						</span>
+						<h3>{channel.label}</h3>
+						{channel.href ? (
+							<a
+								href={channel.href}
+								target={channel.external ? "_blank" : undefined}
+								rel={channel.external ? "noopener noreferrer" : undefined}
+							>
+								{channel.value}
+							</a>
+						) : (
+							<p>{channel.value}</p>
+						)}
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="contact-map-section" aria-labelledby="contact-map-title">
+			<div class="contact-map-section__copy">
+				<p class="commercial-section-head__eyebrow">{t("contact.mapTitle")}</p>
+				<h2 id="contact-map-title">{displayAddress || t("contact.address")}</h2>
+				<p>{t("contact.mapBody")}</p>
+				{displayAddress && !displayAddress.includes("示例") ? (
+					<a
+						class="button button--secondary"
+						href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(displayAddress)}`}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{t("contact.mapLink")}
+					</a>
+				) : (
+					<p class="field-hint">{t("contact.mapMissing")}</p>
+				)}
+			</div>
+			<div class="contact-map-section__frame">
+				{displayAddress && !displayAddress.includes("示例") ? (
+					<iframe
+						src={`https://www.google.com/maps?q=${encodeURIComponent(displayAddress)}&z=15&output=embed`}
+						title={t("contact.mapIframeTitle")}
+						loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade"
+					></iframe>
+				) : (
+					<div class="contact-map-placeholder">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+							<path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
+							<circle cx="12" cy="9" r="2.5" />
+						</svg>
+						<span>{t("contact.mapPlaceholder")}</span>
+					</div>
+				)}
+			</div>
+		</section>
+	</div>
+</Base>

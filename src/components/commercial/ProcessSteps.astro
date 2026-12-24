@@ -1,0 +1,37 @@
+---
+import type { Locale } from "../../lib/emdash/types.ts";
+import { createTranslator } from "../../i18n/index.ts";
+
+interface Props {
+	locale: Locale;
+	variant?: "home" | "services";
+}
+
+const { locale, variant = "home" } = Astro.props;
+const { t } = createTranslator(locale);
+const homeSteps = ["discover", "survey", "scope", "select", "install", "connect"] as const;
+const serviceSteps = ["need", "survey", "design", "fabricate", "install", "accept"] as const;
+const steps: readonly string[] = variant === "services" ? serviceSteps : homeSteps;
+const isServices = variant === "services";
+function label(key: string): string {
+	return t(key as Parameters<typeof t>[0]);
+}
+function stepTitle(step: string): string {
+	return label(isServices ? `services.process.${step}` : `home.process.${step}`);
+}
+function stepBody(step: string): string {
+	return label(isServices ? `services.process.${step}Body` : `home.process.${step}Body`);
+}
+---
+
+<ol class:list={["commercial-steps", isServices && "commercial-steps--services"]}>
+	{
+		steps.map((step, index) => (
+			<li class="commercial-step">
+				<span class="commercial-step__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+				<h3>{stepTitle(step)}</h3>
+				<p>{stepBody(step)}</p>
+			</li>
+		))
+	}
+</ol>

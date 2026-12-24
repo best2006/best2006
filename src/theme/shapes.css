@@ -1,0 +1,109 @@
+/* Shape owns geometry only. Surface, spacing, colour and motion live elsewhere. */
+:root,
+[data-shape="refined"] {
+	--shape-card-radius: 14px;
+	--shape-control-radius: 8px;
+	--shape-panel-radius: 14px;
+	--shape-media-radius: 10px;
+	--shape-pill-radius: 999px;
+	/* Compatibility aliases for shared component scales. */
+	--shape-radius-sm: var(--shape-control-radius);
+	--shape-radius-md: var(--shape-media-radius);
+	--shape-radius-lg: var(--shape-card-radius);
+}
+
+[data-shape="sharp"] {
+	--shape-card-radius: 2px;
+	--shape-control-radius: 2px;
+	--shape-panel-radius: 3px;
+	--shape-media-radius: 2px;
+	--shape-pill-radius: 3px;
+}
+
+[data-shape="soft"] {
+	--shape-card-radius: 22px;
+	--shape-control-radius: 14px;
+	--shape-panel-radius: 22px;
+	--shape-media-radius: 18px;
+	--shape-pill-radius: 999px;
+}
+
+[data-shape="editorial"] {
+	--shape-card-radius: 0px;
+	--shape-control-radius: 2px;
+	--shape-panel-radius: 0px;
+	--shape-media-radius: 0px;
+	--shape-pill-radius: 2px;
+}
+
+/* Component bindings are loaded after page styles so fixed legacy radii cannot
+   silently reclaim Shape. Circular icon buttons intentionally keep 50%. */
+:root[data-shape] :is(
+	.site-card,
+	.commercial-card,
+	.commercial-center-card,
+	.commercial-mini-card,
+	.commercial-entry-card,
+	.commercial-step,
+	.commercial-contact-card,
+	.commercial-side-card
+) {
+	border-radius: var(--shape-card-radius);
+}
+
+:root[data-shape] :is(
+	.button,
+	input,
+	select,
+	textarea,
+	.pref-select,
+	.module-config-trigger,
+	.commercial-filter-toggle
+) {
+	border-radius: var(--shape-control-radius);
+}
+
+:root[data-shape] :is(
+	.filters-panel,
+	.form-panel,
+	.detail-panel,
+	.state-panel,
+	.header-popover__panel,
+	.mobile-more-prefs,
+	.mobile-drawer,
+	.floating-rail__popup,
+	.commercial-filter-dialog,
+	.commercial-search-group,
+	.commercial-list-pagination,
+	.commercial-gallery,
+	.commercial-detail-section,
+	.detail-section,
+	.search-group
+) {
+	border-radius: var(--shape-panel-radius);
+}
+
+:root[data-shape] :is(
+	.site-card__media,
+	.commercial-card__media,
+	.commercial-entry-card__figure,
+	.commercial-hero__media,
+	.commercial-detail-media,
+	.media-figure,
+	.product-gallery-main,
+	.product-long-media,
+	.product-long-media .media
+) {
+	border-radius: var(--shape-media-radius);
+}
+
+:root[data-shape] :is(
+	.badge,
+	.chip,
+	.commercial-badge,
+	.commercial-tag,
+	.commercial-view-switch,
+	.view-switch
+) {
+	border-radius: var(--shape-pill-radius);
+}

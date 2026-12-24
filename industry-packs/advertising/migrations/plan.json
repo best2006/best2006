@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "description": "Advertising V1.0 迁移计划声明。BE-01 只声明迁移与回滚策略，不执行任何 Seed、Migration 或远程操作。",
+  "executionStatus": "declared-not-executed",
+  "executedByBE01": false,
+  "migrations": [
+    {
+      "id": "0001-baseline-pack-schema",
+      "kind": "initial-composition",
+      "summary": "首次组合时将 seed/base.seed.json 与 seed.fragment.json（六 Collections、Relations、Taxonomies）作为 EmDash Seed 输入初始化；仅首次初始化或显式受控操作，不在每次部署重放。",
+      "inputs": ["seed/base.seed.json", "industry-packs/advertising/seed.fragment.json"],
+      "destructive": false,
+      "status": "not-executed",
+      "approvalRequired": true,
+      "preconditions": ["显式批准执行 Seed", "备份/导出当前 D1 与 R2 清单", "在 Staging 或隔离副本演练"],
+      "rollback": "使用执行前备份/Time Travel 恢复；Seed 不得覆盖已有 Pages/Posts 与现有 CMS 内容。"
+    },
+    {
+      "id": "0002-normalize-legacy-module-keys",
+      "kind": "alias-normalization",
+      "summary": "将旧草稿/旧迁移记录中的 outdoor-facility、metal-facade、digital-display 转换为 facility、metal、display。",
+      "aliasFile": "migrations/module-key-aliases.json",
+      "scope": ["legacy drafts", "migration records", "site-config module enablement inputs written against old docs"],
+      "destructive": false,
+      "status": "not-executed",
+      "approvalRequired": true,
+      "preconditions": ["差异检查列出受影响记录", "确认无未知旧键", "备份旧配置与草稿"],
+      "rollback": "保留转换前后映射日志；可依据日志反向恢复旧记录的原始键。"
+    },
+    {
+      "id": "0003-business-uniqueness-validation",
+      "kind": "policy-validation",
+      "summary": "在显式数据迁移/导入前扫描 products.model_no 与 projects.project_no 重复值，按 governance/unique-constraints.json 处理；不依赖 EmDash unique:true。",
+      "policyFile": "governance/unique-constraints.json",
+      "destructive": false,
+      "status": "not-executed",
+      "approvalRequired": true,
+      "preconditions": ["只读扫描重复与空值", "由企业确认保留值"],
+      "rollback": "只读扫描不改数据；如后续执行修复，先备份并记录变更日志。"
+    },
+    {
+      "id": "0004-d1-session-config-rollout",
+      "kind": "configuration-change",
+      "summary": "astro.config.mjs D1 配置使用 session:'disabled', coalesce:false；属代码配置变更而非数据迁移。启用 auto/coalesce 前须通过 D3 验证。",
+      "file": "astro.config.mjs",
+      "destructive": false,
+      "status": "applied-in-code-not-deployed",
+      "approvalRequired": true,
+      "preconditions": ["D3 通过前不得启用 auto/coalesce 或 Object Cache", "部署由版本发布任务执行"],
+      "rollback": "代码层回退该配置变更并重新构建；本任务不执行部署。"
+    }
+  ]
+}

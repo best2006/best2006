@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "scope": "local-static-preflight-only",
+  "deploymentApproval": {
+    "productionReleaseApproved": false,
+    "remoteOperationsExecuted": false,
+    "nextGate": "FE-01 acceptance before clean install, typecheck, and full Astro build; remote D3 work requires separate approval."
+  },
+  "worker": {
+    "configFile": "cloudflare.config.ts",
+    "entrypoint": "./src/worker.ts",
+    "name": "my-emdash-site",
+    "compatibilityDate": "2026-02-24",
+    "compatibilityFlags": [
+      "nodejs_compat"
+    ],
+    "planNote": "Workers Paid may be required for media hashing or plugin sandboxing; no paid plan capability is claimed or enabled by this preflight."
+  },
+  "bindings": {
+    "d1": {
+      "bindingName": "DB",
+      "type": "D1",
+      "resourceName": "my-emdash-site",
+      "officialHelper": "bindings.d1"
+    },
+    "r2": {
+      "bindingName": "MEDIA",
+      "type": "R2",
+      "resourceName": "my-emdash-media",
+      "officialHelper": "bindings.r2",
+      "publicUrlEnabled": false
+    },
+    "durableObject": {
+      "bindingName": "EMDASH_ROOMS",
+      "type": "Durable Object",
+      "exportName": "EmDashRoom",
+      "workerName": "my-emdash-site",
+      "storage": "sqlite",
+      "officialBindingHelper": "bindings.durableObject",
+      "officialExportHelper": "exports.durableObject"
+    },
+    "cron": {
+      "bindingName": "scheduled",
+      "type": "Cron",
+      "officialHelper": "triggers.scheduled",
+      "schedules": [
+        "* * * * *"
+      ]
+    }
+  },
+  "environmentIsolation": {
+    "required": true,
+    "currentConfigurationProvidesNamedEnvironments": false,
+    "rule": "Local, Preview, Staging, and Production must use distinct Worker, D1, R2, Durable Object state, and Secrets. The baseline resource names must not be reused for an unapproved production release.",
+    "environments": {
+      "local": {
+        "resourceNamesMatchBaseline": true,
+        "isolatedResourcesRequired": false,
+        "deploymentApproved": false
+      },
+      "preview": {
+        "resourceNamesMatchBaseline": false,
+        "isolatedResourcesRequired": true,
+        "deploymentApproved": false
+      },
+      "staging": {
+        "resourceNamesMatchBaseline": false,
+        "isolatedResourcesRequired": true,
+        "deploymentApproved": false
+      },
+      "production": {
+        "resourceNamesMatchBaseline": false,
+        "isolatedResourcesRequired": true,
+        "deploymentApproved": false
+      }
+    }
+  },
+  "region": {
+    "performanceHint": "APAC",
+    "isChineseMainland": false,
+    "mainlandDataResidenceGuaranteed": false,
+    "chinaNetworkAvailabilityClaimed": false,
+    "statement": "APAC is a Cloudflare location and performance hint only; it is not Chinese mainland localization, mainland data residency, or a China Network availability or compliance claim."
+  },
+  "environmentAndSecrets": {
+    "storagePolicy": "Supply secrets through Cloudflare Worker Secrets or an untracked local .env/.dev.vars file. Never commit values, embed them in config, expose them in client bundles, or print them in validation output.",
+    "templateFile": "infra/env.example",
+    "localFilesNeverCommitted": [
+      ".env",
+      ".env.*",
+      ".dev.vars",
+      ".dev.vars.*"
+    ],
+    "inventory": [
+      {
+        "name": "EMDASH_ENCRYPTION_KEY",
+        "kind": "worker-secret",
+        "requiredWhen": "An EmDash plugin declares a setting as secret.",
+        "trackedInRepository": false,
+        "backupRequired": true,
+        "rotation": "Rotate by keeping old and new keys during a planned transition; back up independently from D1/R2."
+      },
+      {
+        "name": "CLOUDFLARE_API_TOKEN",
+        "kind": "cli-ci-credential",
+        "requiredWhen": "An explicitly approved remote deployment or D1 migration runs.",
+        "trackedInRepository": false,
+        "backupRequired": false,
+        "rotation": "Use a short-lived, least-privilege token scoped to the approved account and environment."
+      },
+      {
+        "name": "CLOUDFLARE_ACCOUNT_ID",
+        "kind": "cli-target-selector",
+        "requiredWhen": "An explicitly approved remote deployment or D1 migration runs.",
+        "trackedInRepository": false,
+        "backupRequired": false,
+        "rotation": "Non-secret target selector; confirm the account and environment before any approved remote command."
+      }
+    ]
+  },
+  "backup": {
+    "requiredBeforeAnyApprovedReleaseOrMigration": true,
+    "pairedArtifacts": [
+      "matching Worker artifact/version and source revision",
+      "D1 Time Travel recovery point plus a validated offsite SQL dump",
+      "R2 object backup for MEDIA with documented handling of the backups/ prefix",
+      "independent encrypted backup of required Secrets such as EMDASH_ENCRYPTION_KEY",
+      "pack version, manifestHash, active.json digest, and Schema/Migration status"
+    ],
+    "jsonBackupIsRecoveryPoint": false,
+    "restoreValidationRequired": true,
+    "remoteBackupExecuted": false
+  },
+  "rollback": {
+    "stopWritesFirst": true,
+    "workerRollbackIsNotDatabaseRollback": true,
+    "pairedRestoreRequired": true,
+    "forwardOnlyMigrations": true,
+    "onMigrationFailure": "Inspect migration status before any retry; do not replay blindly and do not treat internal down() as an operational rollback.",
+    "restoreSteps": [
+      "Freeze writes and capture the failure state without exposing secret values.",
+      "Inspect migration status and determine whether application and Schema/data remain compatible.",
+      "Restore D1 from a matching recovery point or validated offsite dump when data compatibility is broken.",
+      "Restore R2 objects and required Secrets to versions matched with the restored application artifact.",
+      "Deploy or activate the matching Worker artifact, then verify Cron, Admin, public pages, media, and audit logs."
+    ],
+    "rollbackDrillExecuted": false
+  }
+}

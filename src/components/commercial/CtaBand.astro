@@ -1,0 +1,63 @@
+---
+import type { Locale } from "../../lib/emdash/types.ts";
+import { createTranslator } from "../../i18n/index.ts";
+import { localizedPath } from "../../lib/emdash/locales.ts";
+import type { HomeCtaSection } from "../../lib/content/public-home.ts";
+import {
+	homeCtaButtonClass,
+	homeCtaSectionClass,
+	resolveHomeButton,
+	resolveLocalizedText,
+} from "./home/home-data.ts";
+
+interface Props {
+	locale: Locale;
+	title?: string;
+	body?: string;
+	primaryLabel?: string;
+	secondaryHref?: string;
+	secondaryLabel?: string;
+	section?: HomeCtaSection | null;
+}
+
+const { locale, title, body, primaryLabel, secondaryHref, secondaryLabel, section = null } = Astro.props;
+const { t } = createTranslator(locale);
+const variant = section?.variant ?? "band";
+const variantClass = homeCtaSectionClass(variant);
+const heading = resolveLocalizedText(section?.heading, title ?? t("home.ctaTitle"));
+const subheading = resolveLocalizedText(section?.subheading, body ?? t("home.ctaBody"));
+const contactHref = localizedPath(locale, "/contact/");
+const primary = resolveHomeButton(locale, section?.primary, {
+	label: primaryLabel ?? t("home.contactCta"),
+	href: contactHref,
+	variant: "primary",
+});
+const secondary = resolveHomeButton(locale, section?.secondary, {
+	label: secondaryLabel ?? t("home.explore"),
+	href: secondaryHref ?? localizedPath(locale, "/"),
+	variant: "secondary",
+});
+const primaryClass = homeCtaButtonClass(primary.variant, "band");
+const secondaryClass = homeCtaButtonClass(secondary.variant, "band");
+---
+
+<section
+	class:list={["commercial-cta-band", variantClass]}
+	data-cta-variant={variant}
+	aria-labelledby="commercial-cta-title"
+>
+	<div class="commercial-cta-band__content">
+		<h2 id="commercial-cta-title">{heading}</h2>
+		<p>{subheading}</p>
+	</div>
+	<div class="commercial-cta-band__actions">
+		<a
+			class={primaryClass}
+			href={primary.href}
+			data-inquiry-open={primary.href === contactHref ? "" : undefined}
+		>
+			{primary.label}
+		</a>
+		<a class={secondaryClass} href={secondary.href}>{secondary.label}</a>
+	</div>
+</section>

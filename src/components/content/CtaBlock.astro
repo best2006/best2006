@@ -1,0 +1,29 @@
+---
+import { sanitizePublicHref } from "./repeater.ts";
+import type { TextDirection } from "../../lib/emdash/types.ts";
+
+interface Props {
+	label?: string | null;
+	href?: string | null;
+	fallbackLabel: string;
+	fallbackHref: string;
+	contentLang?: string;
+	contentDir?: TextDirection;
+}
+
+const { label = null, href = null, fallbackLabel, fallbackHref, contentLang, contentDir } = Astro.props;
+const safeHref = sanitizePublicHref(href) || fallbackHref;
+const contentLabel = label?.trim() || "";
+const resolvedLabel = contentLabel || fallbackLabel;
+---
+
+<aside class="cta-panel">
+	<a
+		class="button"
+		href={safeHref}
+		lang={contentLabel ? contentLang : undefined}
+		dir={contentLabel ? contentDir : undefined}
+	>
+		{resolvedLabel}
+	</a>
+</aside>

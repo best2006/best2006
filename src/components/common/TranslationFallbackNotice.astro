@@ -1,0 +1,28 @@
+---
+import type { describeContentLocale } from "../../i18n/index.ts";
+import { getLocaleDefinition } from "../../lib/emdash/locales.ts";
+
+interface Props {
+	resolution: ReturnType<typeof describeContentLocale>;
+	missingLabel: string;
+	renderedInTemplate: string;
+}
+
+const { resolution, missingLabel, renderedInTemplate } = Astro.props;
+const renderedLabel = renderedInTemplate.replace("{language}", resolution.renderedLabel);
+const requestedDefinition = getLocaleDefinition(resolution.requested);
+---
+
+{
+	resolution.isFallback && (
+		<aside
+			class="translation-fallback"
+			role="note"
+			lang={requestedDefinition.bcp47}
+			dir={requestedDefinition.dir}
+		>
+			<p>{missingLabel}</p>
+			<p>{renderedLabel}</p>
+		</aside>
+	)
+}

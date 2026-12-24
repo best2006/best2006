@@ -1,0 +1,138 @@
+---
+import { Image } from "emdash/ui";
+import type { Locale, TextDirection } from "../../lib/emdash/types.ts";
+import { normalizeRepeaterImages, type RepeaterImageField } from "./repeater.ts";
+import { createTranslator } from "../../i18n/index.ts";
+
+interface Props {
+	rows: unknown;
+	field: RepeaterImageField;
+	title: string;
+	fallbackAlt: string;
+	locale: Locale;
+	contentLang?: string;
+	contentDir?: TextDirection;
+}
+
+const { rows, field, title, fallbackAlt, locale, contentLang, contentDir } = Astro.props;
+const { t } = createTranslator(locale);
+const gallery = normalizeRepeaterImages(rows, field);
+const headingId = `gallery-${field}`;
+const invalidNotice =
+	gallery.state === "error" || gallery.rejected > 0 ? t("content.galleryInvalid") : null;
+const limitNotice = gallery.overflow > 0 ? t("content.galleryLimited") : null;
+---
+
+<section class="gallery-group" aria-labelledby={headingId} data-gallery data-gallery-field={field}>
+	<h2 id={headingId} class="gallery-group__title">{title}</h2>
+	{invalidNotice && <p class="notice notice--danger">{invalidNotice}</p>}
+	{limitNotice && <p class="notice">{limitNotice}</p>}
+	{
+		gallery.items.length === 0 ? (
+			<p class="field-hint">{t("content.galleryEmpty")}</p>
+		) : (
+			<ul
+				class:list={["gallery-grid", field === "main_images" && "gallery-grid--main"]}
+				lang={contentLang}
+				dir={contentDir}
+			>
+				{gallery.items.map((item, index) => (
+					<li>
+						<figure>
+							<Image
+								image={item.image}
+								alt={item.alt || fallbackAlt}
+								width={item.image.width}
+								height={item.image.height}
+								loading={field === "main_images" && index === 0 ? "eager" : "lazy"}
+							/>
+							{item.caption && <figcaption>{item.caption}</figcaption>}
+							<button
+								class="gallery-grid__zoom"
+								type="button"
+								data-gallery-open={index}
+								aria-label={`${t("content.galleryZoom")}: ${item.alt || fallbackAlt}`}
+							>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+									<circle cx="10.5" cy="10.5" r="6.5"></circle>
+									<path d="m16 16 4.2 4.2M10.5 8v5M8 10.5h5"></path>
+								</svg>
+								<span>{t("content.galleryZoom")}</span>
+							</button>
+						</figure>
+					</li>
+				))}
+			</ul>
+		)
+	}
+	<dialog class="gallery-lightbox" data-gallery-lightbox aria-label={t("content.galleryLightbox")}>
+		<div class="gallery-lightbox__frame">
+			<button type="button" class="gallery-lightbox__close" data-gallery-close aria-label={t("content.galleryClose")}>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<path d="m6 6 12 12M18 6 6 18"></path>
+				</svg>
+			</button>
+			<img
+				class="gallery-lightbox__image"
+				data-gallery-lightbox-image
+				alt=""
+				width="1200"
+				height="750"
+			/>
+			<p class="gallery-lightbox__caption" data-gallery-lightbox-caption></p>
+			<div class="gallery-lightbox__controls">
+				<button type="button" data-gallery-prev>{t("content.galleryPrevious")}</button>
+				<span data-gallery-count aria-live="polite"></span>
+				<button type="button" data-gallery-next>{t("content.galleryNext")}</button>
+			</div>
+		</div>
+	</dialog>
+</section>
+
+<script>
+	for (const gallery of Array.from(document.querySelectorAll("[data-gallery]"))) {
+		if (!(gallery instanceof HTMLElement)) continue;
+		const figures = Array.from(gallery.querySelectorAll("figure"));
+		const dialog = gallery.querySelector("[data-gallery-lightbox]") as HTMLDialogElement | null;
+		const image = gallery.querySelector("[data-gallery-lightbox-image]") as HTMLImageElement | null;
+		const caption = gallery.querySelector("[data-gallery-lightbox-caption]") as HTMLElement | null;
+		const count = gallery.querySelector("[data-gallery-count]") as HTMLElement | null;
+		const closeButton = gallery.querySelector("[data-gallery-close]") as HTMLButtonElement | null;
+		const previousButton = gallery.querySelector("[data-gallery-prev]") as HTMLButtonElement | null;
+		const nextButton = gallery.querySelector("[data-gallery-next]") as HTMLButtonElement | null;
+		if (!dialog || !image || figures.length === 0) continue;
+		let currentIndex = 0;
+
+		const render = (index: number) => {
+			currentIndex = (index + figures.length) % figures.length;
+			const figure = figures[currentIndex]!;
+			const sourceImage = figure.querySelector("img");
+			if (!sourceImage) return;
+			image.src = sourceImage.currentSrc || sourceImage.src;
+			image.alt = sourceImage.alt;
+			if (caption) {
+				caption.textContent = figure.querySelector("figcaption")?.textContent?.trim() ?? sourceImage.alt;
+			}
+			if (count) count.textContent = `${currentIndex + 1} / ${figures.length}`;
+		};
+
+		for (const openButton of Array.from(gallery.querySelectorAll("[data-gallery-open]"))) {
+			openButton.addEventListener("click", () => {
+				const index = Number.parseInt((openButton as HTMLElement).dataset.galleryOpen ?? "0", 10) || 0;
+				render(index);
+				document.body.classList.add("gallery-lightbox-open");
+				if (typeof dialog.showModal === "function") dialog.showModal();
+				else dialog.setAttribute("open", "");
+			});
+		}
+		previousButton?.addEventListener("click", () => render(currentIndex - 1));
+		nextButton?.addEventListener("click", () => render(currentIndex + 1));
+		closeButton?.addEventListener("click", () => dialog.close());
+		dialog.addEventListener("click", (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+		dialog.addEventListener("close", () => {
+			document.body.classList.remove("gallery-lightbox-open");
+		});
+	}
+</script>

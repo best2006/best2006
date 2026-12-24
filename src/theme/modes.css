@@ -1,0 +1,158 @@
+/*
+ * 4322 Precision Craft semantic layer.
+ *
+ * The ten V6 Master skin definitions remain immutable. Neutral surfaces,
+ * borders, body text and page backgrounds stay independent of the selected
+ * skin, while primary/action/focus/container tokens carry the brand accent.
+ * Light and dark modes use their own neutral ladder; system dark mirrors dark
+ * exactly so computed tokens never disagree.
+ */
+:root,
+[data-mode="light"] {
+	color-scheme: light;
+	--color-bg: #F5F5F3;
+	--color-surface: #FFFFFF;
+	--color-surface-muted: #EEF0F2;
+	--color-glass-panel: #FFFFFF;
+	--color-text: #171A1F;
+	--color-muted: #59616E;
+	--color-border: #D9DDE3;
+	--color-border-strong: #ADB5C0;
+	--color-primary: var(--skin-primary);
+	--color-primary-text: color-mix(in srgb, var(--skin-link-text-light) 80%, #000000);
+	--color-on-primary: var(--skin-action-fg);
+	--color-action-bg: var(--skin-action-bg);
+	--color-action-fg: var(--skin-action-fg);
+	--color-container: color-mix(in srgb, var(--skin-primary) 12%, #FFFFFF);
+	--color-on-container: var(--color-text);
+	--color-secondary: var(--color-muted);
+	--color-focus: var(--color-primary-text);
+	--color-success: #17633A;
+	--color-success-surface: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
+	--color-warning: #805500;
+	--color-warning-surface: color-mix(in srgb, var(--color-warning) 12%, var(--color-surface));
+	--color-danger: #A01E28;
+	--color-danger-surface: color-mix(in srgb, var(--color-danger) 9%, var(--color-surface));
+	--color-shadow: #12161C;
+	--color-shadow-soft: color-mix(in srgb, var(--color-shadow) 8%, transparent);
+	--color-shadow-medium: color-mix(in srgb, var(--color-shadow) 14%, transparent);
+	--color-shadow-strong: color-mix(in srgb, var(--color-shadow) 24%, transparent);
+	--color-highlight-inner: color-mix(in srgb, var(--color-hero-text) 72%, transparent);
+	--color-hero-bg: #15191F;
+	--color-hero-bg-2: #232933;
+	--color-hero-text: #FAFAFB;
+	--color-hero-muted: #C8CED8;
+	--color-hero-line: color-mix(in srgb, var(--color-hero-text) 26%, transparent);
+	--color-hero-accent: color-mix(in srgb, var(--skin-link-text-dark) 56%, #FFFFFF);
+	--color-header-bg: var(--color-surface);
+	--color-nav-panel-bg: var(--color-surface);
+	--color-card-bg: var(--color-surface);
+	--color-card-border: var(--color-border);
+	--color-form-bg: var(--color-surface);
+	--color-form-border: var(--color-border-strong);
+	--color-footer-bg: var(--color-surface);
+	--color-footer-bg-2: var(--color-surface-muted);
+	--color-footer-text: var(--color-text);
+	--color-footer-muted: var(--color-muted);
+	--color-footer-accent: var(--color-primary-text);
+}
+
+[data-mode="dark"] {
+	color-scheme: dark;
+	--color-bg: #0E1014;
+	--color-surface: #16191F;
+	--color-surface-muted: #20242C;
+	--color-glass-panel: #16191F;
+	--color-text: #F3F4F6;
+	--color-muted: #B6BCC7;
+	--color-border: #303640;
+	--color-border-strong: #4A5260;
+	--color-primary: var(--skin-primary);
+	--color-primary-text: color-mix(in srgb, var(--skin-link-text-dark) 80%, #FFFFFF);
+	--color-on-primary: var(--skin-action-fg);
+	--color-action-bg: var(--skin-action-bg);
+	--color-action-fg: var(--skin-action-fg);
+	--color-container: color-mix(in srgb, var(--skin-primary) 22%, #20242C);
+	--color-on-container: var(--color-text);
+	--color-secondary: var(--color-muted);
+	--color-focus: var(--color-primary-text);
+	--color-success: #75DCA2;
+	--color-success-surface: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
+	--color-warning: #F4CD6B;
+	--color-warning-surface: color-mix(in srgb, var(--color-warning) 12%, var(--color-surface));
+	--color-danger: #FF9CA5;
+	--color-danger-surface: color-mix(in srgb, var(--color-danger) 9%, var(--color-surface));
+	--color-shadow: #000000;
+	--color-shadow-soft: color-mix(in srgb, var(--color-shadow) 24%, transparent);
+	--color-shadow-medium: color-mix(in srgb, var(--color-shadow) 38%, transparent);
+	--color-shadow-strong: color-mix(in srgb, var(--color-shadow) 58%, transparent);
+	--color-highlight-inner: color-mix(in srgb, var(--color-hero-text) 9%, transparent);
+	--color-hero-bg: #0B0E12;
+	--color-hero-bg-2: #191E26;
+	--color-hero-text: #F8F8FA;
+	--color-hero-muted: #C2C8D2;
+	--color-hero-line: color-mix(in srgb, var(--color-hero-text) 22%, transparent);
+	--color-hero-accent: color-mix(in srgb, var(--skin-link-text-dark) 56%, #FFFFFF);
+	--color-header-bg: var(--color-surface);
+	--color-nav-panel-bg: var(--color-surface);
+	--color-card-bg: var(--color-surface);
+	--color-card-border: var(--color-border);
+	--color-form-bg: var(--color-surface);
+	--color-form-border: var(--color-border-strong);
+	--color-footer-bg: var(--color-surface);
+	--color-footer-bg-2: var(--color-surface-muted);
+	--color-footer-text: var(--color-text);
+	--color-footer-muted: var(--color-muted);
+	--color-footer-accent: var(--color-primary-text);
+}
+
+@media (prefers-color-scheme: dark) {
+	[data-mode="system"] {
+		color-scheme: dark;
+		--color-bg: #0E1014;
+		--color-surface: #16191F;
+		--color-surface-muted: #20242C;
+		--color-glass-panel: #16191F;
+		--color-text: #F3F4F6;
+		--color-muted: #B6BCC7;
+		--color-border: #303640;
+		--color-border-strong: #4A5260;
+		--color-primary: var(--skin-primary);
+		--color-primary-text: color-mix(in srgb, var(--skin-link-text-dark) 80%, #FFFFFF);
+		--color-on-primary: var(--skin-action-fg);
+		--color-action-bg: var(--skin-action-bg);
+		--color-action-fg: var(--skin-action-fg);
+		--color-container: color-mix(in srgb, var(--skin-primary) 22%, #20242C);
+		--color-on-container: var(--color-text);
+		--color-secondary: var(--color-muted);
+		--color-focus: var(--color-primary-text);
+		--color-success: #75DCA2;
+		--color-success-surface: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
+		--color-warning: #F4CD6B;
+		--color-warning-surface: color-mix(in srgb, var(--color-warning) 12%, var(--color-surface));
+		--color-danger: #FF9CA5;
+		--color-danger-surface: color-mix(in srgb, var(--color-danger) 9%, var(--color-surface));
+		--color-shadow: #000000;
+		--color-shadow-soft: color-mix(in srgb, var(--color-shadow) 24%, transparent);
+		--color-shadow-medium: color-mix(in srgb, var(--color-shadow) 38%, transparent);
+		--color-shadow-strong: color-mix(in srgb, var(--color-shadow) 58%, transparent);
+		--color-highlight-inner: color-mix(in srgb, var(--color-hero-text) 9%, transparent);
+		--color-hero-bg: #0B0E12;
+		--color-hero-bg-2: #191E26;
+		--color-hero-text: #F8F8FA;
+		--color-hero-muted: #C2C8D2;
+		--color-hero-line: color-mix(in srgb, var(--color-hero-text) 22%, transparent);
+		--color-hero-accent: color-mix(in srgb, var(--skin-link-text-dark) 56%, #FFFFFF);
+		--color-header-bg: var(--color-surface);
+		--color-nav-panel-bg: var(--color-surface);
+		--color-card-bg: var(--color-surface);
+		--color-card-border: var(--color-border);
+		--color-form-bg: var(--color-surface);
+		--color-form-border: var(--color-border-strong);
+		--color-footer-bg: var(--color-surface);
+		--color-footer-bg-2: var(--color-surface-muted);
+		--color-footer-text: var(--color-text);
+		--color-footer-muted: var(--color-muted);
+		--color-footer-accent: var(--color-primary-text);
+	}
+}

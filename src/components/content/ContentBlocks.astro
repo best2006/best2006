@@ -1,0 +1,19 @@
+---
+import { Blocks, type BlockValue } from "emdash/ui";
+
+interface Props {
+	value?: readonly (BlockValue & Record<string, unknown>)[] | null;
+	components?: Record<string, unknown>;
+	fallback?: unknown;
+}
+
+const { value = null, components, fallback } = Astro.props;
+---
+
+{
+	Array.isArray(value) && value.length > 0 && (
+		<div class="prose">
+			<Blocks value={value} components={components as never} fallback={fallback as never} />
+		</div>
+	)
+}

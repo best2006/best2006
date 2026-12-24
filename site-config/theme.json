@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "status": "placeholder-defaults",
+  "storageKey": "multi-industry-theme:v1",
+  "legacyStorageKeys": {
+    "experience": "multi-industry-theme:experience:v1"
+  },
+  "defaults": {
+    "skin": "klein",
+    "material": "base",
+    "mode": "light",
+    "shape": "refined",
+    "density": "comfortable",
+    "motion": "system"
+  },
+  "allowed": {
+    "skins": [
+      "klein",
+      "prussian",
+      "vandyke",
+      "burgundy",
+      "china",
+      "marrs",
+      "violet",
+      "hermes",
+      "tiffany",
+      "schoen"
+    ],
+    "materials": [
+      "base",
+      "industrial-crisp",
+      "soft-elevated",
+      "glass-clean",
+      "editorial-flat"
+    ],
+    "modes": [
+      "light",
+      "dark",
+      "system"
+    ],
+    "shapes": [
+      "sharp",
+      "refined",
+      "soft",
+      "editorial"
+    ],
+    "densities": [
+      "comfortable",
+      "compact"
+    ],
+    "motions": [
+      "system",
+      "standard",
+      "reduced"
+    ]
+  },
+  "visitorControls": {
+    "skin": true,
+    "material": true,
+    "mode": true,
+    "shape": true,
+    "density": true,
+    "motion": true
+  },
+  "siteVisitorControls": {
+    "skin": true,
+    "material": true,
+    "mode": true,
+    "shape": true,
+    "density": true,
+    "motion": true
+  },
+  "persistence": {
+    "owner": "visitor-browser-localStorage-only",
+    "entersUrl": false,
+    "entersCms": false,
+    "entersPublicCacheKey": false
+  },
+  "note": "Defaults, allow-lists and visitor-control profiles only. Enterprise facts are managed in EmDash settings/content. The EmDash appearance administration UI is not implemented by this file."
+}

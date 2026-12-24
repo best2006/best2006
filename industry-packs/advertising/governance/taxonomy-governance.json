@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scope": ["product_category", "case_category", "solution_category", "knowledge_category", "service_category", "tag"],
+  "hierarchy": {
+    "product_category": { "hierarchical": true, "maxDepth": 2 },
+    "case_category": { "hierarchical": false, "maxDepth": 1 },
+    "solution_category": { "hierarchical": false, "maxDepth": 1 },
+    "knowledge_category": { "hierarchical": true, "firstPhaseTopLevelCount": 7 },
+    "service_category": { "hierarchical": false, "maxDepth": 1, "optional": true },
+    "tag": { "hierarchical": false, "sharedAcross": ["products", "cases", "solutions", "services", "knowledge"] }
+  },
+  "tagRules": {
+    "slugFormat": "^[a-z][a-z0-9_]*$",
+    "maxLength": 48,
+    "controlSynonymMechanism": "dictionaries/tag-synonyms.json（待企业编辑治理维护；同义词映射到唯一规范 slug）",
+    "deduplicateCaseInsensitive": true,
+    "rejectMeaninglessTags": true,
+    "notAProductParameter": true,
+    "notPrimaryNavigation": true,
+    "noSynonymAutoPublish": true
+  },
+  "displayLabelPolicy": {
+    "machineSlugStable": true,
+    "labelsTranslatableViaEmDash": true,
+    "missingTranslation": "not marked as translated; fallback label rendered with actual language annotation where applicable"
+  },
+  "aggregationPages": {
+    "tagPagesNoindex": true,
+    "filteredParameterPagesNoindex": true,
+    "categoryPagesIndexable": "by-audit",
+    "topicPages": "专题页需独立搜索意图、原创内容、证据、维护责任与索引审核，不等于筛选参数组合。"
+  },
+  "termLifecycle": {
+    "renameSlugRequiresMigration": true,
+    "deleteRequiresReassignOrArchive": true,
+    "deprecatedTermNeverReusedForNewSemantics": true,
+    "emptyCategoriesAllowed": true
+  }
+}

@@ -1,0 +1,60 @@
+---
+import type { Locale } from "../../lib/emdash/types.ts";
+import { createTranslator } from "../../i18n/index.ts";
+import InquiryForm from "./InquiryForm.astro";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { t } = createTranslator(locale);
+---
+
+<dialog class="contact-inquiry-dialog site-inquiry-dialog" data-inquiry-dialog aria-label={t("form.contactTitle")}>
+	<div class="contact-inquiry-dialog__panel">
+		<button type="button" class="contact-inquiry-dialog__close" data-inquiry-close aria-label={t("common.close")}>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+				<path d="m6 6 12 12M18 6 6 18" />
+			</svg>
+		</button>
+		<div class="contact-form-card">
+			<InquiryForm locale={locale} mode="contact" />
+		</div>
+	</div>
+</dialog>
+
+<script>
+	const dialog = document.querySelector("[data-inquiry-dialog]") as HTMLDialogElement | null;
+	const openers = Array.from(document.querySelectorAll("[data-inquiry-open]")) as HTMLElement[];
+	const close = document.querySelector("[data-inquiry-close]") as HTMLButtonElement | null;
+	if (dialog) {
+		let opener: HTMLElement | null = null;
+		const open = (trigger: HTMLElement | null) => {
+			opener = trigger;
+			if (typeof dialog.showModal === "function") dialog.showModal();
+			else dialog.setAttribute("open", "");
+			document.body.classList.add("contact-inquiry-dialog-open");
+		};
+		for (const trigger of openers) {
+			trigger.addEventListener("click", (event) => {
+				if (trigger instanceof HTMLAnchorElement && trigger.href) event.preventDefault();
+				open(trigger);
+			});
+		}
+		close?.addEventListener("click", () => dialog.close());
+		dialog.addEventListener("click", (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+		dialog.addEventListener("close", () => {
+			document.body.classList.remove("contact-inquiry-dialog-open");
+			opener?.focus({ preventScroll: true });
+		});
+		if (
+			globalThis.location.hash === "#quotationForm" ||
+			new URLSearchParams(globalThis.location.search).get("inquiry") === "1"
+		) {
+			open(null);
+		}
+	}
+</script>

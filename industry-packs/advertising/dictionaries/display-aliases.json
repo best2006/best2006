@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "rule": "仅显示文案别名，不产生机器键、路由、ContentCenter slug 或组件映射键。正式模块 ID、Manifest、active.json 与组件映射只能使用 modules/ 中的正式 ID。",
+  "moduleDisplayAliases": {
+    "storefront": ["门头店招与商业门面", "店招", "招牌", "门头招牌"]
+  },
+  "canonicalDisplayNames": {
+    "storefront": "门头招牌与商业门面"
+  },
+  "migrationAliasesNote": "旧规范模块键（outdoor-facility、metal-facade、digital-display）不是显示别名，只作为历史草稿/迁移输入别名，见 migrations/module-key-aliases.json。"
+}

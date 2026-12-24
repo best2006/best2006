@@ -1,0 +1,68 @@
+/* Material owns surfaces and structural depth only. */
+:root,
+[data-material="base"] {
+	--material-border-width: 1px;
+	--material-border-width-strong: 2px;
+	--material-shadow-1: 0 1px 2px var(--color-shadow-soft);
+	--material-shadow-2: 0 4px 12px var(--color-shadow-soft);
+	--material-shadow-3: 0 10px 28px var(--color-shadow-medium);
+	--material-panel-backdrop: none;
+	--material-card-backdrop: none;
+	--material-inner-highlight: none;
+	--material-card-fill: var(--color-card-bg);
+}
+
+[data-material="industrial-crisp"] {
+	--material-border-width: 1px;
+	--material-border-width-strong: 2px;
+	--material-shadow-1: none;
+	--material-shadow-2: none;
+	--material-shadow-3: none;
+	--material-panel-backdrop: none;
+	--material-card-backdrop: none;
+	--material-inner-highlight: none;
+	--material-card-fill: var(--color-card-bg);
+}
+
+[data-material="soft-elevated"] {
+	--material-border-width: 1px;
+	--material-border-width-strong: 1.5px;
+	--material-shadow-1: 0 3px 10px var(--color-shadow-soft);
+	--material-shadow-2: 0 10px 26px var(--color-shadow-medium);
+	--material-shadow-3: 0 18px 42px var(--color-shadow-strong);
+	--material-panel-backdrop: none;
+	--material-card-backdrop: none;
+	--material-inner-highlight: inset 0 1px 0 var(--color-highlight-inner);
+	--material-card-fill: var(--color-card-bg);
+}
+
+[data-material="glass-clean"] {
+	--material-border-width: 1px;
+	--material-border-width-strong: 1.5px;
+	--material-shadow-1: 0 2px 8px var(--color-shadow-soft);
+	--material-shadow-2: 0 8px 24px var(--color-shadow-soft);
+	--material-shadow-3: 0 14px 36px var(--color-shadow-medium);
+	--material-panel-backdrop: blur(16px) saturate(120%);
+	--material-card-backdrop: none;
+	--material-inner-highlight: inset 0 1px 0 var(--color-highlight-inner);
+	--material-card-fill: var(--color-card-bg);
+}
+
+[data-material="editorial-flat"] {
+	--material-border-width: 0px;
+	--material-border-width-strong: 1px;
+	--material-shadow-1: none;
+	--material-shadow-2: none;
+	--material-shadow-3: none;
+	--material-panel-backdrop: none;
+	--material-card-backdrop: none;
+	--material-inner-highlight: none;
+	--material-card-fill: var(--color-card-bg);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	[data-material="glass-clean"] {
+		--material-panel-backdrop: none;
+		--material-card-backdrop: none;
+	}
+}

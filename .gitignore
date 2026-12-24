@@ -1,0 +1,25 @@
+node_modules
+dist
+.astro
+.emdash/migrations.json
+uploads
+data.db
+data.db-*
+.wrangler
+.cloudflare
+
+# Environment / Wrangler secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Local working / debugging artifacts (not part of the deployed site)
+artifacts
+backups
+.validation
+.tmp-*
+debug.log
+admin.html
+login.html

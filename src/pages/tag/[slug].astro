@@ -1,0 +1,130 @@
+---
+import {
+	getTaxonomyTermsWithCacheHint,
+	getEmDashCollection,
+	decodeSlug,
+} from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import {
+	entryDataLocale,
+	publicEntryPath,
+	publicEntrySlug,
+	starterTaxonomyPath,
+} from "../../components/content/routing.ts";
+import { getRobotsDirective } from "../../components/seo/seo-policy.ts";
+import { createTranslator, describeContentLocale } from "../../i18n/index.ts";
+import { resolveRequestLocale } from "../../i18n/routing.ts";
+import { localizedPath } from "../../lib/emdash/locales.ts";
+
+const slug = decodeSlug(Astro.params.slug);
+const locale = resolveRequestLocale({
+	originPathname: Astro.originPathname,
+	currentLocale: Astro.currentLocale,
+	url: Astro.url,
+});
+const { t } = createTranslator(locale);
+const termsResult = await getTaxonomyTermsWithCacheHint("tag", {
+	includeCounts: false,
+	locale,
+});
+const term = slug ? termsResult.data.find((item) => item.slug === slug) : null;
+
+if (!term) {
+	return Astro.rewrite("/404");
+}
+
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+const {
+	entries: posts,
+	cacheHint,
+	nextCursor,
+} = await getEmDashCollection("posts", {
+	locale,
+	where: { tag: term.slug },
+	orderBy: { published_at: "desc" },
+	limit: 20,
+	cursor,
+});
+if (Astro.cache?.enabled) {
+	Astro.cache.set(termsResult.cacheHint);
+	Astro.cache.set(cacheHint);
+}
+const tagPath = starterTaxonomyPath("tag", term.slug, locale) ?? localizedPath(locale, "/");
+const postsWithSlugs = posts.flatMap((post) => {
+	const slugValue = publicEntrySlug(post);
+	if (!slugValue) return [];
+	const href = publicEntryPath("posts", post, locale);
+	if (!href) return [];
+	const actualLocale = entryDataLocale(post.data);
+	const fallbackDescription =
+		actualLocale && actualLocale !== locale
+			? describeContentLocale(locale, actualLocale)
+			: null;
+	return [{ post, slug: slugValue, href, fallbackDescription }];
+});
+---
+
+<Base
+	title={`Posts tagged "${term.label}"`}
+	description={`Posts tagged ${term.label}`}
+	locale={locale}
+	robots={getRobotsDirective({ kind: "tag" })}
+>
+	<h1>Tag: {term.label}</h1>
+
+	{
+		postsWithSlugs.length === 0 ? (
+			<p>No posts with this tag yet.</p>
+		) : (
+			<ul>
+				{postsWithSlugs.map(({ post, href, fallbackDescription }) => (
+					<li>
+						<a href={href}>
+							{post.data.featured_image && (
+								<div
+									{...post.edit.featured_image}
+									lang={fallbackDescription?.isFallback ? fallbackDescription.renderedBcp47 : undefined}
+									dir={fallbackDescription?.isFallback ? fallbackDescription.renderedDir : undefined}
+								>
+									<Image image={post.data.featured_image} />
+								</div>
+							)}
+							<h2
+								{...post.edit.title}
+								lang={fallbackDescription?.isFallback ? fallbackDescription.renderedBcp47 : undefined}
+								dir={fallbackDescription?.isFallback ? fallbackDescription.renderedDir : undefined}
+							>
+								{post.data.title}
+							</h2>
+						</a>
+						{post.data.excerpt && (
+							<p
+								{...post.edit.excerpt}
+								lang={fallbackDescription?.isFallback ? fallbackDescription.renderedBcp47 : undefined}
+								dir={fallbackDescription?.isFallback ? fallbackDescription.renderedDir : undefined}
+							>
+								{post.data.excerpt}
+							</p>
+						)}
+						{fallbackDescription?.isFallback && (
+							<p class="chip">
+								{t("fallback.renderedIn", { language: fallbackDescription.renderedLabel })}
+							</p>
+						)}
+					</li>
+				))}
+			</ul>
+		)
+	}
+	<nav aria-label="Pagination">
+		{cursor && <a href={tagPath}>First page</a>}
+		{
+			nextCursor && (
+				<a href={`${tagPath}?cursor=${encodeURIComponent(nextCursor)}`}>
+					Next page
+				</a>
+			)
+		}
+	</nav>
+</Base>

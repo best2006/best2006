@@ -1,0 +1,34 @@
+---
+import type { PublicSourceItem } from "./repeater.ts";
+import type { TextDirection } from "../../lib/emdash/types.ts";
+
+interface Props {
+	title: string;
+	items: readonly PublicSourceItem[];
+	contentLang?: string;
+	contentDir?: TextDirection;
+}
+
+const { title, items, contentLang, contentDir } = Astro.props;
+---
+
+{
+	items.length > 0 && (
+		<section class="detail-panel">
+			<h2>{title}</h2>
+			<ul class="source-list" lang={contentLang} dir={contentDir}>
+				{items.map((item) => (
+					<li>
+						{item.href ? (
+							<a href={item.href} target="_blank" rel="noopener noreferrer">
+								{item.label}
+							</a>
+						) : (
+							<span>{item.label}</span>
+						)}
+					</li>
+				))}
+			</ul>
+		</section>
+	)
+}

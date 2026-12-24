@@ -1,0 +1,240 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/common/Breadcrumbs.astro";
+import Pagination from "../components/common/Pagination.astro";
+import StatePanel from "../components/common/StatePanel.astro";
+import MediaFigure from "../components/content/MediaFigure.astro";
+import PageHero from "../components/commercial/PageHero.astro";
+import { runCommercialSearch } from "../components/commercial/public-source.ts";
+import { getRobotsDirective } from "../components/seo/seo-policy.ts";
+import { createTranslator, describeContentLocale } from "../i18n/index.ts";
+import { formatPublicDate } from "../i18n/format.ts";
+import { resolveRequestLocale } from "../i18n/routing.ts";
+import { localizedPath } from "../lib/emdash/locales.ts";
+import { PUBLIC_COLLECTIONS, type PublicCollection } from "../lib/emdash/types.ts";
+import { centerTitleKey, isPublicCenterCollection } from "../components/content/catalog.ts";
+import { resolveModuleRuntime } from "../theme/module-visibility.ts";
+
+const locale = resolveRequestLocale({
+	originPathname: Astro.originPathname,
+	currentLocale: Astro.currentLocale,
+	url: Astro.url,
+});
+const { t } = createTranslator(locale);
+const rawQuery = Astro.url.searchParams.get("q") ?? "";
+const rawCursor = Astro.url.searchParams.get("cursor");
+const rawType = Astro.url.searchParams.get("type")?.trim() ?? "all";
+const selectedType: PublicCollection | "all" = (
+	PUBLIC_COLLECTIONS as readonly string[]
+).includes(rawType)
+	? (rawType as PublicCollection)
+	: "all";
+const result = await runCommercialSearch({
+	query: rawQuery,
+	locale,
+	cursor: rawCursor,
+	collections: selectedType === "all" ? undefined : [selectedType],
+	runtime: resolveModuleRuntime(),
+});
+function collectionTitle(collection: string): string {
+	if (isPublicCenterCollection(collection)) return t(centerTitleKey(collection));
+	if (collection === "posts") return t("search.type.posts");
+	if (collection === "pages") return t("search.type.pages");
+	return collection;
+}
+const searchItems = result.items.map((item) => {
+	const fallbackDescription = item.fallbackLocale
+		? describeContentLocale(locale, item.fallbackLocale)
+		: null;
+	return {
+		...item,
+		renderedFallbackLabel: fallbackDescription?.renderedLabel ?? null,
+		fallbackContentLang:
+			fallbackDescription?.isFallback === true ? fallbackDescription.renderedBcp47 : undefined,
+		fallbackContentDir:
+			fallbackDescription?.isFallback === true ? fallbackDescription.renderedDir : undefined,
+	};
+});
+const searchGroups = PUBLIC_COLLECTIONS.map((collection) => ({
+	collection,
+	label: collectionTitle(collection),
+	items: searchItems.filter((item) => item.collection === collection),
+})).filter((group) => group.items.length > 0);
+const searchTypeOptions = [
+	{ value: "all", label: t("common.all") },
+	...PUBLIC_COLLECTIONS.map((collection) => ({
+		value: collection,
+		label: collectionTitle(collection),
+	})),
+];
+
+if (Astro.cache?.enabled) Astro.cache.set(false);
+
+const searchPath = localizedPath(locale, "/search/");
+const pageHeading = result.query
+	? t("search.resultsFor", { query: result.query })
+	: t("search.title");
+const breadcrumbs = [
+	{ name: t("common.home"), href: localizedPath(locale, "/") },
+	{ name: t("search.title"), href: searchPath },
+];
+const nextParams = new URLSearchParams();
+if (result.query) nextParams.set("q", result.query);
+if (selectedType !== "all") nextParams.set("type", selectedType);
+if (result.nextCursor) nextParams.set("cursor", result.nextCursor);
+const nextHref = result.nextCursor ? `${searchPath}?${nextParams.toString()}` : null;
+const firstParams = new URLSearchParams();
+if (result.query) firstParams.set("q", result.query);
+if (selectedType !== "all") firstParams.set("type", selectedType);
+const firstHref =
+	result.status === "ready" && rawCursor && result.query
+		? `${searchPath}?${firstParams.toString()}`
+		: null;
+---
+
+<Base
+	title={pageHeading}
+	description={t("search.description")}
+	locale={locale}
+	robots={getRobotsDirective({ kind: "search" })}
+	noCache
+	breadcrumbs={breadcrumbs}
+	canonicalPath={searchPath}
+>
+	<div class="site-container">
+		<Breadcrumbs items={breadcrumbs} label={t("common.breadcrumb")} />
+		<PageHero
+			eyebrow={t("home.eyebrow")}
+			title={t("search.title")}
+			description={t("search.description")}
+			compact
+		/>
+
+		<form class="filters-panel commercial-search-panel" method="get" action={searchPath} role="search">
+			<div class="filters-grid">
+				<div class="form-field form-field--full">
+					<label for="site-search-query">{t("common.search")}</label>
+					<input
+						id="site-search-query"
+						name="q"
+						type="search"
+						maxlength="120"
+						value={rawQuery}
+						placeholder={t("search.placeholder")}
+						autocomplete="off"
+					/>
+				</div>
+				<div class="form-field">
+					<label for="site-search-type">{t("content.knowledgeTypes")}</label>
+					<select id="site-search-type" name="type">
+						{searchTypeOptions.map((option) => (
+							<option value={option.value} selected={option.value === selectedType}>
+								{option.label}
+							</option>
+						))}
+					</select>
+				</div>
+			</div>
+			<div class="filters-actions">
+				<button type="submit">{t("common.search")}</button>
+				{rawQuery && <a class="button button--secondary" href={searchPath}>{t("common.clear")}</a>}
+			</div>
+		</form>
+
+		{
+			result.status === "idle" ? (
+				<StatePanel kind="info" title={t("search.title")} message={t("search.noQuery")} />
+			) : result.status === "invalid" ? (
+				<StatePanel
+					kind="error"
+					title={t("search.title")}
+					message={t("search.invalidQuery")}
+					actionHref={searchPath}
+					actionLabel={t("common.clear")}
+				/>
+			) : result.status === "error" ? (
+				<StatePanel
+					kind="error"
+					title={t("content.errorTitle")}
+					message={t("search.error")}
+					actionHref={searchPath}
+					actionLabel={t("common.clear")}
+				/>
+			) : result.status === "empty" ? (
+				<StatePanel
+					kind="empty"
+					title={t("search.title")}
+					message={t("search.noResults")}
+					actionHref={searchPath}
+					actionLabel={t("common.clear")}
+				/>
+			) : (
+				<section aria-labelledby="search-results-title">
+					<h2 id="search-results-title">{pageHeading}</h2>
+					{searchGroups.map((group) => (
+						<section class="search-group" aria-labelledby={`search-group-${group.collection}`}>
+							<h3 id={`search-group-${group.collection}`} class="search-group__title">
+								{group.label}
+								<span class="field-hint">({group.items.length})</span>
+							</h3>
+							<ul class="content-grid commercial-content-grid">
+								{group.items.map((item) => (
+									<li>
+										<article class="site-card commercial-card">
+											<a class="card-link" href={item.href}>
+												{item.media && (
+													<div class="site-card__media commercial-card__media">
+														<MediaFigure
+															image={item.media}
+															alt={item.title}
+															contentLang={item.fallbackContentLang}
+															contentDir={item.fallbackContentDir}
+														/>
+													</div>
+												)}
+												<div class="site-card__body commercial-card__body">
+													<h3 lang={item.fallbackContentLang} dir={item.fallbackContentDir}>{item.title}</h3>
+													{item.excerpt && (
+														<p lang={item.fallbackContentLang} dir={item.fallbackContentDir}>
+															{item.excerpt}
+														</p>
+													)}
+													{item.renderedFallbackLabel && (
+														<span class="chip">
+															{t("fallback.renderedIn", { language: item.renderedFallbackLabel })}
+														</span>
+													)}
+													{item.publishedAt && (
+														<time datetime={item.publishedAt.toISOString()} class="field-hint">
+															{t("content.publishedOn", {
+																date: formatPublicDate(item.publishedAt, locale),
+															})}
+														</time>
+													)}
+													<span class="commercial-card__cta" aria-hidden="true">
+														{t("common.viewDetails")}
+														<span>→</span>
+													</span>
+												</div>
+											</a>
+										</article>
+									</li>
+								))}
+							</ul>
+						</section>
+					))}
+				</section>
+			)
+		}
+
+		<Pagination
+			firstHref={firstHref}
+			nextHref={nextHref}
+			labels={{
+				first: t("content.firstPage"),
+				next: t("content.nextPage"),
+				ariaLabel: t("search.title"),
+			}}
+		/>
+	</div>
+</Base>

@@ -1,0 +1,1064 @@
+{
+  "schemaVersion": 1,
+  "kind": "theme-release",
+  "id": "commercial-theme",
+  "name": "Commercial Theme",
+  "version": "1.0.0",
+  "status": "development",
+  "statusNote": "Commercial Theme V1.0.0 development identity record. This record does not claim QA acceptance, production readiness, or a production release.",
+  "qaAcceptance": {
+    "status": "not-accepted",
+    "acceptedBy": null,
+    "note": "QA-006 independently verifies release identity, digest, composition, pages, and runtime evidence. VER-006 does not self-certify QA acceptance."
+  },
+  "owner": "VER-006",
+  "projectPackage": {
+    "name": "multi-industry-theme",
+    "version": "0.0.3",
+    "isThemeReleaseVersion": false,
+    "relationship": "project-package-version-separate-from-theme-release",
+    "note": "The workspace project package version 0.0.3 is not the Commercial Theme release version and must not be used as its identity."
+  },
+  "compatibility": {
+    "emdash": "1.8.0",
+    "emdashAdapter": "1.8.0",
+    "astro": "^7.5.0",
+    "advertising": {
+      "id": "advertising",
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "themeRange": ">=1.0.0 <2.0.0",
+      "manifestHash": "sha256:7f9b8081e70677916a70777e0bf12a054c0a691f51a28164c43382b44f311bbc"
+    }
+  },
+  "entries": {
+    "layouts": [
+      "src/layouts/Base.astro",
+      "src/layouts/ContentCenterDetailPage.astro",
+      "src/layouts/ContentCenterListPage.astro"
+    ],
+    "components": [
+      "src/components/commercial/CenterEntryCard.astro",
+      "src/components/commercial/CtaBand.astro",
+      "src/components/commercial/HomeHero.astro",
+      "src/components/commercial/HomeModuleGrid.astro",
+      "src/components/commercial/PageHero.astro",
+      "src/components/commercial/PreviewBanner.astro",
+      "src/components/commercial/PreviewVisual.astro",
+      "src/components/commercial/ProcessSteps.astro",
+      "src/components/commercial/SectionHeader.astro",
+      "src/components/commercial/SolutionSpotlight.astro",
+      "src/components/commercial/center-card-data.ts",
+      "src/components/commercial/home/HomeSections.astro",
+      "src/components/commercial/home/home-data.ts",
+      "src/components/commercial/preview-copy.ts",
+      "src/components/commercial/preview-fixtures.ts",
+      "src/components/commercial/public-source.ts",
+      "src/components/commercial/runtime-mode.ts",
+      "src/components/common/Breadcrumbs.astro",
+      "src/components/common/FloatingRail.astro",
+      "src/components/common/Pagination.astro",
+      "src/components/common/StatePanel.astro",
+      "src/components/common/ThemeControls.astro",
+      "src/components/common/TranslationFallbackNotice.astro",
+      "src/components/common/public-enterprise.ts",
+      "src/components/content/AttributeTable.astro",
+      "src/components/content/ConditionList.astro",
+      "src/components/content/ContentBlocks.astro",
+      "src/components/content/ContentCard.astro",
+      "src/components/content/ContentFilters.astro",
+      "src/components/content/CtaBlock.astro",
+      "src/components/content/MediaFigure.astro",
+      "src/components/content/PortableTextBody.astro",
+      "src/components/content/RelatedContent.astro",
+      "src/components/content/RepeaterGallery.astro",
+      "src/components/content/RepeaterList.astro",
+      "src/components/content/RepeaterSteps.astro",
+      "src/components/content/SignedDraftNotice.astro",
+      "src/components/content/SourceList.astro",
+      "src/components/content/TextSection.astro",
+      "src/components/content/VerificationBadge.astro",
+      "src/components/content/attributes.ts",
+      "src/components/content/card.ts",
+      "src/components/content/catalog.ts",
+      "src/components/content/public-query.ts",
+      "src/components/content/query-params.ts",
+      "src/components/content/repeater.ts",
+      "src/components/content/route-preflight.ts",
+      "src/components/content/routing.ts",
+      "src/components/content/signed-draft-preview.ts",
+      "src/components/content/taxonomy.ts",
+      "src/components/forms/InquiryForm.astro",
+      "src/components/forms/inquiry.ts",
+      "src/components/navigation/Footer.astro",
+      "src/components/navigation/Header.astro",
+      "src/components/navigation/LanguageSwitcher.astro",
+      "src/components/navigation/MobileTabbar.astro",
+      "src/components/navigation/footer-legal.ts",
+      "src/components/navigation/navigation.ts",
+      "src/components/navigation/public-shell-cache.ts",
+      "src/components/navigation/site-identity.ts",
+      "src/components/seo/seo-policy.ts",
+      "src/components/seo/sitemap.ts",
+      "src/components/seo/structured-data.ts"
+    ],
+    "theme": [
+      "src/theme/commercial-v43.css",
+      "src/theme/commercial.css",
+      "src/theme/experience.css",
+      "src/theme/global.css",
+      "src/theme/materials.css",
+      "src/theme/modes.css",
+      "src/theme/module-visibility.ts",
+      "src/theme/preferences.ts",
+      "src/theme/route-rules.mjs",
+      "src/theme/shapes.css",
+      "src/theme/skins.css",
+      "src/theme/tokens.ts"
+    ],
+    "i18n": [
+      "src/i18n/content-labels.ts",
+      "src/i18n/dictionaries.ts",
+      "src/i18n/format.ts",
+      "src/i18n/index.ts",
+      "src/i18n/request.ts",
+      "src/i18n/routing.ts"
+    ],
+    "pages": [
+      "src/pages/404.astro",
+      "src/pages/[slug].astro",
+      "src/pages/about.astro",
+      "src/pages/cases/[slug].astro",
+      "src/pages/cases/category/[slug].astro",
+      "src/pages/cases/index.astro",
+      "src/pages/cases/tag/[slug].astro",
+      "src/pages/category/[slug].astro",
+      "src/pages/contact.astro",
+      "src/pages/en/[slug].astro",
+      "src/pages/en/about.astro",
+      "src/pages/en/cases/[slug].astro",
+      "src/pages/en/cases/category/[slug].astro",
+      "src/pages/en/cases/index.astro",
+      "src/pages/en/cases/tag/[slug].astro",
+      "src/pages/en/category/[slug].astro",
+      "src/pages/en/contact.astro",
+      "src/pages/en/index.astro",
+      "src/pages/en/knowledge/[slug].astro",
+      "src/pages/en/knowledge/category/[slug].astro",
+      "src/pages/en/knowledge/index.astro",
+      "src/pages/en/knowledge/tag/[slug].astro",
+      "src/pages/en/posts/[slug].astro",
+      "src/pages/en/posts/index.astro",
+      "src/pages/en/privacy.astro",
+      "src/pages/en/products/[slug].astro",
+      "src/pages/en/products/category/[slug].astro",
+      "src/pages/en/products/index.astro",
+      "src/pages/en/products/tag/[slug].astro",
+      "src/pages/en/search.astro",
+      "src/pages/en/services/[slug].astro",
+      "src/pages/en/services/category/[slug].astro",
+      "src/pages/en/services/index.astro",
+      "src/pages/en/services/tag/[slug].astro",
+      "src/pages/en/solutions/[slug].astro",
+      "src/pages/en/solutions/category/[slug].astro",
+      "src/pages/en/solutions/index.astro",
+      "src/pages/en/solutions/tag/[slug].astro",
+      "src/pages/en/tag/[slug].astro",
+      "src/pages/index.astro",
+      "src/pages/knowledge/[slug].astro",
+      "src/pages/knowledge/category/[slug].astro",
+      "src/pages/knowledge/index.astro",
+      "src/pages/knowledge/tag/[slug].astro",
+      "src/pages/posts/[slug].astro",
+      "src/pages/posts/index.astro",
+      "src/pages/privacy.astro",
+      "src/pages/products/[slug].astro",
+      "src/pages/products/category/[slug].astro",
+      "src/pages/products/index.astro",
+      "src/pages/products/tag/[slug].astro",
+      "src/pages/search.astro",
+      "src/pages/services/[slug].astro",
+      "src/pages/services/category/[slug].astro",
+      "src/pages/services/index.astro",
+      "src/pages/services/tag/[slug].astro",
+      "src/pages/sitemap-[collection].xml.ts",
+      "src/pages/sitemap.xml.ts",
+      "src/pages/solutions/[slug].astro",
+      "src/pages/solutions/category/[slug].astro",
+      "src/pages/solutions/index.astro",
+      "src/pages/solutions/tag/[slug].astro",
+      "src/pages/tag/[slug].astro"
+    ],
+    "siteConfig": [
+      "site-config/brand.json",
+      "site-config/locales.json",
+      "site-config/media-delivery.json",
+      "site-config/modules.json",
+      "site-config/navigation.json",
+      "site-config/seo.json",
+      "site-config/social-accounts.json",
+      "site-config/theme.json"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "theme.tokens",
+      "label": "Theme tokens with 10 colour skins, 5 materials, and light/dark/system modes",
+      "entries": [
+        "src/theme/tokens.ts",
+        "src/theme/skins.css",
+        "src/theme/materials.css",
+        "src/theme/modes.css",
+        "site-config/theme.json"
+      ]
+    },
+    {
+      "id": "theme.preferences",
+      "label": "Visitor theme preferences, boot script, and browser-only persistence controls",
+      "entries": [
+        "src/theme/preferences.ts",
+        "src/components/common/ThemeControls.astro",
+        "site-config/theme.json"
+      ]
+    },
+    {
+      "id": "theme.module-visibility",
+      "label": "P01-P10 module visibility with formal module keys and hide-entry-preserve-data behaviour",
+      "entries": [
+        "src/theme/module-visibility.ts",
+        "site-config/modules.json"
+      ]
+    },
+    {
+      "id": "theme.route-rules",
+      "label": "Public route, cache, and robot policy definitions for the commercial theme routes",
+      "entries": [
+        "src/theme/route-rules.mjs"
+      ]
+    },
+    {
+      "id": "i18n.locales",
+      "label": "Five-locale UI dictionaries, routing, formatting, and Arabic RTL direction metadata",
+      "entries": [
+        "src/i18n/index.ts",
+        "src/i18n/routing.ts",
+        "src/i18n/dictionaries.ts",
+        "src/i18n/format.ts",
+        "src/i18n/request.ts",
+        "site-config/locales.json"
+      ]
+    },
+    {
+      "id": "navigation.site-chrome",
+      "label": "Site header, footer, language switcher, and navigation resolution",
+      "entries": [
+        "src/components/navigation/Header.astro",
+        "src/components/navigation/Footer.astro",
+        "src/components/navigation/LanguageSwitcher.astro",
+        "src/components/navigation/navigation.ts",
+        "site-config/navigation.json"
+      ]
+    },
+    {
+      "id": "content.rendering",
+      "label": "Base, list, and detail layouts with reusable content modules, cards, media, and related content",
+      "entries": [
+        "src/layouts/Base.astro",
+        "src/layouts/ContentCenterListPage.astro",
+        "src/layouts/ContentCenterDetailPage.astro",
+        "src/components/content/ContentBlocks.astro",
+        "src/components/content/ContentCard.astro",
+        "src/components/content/RelatedContent.astro"
+      ]
+    },
+    {
+      "id": "content.filtering",
+      "label": "Content-center catalogue query, dynamic filters, and public attribute presentation",
+      "entries": [
+        "src/components/content/ContentFilters.astro",
+        "src/components/content/catalog.ts",
+        "src/components/content/attributes.ts"
+      ]
+    },
+    {
+      "id": "forms.inquiry",
+      "label": "Inquiry form markup and client-side states using the existing POST JSON contract",
+      "entries": [
+        "src/components/forms/InquiryForm.astro",
+        "src/components/forms/inquiry.ts"
+      ]
+    },
+    {
+      "id": "seo.metadata",
+      "label": "SEO robots policy, JSON-LD structured data, and sitemap generation helpers",
+      "entries": [
+        "src/components/seo/seo-policy.ts",
+        "src/components/seo/structured-data.ts",
+        "src/components/seo/sitemap.ts"
+      ]
+    },
+    {
+      "id": "pages.commercial-storefront",
+      "label": "Commercial storefront pages for the nine page groups, including privacy, search, and 404 integration pages",
+      "entries": [
+        "src/pages/index.astro",
+        "src/pages/about.astro",
+        "src/pages/contact.astro",
+        "src/pages/privacy.astro",
+        "src/pages/search.astro",
+        "src/pages/404.astro",
+        "src/pages/products/index.astro",
+        "src/pages/cases/index.astro",
+        "src/pages/solutions/index.astro",
+        "src/pages/services/index.astro",
+        "src/pages/knowledge/index.astro"
+      ]
+    },
+    {
+      "id": "site.brand-config",
+      "label": "Site configuration inputs for brand, SEO, social accounts, and media delivery placeholders",
+      "entries": [
+        "site-config/brand.json",
+        "site-config/seo.json",
+        "site-config/social-accounts.json",
+        "site-config/media-delivery.json"
+      ]
+    },
+    {
+      "id": "theme.commercial-visual-layer",
+      "label": "Commercial Theme visual layer with commercial page sections, semantic tokens, responsive shell navigation, and reusable section components",
+      "entries": [
+        "src/theme/commercial.css",
+        "src/theme/modes.css",
+        "src/layouts/Base.astro",
+        "src/components/navigation/Header.astro",
+        "src/components/navigation/Footer.astro",
+        "src/components/commercial/HomeHero.astro",
+        "src/components/commercial/PageHero.astro",
+        "src/components/commercial/SectionHeader.astro",
+        "src/components/commercial/ProcessSteps.astro",
+        "src/components/commercial/CtaBand.astro"
+      ]
+    },
+    {
+      "id": "content.preview-switch",
+      "label": "Opt-in development Preview Fixture switch, central fixture data, explicit preview banner, and real CMS adapter boundary; disabled by default and not a substitute for CMS evidence",
+      "entries": [
+        "src/components/commercial/runtime-mode.ts",
+        "src/components/commercial/preview-fixtures.ts",
+        "src/components/commercial/public-source.ts",
+        "src/components/commercial/PreviewBanner.astro"
+      ]
+    }
+  ],
+  "files": {
+    "site-config/brand.json": {
+      "bytes": 962,
+      "sha256": "sha256:8311779c07434338756c4c3407d06b306b288125a074a0cbd9a197d842736f17"
+    },
+    "site-config/locales.json": {
+      "bytes": 1707,
+      "sha256": "sha256:513a5726ca92e4099046f6c5bdc86eb69aec2e90255928d43915af25ef70647d"
+    },
+    "site-config/media-delivery.json": {
+      "bytes": 451,
+      "sha256": "sha256:b27396240aaa440136161fbf2fa95630cb03403576f636de36369467bcca729c"
+    },
+    "site-config/modules.json": {
+      "bytes": 1515,
+      "sha256": "sha256:0d76fb8b5910ab12bb92172110a4630fed82b422aa72377e0a3da317a7339ba0"
+    },
+    "site-config/navigation.json": {
+      "bytes": 3172,
+      "sha256": "sha256:10bac7fc4bfe7b7be6e448a628c913661017a5405fe3040d57ff5dd7d437b97d"
+    },
+    "site-config/seo.json": {
+      "bytes": 1273,
+      "sha256": "sha256:b070e05302781d83f2c5e13f0d096f1ad76f3472eff56a8094d7a58ece5ea608"
+    },
+    "site-config/social-accounts.json": {
+      "bytes": 405,
+      "sha256": "sha256:9971585844a301151a8c907a0f723345504e40eff8b24f00d29899961e40fb92"
+    },
+    "site-config/theme.json": {
+      "bytes": 1633,
+      "sha256": "sha256:34f88872918ec8a2d8bb1734cfa1865e7b4ebecd8fb9761b90424861ce0a8880"
+    },
+    "src/components/commercial/CenterEntryCard.astro": {
+      "bytes": 6418,
+      "sha256": "sha256:f1e227d41f6642881b78ff7b4639557352fcf14d3aca14c1e99b965a4ab03b48"
+    },
+    "src/components/commercial/CtaBand.astro": {
+      "bytes": 1947,
+      "sha256": "sha256:a9093cc5b9101073a54f172a9fd6fd5a62fb74974ebbefc99fb7729d24f22c5b"
+    },
+    "src/components/commercial/HomeHero.astro": {
+      "bytes": 5340,
+      "sha256": "sha256:c7e532f5a82fcd4350e9ba93000558d50b731e0824066de77c9385471261584a"
+    },
+    "src/components/commercial/HomeModuleGrid.astro": {
+      "bytes": 2235,
+      "sha256": "sha256:8332abfa2a9ae8b987aa667767381fe260b1568570883d59d147581d7f3a0eeb"
+    },
+    "src/components/commercial/PageHero.astro": {
+      "bytes": 716,
+      "sha256": "sha256:4c6ed70d842ebc308815641652550e65bd7332e3325cff18d3cb4cd3fec786ac"
+    },
+    "src/components/commercial/PreviewBanner.astro": {
+      "bytes": 4119,
+      "sha256": "sha256:79f86837acd720c6e0166aa47f8528265cfbab9301916bf68f5b75dbd90eaf6f"
+    },
+    "src/components/commercial/PreviewVisual.astro": {
+      "bytes": 3998,
+      "sha256": "sha256:89620f665c0b411a985f3250534465300c1e53c719d94dc64cf876187d3ea7a8"
+    },
+    "src/components/commercial/ProcessSteps.astro": {
+      "bytes": 1020,
+      "sha256": "sha256:513f2153ed212a4e155cb83fdee289e6c6f9186946f86fb3c7d914aa7b678e8f"
+    },
+    "src/components/commercial/SectionHeader.astro": {
+      "bytes": 602,
+      "sha256": "sha256:7922ae25e6b9ebb91735e1bf48bec8a8c6f99c80cc8b536fdadf7ca609833ae2"
+    },
+    "src/components/commercial/SolutionSpotlight.astro": {
+      "bytes": 2546,
+      "sha256": "sha256:9d57ac9a2927309c060759decda24e0814fe7e05649d079800cab8f09c5d8450"
+    },
+    "src/components/commercial/center-card-data.ts": {
+      "bytes": 1410,
+      "sha256": "sha256:07d40c0bf42acd8211b114db817d26000a193006408e4be83be0ba3f982dbfb0"
+    },
+    "src/components/commercial/home/HomeSections.astro": {
+      "bytes": 6995,
+      "sha256": "sha256:70852e041371ec3526310f5ae53a896603b3fd8ccb49abd6d8f4ff730ed3adb6"
+    },
+    "src/components/commercial/home/home-data.ts": {
+      "bytes": 16466,
+      "sha256": "sha256:a2f1a117e19c377845fee5ec8ce0e8c2bc1701eabbde94376b63d293fc5a6f88"
+    },
+    "src/components/commercial/preview-copy.ts": {
+      "bytes": 4204,
+      "sha256": "sha256:d7aeab7d8425bca9a08232ba39c73b08d112a39f3a3247780817a6a2f94dc3ee"
+    },
+    "src/components/commercial/preview-fixtures.ts": {
+      "bytes": 34376,
+      "sha256": "sha256:13ce24c6ffcf25deba59f399207c85c73e3aba979f86e9be1277ed209b58e83d"
+    },
+    "src/components/commercial/public-source.ts": {
+      "bytes": 5400,
+      "sha256": "sha256:7c3bf870165091a32772e6f0ab9487ad4721d98a1cd06a5a89386a2e39f74f5b"
+    },
+    "src/components/commercial/runtime-mode.ts": {
+      "bytes": 794,
+      "sha256": "sha256:64a78ebd7cb464b0fe485bc809be8564d2884bceb7a872335ee0ecfc8c81f53d"
+    },
+    "src/components/common/Breadcrumbs.astro": {
+      "bytes": 517,
+      "sha256": "sha256:5b2dc01be3512a3e7ace58a030fb9f198dbc1f7d5ca1f0d158db7b24985199d7"
+    },
+    "src/components/common/FloatingRail.astro": {
+      "bytes": 19434,
+      "sha256": "sha256:8c551ba5f6e112105efc25ec63894b7e600882ba58f55427ac4bd33ddd3d6502"
+    },
+    "src/components/common/Pagination.astro": {
+      "bytes": 532,
+      "sha256": "sha256:dc0602359f0833d4c2a64a9fd0c6b37b6bb918eb2d798d5f58fca7b5c15bab0c"
+    },
+    "src/components/common/StatePanel.astro": {
+      "bytes": 720,
+      "sha256": "sha256:3a649a6c6d9c7bd63e9a0d017ee83236ac4be9f99f19704e2edefa98f20c09e9"
+    },
+    "src/components/common/ThemeControls.astro": {
+      "bytes": 12402,
+      "sha256": "sha256:20f5758a892e8766664b31828511b259750b382dba3a23c0e644a649a12ed8ef"
+    },
+    "src/components/common/TranslationFallbackNotice.astro": {
+      "bytes": 728,
+      "sha256": "sha256:e12940d8984c2721322cb2cd1c6f06242186584c94888e51dc5090e45e8fa74b"
+    },
+    "src/components/common/public-enterprise.ts": {
+      "bytes": 4673,
+      "sha256": "sha256:89543e58bd19ca8ce36ef67334cccbdad0bbc875e670d595bdc1b15ad64f033d"
+    },
+    "src/components/content/AttributeTable.astro": {
+      "bytes": 1398,
+      "sha256": "sha256:3d18981c93e96060b44ab9ba0e4e4bd7e922e47d11d4fb3c25cda965affb2c37"
+    },
+    "src/components/content/ConditionList.astro": {
+      "bytes": 572,
+      "sha256": "sha256:d5d8a6aa68e90f52d0f73f20d33b0d14ef106a63b479556da15b6908b045daf7"
+    },
+    "src/components/content/ContentBlocks.astro": {
+      "bytes": 446,
+      "sha256": "sha256:9d08b3fa6a6a8a8504edbef8c956ea3bcfcc0e522386825e9266ceb2af361172"
+    },
+    "src/components/content/ContentCard.astro": {
+      "bytes": 4222,
+      "sha256": "sha256:1e803d847b66afa760a980c97e9ab5f221b9e0e97b9dcd8ed769d8e0a20a5699"
+    },
+    "src/components/content/ContentFilters.astro": {
+      "bytes": 11475,
+      "sha256": "sha256:ce67218b349fb48b07265c17f20853be01c370a9db11837bf87cf6e7835802c3"
+    },
+    "src/components/content/CtaBlock.astro": {
+      "bytes": 747,
+      "sha256": "sha256:f025d044efa66e38e4c4d550a4cb62f2b591b149ed4c528ab7947737e57b6b22"
+    },
+    "src/components/content/MediaFigure.astro": {
+      "bytes": 987,
+      "sha256": "sha256:d94ef4ffe08f1503e40841f5148b0d085b1dfef86574a4e644a07c6d5ef45a21"
+    },
+    "src/components/content/PortableTextBody.astro": {
+      "bytes": 559,
+      "sha256": "sha256:a8f830732558abee5d9b4a6bca24a01be31ec1ddc0eda01e2667b6911ee4d714"
+    },
+    "src/components/content/RelatedContent.astro": {
+      "bytes": 1102,
+      "sha256": "sha256:2ef394a0fe17699b5050dd40d0f90d9ca5c36c91f53d9fbe95d4ccb206ecbd5f"
+    },
+    "src/components/content/RepeaterGallery.astro": {
+      "bytes": 5566,
+      "sha256": "sha256:83bb9f3acbd145a0b7b5d46c6cc3e50cb1c6082fc3d9420eec92e5e923a255ef"
+    },
+    "src/components/content/RepeaterList.astro": {
+      "bytes": 599,
+      "sha256": "sha256:f51dc8a0b9eed026db8d8088a46971879861a9bfe069987d066b0214f8460d9f"
+    },
+    "src/components/content/RepeaterSteps.astro": {
+      "bytes": 840,
+      "sha256": "sha256:b08b282803f8f2ba5f6b7bf38b83e72ac8c2ef9bfbf009f97eb9a9f8cff815c6"
+    },
+    "src/components/content/SignedDraftNotice.astro": {
+      "bytes": 2692,
+      "sha256": "sha256:2a2fbfd4082ccaa2a1de0ea1fd883ef6ae756a37cad5b12f5d1d9377eeefb86d"
+    },
+    "src/components/content/SourceList.astro": {
+      "bytes": 721,
+      "sha256": "sha256:2cfd37105e4b83eb6b0ecc24e9a727e23f97630d2c004a8b8823df1d6912321b"
+    },
+    "src/components/content/TextSection.astro": {
+      "bytes": 385,
+      "sha256": "sha256:11d78f0b7a006e817f94cd77df298f0693c049196b4257a3d2257c5c98fb46d0"
+    },
+    "src/components/content/VerificationBadge.astro": {
+      "bytes": 212,
+      "sha256": "sha256:2dbefcfed0c8852e6aec90badbc0433374c04ba4988350364dbcc10efc24945c"
+    },
+    "src/components/content/attributes.ts": {
+      "bytes": 4390,
+      "sha256": "sha256:244bb3434bca3abb10406fcbb19dd9cf87f9b8e46e7f09522647544d8b61464a"
+    },
+    "src/components/content/card.ts": {
+      "bytes": 3293,
+      "sha256": "sha256:558b9ee5944ef3cbf4b5ef621da37fb7397ee2d32dcdcb510848f58bf2ebcf21"
+    },
+    "src/components/content/catalog.ts": {
+      "bytes": 8998,
+      "sha256": "sha256:eddb8442c127d53c8eafd962a76a13f95892a79f944c01ebbe7f3579f3e52537"
+    },
+    "src/components/content/public-query.ts": {
+      "bytes": 21976,
+      "sha256": "sha256:b08fdc933890c7137d7c17c68da275ae9cad8c4a66ddf207d64c199c8dcada41"
+    },
+    "src/components/content/query-params.ts": {
+      "bytes": 1405,
+      "sha256": "sha256:001b4aa2758d806ace7f4001bc31461245eae350e5d4b4204119da23a9bf1a2b"
+    },
+    "src/components/content/repeater.ts": {
+      "bytes": 5951,
+      "sha256": "sha256:3583282efbbc0bd0c2fd84069ce7178cfe4755d17279e177949d3ef4af65d757"
+    },
+    "src/components/content/route-preflight.ts": {
+      "bytes": 7695,
+      "sha256": "sha256:62ffc9273d48b5815218d6e48166c319cd00b2de23fdde0ddfbc238f1b2bf11f"
+    },
+    "src/components/content/routing.ts": {
+      "bytes": 5387,
+      "sha256": "sha256:ec07fcd43ebe95a332065d7b3f1446fd34ecaaf89733aebd56f72f8f663874fc"
+    },
+    "src/components/content/signed-draft-preview.ts": {
+      "bytes": 9157,
+      "sha256": "sha256:5e36f158b90a038b6769b9a889a21719137c1505209852140eae5fc0414029d7"
+    },
+    "src/components/content/taxonomy.ts": {
+      "bytes": 1049,
+      "sha256": "sha256:ee2d174dd520d7ecc1abcd89ad292d889c7588f6870410a9f19d7ec6ffb82d5b"
+    },
+    "src/components/forms/InquiryForm.astro": {
+      "bytes": 11406,
+      "sha256": "sha256:b0ef5e37070b463508b0b2b8e0b42494d0ed8d8be2fd908f699fa0904382eba5"
+    },
+    "src/components/forms/inquiry.ts": {
+      "bytes": 8811,
+      "sha256": "sha256:68b5a7124371ded15369cbff51e763d485dc5cb82742fec37f706754d19f0c7b"
+    },
+    "src/components/navigation/Footer.astro": {
+      "bytes": 9244,
+      "sha256": "sha256:6fd8cc7501efdd1fab925d57713fc46364148976029887b6cadc3b54d6194f60"
+    },
+    "src/components/navigation/Header.astro": {
+      "bytes": 16617,
+      "sha256": "sha256:b56a01bb3f4a38426d6736b413289c7815a344dc75e3ba30cb0a343c4f61d7cd"
+    },
+    "src/components/navigation/LanguageSwitcher.astro": {
+      "bytes": 960,
+      "sha256": "sha256:495383f1b59af680e979171955d31306a5ca220bf69b5ecd0994727fe0b8beb3"
+    },
+    "src/components/navigation/MobileTabbar.astro": {
+      "bytes": 2462,
+      "sha256": "sha256:8ba6d5c98ec36a52d006bcacdca3a7d759da8808ec71f77907bee29d3c9c0cc6"
+    },
+    "src/components/navigation/footer-legal.ts": {
+      "bytes": 2522,
+      "sha256": "sha256:194407d6a12700c951edd2fc429fec1bdaea5762f65a3d8c6b4d56896aaa7fb0"
+    },
+    "src/components/navigation/navigation.ts": {
+      "bytes": 10942,
+      "sha256": "sha256:79760af610f3d3d709728ed959375aaa5cdeded61dd3ee6ae0c0394fbbd650d7"
+    },
+    "src/components/navigation/public-shell-cache.ts": {
+      "bytes": 2419,
+      "sha256": "sha256:34865c106a8ed0cb5a8c7cd16bcd180f9feb24af21eea6c30fe9fc676655d5d5"
+    },
+    "src/components/navigation/site-identity.ts": {
+      "bytes": 1310,
+      "sha256": "sha256:dafda484404224d0175444a7b52ed3a8cd7b354cc8450326cb8f57ef814c61b6"
+    },
+    "src/components/seo/seo-policy.ts": {
+      "bytes": 4863,
+      "sha256": "sha256:90ea507851aa892c95f31415466f75749cdf121537deb36afd31a65bebee4cec"
+    },
+    "src/components/seo/sitemap.ts": {
+      "bytes": 12509,
+      "sha256": "sha256:7bbf17ec8feb396cc702007e5ebac4c3686563d1e95669ba022a88dd56b501bf"
+    },
+    "src/components/seo/structured-data.ts": {
+      "bytes": 5562,
+      "sha256": "sha256:9c031a196253e75ef2415c71138a07ad64f687c567d74ca3bf043eb35c399dbb"
+    },
+    "src/i18n/content-labels.ts": {
+      "bytes": 18400,
+      "sha256": "sha256:5476af06563dd8574309df73894dac9608c7f5a3ed47f9d18e611d68860ecc2e"
+    },
+    "src/i18n/dictionaries.ts": {
+      "bytes": 84603,
+      "sha256": "sha256:f3487ab52c7153d07a9074d7dbfd13a334e81053f03b5d30b9d2d7d2ffb0210d"
+    },
+    "src/i18n/format.ts": {
+      "bytes": 899,
+      "sha256": "sha256:17bc21d86b7cffc341ec4ae0e91416d12e15ab66d7a3e80525a5da8be24f43a5"
+    },
+    "src/i18n/index.ts": {
+      "bytes": 3218,
+      "sha256": "sha256:133fabd83e5dbaad46abb6ece0e7b0005574d5a567fac5bd6135a8d484d0ea5c"
+    },
+    "src/i18n/request.ts": {
+      "bytes": 278,
+      "sha256": "sha256:af6fb695d9c0346cea5aaa664c06814f5f9c205b7004cd578138e131f7f9520c"
+    },
+    "src/i18n/routing.ts": {
+      "bytes": 2923,
+      "sha256": "sha256:495c8051072e2730da9bf5cdaa35558879f104f0ab341a5003dbf193cbf7b0a5"
+    },
+    "src/layouts/Base.astro": {
+      "bytes": 10418,
+      "sha256": "sha256:1acce21f5e07df4f723824f6a8ec23e9e68187f6bed65dbd52f0d0779df8471a"
+    },
+    "src/layouts/ContentCenterDetailPage.astro": {
+      "bytes": 26464,
+      "sha256": "sha256:8e221433163d4bbc7df3de8558e82dae55800d36562ebf3a5275351d4e71b9aa"
+    },
+    "src/layouts/ContentCenterListPage.astro": {
+      "bytes": 24022,
+      "sha256": "sha256:c77506d2b3f6324c46d3ad4fb9e34758abe46461f3d39fd042ae0c8433282aa8"
+    },
+    "src/pages/404.astro": {
+      "bytes": 2216,
+      "sha256": "sha256:8dd4b98c7f6acb291f9f00ccda517a1da51e66d7d323a4ee94323468fb8d4fca"
+    },
+    "src/pages/[slug].astro": {
+      "bytes": 2697,
+      "sha256": "sha256:16d209dc8df6f56eebf728abe7d36feb4435bdd2aa6aa1c94116aa19bfedf4e5"
+    },
+    "src/pages/about.astro": {
+      "bytes": 10239,
+      "sha256": "sha256:c25e6ac1c486b4800fabffffcec5f0fe9dabe28fff96e20365d682fca6b8aaeb"
+    },
+    "src/pages/cases/[slug].astro": {
+      "bytes": 633,
+      "sha256": "sha256:dff9000a2f8bb4c9b122d38420dd04b9f103eb840fccf943e6a4880f0cf4a422"
+    },
+    "src/pages/cases/category/[slug].astro": {
+      "bytes": 755,
+      "sha256": "sha256:1b017b4e1c8c73e03a7ce3595b4fd29c90e5050a7c26c263853eb35be6b0d6ff"
+    },
+    "src/pages/cases/index.astro": {
+      "bytes": 633,
+      "sha256": "sha256:4226a4bcf3d9c81da92d7baa703088d4ba957e9d956e46b7473ba2bbf22166b0"
+    },
+    "src/pages/cases/tag/[slug].astro": {
+      "bytes": 725,
+      "sha256": "sha256:10384a1b602f1c9d5e65ef93c5b179b57b1cc251e7239af5a50d556b7e4f139f"
+    },
+    "src/pages/category/[slug].astro": {
+      "bytes": 3747,
+      "sha256": "sha256:3984ba5b6352d78380f4199fbfb94531cfa2f0660ba7a4fa543ff5c5e6f9e3ed"
+    },
+    "src/pages/contact.astro": {
+      "bytes": 5536,
+      "sha256": "sha256:468fc5f889570e996a014349afc1cecf8eb2f22389cb475c5d697bf8b109c3cf"
+    },
+    "src/pages/en/[slug].astro": {
+      "bytes": 54,
+      "sha256": "sha256:9fc237ccfc5f0764c7af19079173645e1ab81f0adaf60da65723761103e3351f"
+    },
+    "src/pages/en/about.astro": {
+      "bytes": 53,
+      "sha256": "sha256:6fb55f7297181e2ae548b4a1ed84b346ed7a1d013cbe330c29fd4b31f7e3fbff"
+    },
+    "src/pages/en/cases/[slug].astro": {
+      "bytes": 353,
+      "sha256": "sha256:2286ef9333409d55d41aceabbb4cf6d174e628c938db6900d6f1454d8ac9e2a3"
+    },
+    "src/pages/en/cases/category/[slug].astro": {
+      "bytes": 438,
+      "sha256": "sha256:ee2cf76acee85657e1d014b90571187a4f40a3bb8dc995845065915f2369c729"
+    },
+    "src/pages/en/cases/index.astro": {
+      "bytes": 362,
+      "sha256": "sha256:1d8c7061b4baf59cbb5bc4122675b3d4bfc9cbd64dd46952c4869a522da8fed5"
+    },
+    "src/pages/en/cases/tag/[slug].astro": {
+      "bytes": 418,
+      "sha256": "sha256:332ed88b4158b5d91d6ab120a6dfbf145de0b70e9a76b780e535d453bfd88b14"
+    },
+    "src/pages/en/category/[slug].astro": {
+      "bytes": 66,
+      "sha256": "sha256:302b462290607f090107b3662e923ee5304b2e0a7badabf608ce9dc1d22f32e0"
+    },
+    "src/pages/en/contact.astro": {
+      "bytes": 55,
+      "sha256": "sha256:29e6eaa7dc89a2696e1651ffbf4b9a287227d367d584caf56773d6163e5e9e72"
+    },
+    "src/pages/en/index.astro": {
+      "bytes": 638,
+      "sha256": "sha256:b3b3f186deeabd540575c32d8bb70fa04bf5dce452929bb3d594c2f870664b81"
+    },
+    "src/pages/en/knowledge/[slug].astro": {
+      "bytes": 361,
+      "sha256": "sha256:390cd424f23299b9a3d93c3ecfac36b50ae0273e4341697a26e9c763162ef207"
+    },
+    "src/pages/en/knowledge/category/[slug].astro": {
+      "bytes": 451,
+      "sha256": "sha256:d9e957ecf9fea8c018ab72b2c036cda0cafe5fd2fe0949e8efb27c36eec80b7b"
+    },
+    "src/pages/en/knowledge/index.astro": {
+      "bytes": 370,
+      "sha256": "sha256:0ee6595f4311e32460803b1cc0d42e600cdef7abb06858e6b0ccbea94a7c7a95"
+    },
+    "src/pages/en/knowledge/tag/[slug].astro": {
+      "bytes": 426,
+      "sha256": "sha256:e7a4fb5a5ad8adb60ec2cad624f43987531f25fe5e05f8499ed8c4c3e31519a2"
+    },
+    "src/pages/en/posts/[slug].astro": {
+      "bytes": 63,
+      "sha256": "sha256:1b29acf71e581dbe2b7ad1df3c725436433341c9a7fad64e26a409060e482809"
+    },
+    "src/pages/en/posts/index.astro": {
+      "bytes": 62,
+      "sha256": "sha256:da1220b9b867c372d224a0390638e977f0afa637dbef42095eabf78358f19d09"
+    },
+    "src/pages/en/privacy.astro": {
+      "bytes": 55,
+      "sha256": "sha256:c76d0922d07afea87647f2e45678aec133f05a1a365859befb511081dcbe9ecb"
+    },
+    "src/pages/en/products/[slug].astro": {
+      "bytes": 359,
+      "sha256": "sha256:40f2ba0dbb8d2b49847989522099722b76b463e82e0193ad8141e1516e240817"
+    },
+    "src/pages/en/products/category/[slug].astro": {
+      "bytes": 447,
+      "sha256": "sha256:ca991d8b220afd7f139fbc40619192917808ece635cf71dbbdd68a0315c8d7d9"
+    },
+    "src/pages/en/products/index.astro": {
+      "bytes": 368,
+      "sha256": "sha256:18d8a4d2ad85d6c8520709a1554dfba92d6fadc172acf927dd2fb3492c39e6fe"
+    },
+    "src/pages/en/products/tag/[slug].astro": {
+      "bytes": 424,
+      "sha256": "sha256:5d7454c30c3ff20368146e22c73b1121c90298f030dcce56848332e246cebfe6"
+    },
+    "src/pages/en/search.astro": {
+      "bytes": 54,
+      "sha256": "sha256:77de61ab949ea92fc0f7a016bffbb79d0d47ea9e5aaacb7f638ccb49747d7cc7"
+    },
+    "src/pages/en/services/[slug].astro": {
+      "bytes": 359,
+      "sha256": "sha256:0baa393779a92626fd0b0ec2fe97b3faede224fc21891955047022587aeb99ae"
+    },
+    "src/pages/en/services/category/[slug].astro": {
+      "bytes": 447,
+      "sha256": "sha256:b410ecdf16f9056524ea56538630a5c887f14753359fea4bebb1e4c406d5e3fb"
+    },
+    "src/pages/en/services/index.astro": {
+      "bytes": 368,
+      "sha256": "sha256:91fbe4dc1f06c57b95bbf6d25795977de3922095715073409139936baf20077c"
+    },
+    "src/pages/en/services/tag/[slug].astro": {
+      "bytes": 424,
+      "sha256": "sha256:24ba42456d87459668e8b2daf0af0d4875450ae6e21f64b7074dd3961f61eef0"
+    },
+    "src/pages/en/solutions/[slug].astro": {
+      "bytes": 361,
+      "sha256": "sha256:017402c3feb2696faf3b6904c9b46a2a0a7729f393ee3a4055b6067153e74e94"
+    },
+    "src/pages/en/solutions/category/[slug].astro": {
+      "bytes": 450,
+      "sha256": "sha256:1784d31314aee1270e3bf8e47577c4b4530f148322df4126c3090ff436721fcd"
+    },
+    "src/pages/en/solutions/index.astro": {
+      "bytes": 370,
+      "sha256": "sha256:e7f121c56b66c7349f76d3570e12822e143abd507f316a4a05f321de3f203977"
+    },
+    "src/pages/en/solutions/tag/[slug].astro": {
+      "bytes": 426,
+      "sha256": "sha256:fa0f29b7eb15ab3b6b45070011d1bf0c17bee877998f0b980eb9894e261b7b33"
+    },
+    "src/pages/en/tag/[slug].astro": {
+      "bytes": 61,
+      "sha256": "sha256:4297c841aceb3bdaef1e145e10e13daedaadfac621c8c26f6fb33c2ed3c61db9"
+    },
+    "src/pages/index.astro": {
+      "bytes": 4597,
+      "sha256": "sha256:188dc2cfed95336246bd9f444d5958f431d6c383421edc8c198ed24845ce76ad"
+    },
+    "src/pages/knowledge/[slug].astro": {
+      "bytes": 641,
+      "sha256": "sha256:8062a070a5f3dada5b6e1282bd68ae26599f78f9a39bbb32ecb5f4794b60ae52"
+    },
+    "src/pages/knowledge/category/[slug].astro": {
+      "bytes": 773,
+      "sha256": "sha256:2104a60839a0f0de0b5cb9bdfd70208a05e0e52e7fb6e6d71ea398e823af50df"
+    },
+    "src/pages/knowledge/index.astro": {
+      "bytes": 641,
+      "sha256": "sha256:e842f17e5a0cc2b61b239a4168ed02a3b2f119b4b777b97ac119f610f0a3b01f"
+    },
+    "src/pages/knowledge/tag/[slug].astro": {
+      "bytes": 733,
+      "sha256": "sha256:6f2ca2914e659e8005ce85703d524bbde187e47ec99cd3d3ed32d4c90cac7e9e"
+    },
+    "src/pages/posts/[slug].astro": {
+      "bytes": 3886,
+      "sha256": "sha256:b46a497a1e8e64ac9d3b061e433f9680cf54daae0861bece325a9783b1e89bf9"
+    },
+    "src/pages/posts/index.astro": {
+      "bytes": 3558,
+      "sha256": "sha256:f67e6369093f6bbb81f80afd8bd3407d9237d6cded584c6409689feab933ea94"
+    },
+    "src/pages/privacy.astro": {
+      "bytes": 5766,
+      "sha256": "sha256:f037dcb5b8ed33a8e279a51ebf81e745c9476f41aba7606ddaa166793f97b88d"
+    },
+    "src/pages/products/[slug].astro": {
+      "bytes": 639,
+      "sha256": "sha256:c12710d491ab7f2ece48fc7c4c53a7ce4e2090e490a092da71c36a3f1a81fd3e"
+    },
+    "src/pages/products/category/[slug].astro": {
+      "bytes": 767,
+      "sha256": "sha256:39adc0f44eb50a8f2be57dd910f609d4993825a04963666d8385b5e1bb75d111"
+    },
+    "src/pages/products/index.astro": {
+      "bytes": 639,
+      "sha256": "sha256:f6ed44ddcca88c4c4478f3f1023a34f54c2cc8977902c9341cf79a68b26c0017"
+    },
+    "src/pages/products/tag/[slug].astro": {
+      "bytes": 731,
+      "sha256": "sha256:e251e5e3a13cc92cf18ab14d0b4608c0e12d4c92523ceececfa1649506706308"
+    },
+    "src/pages/search.astro": {
+      "bytes": 6331,
+      "sha256": "sha256:6cbc7b79760a9010dba79f424bf8d472f3910518165817f9f334b3b65a4a67d2"
+    },
+    "src/pages/services/[slug].astro": {
+      "bytes": 639,
+      "sha256": "sha256:fb01cea582b51ded729886c23fb3515e3196b18d2ba492d05b7349f79fafc124"
+    },
+    "src/pages/services/category/[slug].astro": {
+      "bytes": 767,
+      "sha256": "sha256:52b37b43eda9b3ed868707b6fb876124fc0c6f137680d960b9f8bd6ebac0d286"
+    },
+    "src/pages/services/index.astro": {
+      "bytes": 639,
+      "sha256": "sha256:411adbf3c14cb62835ffb18a6e6b60e172922372c88566a4ad2269c3ea65a950"
+    },
+    "src/pages/services/tag/[slug].astro": {
+      "bytes": 731,
+      "sha256": "sha256:e7ab2bc3959204a6a56e02149dd44d26256f57181fc41d38780a36ea66925eaa"
+    },
+    "src/pages/sitemap-[collection].xml.ts": {
+      "bytes": 167,
+      "sha256": "sha256:e6c2e0e3cd6dc88966a547f25a3cada1340e0191db8b50015680c0ec1a95b985"
+    },
+    "src/pages/sitemap.xml.ts": {
+      "bytes": 157,
+      "sha256": "sha256:ddf810d0fcd9f5c1c76e0662ca0863517be4588004230672da29d28b024ef74c"
+    },
+    "src/pages/solutions/[slug].astro": {
+      "bytes": 641,
+      "sha256": "sha256:84aadea1136fca349de0d3295deb5d8f55de7fb87ebfcbddd78a00f8a3376501"
+    },
+    "src/pages/solutions/category/[slug].astro": {
+      "bytes": 771,
+      "sha256": "sha256:0e829eb0dddafcffbdb01775b138a6afa6f9f3db8066951f3c551a4f3024e9c2"
+    },
+    "src/pages/solutions/index.astro": {
+      "bytes": 641,
+      "sha256": "sha256:26ee2ccfa20bc6b6e2152306c5cb1e129585e4203263f4ef7e4bdc02d1c1c08c"
+    },
+    "src/pages/solutions/tag/[slug].astro": {
+      "bytes": 733,
+      "sha256": "sha256:518dd3ff70255c1377bb00141f80e8d2a1fb3fe70f1bbfc12b40109486096e2c"
+    },
+    "src/pages/tag/[slug].astro": {
+      "bytes": 3699,
+      "sha256": "sha256:2f582756738198829a2ba66030ecc759cbd5d058febf7ac6ce983b16014f0597"
+    },
+    "src/theme/commercial-v43.css": {
+      "bytes": 63990,
+      "sha256": "sha256:c6ddbe660716ec20d1a1157be292a6fa18680d77918b49933aa68bb007ae4d98"
+    },
+    "src/theme/commercial.css": {
+      "bytes": 199788,
+      "sha256": "sha256:f77b7544a1c78386b635ff39232fb778d120da84f4fa08a596b6b773522c4d13"
+    },
+    "src/theme/experience.css": {
+      "bytes": 1018,
+      "sha256": "sha256:893c7ad069f8adb98c4d4fe5761bd41c709a1fc985c8a1b48996955bd652ae75"
+    },
+    "src/theme/global.css": {
+      "bytes": 22743,
+      "sha256": "sha256:e494b94d46df9c7a532a524ad893f322b7200f31dc0b54dbcc5c383ac38d88c2"
+    },
+    "src/theme/materials.css": {
+      "bytes": 2286,
+      "sha256": "sha256:64c828d9c96499324100ddc06d3c072c589a25420a34a9d98531490b76fc568e"
+    },
+    "src/theme/modes.css": {
+      "bytes": 7098,
+      "sha256": "sha256:cd0af37f27e2cedca133304db9fedc4560d375a93d36b0bab71584e807749874"
+    },
+    "src/theme/module-visibility.ts": {
+      "bytes": 5049,
+      "sha256": "sha256:1d2609a155e37b57d36fe80d120666e2183fb6cdbe00c775fac7a093b7210a09"
+    },
+    "src/theme/preferences.ts": {
+      "bytes": 9139,
+      "sha256": "sha256:3fe9eb2804e222a8acaf629f152f91d524ae66d59566edd01cde7393968221e8"
+    },
+    "src/theme/route-rules.mjs": {
+      "bytes": 1576,
+      "sha256": "sha256:551e23db0311cd6356ba044802d1eabf22bf87470847e9ec2006f237c6e9b589"
+    },
+    "src/theme/shapes.css": {
+      "bytes": 2466,
+      "sha256": "sha256:da7012e0fc400d313290d422866b9b63f973f20ebda1b1bcf96e0d74b00cc66f"
+    },
+    "src/theme/skins.css": {
+      "bytes": 2719,
+      "sha256": "sha256:1ab067e00dc3192d69d737778fbb1f1542a8b840ba48ac6c4ffc2e1d0fb35268"
+    },
+    "src/theme/tokens.ts": {
+      "bytes": 4393,
+      "sha256": "sha256:2e00a131ad43c570e00e92aee343a1ef236d28baea1b6ed4454579247be47fda"
+    }
+  },
+  "digestPolicy": {
+    "algorithm": "SHA-256",
+    "pathFormat": "posix-relative-to-project-root",
+    "pathOrder": "ascending-code-unit",
+    "serialization": "for each sorted path: <path>\\0<sha256-hex>\\n; SHA-256 over UTF-8 concatenation",
+    "includes": [
+      "src/layouts/**",
+      "src/components/**",
+      "src/theme/**",
+      "src/i18n/**",
+      "src/pages/**",
+      "site-config/**"
+    ],
+    "excludes": [
+      "node_modules/**",
+      ".astro/**",
+      "dist/**",
+      ".wrangler/**",
+      ".cloudflare/**",
+      ".git/**",
+      ".emdash/**",
+      "uploads/**",
+      ".vite/**",
+      ".cache/**",
+      "coverage/**",
+      "logs/**",
+      "src/pages/api/**",
+      "local databases: *.db, *.db-*, *.sqlite, *.sqlite3, *.duckdb, *.mdb",
+      "logs: *.log",
+      "secrets: .env, .env.*, .dev.vars, .dev.vars.*, *.pem, *.key, *.p12, *.pfx, *.secret, *.secrets",
+      "OS metadata: .DS_Store, Thumbs.db",
+      "release record itself: infra/releases/commercial-theme.json"
+    ],
+    "fileCount": 155
+  },
+  "sourceDigest": "sha256:fa791b2f22a406b85d3eccc3452fb38664e1cfcb82b18dafad7d0913666df608",
+  "combination": {
+    "theme": {
+      "id": "commercial-theme",
+      "version": "1.0.0"
+    },
+    "industryPack": {
+      "id": "advertising",
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "manifestHash": "sha256:7f9b8081e70677916a70777e0bf12a054c0a691f51a28164c43382b44f311bbc"
+    },
+    "runtime": {
+      "emdash": "1.8.0",
+      "emdashAdapter": "1.8.0",
+      "astro": "^7.5.0"
+    },
+    "versionOutputsHandoff": {
+      "status": "received-after-version-outputs-handoff",
+      "ownedBy": "VER-006",
+      "previousOwner": "VER-02",
+      "paths": [
+        "src/industry/routes.manifest.json",
+        "src/industry/active.json",
+        "seed/seed.json",
+        "infra/version-matrix.json"
+      ],
+      "receivedHashes": {
+        "src/industry/routes.manifest.json": "sha256:2b4436290c6155702cc6241035ae84535c0b033d8123341f8949fda63ae47bea",
+        "src/industry/active.json": "sha256:a99232149ca9c7f4b0f8c0e1de096775353f663c3929f81416fff526440c8b17",
+        "seed/seed.json": "sha256:3574479b7817c79038d260d4694042a5d01e86bf98e1156374f1fb76ba6993a9",
+        "infra/version-matrix.json": "sha256:3f578071aab0c963717e1a2f6faecb0df4f66841ef033434774bba83466aed54"
+      },
+      "note": "VER-006 received VERSION_OUTPUTS_HANDOFF and verified compose-seed --check, generate-content-routes --check, validate-packs, and validate-deployment. version-matrix.themeRelease remains not-yet-assigned/not released: commercial-theme@1.0.0 is a development identity without QA acceptance, so the existing THEME_RELEASE_UNASSIGNED warning remains truthful."
+    }
+  },
+  "upgradeRollback": {
+    "policyRef": "infra/deployment-profile.json",
+    "pairedRestoreRequired": true,
+    "jsonBackupIsRecoveryPoint": false,
+    "productionApproved": false,
+    "remoteOperationsExecuted": false,
+    "upgrade": [
+      "Confirm current theme, industry pack, and runtime versions, and preserve the paired Worker artifact, D1 recovery point, R2 backup, and required Secrets described by infra/deployment-profile.json.",
+      "Apply additive pack, schema, and migration inputs in a non-production environment; validate with validate-packs, compose-seed --check, generate-content-routes --check, validate-deployment, and validate-theme-release --check.",
+      "Run clean-install typecheck and build in an isolated snapshot. Promotion requires QA-006 acceptance and explicit operational authorization; no production migration, deployment, or release is authorized by this record."
+    ],
+    "rollback": [
+      "Stop writes and capture the failure state without exposing secret values; inspect migration status before any retry and do not replay blindly.",
+      "A Worker artifact rollback is not a database rollback: restore the matching Worker artifact, D1 recovery point or validated dump, R2 objects, and required Secrets as a paired set.",
+      "Re-run local validation and verify public pages, admin, media, and audit behaviour. No remote backup, rollback drill, or paired restore has been executed or is claimed by VER-006."
+    ]
+  }
+}

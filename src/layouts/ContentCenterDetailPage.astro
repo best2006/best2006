@@ -1,0 +1,1173 @@
+---
+import type { TaxonomyTerm } from "emdash";
+import Base from "./Base.astro";
+import Breadcrumbs from "../components/common/Breadcrumbs.astro";
+import StatePanel from "../components/common/StatePanel.astro";
+import TranslationFallbackNotice from "../components/common/TranslationFallbackNotice.astro";
+import AttributeTable from "../components/content/AttributeTable.astro";
+import ConditionList from "../components/content/ConditionList.astro";
+import CtaBlock from "../components/content/CtaBlock.astro";
+import MediaFigure from "../components/content/MediaFigure.astro";
+import PortableTextBody from "../components/content/PortableTextBody.astro";
+import ProductHeroGallery from "../components/content/ProductHeroGallery.astro";
+import RelatedContent from "../components/content/RelatedContent.astro";
+import RepeaterGallery from "../components/content/RepeaterGallery.astro";
+import RepeaterList from "../components/content/RepeaterList.astro";
+import RepeaterSteps from "../components/content/RepeaterSteps.astro";
+import SourceList from "../components/content/SourceList.astro";
+import TextSection from "../components/content/TextSection.astro";
+import VerificationBadge from "../components/content/VerificationBadge.astro";
+import InquiryForm from "../components/forms/InquiryForm.astro";
+import ContentCard from "../components/content/ContentCard.astro";
+import {
+	loadCommercialEntry,
+	loadCommercialRelations,
+	loadCommercialTermsForEntries,
+	runCommercialListQuery,
+} from "../components/commercial/public-source.ts";
+import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
+import { buildAttributeRows } from "../components/content/attributes.ts";
+import { toPublicCard } from "../components/content/card.ts";
+import { publicOptionLabel } from "../components/commercial/center-card-data.ts";
+import {
+	centerDescriptionKey,
+	centerTitleKey,
+	getContentCenter,
+	getFieldDefinition,
+	getModuleDisplayName,
+} from "../components/content/catalog.ts";
+import {
+	type PublicEntryLoadResult,
+} from "../components/content/public-query.ts";
+import type { ContentCenterDetailPreflight } from "../components/content/route-preflight.ts";
+import {
+	isUsableMediaValue,
+	normalizePublicSources,
+	normalizeRepeaterImages,
+	normalizeTextRepeater,
+	selectProductCover,
+} from "../components/content/repeater.ts";
+import {
+	normalizePublicSlug,
+	publicEntrySlug,
+	publicEntryPath,
+	publicInquirySubjectRef,
+} from "../components/content/routing.ts";
+import { getRobotsDirective } from "../components/seo/seo-policy.ts";
+import { buildStructuredData } from "../components/seo/structured-data.ts";
+import { describeContentLocale, createTranslator, normalizeUiLocale } from "../i18n/index.ts";
+import {
+	formatLocalizedContentLabel,
+	localizeFieldLabel,
+	localizeModuleName,
+} from "../i18n/content-labels.ts";
+import { formatPublicDate } from "../i18n/format.ts";
+import { resolveRequestLocale } from "../i18n/routing.ts";
+import { localizedPath } from "../lib/emdash/locales.ts";
+import type { PublicCenterCollection } from "../lib/content/contracts.ts";
+import type { ContentEntry } from "../lib/emdash/types.ts";
+import type { SignedDraftPreviewState } from "../components/content/signed-draft-preview.ts";
+import { resolveModuleRuntime, visibleModuleIds } from "../theme/module-visibility.ts";
+import { estimateReadingMinutes } from "../lib/content/reading-time.ts";
+
+interface Props {
+	centerId: PublicCenterCollection;
+	preflight?: ContentCenterDetailPreflight;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function cleanText(value: unknown): string {
+	return typeof value === "string" ? value.trim() : "";
+}
+
+function dateToIso(value: unknown): string | null {
+	if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString();
+	if (typeof value === "string" || typeof value === "number") {
+		const parsed = new Date(value);
+		return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+	}
+	return null;
+}
+
+function absoluteMediaUrl(media: { src?: string } | null, origin: string): string | null {
+	if (!media?.src) return null;
+	try {
+		return new URL(media.src, `${origin}/`).href;
+	} catch {
+		return null;
+	}
+}
+
+const { centerId, preflight } = Astro.props;
+const locale =
+	preflight?.locale ??
+	resolveRequestLocale({
+		originPathname: Astro.originPathname,
+		currentLocale: Astro.currentLocale,
+		url: Astro.url,
+	});
+const { t } = createTranslator(locale);
+const runtime = preflight?.runtime ?? resolveModuleRuntime();
+const center = preflight?.center ?? getContentCenter(centerId);
+const centerTitle = t(centerTitleKey(centerId));
+const centerDescription = t(centerDescriptionKey(centerId));
+const slug = preflight ? preflight.slug : normalizePublicSlug(Astro.params.slug);
+
+const lookup: PublicEntryLoadResult = preflight
+	? preflight.lookup
+	: slug
+		? await loadCommercialEntry({
+				centerId,
+				slug,
+				locale,
+				runtime,
+			})
+		: {
+				status: "not-found" as const,
+				center,
+			};
+
+const entry: ContentEntry<Record<string, unknown>> | null =
+	lookup.status === "ready" && lookup.entry ? lookup.entry : null;
+const rawData: Record<string, unknown> = entry && isRecord(entry.data) ? entry.data : {};
+let renderData = rawData;
+let signedDraftPreview: SignedDraftPreviewState | null = null;
+let SignedDraftNotice:
+	| (typeof import("../components/content/SignedDraftNotice.astro"))["default"]
+	| null = null;
+if (import.meta.env.PUBLIC_SIGNED_DRAFT_PREVIEW === "1" && preflight) {
+	const previewModule = await import("../components/content/signed-draft-preview.ts");
+	signedDraftPreview = previewModule.readPreparedSignedDraftPreview(preflight);
+	if (signedDraftPreview) {
+		renderData = previewModule.decorateSignedDraftData(
+			rawData,
+			signedDraftPreview.meta.mediaLabel,
+		);
+		SignedDraftNotice = (
+			await import("../components/content/SignedDraftNotice.astro")
+		).default;
+	}
+}
+const data: Record<string, unknown> = renderData;
+const publicSlug = preflight ? preflight.publicSlug : entry ? publicEntrySlug(entry) : null;
+
+const related =
+	signedDraftPreview === null && entry && lookup.status === "ready" && publicSlug
+		? await loadCommercialRelations({
+				centerId,
+				entryId: publicSlug,
+				locale,
+				runtime,
+			})
+		: { groups: [], cacheTags: [], hadReadError: false };
+
+if (Astro.cache?.enabled) {
+	if (
+		PREVIEW_FIXTURE_ENABLED ||
+		lookup.status !== "ready" ||
+		!entry ||
+		!publicSlug ||
+		signedDraftPreview !== null
+	) {
+		Astro.cache.set(false);
+	} else {
+		if (lookup.cacheHint) Astro.cache.set(lookup.cacheHint);
+		if (related.cacheTags.length > 0) Astro.cache.set({ tags: [...related.cacheTags] });
+	}
+}
+
+const fallbackDescription = describeContentLocale(locale, lookup.fallbackLocale);
+const renderedLocale = normalizeUiLocale(fallbackDescription.renderedLocale);
+const fallbackContentLang = fallbackDescription.isFallback
+	? fallbackDescription.renderedBcp47
+	: undefined;
+const fallbackContentDir = fallbackDescription.isFallback
+	? fallbackDescription.renderedDir
+	: undefined;
+const title = cleanText(data.title) || publicSlug || t("notFound.title");
+const seoTitle = cleanText(data.seo_title) || title;
+const excerpt = cleanText(data.excerpt);
+const seoDescription = cleanText(data.seo_description) || excerpt || centerDescription;
+
+const publishedAt = dateToIso(data.published_at ?? data.publishedAt);
+const updatedAt = dateToIso(data.updated_at ?? data.updatedAt);
+const publishedLabel = publishedAt ? formatPublicDate(publishedAt, locale) : "";
+const updatedLabel = updatedAt ? formatPublicDate(updatedAt, locale) : "";
+
+const canonicalPath = entry && publicSlug
+	? (publicEntryPath(centerId, entry, renderedLocale) ?? localizedPath(locale, center.listRoute))
+	: localizedPath(locale, center.listRoute);
+const robots =
+	lookup.status === "ready" && publicSlug
+		? getRobotsDirective({ kind: "detail" })
+		: lookup.status === "error"
+			? getRobotsDirective({ kind: "error" })
+			: getRobotsDirective({ kind: "notFound" });
+
+let taxonomyTerms: TaxonomyTerm[] = [];
+if (entry && signedDraftPreview === null) {
+	try {
+		const id = typeof data.id === "string" && data.id ? data.id : entry.id;
+		const termsByTaxonomy = await loadCommercialTermsForEntries(center.collection, [id], { locale });
+		taxonomyTerms = Object.values(termsByTaxonomy.get(id) ?? {}).flat();
+	} catch {
+		taxonomyTerms = [];
+	}
+}
+
+const primaryModuleId = cleanText(data.primary_module);
+const primaryModuleSource = getModuleDisplayName(primaryModuleId);
+const primaryModuleName = primaryModuleSource
+	? formatLocalizedContentLabel(
+			localizeModuleName(primaryModuleId, locale, primaryModuleSource),
+		)
+	: null;
+let previousProduct: ContentEntry<Record<string, unknown>> | null = null;
+let nextProduct: ContentEntry<Record<string, unknown>> | null = null;
+const relatedProductEntries: ContentEntry<Record<string, unknown>>[] = [];
+const relatedQuestionEntries: ContentEntry<Record<string, unknown>>[] = [];
+const relatedServiceEntries: ContentEntry<Record<string, unknown>>[] = [];
+const relatedCaseEntries: ContentEntry<Record<string, unknown>>[] = [];
+
+if (
+	centerId === "products" &&
+	lookup.status === "ready" &&
+	entry &&
+	publicSlug &&
+	signedDraftPreview === null
+) {
+	const productList = await runCommercialListQuery({
+		centerId: "products",
+		locale,
+		runtime,
+		limit: 48,
+		searchParams: new URLSearchParams(),
+	});
+	if (Astro.cache?.enabled && productList.cacheHint) Astro.cache.set(productList.cacheHint);
+	if (productList.status === "ready") {
+		const allProducts = productList.entries;
+		const moduleProducts = primaryModuleId
+			? allProducts.filter((candidate) => cleanText(candidate.data.primary_module) === primaryModuleId)
+			: [];
+		const siblings = moduleProducts.length > 1 ? moduleProducts : allProducts;
+		const currentIndex = siblings.findIndex(
+			(candidate) => publicEntrySlug(candidate) === publicSlug,
+		);
+		if (currentIndex >= 0) {
+			previousProduct = siblings[currentIndex - 1] ?? null;
+			nextProduct = siblings[currentIndex + 1] ?? null;
+		}
+
+		const seenProducts = new Set<string>();
+		const addRelatedProduct = (candidate: ContentEntry<Record<string, unknown>>) => {
+			if (relatedProductEntries.length >= 4) return;
+			const candidateSlug = publicEntrySlug(candidate);
+			if (!candidateSlug || candidateSlug === publicSlug || seenProducts.has(candidateSlug)) return;
+			seenProducts.add(candidateSlug);
+			relatedProductEntries.push(candidate);
+		};
+		for (const group of related.groups) {
+			if (group.target === "products") group.entries.forEach(addRelatedProduct);
+		}
+		moduleProducts.forEach(addRelatedProduct);
+		allProducts.forEach(addRelatedProduct);
+
+		if (primaryModuleId) {
+			const query = new URLSearchParams();
+			query.set("filter.primary_module", primaryModuleId);
+			const knowledgeList = await runCommercialListQuery({
+				centerId: "knowledge",
+				locale,
+				runtime,
+				limit: 24,
+				searchParams: query,
+			});
+			if (Astro.cache?.enabled && knowledgeList.cacheHint) Astro.cache.set(knowledgeList.cacheHint);
+			const manualKnowledge = related.groups
+				.filter((group) => group.target === "knowledge")
+				.flatMap((group) => group.entries);
+			const candidates = [...manualKnowledge, ...knowledgeList.entries];
+			const seenQuestions = new Set<string>();
+			for (const candidate of [
+				...candidates.filter((item) => cleanText(item.data.article_type) === "faq_explain"),
+				...candidates,
+			]) {
+				if (relatedQuestionEntries.length >= 4) break;
+				const candidateSlug = publicEntrySlug(candidate);
+				if (!candidateSlug || seenQuestions.has(candidateSlug)) continue;
+				seenQuestions.add(candidateSlug);
+				relatedQuestionEntries.push(candidate);
+			}
+			for (const targetCenter of ["services", "cases"] as const) {
+				const relatedEntries =
+					targetCenter === "services" ? relatedServiceEntries : relatedCaseEntries;
+				const relatedList = await runCommercialListQuery({
+					centerId: targetCenter,
+					locale,
+					runtime,
+					limit: 24,
+					searchParams: query,
+				});
+				if (Astro.cache?.enabled && relatedList.cacheHint) Astro.cache.set(relatedList.cacheHint);
+				const manualEntries = related.groups
+					.filter((group) => group.target === targetCenter)
+					.flatMap((group) => group.entries);
+				const seen = new Set<string>();
+				for (const candidate of [...manualEntries, ...relatedList.entries]) {
+					if (relatedEntries.length >= 4) break;
+					const candidateSlug = publicEntrySlug(candidate);
+					if (!candidateSlug || seen.has(candidateSlug)) continue;
+					seen.add(candidateSlug);
+					relatedEntries.push(candidate);
+				}
+				if (relatedEntries.length < 4) {
+					const fallbackList = await runCommercialListQuery({
+						centerId: targetCenter,
+						locale,
+						runtime,
+						limit: 24,
+						searchParams: new URLSearchParams(),
+					});
+					if (Astro.cache?.enabled && fallbackList.cacheHint) Astro.cache.set(fallbackList.cacheHint);
+					for (const candidate of fallbackList.entries) {
+						if (relatedEntries.length >= 4) break;
+						const candidateSlug = publicEntrySlug(candidate);
+						if (!candidateSlug || seen.has(candidateSlug)) continue;
+						seen.add(candidateSlug);
+						relatedEntries.push(candidate);
+					}
+				}
+			}
+		}
+	}
+}
+const previousProductCard = previousProduct ? toPublicCard(previousProduct, "products") : null;
+const nextProductCard = nextProduct ? toPublicCard(nextProduct, "products") : null;
+const previousProductHref = previousProduct
+	? publicEntryPath("products", previousProduct, locale)
+	: null;
+const nextProductHref = nextProduct ? publicEntryPath("products", nextProduct, locale) : null;
+const verified = lookup.status === "ready" && Boolean(publicSlug);
+const coverMedia =
+	centerId === "products"
+		? selectProductCover(data)
+		: isUsableMediaValue(data.cover)
+			? data.cover
+			: null;
+const coverAlt =
+	signedDraftPreview !== null ? cleanText(coverMedia?.alt) || title : title;
+const mainImages = normalizeRepeaterImages(data.main_images, "main_images");
+const detailImages = normalizeRepeaterImages(data.detail_images, "detail_images");
+const productGalleryItems =
+	mainImages.items.length > 0
+		? mainImages.items
+		: coverMedia
+			? [{ image: coverMedia, alt: coverAlt, caption: "" }]
+			: [];
+const attributeRows = buildAttributeRows(data, centerId, locale);
+const productParameterRows: (typeof attributeRows)[number][] = [];
+if (centerId === "products") {
+	const byKey = new Map(attributeRows.map((row) => [row.key, row]));
+	const addRow = (key: string) => {
+		const row = byKey.get(key);
+		if (row) productParameterRows.push(row);
+	};
+	addRow("material");
+	if (cleanText(data.light_source_type) !== "none") addRow("light_source_type");
+	addRow("installation_method");
+	addRow("finish_options");
+	for (const [minKey, maxKey, labelKey] of [
+		["width_min_mm", "width_max_mm", "product.widthRange"],
+		["height_min_mm", "height_max_mm", "product.heightRange"],
+	] as const) {
+		const min = byKey.get(minKey);
+		const max = byKey.get(maxKey);
+		const value = min && max ? `${min.value} – ${max.value}` : (min?.value ?? max?.value);
+		if (value) {
+			productParameterRows.push({
+				key: labelKey,
+				label: t(labelKey),
+				value,
+				valueType: "text",
+			});
+		}
+	}
+	addRow("thickness_mm");
+	addRow("customizable");
+	addRow("warranty_months");
+}
+const productAttributeKeys = new Set([
+	"material",
+	"light_source_type",
+	"installation_method",
+	"finish_options",
+]);
+const productAttributeRows = productParameterRows.filter((row) =>
+	productAttributeKeys.has(row.key),
+);
+const productSpecRows = productParameterRows.filter(
+	(row) => !productAttributeKeys.has(row.key),
+);
+const keySpecs = productAttributeRows.slice(0, 4);
+
+function attributeDisplayValue(row: (typeof attributeRows)[number]): string {
+	if (row.valueType === "boolean") {
+		return row.value === "true" ? t("common.yes") : t("common.no");
+	}
+	return row.value;
+}
+
+const solutionComponents = normalizeTextRepeater(
+	data.solution_components,
+	["component_label", "component_note"],
+	20,
+)
+	.map((item) => ({
+		label: item.keys.component_label ?? "",
+		note: item.keys.component_note ?? "",
+	}))
+	.filter((item) => item.label || item.note);
+
+const processStages = normalizeTextRepeater(
+	data.process_stages,
+	["stage_name", "stage_description", "deliverable", "responsible_role"],
+	20,
+)
+	.map((item) => ({
+		stageName: item.keys.stage_name ?? "",
+		stageDescription: item.keys.stage_description ?? "",
+		deliverable: item.keys.deliverable ?? "",
+		responsibleRole: item.keys.responsible_role ?? "",
+	}))
+	.filter((item) => item.stageName || item.stageDescription);
+
+const conditionFields = [
+	"problem_statement",
+	"solution_definition",
+	"applicable_conditions",
+	"exclusion_conditions",
+];
+const conditionItems = conditionFields
+	.map((field) => ({
+		label: formatLocalizedContentLabel(
+			localizeFieldLabel(
+				field,
+				locale,
+				getFieldDefinition(centerId, field)?.label || field,
+			),
+		),
+		text: cleanText(data[field]),
+	}))
+	.filter((item) => item.text);
+
+const sourceItems = normalizePublicSources(data.sources);
+const categoryLabel = taxonomyTerms.find((term) => term.name !== "tag")?.label ?? null;
+const productTags = taxonomyTerms
+	.filter((term) => term.name === "tag" && term.label !== categoryLabel)
+	.slice(0, 3);
+const productHighlights =
+	centerId === "products"
+		? cleanText(data.highlights)
+				.split(/\r?\n/)
+				.map((item) => item.trim())
+				.filter(Boolean)
+				.slice(0, 4)
+		: [];
+const productScenarios =
+	centerId === "products"
+		? cleanText(data.usage_scenarios)
+				.split(/[，,、\n]+/)
+				.map((item) => item.trim())
+				.filter(Boolean)
+				.slice(0, 5)
+		: [];
+const authorName = cleanText(data.author_name) || null;
+const authorRole = cleanText(data.author_role) || null;
+const authorLabel = authorName
+	? t("content.author", { author: authorRole ? `${authorName} · ${authorRole}` : authorName })
+	: null;
+const articleTypeValue = cleanText(data.article_type);
+const contentFormatValue = centerId === "knowledge" ? cleanText(data.content_format) : "";
+const knowledgeArticleTypeLabel =
+	centerId === "knowledge" && articleTypeValue
+		? articleTypeValue === "faq_explain"
+			? t("content.faqShort")
+			: contentFormatValue
+				? publicOptionLabel("content_format", contentFormatValue, locale)
+				: publicOptionLabel("article_type", articleTypeValue, locale)
+		: "";
+const isKnowledgeFaq = centerId === "knowledge" && articleTypeValue === "faq_explain";
+const readingMinutes =
+	centerId === "knowledge" ? estimateReadingMinutes(data.body) : null;
+const knowledgeModule =
+	centerId === "knowledge" &&
+	primaryModuleId &&
+	primaryModuleId !== "general" &&
+	(visibleModuleIds(resolveModuleRuntime()) as readonly string[]).includes(primaryModuleId)
+		? primaryModuleId
+		: "";
+const knowledgeRelatedLinks = knowledgeModule
+	? [
+			{
+				href: `${localizedPath(locale, "/products/")}?filter.primary_module=${encodeURIComponent(knowledgeModule)}`,
+				label: t("content.relatedProducts"),
+			},
+			{
+				href: `${localizedPath(locale, "/services/")}?filter.primary_module=${encodeURIComponent(knowledgeModule)}`,
+				label: t("content.relatedServices"),
+			},
+		]
+	: [];
+
+const jsonLdType =
+	centerId === "products"
+		? "product"
+		: centerId === "cases"
+			? "case"
+			: centerId === "solutions"
+				? "solution"
+				: centerId === "services"
+					? "service"
+					: "knowledge";
+const imageUrl = absoluteMediaUrl(coverMedia, Astro.url.origin);
+const jsonLd =
+	entry && lookup.status === "ready" && publicSlug
+		? [
+				buildStructuredData({
+					type: jsonLdType,
+					url: canonicalPath,
+					name: seoTitle,
+					description: seoDescription,
+					image: imageUrl,
+					publishedAt,
+					updatedAt,
+					category: categoryLabel,
+					problem: cleanText(data.problem_statement) || null,
+					authorName,
+					attributes: attributeRows.map((row) => ({ label: row.label, value: row.value })),
+				}),
+			].filter((item): item is Record<string, unknown> => item !== null)
+		: [];
+
+const breadcrumbs = [
+	{ name: t("common.home"), href: localizedPath(locale, "/") },
+	{ name: centerTitle, href: localizedPath(locale, center.listRoute) },
+	...(entry && publicSlug ? [{ name: title, href: canonicalPath }] : []),
+];
+
+const languageTargets = {
+	"zh-cn": center.listRoute,
+	en: center.listRoute,
+	es: center.listRoute,
+	ru: center.listRoute,
+	ar: center.listRoute,
+};
+const inquirySubjectRef = entry ? publicInquirySubjectRef(centerId, entry) : null;
+const contentRef =
+	entry && publicSlug && lookup.status === "ready"
+		? {
+				collection: center.collection,
+				id: typeof data.id === "string" && data.id ? data.id : entry.id,
+				slug: publicSlug,
+			}
+		: undefined;
+const noCache =
+	PREVIEW_FIXTURE_ENABLED ||
+	lookup.status !== "ready" ||
+	!publicSlug ||
+	signedDraftPreview !== null;
+const previewEnabled = import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1";
+const isPreviewFixture =
+	previewEnabled && data.preview_fixture === true;
+let PreviewVisual:
+	| (typeof import("../components/commercial/PreviewVisual.astro"))["default"]
+	| null = null;
+let previewLabel = "";
+if (isPreviewFixture) {
+	const [visualModule, copyModule] = await Promise.all([
+		import("../components/commercial/PreviewVisual.astro"),
+		import("../components/commercial/preview-copy.ts"),
+	]);
+	PreviewVisual = visualModule.default;
+	previewLabel = copyModule.getPreviewCopy(locale)["preview.badge"];
+}
+---
+
+<Base
+	title={seoTitle}
+	pageTitle={seoTitle}
+	description={seoDescription}
+	image={imageUrl}
+	locale={locale}
+	pageType="website"
+	robots={robots}
+	noCache={noCache}
+	breadcrumbs={breadcrumbs}
+	canonicalPath={canonicalPath}
+	content={contentRef}
+	jsonLd={signedDraftPreview ? null : jsonLd}
+	languageTargets={languageTargets}
+>
+	<div class="site-container flex min-w-0 flex-col">
+		{import.meta.env.PUBLIC_SIGNED_DRAFT_PREVIEW === "1" &&
+			SignedDraftNotice &&
+			signedDraftPreview && (
+			<SignedDraftNotice
+				contentOrigin={signedDraftPreview.meta.contentOrigin}
+				contentOriginLabel={signedDraftPreview.meta.contentOriginLabel}
+				mediaLabel={signedDraftPreview.meta.mediaLabel}
+				mediaDisclaimer={signedDraftPreview.meta.mediaDisclaimer}
+			/>
+			)}
+		<Breadcrumbs items={breadcrumbs} label={t("common.breadcrumb")} />
+
+		{
+			lookup.status === "disabled" ? (
+				<StatePanel
+					kind="disabled"
+					title={t("content.moduleHiddenTitle")}
+					message={t("content.moduleHiddenBody")}
+					actionHref={localizedPath(locale, "/")}
+					actionLabel={t("error.home")}
+				/>
+			) : lookup.status === "error" ? (
+				<StatePanel
+					kind="error"
+					title={t("content.errorTitle")}
+					message={t("content.errorBody")}
+					actionHref={localizedPath(locale, center.listRoute)}
+					actionLabel={t("content.backToCenter")}
+				/>
+			) : lookup.status === "not-found" || !entry || !publicSlug ? (
+				<StatePanel
+					kind="not-found"
+					title={t("notFound.title")}
+					message={t("notFound.description")}
+					actionHref={localizedPath(locale, center.listRoute)}
+					actionLabel={t("content.backToCenter")}
+				/>
+			) : (
+				<article
+					class:list={[
+						"detail-layout",
+						"commercial-detail",
+						`commercial-detail--${centerId}`,
+						isKnowledgeFaq && "commercial-detail--faq",
+					]}
+				>
+					<TranslationFallbackNotice
+						resolution={fallbackDescription}
+						missingLabel={t("fallback.missingTranslation")}
+						renderedInTemplate={t("fallback.renderedIn")}
+					/>
+
+					{
+						centerId === "products" ? (
+							<div class="product-detail-hero">
+								<div class="product-detail-hero__media">
+									{productGalleryItems.length > 0 && (
+										<ProductHeroGallery images={productGalleryItems} fallbackAlt={title} locale={locale} />
+									)}
+								</div>
+								<div class="product-detail-hero__summary">
+									<div class="precision-meta-row">
+										{isPreviewFixture && <span class="badge">{previewLabel}</span>}
+										{productTags.map((term) => <span class="chip">{term.label}</span>)}
+									</div>
+									<p class="commercial-section-head__eyebrow">{categoryLabel ?? primaryModuleName ?? centerTitle}</p>
+									<h1 lang={fallbackContentLang} dir={fallbackContentDir}>{title}</h1>
+									{excerpt && (
+										<p class="commercial-detail-header__lead" lang={fallbackContentLang} dir={fallbackContentDir}>
+											{excerpt}
+										</p>
+									)}
+									{productHighlights.length > 0 && (
+										<ul class="product-highlights" aria-label={t("product.highlightsTitle")}>
+											{productHighlights.map((item) => <li>{item}</li>)}
+										</ul>
+									)}
+									{productScenarios.length > 0 && (
+										<div class="product-scenarios">
+											<span class="product-scenarios__title">{t("product.scenariosTitle")}</span>
+											<ul class="chip-list">
+												{productScenarios.map((item) => <li class="chip">{item}</li>)}
+											</ul>
+										</div>
+									)}
+									{
+										keySpecs.length > 0 && (
+											<dl class="product-key-specs">
+												{keySpecs.map((row) => (
+													<div class="product-key-specs__row">
+														<dt>{row.label}</dt>
+														<dd>{attributeDisplayValue(row)}</dd>
+													</div>
+												))}
+											</dl>
+										)
+									}
+									<div class="commercial-detail-actions">
+										{inquirySubjectRef && (
+											<a
+												class="button"
+												href={`${localizedPath(locale, "/contact/")}#quotationForm`}
+												data-inquiry-open
+											>
+												{t("home.contactCta")}
+											</a>
+										)}
+										<a class="button button--secondary" href={localizedPath(locale, center.listRoute)}>
+											{t("content.backToCenter")}
+										</a>
+									</div>
+								</div>
+							</div>
+						) : (
+							<header
+								class:list={[
+									"precision-detail-hero",
+									(centerId === "knowledge" || !coverMedia) && "precision-detail-hero--no-media",
+								]}
+							>
+								<div class="precision-detail-hero__copy precision-detail-header">
+									<div class="precision-meta-row">
+										{isPreviewFixture && <span class="badge">{previewLabel}</span>}
+										{centerId === "knowledge" && categoryLabel && <span class="chip">{categoryLabel}</span>}
+										{centerId === "knowledge" && knowledgeArticleTypeLabel && (
+											<span class="chip">{knowledgeArticleTypeLabel}</span>
+										)}
+										{primaryModuleName && <span class="chip">{primaryModuleName}</span>}
+										<VerificationBadge verified={verified} label={t("content.verified")} />
+									</div>
+									<p class="commercial-section-head__eyebrow">{centerTitle}</p>
+									<h1 lang={fallbackContentLang} dir={fallbackContentDir}>{title}</h1>
+									{excerpt && (
+										<p class="commercial-detail-header__lead" lang={fallbackContentLang} dir={fallbackContentDir}>
+											{excerpt}
+										</p>
+									)}
+									<div class="meta-row">
+										{publishedLabel && (
+											<time datetime={publishedAt ?? undefined}>
+												{t("content.publishedOn", { date: publishedLabel })}
+											</time>
+										)}
+										{updatedLabel && updatedAt !== publishedAt && (
+											<time datetime={updatedAt ?? undefined}>
+												{t("content.updatedOn", { date: updatedLabel })}
+											</time>
+										)}
+										{authorLabel && <span>{authorLabel}</span>}
+										{readingMinutes !== null && (
+											<span>{t("content.readingTime", { minutes: readingMinutes })}</span>
+										)}
+									</div>
+									<div class="commercial-detail-actions">
+										{inquirySubjectRef && (
+											<a class="button" href="#inquiry">{t("home.contactCta")}</a>
+										)}
+										{centerId === "knowledge" && (
+											<a class="button" href={localizedPath(locale, "/contact/")}>
+												{t("content.ctaDefault")}
+											</a>
+										)}
+										<a class="button button--secondary" href={localizedPath(locale, center.listRoute)}>
+											{t("content.backToCenter")}
+										</a>
+									</div>
+								</div>
+								{
+									centerId !== "knowledge" && coverMedia && (
+										<div class="precision-detail-hero__media">
+											{isPreviewFixture && PreviewVisual && (
+												<PreviewVisual
+													previewLabel={previewLabel}
+													eyebrow={centerTitle}
+													title={title}
+													index={0}
+												/>
+											)}
+											<div
+												class:list={[
+													"precision-detail-media__native",
+													isPreviewFixture && "is-preview-source",
+												]}
+											>
+												<MediaFigure
+													image={coverMedia}
+													alt={coverAlt}
+													priority
+													contentLang={fallbackContentLang}
+													contentDir={fallbackContentDir}
+												/>
+											</div>
+										</div>
+									)
+								}
+							</header>
+						)
+					}
+
+					<div class="precision-detail-body">
+						{
+							centerId === "knowledge" && (
+								<aside class="knowledge-rail">
+									<nav class="knowledge-toc" aria-labelledby="knowledge-toc-title" data-knowledge-toc>
+										<h2 id="knowledge-toc-title">{t("content.toc")}</h2>
+										<ol data-knowledge-toc-list>
+											<li><a href="#article-body">{t("detail.eyebrow")}</a></li>
+										</ol>
+									</nav>
+								</aside>
+							)
+						}
+
+						<div
+							class:list={[
+								"detail-sections",
+								"commercial-detail-sections",
+								`commercial-detail-sections--${centerId}`,
+							]}
+						>
+						{centerId === "products" ? (
+							<>
+								<div class="product-parameter-panel">
+									<h2>{t("product.parametersTitle")}</h2>
+									{productSpecRows.length > 0 && (
+										<AttributeTable
+											rows={productSpecRows}
+											title={t("product.specGroupTitle")}
+											emptyLabel={t("content.attributesEmpty")}
+											yesLabel={t("common.yes")}
+											noLabel={t("common.no")}
+											contentLang={fallbackContentLang}
+											contentDir={fallbackContentDir}
+											variant="grid"
+											headingLevel="h3"
+											headingId="product-spec-group-title"
+										/>
+									)}
+								</div>
+								<section class="product-detail-story" aria-labelledby="product-detail-story-title">
+									<h2 id="product-detail-story-title">{t("product.detailTitle")}</h2>
+									<PortableTextBody
+										value={data.body}
+										contentLang={fallbackContentLang}
+										contentDir={fallbackContentDir}
+									/>
+									{detailImages.items.length > 0 && (
+										<RepeaterGallery
+											rows={data.detail_images}
+											field="detail_images"
+											title={t("product.detailGalleryTitle")}
+											fallbackAlt={title}
+											locale={locale}
+											contentLang={fallbackContentLang}
+											contentDir={fallbackContentDir}
+										/>
+									)}
+								</section>
+							</>
+						) : centerId === "knowledge" ? (
+							<div id="article-body">
+								<PortableTextBody
+									value={data.body}
+									contentLang={fallbackContentLang}
+									contentDir={fallbackContentDir}
+								/>
+							</div>
+						) : (
+							<PortableTextBody
+								value={data.body}
+								contentLang={fallbackContentLang}
+								contentDir={fallbackContentDir}
+							/>
+						)}
+
+						{centerId === "solutions" && (
+							<>
+								<ConditionList
+									title={t("content.conditionsTitle")}
+									items={conditionItems}
+									contentLang={fallbackContentLang}
+									contentDir={fallbackContentDir}
+								/>
+								<RepeaterList
+									title={t("content.compositionTitle")}
+									items={solutionComponents.map((item) => ({
+										label: item.label,
+										note: item.note,
+									}))}
+									contentLang={fallbackContentLang}
+									contentDir={fallbackContentDir}
+								/>
+								<CtaBlock
+									label={cleanText(data.cta_label) || null}
+									href={cleanText(data.cta_url) || null}
+									fallbackLabel={t("content.ctaDefault")}
+									fallbackHref={localizedPath(locale, "/contact/")}
+									contentLang={fallbackContentLang}
+									contentDir={fallbackContentDir}
+								/>
+							</>
+						)}
+
+						{centerId === "services" && (
+							<>
+								<div class="precision-service-info-grid precision-service-info-grid--three">
+									<TextSection
+										title={t("content.scopeTitle")}
+										text={cleanText(data.service_scope) || null}
+										contentLang={fallbackContentLang}
+										contentDir={fallbackContentDir}
+									/>
+									<TextSection
+										title={t("content.deliverablesTitle")}
+										text={cleanText(data.deliverables) || null}
+										contentLang={fallbackContentLang}
+										contentDir={fallbackContentDir}
+									/>
+									<TextSection
+										title={t("content.rolesTitle")}
+										text={cleanText(data.roles) || null}
+										contentLang={fallbackContentLang}
+										contentDir={fallbackContentDir}
+									/>
+								</div>
+								<RepeaterSteps
+									title={t("content.processTitle")}
+									items={processStages}
+									contentLang={fallbackContentLang}
+									contentDir={fallbackContentDir}
+								/>
+								<div class="precision-service-info-grid precision-service-info-grid--two">
+									<TextSection
+										title={t("content.boundariesTitle")}
+										text={cleanText(data.boundaries) || null}
+										contentLang={fallbackContentLang}
+										contentDir={fallbackContentDir}
+									/>
+									<TextSection
+										title={t("content.afterSalesTitle")}
+										text={cleanText(data.after_sales) || null}
+										contentLang={fallbackContentLang}
+										contentDir={fallbackContentDir}
+									/>
+								</div>
+								<CtaBlock
+									label={cleanText(data.cta_label) || null}
+									href={cleanText(data.cta_url) || null}
+									fallbackLabel={t("content.ctaDefault")}
+									fallbackHref={localizedPath(locale, "/contact/")}
+									contentLang={fallbackContentLang}
+									contentDir={fallbackContentDir}
+								/>
+							</>
+						)}
+
+						{centerId === "knowledge" && (
+							<SourceList
+								title={t("content.sourcesTitle")}
+								items={sourceItems}
+								contentLang={fallbackContentLang}
+								contentDir={fallbackContentDir}
+							/>
+						)}
+						{centerId === "knowledge" && knowledgeRelatedLinks.length > 0 && (
+							<nav class="commercial-detail-module-links" aria-label={t("content.relatedTitle")}>
+								{knowledgeRelatedLinks.map((link) => (
+									<a class="chip" href={link.href}>{link.label}</a>
+								))}
+							</nav>
+						)}
+					</div>
+					</div>
+
+					{centerId === "products" ? (
+						<>
+							{(previousProductCard || nextProductCard) && (
+								<nav class="product-pager" aria-label={t("product.pagerLabel")}>
+									{previousProductCard && previousProductHref ? (
+										<a
+											class="product-pager__link product-pager__link--prev"
+											href={previousProductHref}
+											rel="prev"
+										>
+											<span class="product-pager__eyebrow">{t("product.previous")}</span>
+											{previousProductCard.media && (
+												<span class="product-pager__media">
+													<MediaFigure
+														image={previousProductCard.media}
+														alt={previousProductCard.title}
+														caption=""
+														contentLang={fallbackContentLang}
+														contentDir={fallbackContentDir}
+													/>
+												</span>
+											)}
+											<span class="product-pager__body">
+												<strong>{previousProductCard.title}</strong>
+												{previousProductCard.excerpt && <span>{previousProductCard.excerpt}</span>}
+											</span>
+										</a>
+									) : (
+										<span class="product-pager__spacer" aria-hidden="true"></span>
+									)}
+									{nextProductCard && nextProductHref ? (
+										<a
+											class="product-pager__link product-pager__link--next"
+											href={nextProductHref}
+											rel="next"
+										>
+											<span class="product-pager__eyebrow">{t("product.next")}</span>
+											<span class="product-pager__body">
+												<strong>{nextProductCard.title}</strong>
+												{nextProductCard.excerpt && <span>{nextProductCard.excerpt}</span>}
+											</span>
+											{nextProductCard.media && (
+												<span class="product-pager__media">
+													<MediaFigure
+														image={nextProductCard.media}
+														alt={nextProductCard.title}
+														caption=""
+														contentLang={fallbackContentLang}
+														contentDir={fallbackContentDir}
+													/>
+												</span>
+											)}
+										</a>
+									) : (
+										<span class="product-pager__spacer" aria-hidden="true"></span>
+									)}
+								</nav>
+							)}
+							{relatedProductEntries.length > 0 && (
+								<section
+									class="product-related-section"
+									aria-labelledby="product-related-products-title"
+								>
+									<h2 id="product-related-products-title">{t("product.relatedTitle")}</h2>
+									<ul class="content-grid product-related-grid">
+										{relatedProductEntries.map((relatedEntry) => (
+											<li>
+												<ContentCard
+													entry={relatedEntry}
+													centerId="products"
+													locale={locale}
+													variant="compact"
+												/>
+											</li>
+										))}
+									</ul>
+								</section>
+							)}
+							{relatedServiceEntries.length > 0 && (
+								<section
+									class="product-related-section"
+									aria-labelledby="product-related-services-title"
+								>
+									<h2 id="product-related-services-title">{t("product.relatedServices")}</h2>
+									<ul class="content-grid product-related-grid">
+										{relatedServiceEntries.map((relatedEntry) => (
+											<li>
+												<ContentCard
+													entry={relatedEntry}
+													centerId="services"
+													locale={locale}
+													variant="compact"
+												/>
+											</li>
+										))}
+									</ul>
+								</section>
+							)}
+							{relatedCaseEntries.length > 0 && (
+								<section
+									class="product-related-section"
+									aria-labelledby="product-related-cases-title"
+								>
+									<h2 id="product-related-cases-title">{t("product.relatedCases")}</h2>
+									<ul class="content-grid product-related-grid">
+										{relatedCaseEntries.map((relatedEntry) => (
+											<li>
+												<ContentCard
+													entry={relatedEntry}
+													centerId="cases"
+													locale={locale}
+													variant="compact"
+												/>
+											</li>
+										))}
+									</ul>
+								</section>
+							)}
+							{relatedQuestionEntries.length > 0 && (
+								<section
+									class="product-related-section product-related-section--questions"
+									aria-labelledby="product-related-questions-title"
+								>
+									<h2 id="product-related-questions-title">{t("product.relatedQuestions")}</h2>
+									<ul class="content-grid product-related-grid">
+										{relatedQuestionEntries.map((relatedEntry) => (
+											<li>
+												<ContentCard
+													entry={relatedEntry}
+													centerId="knowledge"
+													locale={locale}
+													variant="compact"
+												/>
+											</li>
+										))}
+									</ul>
+								</section>
+							)}
+						</>
+					) : (
+						<RelatedContent groups={related.groups} locale={locale} title={t("content.relatedTitle")} />
+					)}
+
+					{inquirySubjectRef && centerId !== "products" && (
+						<section class="commercial-inquiry" id="inquiry" aria-labelledby="detail-inquiry-title">
+							<div class="commercial-inquiry__copy">
+								<p class="commercial-section-head__eyebrow">{t("detail.eyebrow")}</p>
+								<h2 id="detail-inquiry-title">{t("detail.discussTitle")}</h2>
+								<p>{t("detail.discussBody")}</p>
+							</div>
+							<InquiryForm
+								locale={locale}
+								mode="inquiry"
+								subjectRef={inquirySubjectRef}
+								subjectLabel={title}
+							/>
+						</section>
+					)}
+				</article>
+			)
+		}
+	</div>
+
+		<script>
+			for (const toc of Array.from(document.querySelectorAll("[data-knowledge-toc]"))) {
+				if (!(toc instanceof HTMLElement)) continue;
+				const prose = document.querySelector(".commercial-detail-sections--knowledge .prose");
+				const list = toc.querySelector("[data-knowledge-toc-list]");
+				if (!prose || !list) continue;
+				const headings = Array.from(prose.querySelectorAll("h2, h3"));
+				if (headings.length === 0) continue;
+				list.replaceChildren();
+				headings.forEach((heading, index) => {
+					if (!heading.id) heading.id = `article-section-${index + 1}`;
+					const item = document.createElement("li");
+					if (heading.tagName === "H3") item.className = "knowledge-toc__sub";
+					const link = document.createElement("a");
+					link.href = `#${heading.id}`;
+					link.textContent = heading.textContent?.trim() ?? "";
+					item.appendChild(link);
+					list.appendChild(item);
+				});
+			}
+		</script>
+</Base>

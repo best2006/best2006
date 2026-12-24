@@ -1,0 +1,88 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "zh-cn",
+  "meta": {
+    "name": "Multi-Industry Theme — Controlled Homepage Widget Area",
+    "description": "Explicit first-initialization input for the native EmDash Widget Area `home`. Every widget is a whitelisted controlled section component with validated props; order is the widget order, props.enabled=false hides a section without deleting it. Contains no collections, content, settings, credentials or enterprise facts. After initialization EmDash widget rows are authoritative.",
+    "author": "Multi-Industry Theme"
+  },
+  "widgetAreas": [
+    {
+      "name": "home",
+      "label": "首页受控区块",
+      "description": "受控首页区块顺序与配置。仅允许白名单组件；未授权组件、非法字段或重复区块会被公开读取 helper 忽略。",
+      "widgets": [
+        {
+          "type": "component",
+          "title": "首页 Hero",
+          "componentId": "home.hero",
+          "props": {
+            "variant": "split"
+          }
+        },
+        {
+          "type": "component",
+          "title": "服务能力与关于摘要",
+          "componentId": "home.capabilities",
+          "props": {
+            "showCenterLinks": true
+          }
+        },
+        {
+          "type": "component",
+          "title": "精选工程案例",
+          "componentId": "home.cases",
+          "props": {
+            "layout": "grid-3",
+            "limit": 3
+          }
+        },
+        {
+          "type": "component",
+          "title": "解决方案",
+          "componentId": "home.solutions",
+          "props": {
+            "layout": "grid-3",
+            "limit": 6
+          }
+        },
+        {
+          "type": "component",
+          "title": "工程服务与流程",
+          "componentId": "home.services",
+          "props": {
+            "mode": "process",
+            "showProcessSteps": true
+          }
+        },
+        {
+          "type": "component",
+          "title": "产品精选",
+          "componentId": "home.products",
+          "props": {
+            "layout": "grid-4",
+            "limit": 6
+          }
+        },
+        {
+          "type": "component",
+          "title": "知识精选",
+          "componentId": "home.knowledge",
+          "props": {
+            "layout": "grid-3",
+            "limit": 3
+          }
+        },
+        {
+          "type": "component",
+          "title": "底部 CTA",
+          "componentId": "home.cta",
+          "props": {
+            "variant": "band"
+          }
+        }
+      ]
+    }
+  ]
+}

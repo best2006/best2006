@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "verifiedDate": "2026-12-19",
+  "verificationLevel": "D0/D1 + D2-local-clean-install-typecheck-build-tests",
+  "project": {
+    "name": "multi-industry-theme",
+    "packageVersion": "0.0.3",
+    "note": "The 0.0.3 project package version is not used as the generic theme release version."
+  },
+  "themeRelease": {
+    "version": null,
+    "status": "not-yet-assigned",
+    "compatibilityCheck": "deferred-until-theme-release",
+    "reason": "No separate generic theme release tag exists; Advertising compatibility.theme >=1.0.0 <2.0.0 is not claimed as verified by this preflight."
+  },
+  "runtime": {
+    "node": {
+      "minimum": "22.23.4",
+      "supportedRanges": [
+        "^22.23.0",
+        "^24.22.0",
+        "^26.12.0"
+      ],
+      "rationale": "Intersection of installed package constraints: Astro 7.5.2 requires >=22.23.4, cf 1.1.0 supports ^22.23.0 || ^24.22.0 || ^26.12.0, EmDash 1.8.0 requires >=22.16, and Wrangler 4.175.0 requires >=22.19."
+    },
+    "npm": {
+      "minimum": "9.6.5",
+      "rationale": "Astro 7.5.2 declares npm >=9.6.5."
+    }
+  },
+  "lockfile": {
+    "path": "package-lock.json",
+    "lockfileVersion": 3,
+    "hashAlgorithm": "sha256",
+    "sha256": "sha256:56a49f47ec9c5365a9ffbfa7aaf1591bf1426fcc44e2babc194acee546c90d79"
+  },
+  "packages": {
+    "emdash": {
+      "group": "runtime",
+      "spec": "^1.8.0",
+      "lockedVersion": "1.8.0"
+    },
+    "@emdash-cms/cloudflare": {
+      "group": "runtime",
+      "spec": "^1.8.0",
+      "lockedVersion": "1.8.0"
+    },
+    "astro": {
+      "group": "runtime",
+      "spec": "^7.5.0",
+      "lockedVersion": "7.5.2"
+    },
+    "@astrojs/cloudflare": {
+      "group": "runtime",
+      "spec": "^15.0.0",
+      "lockedVersion": "15.0.0"
+    },
+    "@astrojs/react": {
+      "group": "runtime",
+      "spec": "^7.1.10",
+      "lockedVersion": "7.1.10"
+    },
+    "react": {
+      "group": "runtime",
+      "spec": "19.2.4",
+      "lockedVersion": "19.2.4"
+    },
+    "react-dom": {
+      "group": "runtime",
+      "spec": "19.2.4",
+      "lockedVersion": "19.2.4"
+    },
+    "@astrojs/check": {
+      "group": "development",
+      "spec": "^0.9.12",
+      "lockedVersion": "0.9.12"
+    },
+    "@cloudflare/workers-types": {
+      "group": "development",
+      "spec": "^5.20260820.1",
+      "lockedVersion": "5.20261216.1"
+    },
+    "@tailwindcss/vite": {
+      "group": "development",
+      "spec": "4.3.5",
+      "lockedVersion": "4.3.5"
+    },
+    "cf": {
+      "group": "development",
+      "spec": "^1.1.0",
+      "lockedVersion": "1.1.0"
+    },
+    "tailwindcss": {
+      "group": "development",
+      "spec": "4.3.5",
+      "lockedVersion": "4.3.5"
+    },
+    "wrangler": {
+      "group": "development",
+      "spec": "^4.171.0",
+      "lockedVersion": "4.175.0"
+    }
+  },
+  "pairing": [
+    {
+      "id": "emdash-cloudflare-adapter",
+      "packages": [
+        "emdash",
+        "@emdash-cms/cloudflare"
+      ],
+      "rule": "exact-same-version",
+      "expected": "1.8.0"
+    }
+  ],
+  "industryPack": {
+    "id": "advertising",
+    "version": "1.0.0",
+    "schemaVersion": 1,
+    "compatibility": {
+      "theme": ">=1.0.0 <2.0.0",
+      "emdash": "1.8.0"
+    },
+    "manifestHash": "sha256:0c2ec04a3345f170a8d5ff4300a0f2cf06682b59c465195bd2ddc83cbee33c98"
+  },
+  "notExecuted": [
+    "Seed or Migration apply against D1",
+    "Cloudflare remote resource, binding, Cron, or Rollback validation"
+  ]
+}

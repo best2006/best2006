@@ -1,0 +1,53 @@
+{
+  "id": "service_category",
+  "optional": true,
+  "governance": {
+    "owner": "enterprise-editorial",
+    "hierarchyRule": "可选启用；首期单层（hierarchical:false）。企业可不使用分类而直接以服务条目组织内容。",
+    "renameRule": "机器 slug 稳定；显示名称可翻译。"
+  },
+  "seed": {
+    "name": "service_category",
+    "label": "服务阶段",
+    "labelSingular": "服务阶段",
+    "hierarchical": false,
+    "collections": [
+      "services"
+    ],
+    "locale": "zh-cn",
+    "terms": [
+      {
+        "slug": "s01",
+        "label": "前期与现场"
+      },
+      {
+        "slug": "s02",
+        "label": "设计深化"
+      },
+      {
+        "slug": "s03",
+        "label": "广告输出"
+      },
+      {
+        "slug": "s04",
+        "label": "制作加工"
+      },
+      {
+        "slug": "s05",
+        "label": "施工安装"
+      },
+      {
+        "slug": "s06",
+        "label": "验收交付"
+      },
+      {
+        "slug": "s07",
+        "label": "更新维护"
+      },
+      {
+        "slug": "s08",
+        "label": "项目统筹"
+      }
+    ]
+  }
+}

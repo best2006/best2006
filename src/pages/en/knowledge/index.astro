@@ -1,0 +1,12 @@
+---
+import Page from "../../knowledge/index.astro";
+import {
+	applyContentCenterResponseStatus,
+	prepareContentCenterListRoute,
+} from "../../../components/content/route-preflight.ts";
+
+const preflight = await prepareContentCenterListRoute(Astro, { centerId: "knowledge" });
+applyContentCenterResponseStatus(Astro, preflight.status);
+---
+
+<Page preflight={preflight} />

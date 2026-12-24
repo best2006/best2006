@@ -1,0 +1,403 @@
+---
+import {
+	DENSITIES,
+	MATERIALS,
+	MODES,
+	MOTIONS,
+	SHAPES,
+	SKINS,
+	type DensityKey,
+	type MotionKey,
+	type ShapeKey,
+} from "../../theme/tokens.ts";
+import { createTranslator } from "../../i18n/index.ts";
+import type { Locale } from "../../lib/emdash/types.ts";
+import {
+	resolveThemeConfig,
+	THEME_CONFIG,
+	THEME_STORAGE_KEY,
+	type ThemeControlPermissions,
+} from "../../theme/preferences.ts";
+
+interface Props {
+	locale: Locale;
+	variant?: "desktop-theme" | "desktop-mode" | "mobile";
+	permissions?: ThemeControlPermissions;
+}
+
+const { locale, variant = "desktop-theme", permissions: permissionsProp } = Astro.props;
+const { t } = createTranslator(locale);
+const prefix = `${variant}-theme`;
+const themeConfig = resolveThemeConfig(
+	THEME_CONFIG,
+	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1" ? "preview" : "site",
+);
+const permissions = permissionsProp ?? themeConfig.visitorControls;
+const modeLabels: Record<(typeof MODES)[number], string> = {
+	light: t("theme.light"),
+	dark: t("theme.dark"),
+	system: t("theme.system"),
+};
+const shapeLabels: Record<ShapeKey, string> = {
+	sharp: t("theme.shape.sharp"),
+	refined: t("theme.shape.refined"),
+	soft: t("theme.shape.soft"),
+	editorial: t("theme.shape.editorial"),
+};
+const densityLabels: Record<DensityKey, string> = {
+	comfortable: t("theme.density.comfortable"),
+	compact: t("theme.density.compact"),
+};
+const motionLabels: Record<MotionKey, string> = {
+	system: t("theme.motion.system"),
+	standard: t("theme.motion.standard"),
+	reduced: t("theme.motion.reduced"),
+};
+const orderedModes = [...MODES].sort((a, b) => {
+	const order = { system: 0, light: 1, dark: 2 };
+	return order[a] - order[b];
+});
+const hasAdvancedControls =
+	permissions.material || permissions.shape || permissions.density || permissions.motion;
+const hasDesktopThemeControls = permissions.skin || hasAdvancedControls;
+---
+
+<form
+	class:list={["theme-controls", `theme-controls--${variant}`]}
+	data-theme-controls
+	data-storage-key={THEME_STORAGE_KEY}
+	data-saved-message={t("theme.saved")}
+	aria-label={t("theme.label")}
+>
+	{
+		variant === "desktop-theme" && hasDesktopThemeControls && (
+			<>
+				{permissions.skin && (
+					<fieldset class="theme-fieldset theme-skin-fieldset">
+						<legend>{t("theme.skin")}</legend>
+						<div class="theme-swatch-grid">
+							{SKINS.map((skin, index) => (
+								<label class="theme-swatch-option">
+									<input
+										id={`${prefix}-skin-${skin.key}`}
+										type="radio"
+										name="skin"
+										value={skin.key}
+										data-theme-key="skin"
+										checked={index === 0}
+									/>
+									<span
+										class="theme-swatch-option__dot"
+										style={`--theme-swatch:${skin.primary}`}
+										aria-hidden="true"
+									/>
+									<span class="theme-swatch-option__label">{skin.name}</span>
+								</label>
+							))}
+						</div>
+					</fieldset>
+				)}
+				{permissions.material && (
+					<label class="theme-select-row" for={`${prefix}-material`}>
+						<span>{t("theme.material")}</span>
+						<select id={`${prefix}-material`} name="material" data-theme-key="material">
+							{MATERIALS.map((material) => (
+								<option value={material.key}>{material.name}</option>
+							))}
+						</select>
+					</label>
+				)}
+				{permissions.shape && (
+					<label class="theme-select-row" for={`${prefix}-shape`}>
+						<span>{t("theme.shape")}</span>
+						<select id={`${prefix}-shape`} name="shape" data-theme-key="shape">
+							{SHAPES.map((shape) => (
+								<option value={shape.key}>{shapeLabels[shape.key]}</option>
+							))}
+						</select>
+					</label>
+				)}
+				{permissions.density && (
+					<label class="theme-select-row" for={`${prefix}-density`}>
+						<span>{t("theme.density")}</span>
+						<select id={`${prefix}-density`} name="density" data-theme-key="density">
+							{DENSITIES.map((density) => (
+								<option value={density}>{densityLabels[density]}</option>
+							))}
+						</select>
+					</label>
+				)}
+				{permissions.motion && (
+					<label class="theme-select-row" for={`${prefix}-motion`}>
+						<span>{t("theme.motion")}</span>
+						<select id={`${prefix}-motion`} name="motion" data-theme-key="motion">
+							{MOTIONS.map((motion) => (
+								<option value={motion}>{motionLabels[motion]}</option>
+							))}
+						</select>
+					</label>
+				)}
+			</>
+		)
+	}
+
+	{
+		variant === "desktop-mode" && permissions.mode && (
+			<fieldset class="theme-fieldset theme-mode-fieldset">
+				<legend class="visually-hidden">{t("theme.mode")}</legend>
+				<div class="theme-mode-menu">
+					{orderedModes.map((mode) => (
+						<label class="theme-mode-option">
+							<input
+								id={`${prefix}-mode-${mode}`}
+								type="radio"
+								name="mode"
+								value={mode}
+								data-theme-key="mode"
+							/>
+							<span class="theme-mode-option__icon" aria-hidden="true">
+								{mode === "system" && (
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+										<rect x="3" y="5" width="18" height="12" rx="1.5" />
+										<path d="M8 21h8M12 17v4" />
+									</svg>
+								)}
+								{mode === "light" && (
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+										<circle cx="12" cy="12" r="4" />
+										<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+									</svg>
+								)}
+								{mode === "dark" && (
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+										<path d="M20 15.5A8.2 8.2 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" />
+									</svg>
+								)}
+							</span>
+							<span>{modeLabels[mode]}</span>
+						</label>
+					))}
+				</div>
+			</fieldset>
+		)
+	}
+
+	{
+		variant === "mobile" && (
+			<>
+				{permissions.mode && (
+					<fieldset class="mobile-pref-group">
+						<legend>{t("theme.mode")}</legend>
+						<div class="mobile-choice-grid mobile-choice-grid--three">
+							{orderedModes.map((mode) => (
+								<label class="mobile-choice">
+									<input
+										id={`${prefix}-mode-${mode}`}
+										type="radio"
+										name="mode"
+										value={mode}
+										data-theme-key="mode"
+									/>
+									<span class="mobile-choice__icon" aria-hidden="true">
+										{mode === "system" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+												<rect x="3" y="5" width="18" height="12" rx="1.5" />
+												<path d="M8 21h8M12 17v4" />
+											</svg>
+										)}
+										{mode === "light" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+												<circle cx="12" cy="12" r="4" />
+												<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+											</svg>
+										)}
+										{mode === "dark" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+												<path d="M20 15.5A8.2 8.2 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" />
+											</svg>
+										)}
+									</span>
+									<span>{modeLabels[mode]}</span>
+								</label>
+							))}
+						</div>
+					</fieldset>
+				)}
+
+				{(hasAdvancedControls || permissions.skin) && (
+					<details class="mobile-more-prefs">
+						<summary>
+							<span>{t("theme.preferences")}</span>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+								<path d="m6 9 6 6 6-6" />
+							</svg>
+						</summary>
+						<div class="mobile-more-grid">
+							{permissions.material && (
+								<label for={`${prefix}-material`}>
+									<span>{t("theme.material")}</span>
+									<select id={`${prefix}-material`} name="material" data-theme-key="material">
+										{MATERIALS.map((material) => (
+											<option value={material.key}>{material.name}</option>
+										))}
+									</select>
+								</label>
+							)}
+							{permissions.shape && (
+								<label for={`${prefix}-shape`}>
+									<span>{t("theme.shape")}</span>
+									<select id={`${prefix}-shape`} name="shape" data-theme-key="shape">
+										{SHAPES.map((shape) => (
+											<option value={shape.key}>{shapeLabels[shape.key]}</option>
+										))}
+									</select>
+								</label>
+							)}
+							{permissions.density && (
+								<label for={`${prefix}-density`}>
+									<span>{t("theme.density")}</span>
+									<select id={`${prefix}-density`} name="density" data-theme-key="density">
+										{DENSITIES.map((density) => (
+											<option value={density}>{densityLabels[density]}</option>
+										))}
+									</select>
+								</label>
+							)}
+							{permissions.motion && (
+								<label for={`${prefix}-motion`}>
+									<span>{t("theme.motion")}</span>
+									<select id={`${prefix}-motion`} name="motion" data-theme-key="motion">
+										{MOTIONS.map((motion) => (
+											<option value={motion}>{motionLabels[motion]}</option>
+										))}
+									</select>
+								</label>
+							)}
+						</div>
+
+						{permissions.skin && (
+							<fieldset class="mobile-pref-group mobile-more-skin">
+								<legend>{t("theme.skin")}</legend>
+								<div class="mobile-choice-grid mobile-skin-grid">
+									{SKINS.map((skin, index) => (
+										<label class="mobile-choice mobile-skin-choice">
+											<input
+												id={`${prefix}-skin-${skin.key}`}
+												type="radio"
+												name="skin"
+												value={skin.key}
+												data-theme-key="skin"
+												checked={index === 0}
+											/>
+											<span
+												class="mobile-swatch"
+												style={`--theme-swatch:${skin.primary}`}
+												aria-hidden="true"
+											/>
+											<span>{skin.name}</span>
+										</label>
+									))}
+								</div>
+							</fieldset>
+						)}
+					</details>
+				)}
+			</>
+		)
+	}
+
+	<span class="visually-hidden" role="status" aria-live="polite" data-theme-status></span>
+</form>
+
+<script>
+	import {
+		applyThemeAttributes,
+		normalizeThemePreference,
+		persistThemePreference,
+		readStoredThemePreference,
+		resolveThemeConfig,
+		THEME_CONFIG,
+	} from "../../theme/preferences.ts";
+
+	const controls = Array.from(document.querySelectorAll("[data-theme-controls]")) as unknown as any[];
+	const runtimeConfig = resolveThemeConfig(
+		THEME_CONFIG,
+		import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1" ? "preview" : "site",
+	);
+	const embeddedConfig = document.getElementById("theme-runtime-config")?.textContent;
+	let resolvedConfig = runtimeConfig;
+	if (embeddedConfig) {
+		try {
+			resolvedConfig = JSON.parse(embeddedConfig) as typeof runtimeConfig;
+		} catch {
+			// Keep the static build-time theme config when the CMS payload is unavailable.
+		}
+	}
+	let currentPreference = applyThemeAttributes(
+		document.documentElement,
+		readStoredThemePreference(globalThis.localStorage, resolvedConfig),
+		resolvedConfig,
+	);
+
+	function controlValue(control: any): string | null {
+		if (control instanceof HTMLInputElement) {
+			return control.checked ? control.value : null;
+		}
+		return typeof control.value === "string" ? control.value : null;
+	}
+
+	function syncControls(preference = currentPreference) {
+		for (const form of controls) {
+			for (const control of Array.from(form.querySelectorAll("[data-theme-key]")) as any[]) {
+				const key = control.dataset.themeKey as keyof typeof preference;
+				if (!key || !(key in preference)) continue;
+				if (control instanceof HTMLInputElement) {
+					control.checked = control.value === preference[key];
+				} else {
+					control.value = preference[key];
+				}
+			}
+		}
+	}
+
+	function readFormPreference(form: any) {
+		const value: Record<string, string> = { ...currentPreference };
+		for (const control of Array.from(form.querySelectorAll("[data-theme-key]")) as any[]) {
+			const key = control.dataset.themeKey;
+			const selected = controlValue(control);
+			if (key && selected !== null) value[key] = selected;
+		}
+		return normalizeThemePreference(value, resolvedConfig);
+	}
+
+	syncControls();
+
+	for (const form of controls) {
+		form.addEventListener("change", () => {
+			currentPreference = persistThemePreference(
+				globalThis.localStorage,
+				readFormPreference(form),
+				resolvedConfig,
+			);
+			applyThemeAttributes(document.documentElement, currentPreference, resolvedConfig);
+			syncControls();
+			for (const current of controls) {
+				const status = current.querySelector("[data-theme-status]") as any;
+				if (status) status.textContent = current.dataset.savedMessage ?? "";
+			}
+		});
+	}
+
+	globalThis.addEventListener("storage", (event: any) => {
+		if (event.key !== resolvedConfig.storageKey) return;
+		currentPreference = readStoredThemePreference(
+			{
+				getItem: () => event.newValue,
+				setItem: () => undefined,
+			},
+			resolvedConfig,
+		);
+		applyThemeAttributes(document.documentElement, currentPreference, resolvedConfig);
+		syncControls();
+	});
+</script>

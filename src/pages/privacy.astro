@@ -1,0 +1,171 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/common/Breadcrumbs.astro";
+import TranslationFallbackNotice from "../components/common/TranslationFallbackNotice.astro";
+import PortableTextBody from "../components/content/PortableTextBody.astro";
+import CtaBand from "../components/commercial/CtaBand.astro";
+import { loadCommercialPageEntry } from "../components/commercial/public-source.ts";
+import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
+import { publicEntrySlug } from "../components/content/routing.ts";
+import { getRobotsDirective } from "../components/seo/seo-policy.ts";
+import { buildStructuredData } from "../components/seo/structured-data.ts";
+import type { ContentEntry } from "../lib/emdash/types.ts";
+import {
+	createTranslator,
+	describeContentLocale,
+	normalizeUiLocale,
+} from "../i18n/index.ts";
+import { resolveRequestLocale } from "../i18n/routing.ts";
+import { localizedPath } from "../lib/emdash/locales.ts";
+
+const locale = resolveRequestLocale({
+	originPathname: Astro.originPathname,
+	currentLocale: Astro.currentLocale,
+	url: Astro.url,
+});
+const { t } = createTranslator(locale);
+let entry: ContentEntry<Record<string, unknown>> | null = null;
+let hadError = false;
+let cacheHint = undefined;
+let fallbackLocale: string | undefined;
+try {
+	const lookup = await loadCommercialPageEntry("privacy", locale);
+	entry = lookup.entry;
+	cacheHint = lookup.cacheHint;
+	fallbackLocale = lookup.fallbackLocale;
+	hadError = Boolean(lookup.error);
+} catch {
+	hadError = true;
+}
+
+if (Astro.cache?.enabled) {
+	if (PREVIEW_FIXTURE_ENABLED || hadError) Astro.cache.set(false);
+	else if (cacheHint) Astro.cache.set(cacheHint);
+}
+
+const data = entry?.data ?? {};
+const publicSlug = entry ? publicEntrySlug(entry) : null;
+const fallbackDescription = describeContentLocale(locale, fallbackLocale);
+const renderedLocale = normalizeUiLocale(fallbackDescription.renderedLocale);
+const fallbackContentLang = fallbackDescription.isFallback
+	? fallbackDescription.renderedBcp47
+	: undefined;
+const fallbackContentDir = fallbackDescription.isFallback
+	? fallbackDescription.renderedDir
+	: undefined;
+const previewEnabled = import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1";
+const isPreviewFixture =
+	previewEnabled && entry?.data.preview_fixture === true;
+let previewLabel = "";
+if (isPreviewFixture) {
+	previewLabel = (await import("../components/commercial/preview-copy.ts")).getPreviewCopy(locale)[
+		"preview.badge"
+	];
+}
+const contentRef = entry && publicSlug
+	? {
+			collection: "pages",
+			id: typeof data.id === "string" && data.id ? data.id : entry.id,
+			slug: publicSlug,
+		}
+	: undefined;
+const canonicalPath = localizedPath(
+	entry ? renderedLocale : locale,
+	"/privacy/",
+);
+const breadcrumbs = [
+	{ name: t("common.home"), href: localizedPath(locale, "/") },
+	{ name: t("privacy.title"), href: canonicalPath },
+];
+const jsonLd = [
+	buildStructuredData({
+		type: "privacy",
+		url: canonicalPath,
+		name: t("privacy.title"),
+		description: t("privacy.description"),
+	}),
+].filter((item): item is Record<string, unknown> => item !== null);
+---
+
+<Base
+	title={t("privacy.title")}
+	description={t("privacy.description")}
+	locale={locale}
+	robots={getRobotsDirective({ kind: "fixed" })}
+	noCache={hadError || PREVIEW_FIXTURE_ENABLED}
+	breadcrumbs={breadcrumbs}
+	canonicalPath={canonicalPath}
+	jsonLd={jsonLd}
+	content={contentRef}
+>
+	<div class="site-container">
+		<Breadcrumbs items={breadcrumbs} label={t("common.breadcrumb")} />
+		<TranslationFallbackNotice
+			resolution={fallbackDescription}
+			missingLabel={t("fallback.missingTranslation")}
+			renderedInTemplate={t("fallback.renderedIn")}
+		/>
+		<section class="commercial-page-hero commercial-legal-hero">
+			<div class="commercial-page-hero__pattern" aria-hidden="true"></div>
+			<div class="commercial-page-hero__content">
+				<p class="commercial-page-hero__eyebrow">{t("home.eyebrow")}</p>
+				<header class="page-header commercial-page-hero__header">
+					{isPreviewFixture && <span class="badge">{previewLabel}</span>}
+					<h1>{t("privacy.title")}</h1>
+					<p>{t("privacy.description")}</p>
+				</header>
+				<div class="commercial-page-hero__actions">
+					<a class="button commercial-page-hero__button" href={localizedPath(locale, "/contact/")}>
+						{t("home.contactCta")}
+					</a>
+					<a
+						class="button button--secondary commercial-page-hero__button commercial-page-hero__button--secondary"
+						href={localizedPath(locale, "/about/")}
+					>
+						{t("nav.about")}
+					</a>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<section class="commercial-section commercial-legal-content">
+		<div class="site-container commercial-legal-layout">
+			<article class="detail-panel prose commercial-legal-article">
+				{
+					entry && typeof data.content !== "undefined" ? (
+						<PortableTextBody
+							value={data.content}
+							contentLang={fallbackContentLang}
+							contentDir={fallbackContentDir}
+						/>
+					) : (
+						<>
+							<p>{t("privacy.placeholder")}</p>
+							<p>{t("privacy.dataUse")}</p>
+							<p>{t("privacy.rights")}</p>
+							<p>{t("privacy.reviewNote")}</p>
+						</>
+					)
+				}
+			</article>
+			<aside class="commercial-side-card">
+				<p class="commercial-section-head__eyebrow">{t("home.eyebrow")}</p>
+				<h2>{t("privacy.description")}</h2>
+				<p>{t("form.contactDescription")}</p>
+				<p class="field-hint">{t("form.consentLabel")}</p>
+				<a class="button button--secondary" href={localizedPath(locale, "/contact/")}>
+					{t("home.contactCta")}
+				</a>
+			</aside>
+		</div>
+	</section>
+
+	<div class="site-container commercial-home-cta">
+		<CtaBand
+			locale={locale}
+			secondaryHref={localizedPath(locale, "/about/")}
+			secondaryLabel={t("nav.about")}
+		/>
+	</div>
+</Base>

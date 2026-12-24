@@ -1,0 +1,470 @@
+---
+import type { Locale } from "../../lib/emdash/types.ts";
+import type { PublicCenterCollection } from "../../lib/content/contracts.ts";
+import {
+	getContentCenter,
+	getEnumLabel,
+	getFieldDefinition,
+} from "./catalog.ts";
+import type { ParsedContentCenterQuery } from "./public-query.ts";
+import { createTranslator } from "../../i18n/index.ts";
+import {
+	formatLocalizedContentLabel,
+	formatLocalizedNumber,
+	localizeFieldLabel,
+	localizeOptionLabel,
+	localizePrimaryModuleOption,
+} from "../../i18n/content-labels.ts";
+import { FILTER_DESKTOP_MEDIA_QUERY } from "./query-params.ts";
+
+interface Props {
+	centerId: PublicCenterCollection;
+	locale: Locale;
+	initial: ParsedContentCenterQuery;
+	actionPath: string;
+	visibleModules: readonly string[];
+	knowledgeTypeLinks?: readonly { value: string; label: string; href: string }[];
+	selectedKnowledgeType?: string;
+	knowledgeTagLinks?: readonly { label: string; href: string; active?: boolean }[];
+	activeCategorySlug?: string | null;
+}
+
+const {
+	centerId,
+	locale,
+	initial,
+	actionPath,
+	visibleModules,
+	knowledgeTypeLinks = [],
+	selectedKnowledgeType = "",
+	knowledgeTagLinks = [],
+	activeCategorySlug = null,
+} = Astro.props;
+const { t } = createTranslator(locale);
+const center = getContentCenter(centerId);
+
+const FILTER_ENUM_IDS: Readonly<Record<string, string>> = {
+	primary_module: "primary_module",
+	material: "material",
+	light_source_type: "light_source_type",
+	input_voltage_v: "input_voltage_v",
+	ip_rating: "ip_rating",
+	installation_method: "installation_method",
+	article_type: "article_type",
+};
+
+const initialValues = new Map<string, string>();
+for (const pair of initial.filterPairs) initialValues.set(pair.key, pair.value);
+
+function optionLabel(fieldSlug: string, code: string): string {
+	if (fieldSlug === "article_type" && code === "article") {
+		return t("content.knowledgeArticles");
+	}
+	const enumId = FILTER_ENUM_IDS[fieldSlug] ?? fieldSlug;
+	const sourceLabel = getEnumLabel(enumId, code);
+	const resolution =
+		fieldSlug === "primary_module"
+			? localizePrimaryModuleOption(code, locale, sourceLabel)
+			: localizeOptionLabel(enumId, code, locale, sourceLabel);
+	return formatLocalizedContentLabel(resolution);
+}
+
+const activePairs = initial.filterPairs.filter((pair) => pair.key.startsWith("filter."));
+const activeFields = [
+	...new Set(
+		activePairs
+			.map((pair) => pair.key.split(".")[1])
+			.filter((field): field is string => Boolean(field)),
+	),
+];
+const activeFilterCount = activeFields.length;
+const activeFilterSummaries = activeFields.flatMap((field) => {
+	const definition = getFieldDefinition(centerId, field);
+	if (!definition) return [];
+	const label = formatLocalizedContentLabel(
+		localizeFieldLabel(field, locale, definition.label || field),
+	);
+	const pairs = activePairs.filter(
+		(pair) => pair.key === `filter.${field}` || pair.key.startsWith(`filter.${field}.`),
+	);
+	const direct = pairs.find((pair) => pair.key === `filter.${field}`);
+	if (direct) {
+		let display = direct.value;
+		if (definition.type === "boolean") {
+			display = direct.value === "true" ? t("common.yes") : t("common.no");
+		} else if (definition.type === "select") {
+			display = optionLabel(field, direct.value);
+		}
+		return [`${label}: ${display}`];
+	}
+	const gte = pairs.find((pair) => pair.key === `filter.${field}.gte`)?.value;
+	const lte = pairs.find((pair) => pair.key === `filter.${field}.lte`)?.value;
+	const bounds: string[] = [];
+	if (gte !== undefined) bounds.push(`≥ ${formatLocalizedNumber(Number(gte), locale)}`);
+	if (lte !== undefined) bounds.push(`≤ ${formatLocalizedNumber(Number(lte), locale)}`);
+	return bounds.length > 0 ? [`${label}: ${bounds.join(" ")}`] : [];
+});
+
+const fields = center.filterFields
+	.map((slug) => ({
+		slug,
+		label: formatLocalizedContentLabel(
+			localizeFieldLabel(slug, locale, getFieldDefinition(centerId, slug)?.label || slug),
+		),
+		definition: getFieldDefinition(centerId, slug),
+	}))
+	.filter(
+		(
+			entry,
+		): entry is {
+			slug: string;
+			label: string;
+			definition: NonNullable<ReturnType<typeof getFieldDefinition>>;
+		} => Boolean(entry.definition),
+	);
+
+const selectedSort = initialValues.get("sort") ?? "newest";
+const productFilterProfiles: Readonly<Record<string, readonly string[]>> = {
+	storefront_signage: ["material", "light_source_type"],
+	letters: ["material", "light_source_type"],
+	lightbox: ["light_source_type", "installation_method"],
+	wayfinding: ["material", "installation_method"],
+	outdoor_facility: ["material", "installation_method"],
+	printing_display: ["material", "light_source_type"],
+	landscape_installation: ["material", "installation_method"],
+	metal_component: ["material", "installation_method"],
+	display_led: ["light_source_type", "installation_method"],
+	site_pack: ["material", "installation_method"],
+	accessories: ["material", "light_source_type"],
+};
+const productVisibleFields = activeCategorySlug
+	? (productFilterProfiles[activeCategorySlug] ?? ["material", "light_source_type"])
+	: ["material", "light_source_type"];
+const orderedFields =
+	centerId === "products"
+		? fields.filter((field) => productVisibleFields.includes(field.slug))
+		: centerId === "knowledge"
+			? []
+			: fields;
+const fieldConfigs = orderedFields.map(({ slug, label, definition }) => {
+	if (definition.type === "select") {
+		const schemaOptions = definition.validation?.options ?? [];
+		const options =
+			slug === "primary_module"
+				? ["general", ...visibleModules.filter((value) => schemaOptions.includes(value))]
+				: slug === "article_type" && centerId === "knowledge"
+					? ["article", ...schemaOptions]
+					: schemaOptions;
+		return {
+			kind: "select" as const,
+			slug,
+			label,
+			options: options.map((option) => ({
+				value: option,
+				label: optionLabel(slug, option),
+			})),
+			current: initialValues.get(`filter.${slug}`) ?? "",
+		};
+	}
+	if (definition.type === "boolean") {
+		return {
+			kind: "boolean" as const,
+			slug,
+			label,
+			current: initialValues.get(`filter.${slug}`) ?? "",
+		};
+	}
+	if (definition.type === "number" || definition.type === "integer") {
+		const minKey = `filter.${slug}.gte`;
+		const maxKey = `filter.${slug}.lte`;
+		return {
+			kind: "range" as const,
+			slug,
+			label,
+			minKey,
+			maxKey,
+			step: definition.type === "integer" ? "1" : "any",
+			minValue: initialValues.get(minKey) ?? "",
+			maxValue: initialValues.get(maxKey) ?? "",
+		};
+	}
+	return null;
+}).filter((field): field is NonNullable<typeof field> => field !== null);
+const primaryFieldConfigs = fieldConfigs.slice(0, 3);
+const secondaryFieldConfigs = fieldConfigs.slice(3);
+---
+
+<section class="filters-panel commercial-filters" aria-labelledby="filters-title">
+	<h2 id="filters-title" class="visually-hidden">{t("content.filters")}</h2>
+	<details
+		class="filters-disclosure"
+		data-filter-disclosure
+		data-desktop-query={FILTER_DESKTOP_MEDIA_QUERY}
+	>
+		<summary>
+			<span>{centerId === "products" ? t("content.attributeFilters") : t("content.filters")}</span>
+			{
+				activeFilterCount > 0 && (
+					<span class="filters-disclosure__count">{activeFilterCount}</span>
+				)
+			}
+			<span class="filters-disclosure__mark" aria-hidden="true">⌄</span>
+		</summary>
+		{
+			activeFilterSummaries.length > 0 && (
+				<p class="filters-selected-summary">{activeFilterSummaries.join(" · ")}</p>
+			)
+		}
+		{
+			centerId === "knowledge" && knowledgeTypeLinks.length > 0 && (
+				<nav class="commercial-knowledge-kinds" aria-label={t("content.knowledgeTypes")}>
+					<span>{t("content.knowledgeTypes")}</span>
+					<ul>
+						{knowledgeTypeLinks.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									aria-current={selectedKnowledgeType === item.value ? "page" : undefined}
+								>
+									{item.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)
+		}
+		<form method="get" action={actionPath} data-filter-form hidden={fieldConfigs.length === 0}>
+			<div class="filters-grid">
+				{
+						primaryFieldConfigs.map((field) => {
+							if (field.kind === "select") {
+							return (
+								<fieldset class="form-field filter-choice">
+									<legend>{field.label}</legend>
+									<div class="filter-chips">
+										<label class="filter-chip">
+											<input type="radio" name={`filter.${field.slug}`} value="" checked={!field.current} data-filter-auto />
+											<span>{t("common.all")}</span>
+										</label>
+										{field.options.map((option) => (
+											<label class="filter-chip">
+												<input
+													type="radio"
+													name={`filter.${field.slug}`}
+													value={option.value}
+													checked={option.value === field.current}
+													data-filter-auto
+												/>
+												<span>{option.label}</span>
+											</label>
+										))}
+									</div>
+								</fieldset>
+							);
+						}
+							if (field.kind === "boolean") {
+							return (
+								<fieldset class="form-field filter-choice">
+									<legend>{field.label}</legend>
+									<div class="filter-chips">
+										<label class="filter-chip">
+											<input type="radio" name={`filter.${field.slug}`} value="" checked={!field.current} data-filter-auto />
+											<span>{t("common.all")}</span>
+										</label>
+										<label class="filter-chip">
+											<input type="radio" name={`filter.${field.slug}`} value="true" checked={field.current === "true"} data-filter-auto />
+											<span>{t("common.yes")}</span>
+										</label>
+										<label class="filter-chip">
+											<input type="radio" name={`filter.${field.slug}`} value="false" checked={field.current === "false"} data-filter-auto />
+											<span>{t("common.no")}</span>
+										</label>
+									</div>
+								</fieldset>
+							);
+						}
+							return (
+								<fieldset class="form-field">
+									<legend>{field.label}</legend>
+									<div class="range-fields">
+										<label>
+											<span aria-hidden="true">≥</span>
+											<input
+												type="number"
+												name={field.minKey}
+												step={field.step}
+												value={field.minValue}
+												aria-label={`${field.label} ≥`}
+											/>
+										</label>
+										<label>
+											<span aria-hidden="true">≤</span>
+											<input
+												type="number"
+												name={field.maxKey}
+												step={field.step}
+												value={field.maxValue}
+												aria-label={`${field.label} ≤`}
+											/>
+										</label>
+									</div>
+								</fieldset>
+							);
+					})
+				}
+
+				<div class="form-field filter-sort-field">
+					<label for="filter-sort">{t("content.sort")}</label>
+					<select id="filter-sort" name="sort">
+						<option value="newest" selected={selectedSort === "newest"}>{t("content.sort.newest")}</option>
+						<option value="oldest" selected={selectedSort === "oldest"}>{t("content.sort.oldest")}</option>
+						<option value="title" selected={selectedSort === "title"}>{t("content.sort.title")}</option>
+					</select>
+				</div>
+			</div>
+
+				{
+					secondaryFieldConfigs.length > 0 && (
+						<details class="filters-more" data-filters-more>
+							<summary>{t("content.moreFilters")}</summary>
+							<div class="filters-grid">
+								{secondaryFieldConfigs.map((field) => {
+									if (field.kind === "select") {
+										return (
+											<fieldset class="form-field filter-choice">
+												<legend>{field.label}</legend>
+												<div class="filter-chips">
+													<label class="filter-chip">
+														<input type="radio" name={`filter.${field.slug}`} value="" checked={!field.current} data-filter-auto />
+														<span>{t("common.all")}</span>
+													</label>
+													{field.options.map((option) => (
+														<label class="filter-chip">
+															<input
+																type="radio"
+																name={`filter.${field.slug}`}
+																value={option.value}
+																checked={option.value === field.current}
+																data-filter-auto
+															/>
+															<span>{option.label}</span>
+														</label>
+													))}
+												</div>
+											</fieldset>
+										);
+									}
+									if (field.kind === "boolean") {
+										return (
+											<fieldset class="form-field filter-choice">
+												<legend>{field.label}</legend>
+												<div class="filter-chips">
+													<label class="filter-chip">
+														<input type="radio" name={`filter.${field.slug}`} value="" checked={!field.current} data-filter-auto />
+														<span>{t("common.all")}</span>
+													</label>
+													<label class="filter-chip">
+														<input type="radio" name={`filter.${field.slug}`} value="true" checked={field.current === "true"} data-filter-auto />
+														<span>{t("common.yes")}</span>
+													</label>
+													<label class="filter-chip">
+														<input type="radio" name={`filter.${field.slug}`} value="false" checked={field.current === "false"} data-filter-auto />
+														<span>{t("common.no")}</span>
+													</label>
+												</div>
+											</fieldset>
+										);
+									}
+									return (
+										<fieldset class="form-field">
+											<legend>{field.label}</legend>
+											<div class="range-fields">
+												<label>
+													<span aria-hidden="true">≥</span>
+													<input
+														type="number"
+														name={field.minKey}
+														step={field.step}
+														value={field.minValue}
+														aria-label={`${field.label} ≥`}
+													/>
+												</label>
+												<label>
+													<span aria-hidden="true">≤</span>
+													<input
+														type="number"
+														name={field.maxKey}
+														step={field.step}
+														value={field.maxValue}
+														aria-label={`${field.label} ≤`}
+													/>
+												</label>
+											</div>
+										</fieldset>
+									);
+								})}
+							</div>
+						</details>
+					)
+				}
+
+			<div class="filters-actions">
+				<button type="submit">{t("content.applyFilters")}</button>
+				<a class="button button--secondary" href={actionPath}>{t("content.clearFilters")}</a>
+			</div>
+		</form>
+		{
+			centerId === "knowledge" && knowledgeTagLinks.length > 0 && (
+				<nav class="content-tag-filter" aria-label={t("content.relatedTags")}>
+					<p class="filter-group-label">{t("content.relatedTags")}</p>
+					<ul class="chip-list commercial-chip-list">
+						{knowledgeTagLinks.map((tag) => (
+							<li>
+								<a class="chip" href={tag.href} aria-current={tag.active ? "page" : undefined}>
+									{tag.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)
+		}
+	</details>
+</section>
+
+<script is:inline>
+	(() => {
+		for (const disclosure of document.querySelectorAll("[data-filter-disclosure]")) {
+			if (disclosure instanceof HTMLDetailsElement) {
+				const query = disclosure.dataset.desktopQuery || "(min-width: 60rem)";
+				const inDrawer = disclosure.closest("[data-filter-dialog]") !== null;
+				disclosure.open = window.matchMedia(query).matches || inDrawer;
+			}
+		}
+	})();
+</script>
+
+<script>
+	import { buildNormalizedFilterUrl } from "./query-params.ts";
+
+	for (const form of Array.from(document.querySelectorAll("[data-filter-form]"))) {
+		if (!(form instanceof HTMLFormElement)) continue;
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			const formData = new FormData(form);
+			const target = buildNormalizedFilterUrl(
+				form.action || window.location.href,
+				formData.entries(),
+				window.location.hash,
+			);
+			window.location.assign(target);
+		});
+		form.addEventListener("change", (event) => {
+			const target = event.target;
+			if (target instanceof HTMLInputElement && target.matches('input[type="radio"][data-filter-auto]')) {
+				form.requestSubmit();
+			}
+		});
+	}
+</script>

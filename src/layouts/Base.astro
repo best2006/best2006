@@ -1,0 +1,363 @@
+---
+import { getSiteSettingsWithCacheHint } from "emdash";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import brandConfigJson from "../../site-config/brand.json" with { type: "json" };
+import "../theme/skins.css";
+import "../theme/modes.css";
+import "../theme/materials.css";
+import "../theme/experience.css";
+import "../theme/global.css";
+import "../theme/commercial.css";
+import "../theme/commercial-v43.css";
+import "../theme/shapes.css";
+import "../theme/demo-alignment.css";
+import Header from "../components/navigation/Header.astro";
+import Footer from "../components/navigation/Footer.astro";
+import MobileTabbar from "../components/navigation/MobileTabbar.astro";
+import FloatingRail from "../components/common/FloatingRail.astro";
+import InquiryDialog from "../components/forms/InquiryDialog.astro";
+import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
+import {
+	composePublicDocumentTitle,
+	listPublicSocialAccounts,
+	resolvePublicContactLinks,
+} from "../components/common/public-enterprise.ts";
+import { resolveNavigation } from "../components/navigation/navigation.ts";
+import { resolvePublicSiteIdentity } from "../components/navigation/site-identity.ts";
+import { buildLanguageLinks, resolveRequestLocale } from "../i18n/routing.ts";
+import { createTranslator } from "../i18n/index.ts";
+import { getLocaleDefinition } from "../lib/emdash/locales.ts";
+import type { Locale, MediaValue } from "../lib/emdash/types.ts";
+import {
+	loadPublicMenuSet,
+	PUBLIC_MENU_NAMES,
+	PUBLIC_MENU_NAME_LIST,
+	type PublicMenuSet,
+} from "../lib/content/public-menus.ts";
+import { resolvePublicSiteProfile } from "../lib/content/public-site-profile.ts";
+import {
+	buildPublicBrandWithCmsSettings,
+	loadCmsSiteSettings,
+} from "../lib/content/cms-site-settings.ts";
+import { resolveModuleRuntime } from "../theme/module-visibility.ts";
+import {
+	applyCmsThemeOverrides,
+	buildThemeBootScript,
+	resolveThemeConfig,
+	THEME_CONFIG,
+} from "../theme/preferences.ts";
+import {
+	absolutizeStructuredData,
+	buildBreadcrumbJsonLd,
+	serializeJsonLd,
+} from "../components/seo/structured-data.ts";
+import { getSafeDefaultRobots } from "../components/seo/seo-policy.ts";
+
+interface BaseBreadcrumb {
+	readonly name: string;
+	readonly href: string;
+}
+
+interface Props {
+	title: string;
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	/** Pass content reference for EmDash plugin page contributions on content pages. */
+	content?: { collection: string; id: string; slug?: string | null };
+	locale?: Locale;
+	pageType?: string;
+	robots?: string | null;
+	noCache?: boolean;
+	breadcrumbs?: readonly BaseBreadcrumb[];
+	/** Pass null to suppress EmDash SEO/JSON-LD/hreflang output for a non-indexable render. */
+	jsonLd?: readonly Record<string, unknown>[] | null;
+	articleMeta?: {
+		readonly publishedTime?: string | null;
+		readonly modifiedTime?: string | null;
+		readonly author?: string | null;
+	};
+	/** Logical route used to build the absolute canonical URL from EmDash site settings. */
+	canonicalPath?: string | null;
+	/** Safe detail-page language fallback targets (for example a localized center index). */
+	languageTargets?: Partial<Record<Locale, string>>;
+}
+
+const {
+	title,
+	pageTitle = null,
+	description = null,
+	image = null,
+	canonical = null,
+	content,
+	locale: localeProp,
+	pageType = "website",
+	robots = null,
+	noCache = false,
+	breadcrumbs = [],
+	jsonLd = [],
+	articleMeta,
+	canonicalPath = null,
+	languageTargets,
+} = Astro.props;
+
+const requestPathname =
+	typeof Astro.originPathname === "string" && Astro.originPathname.startsWith("/")
+		? Astro.originPathname
+		: Astro.url.pathname;
+const locale =
+	localeProp ??
+	resolveRequestLocale({
+		originPathname: requestPathname,
+		currentLocale: Astro.currentLocale,
+		url: Astro.url,
+	});
+const { t } = createTranslator(locale);
+const localeDefinition = getLocaleDefinition(locale);
+const brandConfig = brandConfigJson as unknown as {
+	readonly name?: string;
+	readonly tagline?: string;
+};
+
+let settingsResult: Awaited<ReturnType<typeof getSiteSettingsWithCacheHint>>;
+let menuSet: PublicMenuSet;
+if (PREVIEW_FIXTURE_ENABLED) {
+	settingsResult = {
+		data: {} as Awaited<ReturnType<typeof getSiteSettingsWithCacheHint>>["data"],
+		cacheHint: { tags: [] },
+	};
+	menuSet = {
+		menus: Object.fromEntries(
+			PUBLIC_MENU_NAME_LIST.map((name) => [name, null]),
+		) as unknown as PublicMenuSet["menus"],
+		cacheHint: { tags: [] },
+	};
+} else {
+	[settingsResult, menuSet] = await Promise.all([
+		getSiteSettingsWithCacheHint(),
+		loadPublicMenuSet(locale),
+	]);
+}
+let cmsSiteSettingsResult: Awaited<ReturnType<typeof loadCmsSiteSettings>> = {
+	settings: null,
+	cacheHint: { tags: [] },
+};
+if (!PREVIEW_FIXTURE_ENABLED) {
+	cmsSiteSettingsResult = await loadCmsSiteSettings();
+}
+if (Astro.cache?.enabled) {
+	if (PREVIEW_FIXTURE_ENABLED || noCache) {
+		Astro.cache.set(false);
+	} else {
+		Astro.cache.set(settingsResult.cacheHint);
+		Astro.cache.set(menuSet.cacheHint);
+		Astro.cache.set(cmsSiteSettingsResult.cacheHint);
+	}
+}
+
+// Normalize native EmDash settings plus the controlled public site-config
+// sources once. Title/tagline are overridden below by the strict first-batch
+// identity rule so production never inherits the profile helper's brand
+// placeholder fallback.
+const publicProfile = resolvePublicSiteProfile(settingsResult.data, {
+	brand: buildPublicBrandWithCmsSettings(brandConfigJson, cmsSiteSettingsResult.settings),
+});
+const publicContactLinks = resolvePublicContactLinks(publicProfile.contact);
+const publicSocialAccounts = [...listPublicSocialAccounts(publicProfile.social)];
+const cmsWechatUrl = cmsSiteSettingsResult.settings?.floating.wechatUrl ?? null;
+if (
+	cmsWechatUrl &&
+	!publicSocialAccounts.some(
+		(account) => account.platform === "wechat" && account.url === cmsWechatUrl,
+	)
+) {
+	publicSocialAccounts.push({
+		platform: "wechat",
+		label: t("float.wechat"),
+		url: cmsWechatUrl,
+	});
+}
+const allowDevelopmentFallback = PREVIEW_FIXTURE_ENABLED || import.meta.env.DEV === true;
+const siteIdentity = resolvePublicSiteIdentity({
+	settings: settingsResult.data,
+	fallbackName: brandConfig.name,
+	fallbackTagline: brandConfig.tagline,
+	allowPlaceholderFallback: allowDevelopmentFallback,
+});
+const siteTitle = siteIdentity.title;
+const siteTagline = siteIdentity.tagline;
+const siteLogo: MediaValue | null =
+	publicProfile.logo
+		? {
+				id: publicProfile.logo.id,
+				src: publicProfile.logo.src,
+				alt: publicProfile.logo.alt,
+				width: publicProfile.logo.width,
+				height: publicProfile.logo.height,
+			}
+		: null;
+
+const siteOrigin = (publicProfile.siteUrl || Astro.url.origin).replace(/\/+$/, "");
+const effectiveRobots = robots ?? getSafeDefaultRobots(requestPathname);
+const resolvedCanonical =
+	canonical ??
+	(canonicalPath !== null
+		? new URL(canonicalPath, `${siteOrigin}/`).href
+		: new URL(requestPathname, `${siteOrigin}/`).href);
+
+// `publicProfile.seo.titleSeparator` is the only additional SEO field this
+// shell composes. EmDashHead already consumes native verification tags and
+// default OG media, and the built-in robots route consumes robots/AI rules.
+const fullTitle = composePublicDocumentTitle(
+	title,
+	siteTitle,
+	publicProfile.seo.titleSeparator,
+);
+const pageDescription = description ?? siteTagline;
+
+const runtime = resolveModuleRuntime();
+const navigation = resolveNavigation({
+	locale,
+	runtime,
+	emdashPrimaryMenu: menuSet.menus[PUBLIC_MENU_NAMES.primary]?.items,
+	footerMenus: {
+		company: menuSet.menus[PUBLIC_MENU_NAMES.footerCompany],
+		content: menuSet.menus[PUBLIC_MENU_NAMES.footerContent],
+		products: menuSet.menus[PUBLIC_MENU_NAMES.footerProducts],
+		services: menuSet.menus[PUBLIC_MENU_NAMES.footerServices],
+		legal: menuSet.menus[PUBLIC_MENU_NAMES.footerLegal],
+	},
+	allowConfigFallback: allowDevelopmentFallback,
+});
+const languageLinks = buildLanguageLinks(requestPathname, locale, languageTargets);
+
+const absoluteBreadcrumbs = breadcrumbs.map((item) => ({
+	name: item.name,
+	url: /^https?:\/\//i.test(item.href) ? item.href : new URL(item.href, `${siteOrigin}/`).href,
+}));
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType,
+	title: fullTitle,
+	pageTitle: pageTitle ?? title,
+	description: pageDescription,
+	canonical: resolvedCanonical,
+	image,
+	content,
+	seo: effectiveRobots ? { robots: effectiveRobots } : undefined,
+	siteName: siteTitle,
+	siteUrl: siteOrigin,
+	breadcrumbs: absoluteBreadcrumbs,
+	...(articleMeta ? { articleMeta } : {}),
+});
+
+const indexExposureSuppressed = jsonLd === null;
+const providedJsonLd = jsonLd ?? [];
+const breadcrumbJsonLd = indexExposureSuppressed
+	? null
+	: buildBreadcrumbJsonLd(
+			breadcrumbs.map((item) => ({ name: item.name, url: item.href })),
+		);
+const customJsonLd = indexExposureSuppressed
+	? []
+	: [
+			...(breadcrumbJsonLd ? [breadcrumbJsonLd] : []),
+			...providedJsonLd,
+		].map((item) => absolutizeStructuredData(item, siteOrigin));
+if (
+	import.meta.env.PUBLIC_SIGNED_DRAFT_PREVIEW === "1" &&
+	indexExposureSuppressed
+) {
+	Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+}
+const themeControlSurface = import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1" ? "preview" : "site";
+const baseThemeConfig = resolveThemeConfig(THEME_CONFIG, themeControlSurface);
+const themeConfig =
+	themeControlSurface === "site"
+		? applyCmsThemeOverrides(baseThemeConfig, cmsSiteSettingsResult.settings?.theme)
+		: baseThemeConfig;
+const themeBootScript = buildThemeBootScript(themeConfig);
+const PreviewBanner =
+	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1"
+		? (await import("../components/commercial/PreviewBanner.astro")).default
+		: null;
+---
+
+<!doctype html>
+<html
+	lang={localeDefinition.bcp47}
+	dir={localeDefinition.dir}
+	data-skin={themeConfig.defaults.skin}
+	data-material={themeConfig.defaults.material}
+	data-mode={themeConfig.defaults.mode}
+	data-shape={themeConfig.defaults.shape}
+	data-density={themeConfig.defaults.density}
+	data-motion={themeConfig.defaults.motion}
+>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="color-scheme" content="light dark" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{fullTitle}</title>
+		{
+			indexExposureSuppressed ? (
+				<meta name="robots" content="noindex, nofollow" />
+			) : (
+				<EmDashHead page={pageCtx} />
+			)
+		}
+		<script is:inline set:html={themeBootScript}></script>
+		<script
+			is:inline
+			type="application/json"
+			id="theme-runtime-config"
+			set:html={JSON.stringify(themeConfig).replaceAll("<", "\\u003c")}
+		></script>
+		{
+			customJsonLd.map((item) => (
+				<script type="application/ld+json" is:inline set:html={serializeJsonLd(item)}></script>
+			))
+		}
+	</head>
+	<body class="theme-commercial antialiased">
+		<EmDashBodyStart page={pageCtx} />
+		<a class="skip-link" href="#main-content">{t("common.skipToContent")}</a>
+		<Header
+			locale={locale}
+			siteTitle={siteTitle}
+			siteLogo={siteLogo}
+			navigation={navigation}
+			languageLinks={languageLinks}
+			pathname={requestPathname}
+			themeControls={themeConfig.visitorControls}
+		/>
+		{PreviewBanner && <PreviewBanner locale={locale} />}
+		<main id="main-content" tabindex="-1">
+			<slot />
+		</main>
+		<Footer
+			locale={locale}
+			siteTitle={siteTitle}
+			siteTagline={siteTagline}
+			navigation={navigation}
+			profile={publicProfile}
+		/>
+		<MobileTabbar
+			locale={locale}
+			pathname={requestPathname}
+		/>
+		<FloatingRail
+			locale={locale}
+			contact={publicContactLinks}
+			socialAccounts={publicSocialAccounts}
+			wechatQr={cmsSiteSettingsResult.settings?.floating.wechatQr ?? null}
+		/>
+		<InquiryDialog locale={locale} />
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
+</html>

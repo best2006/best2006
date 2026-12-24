@@ -1,0 +1,48 @@
+{
+  "id": "products",
+  "collection": "products",
+  "label": "产品中心",
+  "route": "/products",
+  "listRoute": "/products/",
+  "detailRoute": "/products/[slug]",
+  "listTemplate": "content-center/list",
+  "detailTemplate": "content-center/detail",
+  "taxonomies": ["product_category", "tag"],
+  "taxonomyRoutes": [
+    { "taxonomy": "product_category", "listRoute": "/products/category/[slug]", "indexable": "by-audit", "noindexByDefault": true },
+    { "taxonomy": "tag", "listRoute": "/products/tag/[slug]", "indexable": false, "noindexByDefault": true }
+  ],
+  "filterFields": [
+    "primary_module",
+    "material",
+    "light_source_type",
+    "power_watt",
+    "input_voltage_v",
+    "ip_rating",
+    "installation_method",
+    "width_min_mm",
+    "width_max_mm",
+    "height_min_mm",
+    "height_max_mm",
+    "thickness_mm",
+    "customizable",
+    "warranty_months"
+  ],
+  "excludedFilterFields": ["finish_options", "certifications", "parameter_notes", "main_images", "detail_images", "related_products", "evidence_refs"],
+  "excludedFilterReason": "multiSelect/Repeater/JSON/relation 字段不作为普通标量索引或通用成员筛选；1.8.0 的 multiSelect min/max 不生效。",
+  "moduleIds": ["storefront", "letters", "lightbox", "wayfinding", "facility", "printing", "landscape", "metal", "display", "site-pack"],
+  "locales": ["zh-cn", "en", "es", "ru", "ar"],
+  "indexable": true,
+  "indexPolicy": {
+    "detailIndexable": "仅已发布且公开声明已审核的详情页可索引",
+    "listIndexable": true,
+    "filteredOrSearchNoindex": true,
+    "tagAggregationNoindex": true,
+    "categoryAggregation": "by-audit"
+  },
+  "pagination": { "mode": "cursor", "defaultLimit": 12, "maxLimit": 48 },
+  "publicOnly": true,
+  "publishedOnly": true,
+  "publicDataOnly": true,
+  "publishGate": "public_claim_status == 'public_approved'"
+}

@@ -1,0 +1,146 @@
+---
+import {
+	getEmDashEntry,
+	getSeoMeta,
+	decodeSlug,
+	getSiteSettings,
+} from "emdash";
+import { Image, PortableText, WidgetArea } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import TranslationFallbackNotice from "../../components/common/TranslationFallbackNotice.astro";
+import {
+	publicEntryPath,
+	publicEntrySlug,
+	starterTaxonomyPath,
+} from "../../components/content/routing.ts";
+import { resolveStarterSiteIdentity } from "../../utils/site-identity";
+import {
+	createTranslator,
+	describeContentLocale,
+	normalizeUiLocale,
+} from "../../i18n/index.ts";
+import { resolveRequestLocale } from "../../i18n/routing.ts";
+import { localizedPath } from "../../lib/emdash/locales.ts";
+
+const slug = decodeSlug(Astro.params.slug);
+const locale = resolveRequestLocale({
+	originPathname: Astro.originPathname,
+	currentLocale: Astro.currentLocale,
+	url: Astro.url,
+});
+const { t } = createTranslator(locale);
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const { entry: post, error, cacheHint, fallbackLocale } = await getEmDashEntry("posts", slug, {
+	locale,
+});
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+if (!post) {
+	return Astro.rewrite("/404");
+}
+const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+const publicSlug = post ? (publicEntrySlug(post) ?? slug) : slug;
+const fallbackDescription = describeContentLocale(locale, fallbackLocale);
+const renderedLocale = normalizeUiLocale(fallbackDescription.renderedLocale);
+const fallbackContentLang = fallbackDescription.isFallback
+	? fallbackDescription.renderedBcp47
+	: undefined;
+const fallbackContentDir = fallbackDescription.isFallback
+	? fallbackDescription.renderedDir
+	: undefined;
+const entryPath =
+	publicEntryPath("posts", post, locale) ?? localizedPath(locale, `/posts/${publicSlug}/`);
+
+// SEO meta from content fields
+const seo = getSeoMeta(post, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: entryPath.replace(/\/$/, ""),
+});
+
+// Taxonomy terms are already hydrated onto the entry by getEmDashEntry.
+const tags = post.data.terms?.tag ?? [];
+const categories = post.data.terms?.category ?? [];
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={fallbackDescription.isFallback ? null : seo.canonical}
+	canonicalPath={
+		fallbackDescription.isFallback
+			? (publicEntryPath("posts", post, renderedLocale) ??
+				localizedPath(renderedLocale, `/posts/${publicSlug}/`))
+			: null
+	}
+	image={seo.ogImage}
+	locale={locale}
+	content={{ collection: "posts", id: post.data.id, slug: publicSlug }}
+>
+	<TranslationFallbackNotice
+		resolution={fallbackDescription}
+		missingLabel={t("fallback.missingTranslation")}
+		renderedInTemplate={t("fallback.renderedIn")}
+	/>
+	<article>
+		{
+			post.data.featured_image && (
+				<div
+					{...post.edit.featured_image}
+					lang={fallbackContentLang}
+					dir={fallbackContentDir}
+				>
+					<Image image={post.data.featured_image} />
+				</div>
+			)
+		}
+
+		<h1 {...post.edit.title} lang={fallbackContentLang} dir={fallbackContentDir}>{post.data.title}</h1>
+
+		{
+			post.data.publishedAt && (
+				<time datetime={post.data.publishedAt.toISOString()}>
+					{post.data.publishedAt.toLocaleDateString("en-US", {
+						year: "numeric",
+						month: "long",
+						day: "numeric",
+					})}
+				</time>
+			)
+		}
+
+		{
+			categories.length > 0 && (
+				<div>
+					{categories.map((c) => (
+						<a href={starterTaxonomyPath("category", c.slug, locale) ?? "/category/"}>{c.label}</a>
+					))}
+				</div>
+			)
+		}
+
+		<div lang={fallbackContentLang} dir={fallbackContentDir}>
+			<PortableText value={post.data.content} />
+		</div>
+
+		{
+			tags.length > 0 && (
+				<div>
+					{tags.map((t) => (
+						<a href={starterTaxonomyPath("tag", t.slug, locale) ?? "/tag/"}>{t.label}</a>
+					))}
+				</div>
+			)
+		}
+	</article>
+
+	<aside>
+		<WidgetArea name="sidebar" />
+	</aside>
+</Base>

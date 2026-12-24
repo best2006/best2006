@@ -1,0 +1,64 @@
+{
+  "id": "product_category",
+  "optional": false,
+  "governance": {
+    "owner": "enterprise-editorial",
+    "hierarchyRule": "首期最多两级：一级为业务领域，二级为产品族；新增层级需经内容模型评审。",
+    "renameRule": "机器 slug 稳定；显示名称可翻译。删除分类前先迁移或归档其下内容。",
+    "emptyCategoryRule": "不得为了填满分类而创建低质量内容。"
+  },
+  "seed": {
+    "name": "product_category",
+    "label": "产品分类",
+    "labelSingular": "产品分类",
+    "hierarchical": true,
+    "collections": ["products"],
+    "locale": "zh-cn",
+    "terms": [
+      { "slug": "storefront_signage", "label": "门头招牌与商业门面" },
+      { "slug": "storefront_signage_letters", "label": "发光字门头", "parent": "storefront_signage" },
+      { "slug": "storefront_signage_lightbox", "label": "灯箱门头", "parent": "storefront_signage" },
+      { "slug": "storefront_signage_panel", "label": "门头底板与饰面", "parent": "storefront_signage" },
+
+      { "slug": "letters", "label": "发光字与立体字" },
+      { "slug": "letters_backlit", "label": "背发光字与背打光字", "parent": "letters" },
+      { "slug": "letters_frontlit", "label": "正面发光字", "parent": "letters" },
+      { "slug": "letters_nonlit", "label": "不发光立体字", "parent": "letters" },
+
+      { "slug": "lightbox", "label": "灯箱与软膜灯箱" },
+      { "slug": "lightbox_uv_soft_film", "label": "UV 软膜灯箱", "parent": "lightbox" },
+      { "slug": "lightbox_acrylic", "label": "亚克力吸塑灯箱", "parent": "lightbox" },
+      { "slug": "lightbox_ultra_thin", "label": "超薄灯箱", "parent": "lightbox" },
+
+      { "slug": "wayfinding", "label": "标识导视与信息展示" },
+      { "slug": "wayfinding_directory", "label": "楼层索引与总览标识", "parent": "wayfinding" },
+      { "slug": "wayfinding_room_sign", "label": "门牌与功能标识", "parent": "wayfinding" },
+      { "slug": "wayfinding_safety", "label": "安全与警示标识", "parent": "wayfinding" },
+
+      { "slug": "outdoor_facility", "label": "户外广告设施与大型标识" },
+      { "slug": "facility_pylon", "label": "立式导视塔与精神堡垒", "parent": "outdoor_facility" },
+      { "slug": "facility_billboard_frame", "label": "户外大牌与钢结构标识", "parent": "outdoor_facility" },
+
+      { "slug": "printing_display", "label": "广告喷印与画面输出" },
+      { "slug": "printing_banner", "label": "喷绘布与条幅", "parent": "printing_display" },
+      { "slug": "printing_uv_flatbed", "label": "UV 平板喷印", "parent": "printing_display" },
+      { "slug": "printing_film", "label": "车贴与装饰贴膜", "parent": "printing_display" },
+
+      { "slug": "landscape_installation", "label": "绿植墙与景观装置" },
+
+      { "slug": "metal_component", "label": "金属装饰与建筑外立面构件" },
+      { "slug": "metal_veneer", "label": "铝单板等金属饰面构件（装饰配套）", "parent": "metal_component" },
+      { "slug": "metal_grille", "label": "铝方通、格栅与金属格栅构件", "parent": "metal_component" },
+
+      { "slug": "display_led", "label": "显示与数字标识" },
+      { "slug": "display_led_screen", "label": "LED 显示屏", "parent": "display_led" },
+      { "slug": "display_digital_sign", "label": "数字标识与信息屏", "parent": "display_led" },
+
+      { "slug": "site_pack", "label": "工地围挡与工程形象包装" },
+      { "slug": "site_pack_fence", "label": "工地围挡与大门", "parent": "site_pack" },
+      { "slug": "site_pack_branding", "label": "工程形象与安全文明标识", "parent": "site_pack" },
+
+      { "slug": "accessories", "label": "配件与耗材" }
+    ]
+  }
+}

@@ -1,0 +1,2002 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "zh-cn",
+  "meta": {
+    "name": "Multi-Industry Theme — CMS Admin Settings",
+    "description": "Supplemental admin-managed site settings, company certificates and factory equipment. Applied after the main industry seed.",
+    "author": "Multi-Industry Theme"
+  },
+  "collections": [
+    {
+      "slug": "site_settings",
+      "label": "站点设置",
+      "labelSingular": "站点设置",
+      "description": "网站主题默认值、前台可调项、企业联系方式与备案信息。此集合为全局单条设置。",
+      "icon": "settings",
+      "group": "站点设置",
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "sortOrder": 80,
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "设置名称",
+          "type": "string",
+          "required": true,
+          "defaultValue": "站点设置"
+        },
+        {
+          "slug": "theme_skin",
+          "label": "默认配色（皮肤）",
+          "type": "select",
+          "defaultValue": "klein",
+          "validation": {
+            "options": [
+              "klein",
+              "prussian",
+              "vandyke",
+              "burgundy",
+              "china",
+              "marrs",
+              "violet",
+              "hermes",
+              "tiffany",
+              "schoen"
+            ]
+          }
+        },
+        {
+          "slug": "theme_material",
+          "label": "默认材质风格",
+          "type": "select",
+          "defaultValue": "base",
+          "validation": {
+            "options": [
+              "base",
+              "industrial-crisp",
+              "soft-elevated",
+              "glass-clean",
+              "editorial-flat"
+            ]
+          }
+        },
+        {
+          "slug": "theme_mode",
+          "label": "默认明暗模式",
+          "type": "select",
+          "defaultValue": "light",
+          "validation": {
+            "options": [
+              "light",
+              "dark",
+              "system"
+            ]
+          }
+        },
+        {
+          "slug": "theme_shape",
+          "label": "默认形状风格",
+          "type": "select",
+          "defaultValue": "refined",
+          "validation": {
+            "options": [
+              "sharp",
+              "refined",
+              "soft",
+              "editorial"
+            ]
+          }
+        },
+        {
+          "slug": "theme_density",
+          "label": "默认内容密度",
+          "type": "select",
+          "defaultValue": "comfortable",
+          "validation": {
+            "options": [
+              "comfortable",
+              "compact"
+            ]
+          }
+        },
+        {
+          "slug": "theme_motion",
+          "label": "默认动效",
+          "type": "select",
+          "defaultValue": "system",
+          "validation": {
+            "options": [
+              "system",
+              "standard",
+              "reduced"
+            ]
+          }
+        },
+        {
+          "slug": "theme_visitor_controls",
+          "label": "前台允许访客调整的项目",
+          "type": "multiSelect",
+          "defaultValue": [
+            "skin",
+            "material",
+            "mode",
+            "shape",
+            "density",
+            "motion"
+          ],
+          "validation": {
+            "options": [
+              "skin",
+              "material",
+              "mode",
+              "shape",
+              "density",
+              "motion"
+            ]
+          }
+        },
+        {
+          "slug": "contact_phone",
+          "label": "企业热线 / 电话",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "contact_email",
+          "label": "企业邮箱",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "contact_address",
+          "label": "企业地址",
+          "type": "text",
+          "validation": {
+            "maxLength": 300
+          }
+        },
+        {
+          "slug": "contact_service_hours",
+          "label": "工作时间",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "enterprise_name",
+          "label": "企业主体名称（法律声明）",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "copyright_notice",
+          "label": "版权说明",
+          "type": "string",
+          "validation": {
+            "maxLength": 300
+          }
+        },
+        {
+          "slug": "icp_number",
+          "label": "ICP备案号",
+          "type": "string",
+          "validation": {
+            "maxLength": 100
+          }
+        },
+        {
+          "slug": "icp_url",
+          "label": "ICP备案查询链接（https）",
+          "type": "string",
+          "validation": {
+            "maxLength": 300
+          }
+        },
+        {
+          "slug": "public_security_number",
+          "label": "公安备案号",
+          "type": "string",
+          "validation": {
+            "maxLength": 100
+          }
+        },
+        {
+          "slug": "public_security_url",
+          "label": "公安备案查询链接（https）",
+          "type": "string",
+          "validation": {
+            "maxLength": 300
+          }
+        },
+        {
+          "slug": "legal_notice_href",
+          "label": "法律声明页面路径",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "floating_wechat_url",
+          "label": "浮动按钮 · 企业微信客服链接（https）",
+          "type": "string",
+          "validation": {
+            "maxLength": 500
+          }
+        },
+        {
+          "slug": "floating_wechat_qr",
+          "label": "浮动按钮 · 企业微信二维码（留空则按链接自动生成）",
+          "type": "image"
+        },
+        {
+          "slug": "contact_whatsapp",
+          "label": "海外业务 · 北美 WhatsApp 号码",
+          "type": "string",
+          "validation": {
+            "maxLength": 80
+          }
+        },
+        {
+          "slug": "contact_telegram_url",
+          "label": "海外业务 · 俄罗斯 Telegram 链接（https）",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "contact_middle_east_whatsapp",
+          "label": "海外业务 · 中东 WhatsApp 号码",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "contact_overseas_email",
+          "label": "海外业务 · 国际邮箱",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        }
+      ]
+    },
+    {
+      "slug": "company_certificates",
+      "label": "资质证书",
+      "labelSingular": "资质证书",
+      "description": "产品认证证书、检测报告与企业资质资料。支持上传证书图片和 PDF 附件。",
+      "icon": "file",
+      "group": "企业与资质",
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "sortOrder": 90,
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "证书名称",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "certificate_kind",
+          "label": "证书类别",
+          "type": "select",
+          "defaultValue": "product_certification",
+          "validation": {
+            "options": [
+              "product_certification",
+              "company_qualification",
+              "test_report",
+              "other"
+            ]
+          }
+        },
+        {
+          "slug": "certificate_no",
+          "label": "证书编号",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "issuer",
+          "label": "发证机构",
+          "type": "string",
+          "validation": {
+            "maxLength": 160
+          }
+        },
+        {
+          "slug": "valid_until",
+          "label": "有效期至",
+          "type": "string",
+          "validation": {
+            "maxLength": 60
+          }
+        },
+        {
+          "slug": "related_product",
+          "label": "关联产品 / 型号",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "scope",
+          "label": "认证范围",
+          "type": "text",
+          "validation": {
+            "maxLength": 1000
+          }
+        },
+        {
+          "slug": "description",
+          "label": "说明",
+          "type": "text",
+          "validation": {
+            "maxLength": 2000
+          }
+        },
+        {
+          "slug": "certificate_image",
+          "label": "证书图片",
+          "type": "image"
+        },
+        {
+          "slug": "certificate_file",
+          "label": "证书文件（PDF等）",
+          "type": "file"
+        },
+        {
+          "slug": "sort_order",
+          "label": "排序",
+          "type": "integer",
+          "defaultValue": 0
+        }
+      ]
+    },
+    {
+      "slug": "factory_equipment",
+      "label": "生产设备",
+      "labelSingular": "生产设备",
+      "description": "工厂生产设备清单与资料。支持上传设备照片和说明文件。",
+      "icon": "settings",
+      "group": "企业与资质",
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "sortOrder": 95,
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "设备名称",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "model",
+          "label": "型号",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "quantity",
+          "label": "数量",
+          "type": "integer"
+        },
+        {
+          "slug": "capability",
+          "label": "加工能力 / 参数",
+          "type": "text",
+          "validation": {
+            "maxLength": 1000
+          }
+        },
+        {
+          "slug": "description",
+          "label": "设备说明",
+          "type": "text",
+          "validation": {
+            "maxLength": 2000
+          }
+        },
+        {
+          "slug": "location",
+          "label": "所在车间 / 位置",
+          "type": "string",
+          "validation": {
+            "maxLength": 160
+          }
+        },
+        {
+          "slug": "equipment_image",
+          "label": "设备照片",
+          "type": "image"
+        },
+        {
+          "slug": "attachment",
+          "label": "设备资料文件",
+          "type": "file"
+        },
+        {
+          "slug": "sort_order",
+          "label": "排序",
+          "type": "integer",
+          "defaultValue": 0
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "urlPattern": "/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true,
+          "validation": {
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "headline",
+          "label": "页面主标题",
+          "type": "string",
+          "validation": {
+            "maxLength": 200
+          }
+        },
+        {
+          "slug": "facts",
+          "label": "企业数据",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 8,
+            "subFields": [
+              {
+                "slug": "value",
+                "label": "数值",
+                "type": "string"
+              },
+              {
+                "slug": "label",
+                "label": "说明",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "timeline",
+          "label": "发展历程",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 20,
+            "subFields": [
+              {
+                "slug": "year",
+                "label": "年份",
+                "type": "string"
+              },
+              {
+                "slug": "title",
+                "label": "标题",
+                "type": "string"
+              },
+              {
+                "slug": "description",
+                "label": "说明",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "mission",
+          "label": "使命",
+          "type": "text",
+          "validation": {
+            "maxLength": 500
+          }
+        },
+        {
+          "slug": "vision",
+          "label": "愿景",
+          "type": "text",
+          "validation": {
+            "maxLength": 500
+          }
+        },
+        {
+          "slug": "values",
+          "label": "价值观",
+          "type": "text",
+          "validation": {
+            "maxLength": 500
+          }
+        },
+        {
+          "slug": "certifications",
+          "label": "资质摘要",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 12,
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "名称",
+                "type": "string"
+              },
+              {
+                "slug": "issuer",
+                "label": "颁发机构",
+                "type": "string"
+              },
+              {
+                "slug": "description",
+                "label": "说明",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "story_image",
+          "label": "企业形象图",
+          "type": "image"
+        },
+        {
+          "slug": "team",
+          "label": "团队构成",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 8,
+            "subFields": [
+              {
+                "slug": "role",
+                "label": "团队角色",
+                "type": "string"
+              },
+              {
+                "slug": "description",
+                "label": "说明",
+                "type": "text"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "client_logos",
+      "label": "客户 Logo",
+      "labelSingular": "客户 Logo",
+      "description": "首页客户 Logo 蜂窝墙。排序值越小越靠前，仅展示前 19 个已发布条目。建议上传方形彩色 Logo，推荐透明背景 SVG 或 PNG。",
+      "icon": "file",
+      "group": "首页内容",
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "sortOrder": 100,
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "客户名称",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "logo",
+          "label": "客户 Logo 图片",
+          "type": "image"
+        },
+        {
+          "slug": "sort_order",
+          "label": "排序",
+          "type": "integer",
+          "defaultValue": 0
+        }
+      ]
+    }
+  ],
+  "content": {
+    "site_settings": [
+      {
+        "id": "site-settings-global",
+        "slug": "global",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "站点设置",
+          "theme_skin": "klein",
+          "theme_material": "base",
+          "theme_mode": "light",
+          "theme_shape": "refined",
+          "theme_density": "comfortable",
+          "theme_motion": "system",
+          "theme_visitor_controls": [
+            "skin",
+            "material",
+            "mode",
+            "shape",
+            "density",
+            "motion"
+          ],
+          "contact_phone": "400-000-0000",
+          "contact_email": "demo@example.com",
+          "contact_address": "示例地址（示例）",
+          "contact_service_hours": "周一至周六 9:00–18:00（示例）",
+          "enterprise_name": "",
+          "copyright_notice": "",
+          "icp_number": "",
+          "icp_url": "",
+          "public_security_number": "",
+          "public_security_url": "",
+          "legal_notice_href": "",
+          "floating_wechat_url": "https://work.weixin.qq.com/kfid/kfc863beaaca87c8e06?spm=wxz.ai.0.0.17bb26a7lVrnXX",
+          "contact_whatsapp": "+1 415 555 0123",
+          "contact_telegram_url": "https://t.me/example_signage",
+          "contact_middle_east_whatsapp": "+971 50 123 4567",
+          "contact_overseas_email": "overseas@example.com"
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "cms-page-about",
+        "slug": "about",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "关于我们",
+          "headline": "扎根成都的广告制作企业",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "about-1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-1-s",
+                  "marks": [],
+                  "text": "倍思特广告工程扎根成都，以广告设计、定制加工、生产安装为主业，工程与材料能力服务于广告项目落地。核心业务包含门头招牌、LED 发光字、灯箱、标识导视系统、精神堡垒、喷绘写真、工地围挡、展厅文化墙、形象墙、亮化美陈等广告物料定制。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-2",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-2-s",
+                  "marks": [],
+                  "text": "我们如何开展工作"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-3-s",
+                  "marks": [],
+                  "text": "每个项目都从现场条件与使用场景出发，确认材料、工艺、结构与安装方式，再进入打样、生产与交付。我们重视参数透明、节点清晰与交付可验收，让客户能够在每个阶段了解项目进展与确认事项。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-4",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-4-s",
+                  "marks": [],
+                  "text": "服务范围"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-5",
+              "style": "normal",
+              "markDefs": [],
+              "listItem": "bullet",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-5-s",
+                  "marks": [],
+                  "text": "门头招牌、发光字、灯箱与软膜灯箱"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-6",
+              "style": "normal",
+              "markDefs": [],
+              "listItem": "bullet",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-6-s",
+                  "marks": [],
+                  "text": "标识导视系统与户外广告设施"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-7",
+              "style": "normal",
+              "markDefs": [],
+              "listItem": "bullet",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-7-s",
+                  "marks": [],
+                  "text": "喷绘输出、UV 打印与景观装置"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-8",
+              "style": "normal",
+              "markDefs": [],
+              "listItem": "bullet",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-8-s",
+                  "marks": [],
+                  "text": "金属装饰构件、围挡与工程形象包装"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-9",
+              "style": "normal",
+              "markDefs": [],
+              "listItem": "bullet",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-9-s",
+                  "marks": [],
+                  "text": "现场勘察、设计深化、安装施工与售后维护"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-10",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-10-s",
+                  "marks": [],
+                  "text": "我们的工作原则"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-11",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-11-s",
+                  "marks": [],
+                  "text": "以清晰可查的产品参数、可执行的交付计划与可追溯的验收记录，减少沟通歧义；以现场条件、合规要求和实际使用需求为依据，给出适合的选型与实施方案。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "about-12",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "about-12-s",
+                  "marks": [],
+                  "text": "说明：本页的企业数据、发展历程与企业文化文字为 CMS 示例内容（示意），正式发布前请替换为企业真实信息。"
+                }
+              ]
+            }
+          ],
+          "facts": [
+            {
+              "value": "15+",
+              "label": "年行业经验（示意）"
+            },
+            {
+              "value": "8000㎡",
+              "label": "生产场地（示意）"
+            },
+            {
+              "value": "50+",
+              "label": "专业团队（示意）"
+            },
+            {
+              "value": "300+",
+              "label": "交付项目（示意）"
+            }
+          ],
+          "timeline": [
+            {
+              "year": "起步阶段",
+              "title": "从门头制作出发",
+              "description": "以门头招牌与字牌制作切入，积累本地门店客户与施工经验。"
+            },
+            {
+              "year": "标准化阶段",
+              "title": "建立制作与安装标准",
+              "description": "梳理工艺与安装规范，形成可复用的制作与施工流程。"
+            },
+            {
+              "year": "多品类拓展阶段",
+              "title": "覆盖标识、围挡与亮化",
+              "description": "业务从单品向标识导视、工地围挡与楼体亮化等多场景延伸。"
+            },
+            {
+              "year": "一体化交付阶段",
+              "title": "设计到售后统一对接",
+              "description": "打通设计、制作、安装与售后环节，提供一站式广告制作服务。"
+            }
+          ],
+          "mission": "让每一处商业标识清晰、耐久、值得信赖",
+          "vision": "成为客户长期信赖的广告工程整体服务商",
+          "values": "专业 · 品质 · 协作 · 长期主义",
+          "story_image": {
+            "id": "cms-media-best2006-advertising-signage-team-working-together",
+            "src": "/images/best2006/advertising-signage-team-working-together.jpg",
+            "filename": "advertising-signage-team-working-together.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "倍思特广告团队与制作场景",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "team": [
+            {
+              "role": "设计团队",
+              "description": "负责方案、效果图与结构示意，沟通落地细节。"
+            },
+            {
+              "role": "制作团队",
+              "description": "在车间完成雕刻、金属加工与发光字装配。"
+            },
+            {
+              "role": "安装团队",
+              "description": "负责现场安装、通电调试与收边收口。"
+            },
+            {
+              "role": "项目对接",
+              "description": "跟进进度、报价与售后，减少多头沟通。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "cms-page-privacy",
+        "slug": "privacy",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "隐私政策",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "privacy-1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-1-s",
+                  "marks": [],
+                  "text": "生效日期：2026年12月23日（示例）"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-2",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-2-s",
+                  "marks": [],
+                  "text": "一、政策说明"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-3-s",
+                  "marks": [],
+                  "text": "本隐私政策适用于倍思特广告工程网站（以下简称“本网站”）在提供产品浏览、项目咨询和在线询价服务时对个人信息和咨询内容的处理。本页面为 CMS 通用政策模板，正式上线前请结合企业实际主体、使用的第三方服务及适用法律进行审核。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-4",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-4-s",
+                  "marks": [],
+                  "text": "二、我们收集的信息"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-5-s",
+                  "marks": [],
+                  "text": "当您主动提交在线询价或项目需求时，我们可能收集您填写的姓名或称呼、联系电话或电子邮箱、公司名称、咨询内容以及您主动上传的图纸、图片或文件。我们也会接收服务器日志中的访问时间、浏览器类型、访问页面等基础技术信息。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-6",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-6-s",
+                  "marks": [],
+                  "text": "三、信息使用目的"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-7",
+              "style": "normal",
+              "markDefs": [],
+              "listItem": "bullet",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-7-s",
+                  "marks": [],
+                  "text": "提供产品选型、报价、现场勘察与项目沟通；"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-8",
+              "style": "normal",
+              "markDefs": [],
+              "listItem": "bullet",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-8-s",
+                  "marks": [],
+                  "text": "安排售后服务、合同履行与交付跟进；"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-9",
+              "style": "normal",
+              "markDefs": [],
+              "listItem": "bullet",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-9-s",
+                  "marks": [],
+                  "text": "进行安全防护、故障排查和滥用行为防范；"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-10",
+              "style": "normal",
+              "markDefs": [],
+              "listItem": "bullet",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-10-s",
+                  "marks": [],
+                  "text": "履行法律法规要求或经您同意的其他用途。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-11",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-11-s",
+                  "marks": [],
+                  "text": "四、处理依据与最小必要"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-12",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-12-s",
+                  "marks": [],
+                  "text": "我们在取得您的同意或为订立、履行合同所必需时处理上述信息。请仅提交与咨询事项相关的必要信息，避免提供身份证号、银行卡号等与询价无关的敏感个人信息。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-13",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-13-s",
+                  "marks": [],
+                  "text": "五、信息共享与披露"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-14",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-14-s",
+                  "marks": [],
+                  "text": "除为完成您主动发起的咨询而需要联系项目相关人员，或法律法规另有规定外，我们不会向无关第三方出售或提供您的个人信息。涉及第三方服务时，我们应按照法律规定和双方约定采取必要的保护措施。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-15",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-15-s",
+                  "marks": [],
+                  "text": "六、存储与保存期限"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-16",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-16-s",
+                  "marks": [],
+                  "text": "咨询信息在境内存储。我们会在实现处理目的所必需的最短期限内保存您的信息，超出期限后将删除或匿名化处理，法律法规另有规定的除外。具体保存期限以企业实际制度为准。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-17",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-17-s",
+                  "marks": [],
+                  "text": "七、您的权利"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-18",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-18-s",
+                  "marks": [],
+                  "text": "您可以请求查询、复制、更正、补充、删除您的个人信息，或撤回已经作出的同意。请通过下方联系方式与我们联系；我们会在核验身份后按法律规定处理。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-19",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-19-s",
+                  "marks": [],
+                  "text": "八、安全保护"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-20",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-20-s",
+                  "marks": [],
+                  "text": "本网站采用服务端校验、访问控制、最小权限和日志记录等措施保护数据。互联网传输和存储并非绝对安全，如发生个人信息安全事件，我们将按法律规定及时处置并告知相关用户。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-21",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-21-s",
+                  "marks": [],
+                  "text": "九、未成年人"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-22",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-22-s",
+                  "marks": [],
+                  "text": "本网站主要面向企业和专业用户。如您不满十四周岁，请在监护人同意和指导下使用本网站，不要提交不必要的个人信息。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-23",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-23-s",
+                  "marks": [],
+                  "text": "十、政策更新与联系我们"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-24",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-24-s",
+                  "marks": [],
+                  "text": "本政策可能因业务或法律要求更新，最新版本将在本页面发布。若对本政策有疑问、意见或投诉，请通过在线询价页面提交需求并备注“隐私政策”，我们会安排处理。"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "privacy-25",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "privacy-25-s",
+                  "marks": [],
+                  "text": "说明：本内容由 CMS 生成，仅作为通用模板，不构成法律意见；正式发布前请由企业法务或专业律师审核。"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "company_certificates": [
+      {
+        "id": "cms-cert-01",
+        "slug": "demo-license",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "营业执照（示例资料）",
+          "certificate_kind": "company_qualification",
+          "certificate_no": "DEMO-LIC-001",
+          "issuer": "市场监督管理部门（示例）",
+          "valid_until": "长期（示例）",
+          "related_product": "",
+          "scope": "广告设计、制作、发布及广告工程相关业务（示例范围）",
+          "description": "演示用营业执照占位资料，请在后台替换为经核验的企业证照。",
+          "certificate_image": {
+            "id": "cms-media-cms-cert-license",
+            "src": "/cms-sample/cms-cert-license.svg",
+            "filename": "cms-cert-license.svg",
+            "provider": "local",
+            "width": 1200,
+            "height": 800,
+            "alt": "营业执照"
+          },
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "cms-cert-02",
+        "slug": "demo-construction",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "建筑业企业资质证书（示例资料）",
+          "certificate_kind": "company_qualification",
+          "certificate_no": "DEMO-CON-002",
+          "issuer": "住房和城乡建设主管部门（示例）",
+          "valid_until": "2028-12-31（示例）",
+          "related_product": "",
+          "scope": "建筑装修装饰工程、钢结构工程等相关范围（示例范围）",
+          "description": "演示用资质占位资料，不具有真实法律效力。",
+          "certificate_image": {
+            "id": "cms-media-cms-cert-construction",
+            "src": "/cms-sample/cms-cert-construction.svg",
+            "filename": "cms-cert-construction.svg",
+            "provider": "local",
+            "width": 1200,
+            "height": 800,
+            "alt": "建筑业企业资质证书"
+          },
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "cms-cert-03",
+        "slug": "demo-safety",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "安全生产许可证（示例资料）",
+          "certificate_kind": "company_qualification",
+          "certificate_no": "DEMO-SAFE-003",
+          "issuer": "应急管理部门（示例）",
+          "valid_until": "2027-12-31（示例）",
+          "related_product": "",
+          "scope": "广告工程施工与安装相关作业（示例范围）",
+          "description": "演示用安全生产许可占位资料，请在后台替换为真实证照。",
+          "certificate_image": {
+            "id": "cms-media-cms-cert-safety",
+            "src": "/cms-sample/cms-cert-safety.svg",
+            "filename": "cms-cert-safety.svg",
+            "provider": "local",
+            "width": 1200,
+            "height": 800,
+            "alt": "安全生产许可证"
+          },
+          "sort_order": 30
+        }
+      },
+      {
+        "id": "cms-cert-04",
+        "slug": "demo-iso9001",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "ISO 9001 质量管理体系认证（示例资料）",
+          "certificate_kind": "company_qualification",
+          "certificate_no": "DEMO-ISO-004",
+          "issuer": "认证机构（示例）",
+          "valid_until": "2028-06-30（示例）",
+          "related_product": "",
+          "scope": "广告标识产品制作与工程服务质量管理（示例范围）",
+          "description": "演示用体系认证占位资料；认证范围和有效性请以企业实际核验资料为准。",
+          "certificate_image": {
+            "id": "cms-media-cms-cert-iso",
+            "src": "/cms-sample/cms-cert-iso.svg",
+            "filename": "cms-cert-iso.svg",
+            "provider": "local",
+            "width": 1200,
+            "height": 800,
+            "alt": "ISO 9001 质量管理体系认证"
+          },
+          "sort_order": 40
+        }
+      },
+      {
+        "id": "cms-cert-05",
+        "slug": "demo-ce-led",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "LED 显示产品 CE 认证（示例资料）",
+          "certificate_kind": "product_certification",
+          "certificate_no": "DEMO-CE-005",
+          "issuer": "认证机构（示例）",
+          "valid_until": "2029-03-31（示例）",
+          "related_product": "户外全彩 LED 显示屏（示例产品）",
+          "scope": "LED 显示模组及配套电源、控制系统的示例测试范围",
+          "description": "演示用产品认证占位资料，请在后台补充真实证书编号、有效期和证书文件。",
+          "certificate_image": {
+            "id": "cms-media-cms-cert-ce",
+            "src": "/cms-sample/cms-cert-ce.svg",
+            "filename": "cms-cert-ce.svg",
+            "provider": "local",
+            "width": 1200,
+            "height": 800,
+            "alt": "LED 显示产品 CE 认证"
+          },
+          "sort_order": 50
+        }
+      }
+    ],
+    "factory_equipment": [
+      {
+        "id": "cms-equip-01",
+        "slug": "demo-fiber-laser",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "光纤激光切割机（示例）",
+          "model": "CMS-DEMO-LC-01",
+          "quantity": 2,
+          "capability": "不锈钢、铝板等金属板材与管材的激光下料（示例参数）",
+          "description": "用于发光字围边、金属构件与标识板材的切割下料。",
+          "location": "金属加工车间（示例）",
+          "equipment_image": {
+            "id": "cms-media-best2006-cnc-metal-cutting-machine-fabrication",
+            "src": "/images/best2006/cnc-metal-cutting-machine-fabrication.jpg",
+            "filename": "cnc-metal-cutting-machine-fabrication.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "数控金属切割设备",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "cms-equip-02",
+        "slug": "demo-bending",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "数控折弯机（示例）",
+          "model": "CMS-DEMO-BEND-02",
+          "quantity": 2,
+          "capability": "金属板材折弯、异形构件成型（示例参数）",
+          "description": "用于金属字壳、铝板招牌和立面构件的折弯加工。",
+          "location": "金属加工车间（示例）",
+          "equipment_image": {
+            "id": "cms-media-best2006-worker-welding-metal-frame-workshop",
+            "src": "/images/best2006/worker-welding-metal-frame-workshop.jpg",
+            "filename": "worker-welding-metal-frame-workshop.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "金属框架焊接现场",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "cms-equip-03",
+        "slug": "demo-uv-printer",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "UV 平板打印机（示例）",
+          "model": "CMS-DEMO-UV-03",
+          "quantity": 3,
+          "capability": "亚克力、铝塑板、PVC 板等板材 UV 直喷（示例参数）",
+          "description": "用于标识、灯箱面板、导视牌和商业展示画面输出。",
+          "location": "喷印车间（示例）",
+          "equipment_image": {
+            "id": "cms-media-best2006-large-format-printing-workshop-machine",
+            "src": "/images/best2006/large-format-printing-workshop-machine.jpg",
+            "filename": "large-format-printing-workshop-machine.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "喷绘写真与印刷设备",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "sort_order": 30
+        }
+      },
+      {
+        "id": "cms-equip-04",
+        "slug": "demo-cnc-engraver",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "数控雕刻机（示例）",
+          "model": "CMS-DEMO-CNC-04",
+          "quantity": 2,
+          "capability": "亚克力、PVC、木材的切割与雕刻（示例参数）",
+          "description": "用于标识字壳、装饰面板和展示构件的精密加工。",
+          "location": "精加工车间（示例）",
+          "equipment_image": {
+            "id": "cms-media-best2006-signage-factory-workshop-machinery",
+            "src": "/images/best2006/signage-factory-workshop-machinery.jpg",
+            "filename": "signage-factory-workshop-machinery.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "广告制作工厂车间与设备",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          },
+          "sort_order": 40
+        }
+      }
+    ],
+    "client_logos": [
+      {
+        "id": "cms-client-01",
+        "slug": "cofco",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中粮",
+          "logo": {
+            "id": "cms-media-client-cofco",
+            "src": "/images/clients/cofco.svg",
+            "filename": "cofco.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中粮 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "cms-client-02",
+        "slug": "china-resources",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "华润",
+          "logo": {
+            "id": "cms-media-client-china-resources",
+            "src": "/images/clients/china-resources.svg",
+            "filename": "china-resources.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "华润 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "cms-client-03",
+        "slug": "greenland",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "绿地",
+          "logo": {
+            "id": "cms-media-client-greenland",
+            "src": "/images/clients/greenland.svg",
+            "filename": "greenland.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "绿地 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 30
+        }
+      },
+      {
+        "id": "cms-client-04",
+        "slug": "coca-cola",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "可口可乐",
+          "logo": {
+            "id": "cms-media-client-coca-cola",
+            "src": "/images/clients/coca-cola.svg",
+            "filename": "coca-cola.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "可口可乐 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 40
+        }
+      },
+      {
+        "id": "cms-client-05",
+        "slug": "nongfu-spring",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "农夫山泉",
+          "logo": {
+            "id": "cms-media-client-nongfu-spring",
+            "src": "/images/clients/nongfu-spring.svg",
+            "filename": "nongfu-spring.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "农夫山泉 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 50
+        }
+      },
+      {
+        "id": "cms-client-06",
+        "slug": "mengniu",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "蒙牛",
+          "logo": {
+            "id": "cms-media-client-mengniu",
+            "src": "/images/clients/mengniu.svg",
+            "filename": "mengniu.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "蒙牛 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 60
+        }
+      },
+      {
+        "id": "cms-client-07",
+        "slug": "yili",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "伊利",
+          "logo": {
+            "id": "cms-media-client-yili",
+            "src": "/images/clients/yili.svg",
+            "filename": "yili.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "伊利 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 70
+        }
+      },
+      {
+        "id": "cms-client-08",
+        "slug": "vanke",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "万科",
+          "logo": {
+            "id": "cms-media-client-vanke",
+            "src": "/images/clients/vanke.svg",
+            "filename": "vanke.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "万科 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 80
+        }
+      },
+      {
+        "id": "cms-client-09",
+        "slug": "csce",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中国建筑",
+          "logo": {
+            "id": "cms-media-client-csce",
+            "src": "/images/clients/csce.svg",
+            "filename": "csce.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中国建筑 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 90
+        }
+      },
+      {
+        "id": "cms-client-10",
+        "slug": "crec",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中国中铁",
+          "logo": {
+            "id": "cms-media-client-crec",
+            "src": "/images/clients/crec.svg",
+            "filename": "crec.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中国中铁 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 100
+        }
+      },
+      {
+        "id": "cms-client-11",
+        "slug": "cccc",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中国交建",
+          "logo": {
+            "id": "cms-media-client-cccc",
+            "src": "/images/clients/cccc.svg",
+            "filename": "cccc.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中国交建 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 110
+        }
+      },
+      {
+        "id": "cms-client-12",
+        "slug": "powerchina",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中国电建",
+          "logo": {
+            "id": "cms-media-client-powerchina",
+            "src": "/images/clients/powerchina.svg",
+            "filename": "powerchina.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中国电建 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 120
+        }
+      },
+      {
+        "id": "cms-client-13",
+        "slug": "china-mobile",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中国移动",
+          "logo": {
+            "id": "cms-media-client-china-mobile",
+            "src": "/images/clients/china-mobile.svg",
+            "filename": "china-mobile.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中国移动 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 130
+        }
+      },
+      {
+        "id": "cms-client-14",
+        "slug": "china-unicom",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中国联通",
+          "logo": {
+            "id": "cms-media-client-china-unicom",
+            "src": "/images/clients/china-unicom.svg",
+            "filename": "china-unicom.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中国联通 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 140
+        }
+      },
+      {
+        "id": "cms-client-15",
+        "slug": "china-telecom",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中国电信",
+          "logo": {
+            "id": "cms-media-client-china-telecom",
+            "src": "/images/clients/china-telecom.svg",
+            "filename": "china-telecom.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中国电信 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 150
+        }
+      },
+      {
+        "id": "cms-client-16",
+        "slug": "state-grid",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "国家电网",
+          "logo": {
+            "id": "cms-media-client-state-grid",
+            "src": "/images/clients/state-grid.svg",
+            "filename": "state-grid.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "国家电网 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 160
+        }
+      },
+      {
+        "id": "cms-client-17",
+        "slug": "petrochina",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中国石油",
+          "logo": {
+            "id": "cms-media-client-petrochina",
+            "src": "/images/clients/petrochina.svg",
+            "filename": "petrochina.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中国石油 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 170
+        }
+      },
+      {
+        "id": "cms-client-18",
+        "slug": "sinopec",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中国石化",
+          "logo": {
+            "id": "cms-media-client-sinopec",
+            "src": "/images/clients/sinopec.svg",
+            "filename": "sinopec.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中国石化 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 180
+        }
+      },
+      {
+        "id": "cms-client-19",
+        "slug": "cnooc",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "中国海油",
+          "logo": {
+            "id": "cms-media-client-cnooc",
+            "src": "/images/clients/cnooc.svg",
+            "filename": "cnooc.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "中国海油 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 190
+        }
+      },
+      {
+        "id": "cms-client-20",
+        "slug": "poly",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "保利发展",
+          "logo": {
+            "id": "cms-media-client-poly",
+            "src": "/images/clients/poly.svg",
+            "filename": "poly.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "保利发展 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 200
+        }
+      },
+      {
+        "id": "cms-client-21",
+        "slug": "longfor",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "龙湖",
+          "logo": {
+            "id": "cms-media-client-longfor",
+            "src": "/images/clients/longfor.svg",
+            "filename": "longfor.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "龙湖 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 210
+        }
+      },
+      {
+        "id": "cms-client-22",
+        "slug": "country-garden",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "碧桂园",
+          "logo": {
+            "id": "cms-media-client-country-garden",
+            "src": "/images/clients/country-garden.svg",
+            "filename": "country-garden.svg",
+            "provider": "local",
+            "width": 320,
+            "height": 320,
+            "alt": "碧桂园 客户 Logo（示例）",
+            "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
+          },
+          "sort_order": 220
+        }
+      }
+    ]
+  }
+}

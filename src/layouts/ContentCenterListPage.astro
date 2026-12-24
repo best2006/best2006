@@ -1,0 +1,848 @@
+---
+import type { TaxonomyTerm } from "emdash";
+import Base from "./Base.astro";
+import Breadcrumbs from "../components/common/Breadcrumbs.astro";
+import Pagination from "../components/common/Pagination.astro";
+import StatePanel from "../components/common/StatePanel.astro";
+import CenterEntryCard from "../components/commercial/CenterEntryCard.astro";
+import { publicOptionLabel } from "../components/commercial/center-card-data.ts";
+import ContentFilters from "../components/content/ContentFilters.astro";
+import CtaBand from "../components/commercial/CtaBand.astro";
+import PageHero from "../components/commercial/PageHero.astro";
+import ProcessSteps from "../components/commercial/ProcessSteps.astro";
+import SectionHeader from "../components/commercial/SectionHeader.astro";
+import {
+	loadCommercialTaxonomyTerms,
+	loadCommercialTermsForEntries,
+	runCommercialListQuery,
+} from "../components/commercial/public-source.ts";
+import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
+import {
+	centerDescriptionKey,
+	centerTitleKey,
+	getContentCenter,
+	getTaxonomyRoute,
+} from "../components/content/catalog.ts";
+import {
+	buildListQueryString,
+	type PublicListResult,
+} from "../components/content/public-query.ts";
+import type { ContentCenterListPreflight } from "../components/content/route-preflight.ts";
+import {
+	findTaxonomyTermPath,
+	flattenTaxonomyTerms,
+} from "../components/content/taxonomy.ts";
+import {
+	normalizePublicSlug,
+	publicEntrySlug,
+	publicEntryPath,
+} from "../components/content/routing.ts";
+import { getRobotsDirective } from "../components/seo/seo-policy.ts";
+import { buildStructuredData } from "../components/seo/structured-data.ts";
+import { createTranslator } from "../i18n/index.ts";
+import { resolveRequestLocale } from "../i18n/routing.ts";
+import { localizedPath } from "../lib/emdash/locales.ts";
+import type { PublicCenterCollection } from "../lib/content/contracts.ts";
+import type { CacheHint } from "../lib/emdash/types.ts";
+import {
+	isCenterVisible,
+	primaryModulesForCenter,
+	resolveModuleRuntime,
+} from "../theme/module-visibility.ts";
+
+interface Props {
+	centerId: PublicCenterCollection;
+	archiveType?: "category" | "tag";
+	taxonomyName?: string;
+	preflight?: ContentCenterListPreflight;
+}
+
+const { centerId, archiveType, taxonomyName, preflight } = Astro.props;
+const locale =
+	preflight?.locale ??
+	resolveRequestLocale({
+		originPathname: Astro.originPathname,
+		currentLocale: Astro.currentLocale,
+		url: Astro.url,
+	});
+const { t } = createTranslator(locale);
+const runtime = preflight?.runtime ?? resolveModuleRuntime();
+const center = preflight?.center ?? getContentCenter(centerId);
+const centerVisible = preflight?.centerVisible ?? isCenterVisible(centerId, runtime);
+const visibleModules = primaryModulesForCenter(centerId, runtime);
+
+const centerTitle = t(centerTitleKey(centerId));
+const centerDescription = t(centerDescriptionKey(centerId));
+
+let slug: string | null = preflight?.slug ?? null;
+let archiveTitle = "";
+let taxonomyTerms: TaxonomyTerm[] = preflight ? [...preflight.taxonomyTerms] : [];
+let activeTerm: TaxonomyTerm | null = preflight?.activeTerm ?? null;
+let taxonomyCacheHint: CacheHint | undefined = preflight?.taxonomyCacheHint;
+let archivePath: string | null = preflight?.archivePath ?? null;
+
+if (!preflight && !archiveType) {
+	const categoryTaxonomy = center.taxonomies.find((taxonomy) => taxonomy !== "tag");
+	if (categoryTaxonomy) {
+		const termsResult = await loadCommercialTaxonomyTerms(categoryTaxonomy, {
+			locale,
+			includeCounts: false,
+		});
+		taxonomyTerms = [...termsResult.data];
+		taxonomyCacheHint = termsResult.cacheHint;
+	}
+}
+
+if (!preflight && archiveType) {
+	const expectedTaxonomy =
+		archiveType === "tag"
+			? "tag"
+			: center.taxonomies.find((taxonomy) => taxonomy !== "tag");
+	const taxonomyRoute = expectedTaxonomy ? getTaxonomyRoute(center, expectedTaxonomy) : undefined;
+	if (
+		!taxonomyName ||
+		!expectedTaxonomy ||
+		taxonomyName !== expectedTaxonomy ||
+		!taxonomyRoute
+	) {
+		// route-preflight.ts reports the invalid archive as a top-level 404.
+	} else {
+		slug = normalizePublicSlug(Astro.params.slug);
+		if (slug) {
+			const termsResult = await loadCommercialTaxonomyTerms(taxonomyName, {
+				locale,
+				includeCounts: false,
+			});
+			taxonomyTerms = [...termsResult.data];
+			taxonomyCacheHint = termsResult.cacheHint;
+			activeTerm = flattenTaxonomyTerms(taxonomyTerms).find((term) => term.slug === slug) ?? null;
+			archivePath = localizedPath(locale, `${taxonomyRoute.listRoute.replace(/\[slug\]$/, slug)}/`);
+		}
+	}
+}
+
+const activeCategoryPath =
+	archiveType === "category" && slug
+		? findTaxonomyTermPath(taxonomyTerms, slug)
+		: [];
+const activeRootCategory = activeCategoryPath[0] ?? null;
+const secondaryCategoryTerms = activeRootCategory?.children ?? [];
+const filterCategorySlug = archiveType === "category" ? activeRootCategory?.slug ?? slug : null;
+let knowledgeTagTerms: TaxonomyTerm[] = [];
+if (centerId === "knowledge") {
+	try {
+		const tagTermsResult = await loadCommercialTaxonomyTerms("tag", {
+			locale,
+			includeCounts: false,
+		});
+		knowledgeTagTerms = [...tagTermsResult.data];
+	} catch {
+		knowledgeTagTerms = [];
+	}
+}
+const activeKnowledgeTagSlug = archiveType === "tag" ? slug : null;
+const knowledgeTagLinks = knowledgeTagTerms
+	.filter((term, index) => index < 24 || term.slug === activeKnowledgeTagSlug)
+	.map((term) => ({
+		label: term.label,
+		href: localizedPath(locale, `/knowledge/tag/${term.slug}/`),
+		active: term.slug === activeKnowledgeTagSlug,
+	}));
+const activeTaxonomySlugs = activeTerm
+	? flattenTaxonomyTerms([activeTerm]).map((term) => term.slug)
+	: [];
+
+const invalidArchive = preflight
+	? preflight.invalidArchive
+	: Boolean(archiveType && (!activeTerm || !slug || !archivePath));
+let result: PublicListResult | null = null;
+if (!invalidArchive && centerVisible) {
+	result = await runCommercialListQuery({
+		centerId,
+		locale,
+		searchParams: Astro.url.searchParams,
+		runtime,
+		...(archiveType && taxonomyName && slug
+			? {
+					taxonomy: {
+						name: taxonomyName,
+						slug,
+						...(activeTaxonomySlugs.length > 0 ? { slugs: activeTaxonomySlugs } : {}),
+					},
+				}
+			: {}),
+	});
+}
+
+const parsed = result?.parsed ?? null;
+const hasActiveFilters = parsed?.hasActiveFilters === true;
+const invalidFilters = parsed?.invalidFilters ?? [];
+const activeFilterCount = parsed
+	? new Set(
+			parsed.filterPairs
+				.filter((pair) => pair.key.startsWith("filter."))
+				.map((pair) => pair.key.split(".")[1])
+				.filter((field): field is string => Boolean(field)),
+		).size
+	: 0;
+const selectedSort =
+	parsed?.filterPairs.find((pair) => pair.key === "sort")?.value ?? "newest";
+const preservedFilterPairs =
+	parsed?.filterPairs.filter((pair) => pair.key.startsWith("filter.")) ?? [];
+const noCache =
+	PREVIEW_FIXTURE_ENABLED ||
+	!centerVisible ||
+	Boolean(archiveType && invalidArchive) ||
+	result?.status === "error" ||
+	hasActiveFilters ||
+	invalidFilters.length > 0;
+
+const robots =
+	invalidArchive || !centerVisible
+		? getRobotsDirective({ kind: "notFound" })
+		: result?.status === "error"
+			? getRobotsDirective({ kind: "error" })
+			: hasActiveFilters || invalidFilters.length > 0
+				? getRobotsDirective({ kind: "filtered" })
+				: archiveType === "tag"
+					? getRobotsDirective({ kind: "tag" })
+					: archiveType === "category"
+						? getRobotsDirective({ kind: "category", centerId, slug: slug ?? undefined })
+						: getRobotsDirective({ kind: "list" });
+
+if (Astro.cache?.enabled) {
+	if (noCache || invalidArchive) {
+		Astro.cache.set(false);
+	} else {
+		if (result?.cacheHint) Astro.cache.set(result.cacheHint);
+		if (taxonomyCacheHint) Astro.cache.set(taxonomyCacheHint);
+	}
+}
+
+const basePath = archivePath ?? localizedPath(locale, center.listRoute);
+const cleanCanonicalPath = archiveType
+	? taxonomyName && slug
+		? `/${center.route.replace(/^\//, "")}/${archiveType}/${slug}/`
+		: center.listRoute
+	: center.listRoute;
+
+if (archiveType === "tag") archiveTitle = activeTerm ? t("content.archiveTag", { label: activeTerm.label }) : "";
+if (archiveType === "category") {
+	archiveTitle = activeTerm ? t("content.archiveCategory", { label: activeTerm.label }) : "";
+}
+const pageHeading = centerTitle;
+const pageDescription = centerDescription;
+
+let termsByEntry = new Map<string, TaxonomyTerm[]>();
+if (result?.status === "ready" && result.entries.length > 0) {
+	const ids = result.entries
+		.map((entry) => {
+			const data = entry.data as Record<string, unknown>;
+			return typeof data.id === "string" && data.id ? data.id : entry.id;
+		})
+		.filter(Boolean);
+	try {
+		const allTerms = await loadCommercialTermsForEntries(center.collection, ids, { locale });
+		termsByEntry = new Map<string, TaxonomyTerm[]>();
+		for (const [id, byTaxonomy] of allTerms) {
+			termsByEntry.set(id, Object.values(byTaxonomy).flat());
+		}
+	} catch {
+		termsByEntry = new Map();
+	}
+}
+
+const breadcrumbs = [
+	{ name: t("common.home"), href: localizedPath(locale, "/") },
+	{ name: centerTitle, href: localizedPath(locale, center.listRoute) },
+];
+
+const canonicalUrlPath = localizedPath(locale, cleanCanonicalPath);
+const entryCards =
+	result?.status === "ready"
+		? result.entries.flatMap((entry) => {
+				const publicSlug = publicEntrySlug(entry);
+				if (!publicSlug) return [];
+				const url = publicEntryPath(centerId, entry, locale);
+				if (!url) return [];
+				const data = entry.data as Record<string, unknown>;
+				const id = typeof data.id === "string" && data.id ? data.id : entry.id;
+				return [
+					{
+						entry,
+						terms: termsByEntry.get(id) ?? [],
+						title: typeof data.title === "string" ? data.title : publicSlug,
+						url,
+					},
+				];
+			})
+		: [];
+const jsonLd = [
+	buildStructuredData({
+		type: "collection",
+		url: canonicalUrlPath,
+		name: pageHeading,
+		description: pageDescription,
+		items: entryCards.map((card) => ({ name: card.title, url: card.url })),
+	}),
+].filter((item): item is Record<string, unknown> => item !== null);
+
+const nextHref =
+	result?.nextCursor && parsed
+		? `${basePath}${buildListQueryString(parsed, result.nextCursor)}`
+		: null;
+const firstHref = parsed?.cursor ? `${basePath}${buildListQueryString(parsed)}` : null;
+const clearHref = basePath;
+const activeSlug = slug ?? "";
+const clearAllHref = localizedPath(locale, center.listRoute);
+function categoryDisplayLabel(term: TaxonomyTerm): string {
+	return term.label;
+}
+const categoryNavTerms =
+	centerId === "products"
+		? taxonomyTerms.filter((term) => term.slug !== "accessories")
+		: taxonomyTerms;
+function hrefForBase(newBase: string): string {
+	const params = new URLSearchParams(Astro.url.searchParams);
+	params.delete("cursor");
+	const query = params.toString();
+	return query ? `${newBase}?${query}` : newBase;
+}
+function hrefWithoutFilter(key: string): string {
+	const params = new URLSearchParams(Astro.url.searchParams);
+	params.delete(key);
+	params.delete("cursor");
+	const query = params.toString();
+	return query ? `${basePath}?${query}` : basePath;
+}
+const activeFilterChips: { label: string; href: string }[] = [];
+if (archiveType === "category" && activeRootCategory) {
+	activeFilterChips.push({
+		label: categoryDisplayLabel(activeRootCategory),
+		href: hrefForBase(clearAllHref),
+	});
+	if (activeTerm && activeTerm.slug !== activeRootCategory.slug) {
+		activeFilterChips.push({
+			label: activeTerm.label,
+			href: hrefForBase(`${center.route}/category/${activeRootCategory.slug}/`),
+		});
+	}
+} else if (archiveType === "tag" && activeTerm) {
+	activeFilterChips.push({ label: activeTerm.label, href: hrefForBase(clearAllHref) });
+}
+for (const pair of parsed?.filterPairs ?? []) {
+	if (!pair.key.startsWith("filter.") || pair.key.split(".").length !== 2) continue;
+	const field = pair.key.slice("filter.".length);
+	const label =
+		pair.key === "filter.article_type" && pair.value === "article"
+			? t("content.knowledgeArticles")
+			: publicOptionLabel(field, pair.value, locale);
+	activeFilterChips.push({ label, href: hrefWithoutFilter(pair.key) });
+}
+const hasFacetFilters = centerId === "products" || centerId === "knowledge";
+const selectedKnowledgeType =
+	parsed?.filterPairs.find((pair) => pair.key === "filter.article_type")?.value ?? "";
+const knowledgeView =
+	centerId === "knowledge" && Astro.url.searchParams.get("view") === "grid" ? "grid" : "list";
+function knowledgeViewHref(view: "list" | "grid"): string {
+	const params = new URLSearchParams(Astro.url.searchParams);
+	params.delete("view");
+	params.delete("cursor");
+	if (view === "grid") params.set("view", "grid");
+	const query = params.toString();
+	return query ? `${basePath}?${query}` : basePath;
+}
+function knowledgeTypeHref(articleType = ""): string {
+	const params = new URLSearchParams();
+	for (const pair of parsed?.filterPairs ?? []) {
+		if (pair.key !== "filter.article_type") params.append(pair.key, pair.value);
+	}
+	if (articleType) params.set("filter.article_type", articleType);
+	const query = params.toString();
+	return query ? `${basePath}?${query}` : basePath;
+}
+const knowledgeTypeLinks = [
+	{ value: "", label: t("common.all"), href: knowledgeTypeHref() },
+	{ value: "article", label: t("content.knowledgeArticles"), href: knowledgeTypeHref("article") },
+	{ value: "faq_explain", label: t("content.faqShort"), href: knowledgeTypeHref("faq_explain") },
+];
+const knowledgeLatest = centerId === "knowledge" ? entryCards.slice(0, 4) : [];
+const knowledgeFaqs =
+	centerId === "knowledge"
+		? entryCards.filter((card) => card.entry.data.article_type === "faq_explain").slice(0, 4)
+		: [];
+const languageTargets =
+	invalidArchive || !centerVisible
+		? {
+				"zh-cn": center.listRoute,
+				en: center.listRoute,
+				es: center.listRoute,
+				ru: center.listRoute,
+				ar: center.listRoute,
+			}
+		: undefined;
+---
+
+<Base
+	title={pageHeading}
+	description={pageDescription}
+	locale={locale}
+	robots={robots}
+	noCache={noCache}
+	breadcrumbs={breadcrumbs}
+	canonicalPath={canonicalUrlPath}
+	jsonLd={jsonLd}
+	languageTargets={languageTargets}
+>
+	<div class:list={["commercial-list-page", `commercial-list-page--${centerId}`, "flex min-w-0 flex-col"]}>
+		<PageHero
+			eyebrow=""
+			title={pageHeading}
+			description={pageDescription}
+			contained
+		>
+			<Breadcrumbs slot="breadcrumbs" items={breadcrumbs} label={t("common.breadcrumb")} />
+		</PageHero>
+
+		<div class="site-container commercial-list-main">
+
+		{
+			!centerVisible ? (
+				<div class="commercial-state-shell">
+					<StatePanel
+						kind="disabled"
+						title={t("content.moduleHiddenTitle")}
+						message={t("content.moduleHiddenBody")}
+						actionHref={localizedPath(locale, "/")}
+						actionLabel={t("error.home")}
+					/>
+				</div>
+			) : invalidArchive ? (
+				<div class="commercial-state-shell">
+					<StatePanel
+						kind="not-found"
+						title={t("notFound.title")}
+						message={t("notFound.description")}
+						actionHref={localizedPath(locale, center.listRoute)}
+						actionLabel={t("content.backToCenter")}
+					/>
+				</div>
+			) : (
+				<>
+					<div class:list={[
+						"commercial-list-layout",
+						`commercial-list-layout--${centerId}`,
+						centerId !== "products" && centerId !== "knowledge" && "commercial-list-layout--top",
+					]}>
+						{taxonomyTerms.length > 0 && (
+							<nav
+								class:list={[
+									"commercial-taxonomy-strip",
+									secondaryCategoryTerms.length > 0 && "commercial-taxonomy-strip--hierarchical",
+								]}
+								aria-label={archiveType === "tag" ? t("content.tags") : t("content.categories")}
+							>
+								<ul class="chip-list commercial-chip-list commercial-chip-list--primary">
+									<li>
+										<a
+											class="chip"
+											href={localizedPath(locale, center.listRoute)}
+											aria-current={!archiveType ? "page" : undefined}
+										>
+											{centerId === "products" ? t("content.allProducts") : t("content.viewAll")}
+										</a>
+									</li>
+									{categoryNavTerms.map((term) => {
+										const href = localizedPath(
+											locale,
+											`${center.route}/${archiveType ?? "category"}/${term.slug}/`,
+										);
+										const isActiveParent = activeRootCategory?.slug === term.slug && activeCategoryPath.length > 1;
+										return (
+											<li>
+												<a
+													class:list={["chip", isActiveParent && "is-active-parent"]}
+													href={href}
+													data-active-parent={isActiveParent ? "true" : undefined}
+													aria-current={archiveType && term.slug === activeSlug ? "page" : undefined}
+												>
+													{categoryDisplayLabel(term)}
+												</a>
+											</li>
+										);
+									})}
+								</ul>
+								{archiveType === "category" && activeRootCategory && secondaryCategoryTerms.length > 0 && (
+									<div class="commercial-taxonomy-subcategories">
+										<span class="commercial-taxonomy-subcategories__label">{activeRootCategory.label}</span>
+										<ul class="chip-list commercial-chip-list commercial-chip-list--secondary">
+											{secondaryCategoryTerms.map((term) => (
+												<li>
+													<a
+														class="chip"
+														href={localizedPath(locale, `${center.route}/category/${term.slug}/`)}
+														aria-current={term.slug === activeSlug ? "page" : undefined}
+													>
+														{term.label}
+													</a>
+												</li>
+											))}
+										</ul>
+									</div>
+								)}
+								<div class="commercial-taxonomy-meta">
+									{result?.status === "ready" && (
+										<span class="commercial-taxonomy-meta__count">
+											{t("list.resultsCount", { count: result.entries.length })}
+									</span>
+									)}
+									<div class="commercial-taxonomy-tools">
+										<form
+											class="commercial-taxonomy-search"
+											method="get"
+											action={localizedPath(locale, "/search/")}
+											role="search"
+										>
+											<label class="visually-hidden" for="taxonomy-search-input">{t("common.search")}</label>
+											<input
+												id="taxonomy-search-input"
+												type="search"
+												name="q"
+												maxlength="120"
+												placeholder={t("search.placeholder")}
+												autocomplete="off"
+											/>
+											<input type="hidden" name="type" value={centerId} />
+											<button class="visually-hidden" type="submit">{t("common.search")}</button>
+										</form>
+										<form
+											class="commercial-taxonomy-sort"
+											method="get"
+											action={basePath}
+											data-mobile-sort-form
+										>
+											<label class="visually-hidden" for="taxonomy-sort-select">{t("content.sort")}</label>
+											<select id="taxonomy-sort-select" name="sort" data-mobile-sort-select>
+												<option value="newest" selected={selectedSort === "newest"}>{t("content.sort.newest")}</option>
+												<option value="oldest" selected={selectedSort === "oldest"}>{t("content.sort.oldest")}</option>
+												<option value="title" selected={selectedSort === "title"}>{t("content.sort.title")}</option>
+											</select>
+											{preservedFilterPairs.map((pair) => (
+												<input type="hidden" name={pair.key} value={pair.value} />
+											))}
+											{knowledgeView === "grid" && <input type="hidden" name="view" value="grid" />}
+											<button class="visually-hidden" type="submit">{t("content.applyFilters")}</button>
+										</form>
+										{centerId === "knowledge" && (
+											<div class="commercial-view-toggle" aria-label={t("content.viewMode")}>
+												<a
+													href={knowledgeViewHref("list")}
+													aria-current={knowledgeView === "list" ? "page" : undefined}
+												>
+													{t("content.viewList")}
+												</a>
+												<a
+													href={knowledgeViewHref("grid")}
+													aria-current={knowledgeView === "grid" ? "page" : undefined}
+												>
+													{t("content.viewGrid")}
+												</a>
+											</div>
+										)}
+									</div>
+								</div>
+								{activeFilterChips.length > 0 && (
+									<div class="commercial-active-filters">
+										{activeFilterChips.map((chip) => (
+											<a class="commercial-active-filter" href={chip.href}>
+												<span>{chip.label}</span>
+												<span aria-hidden="true">×</span>
+											</a>
+										))}
+										<a class="commercial-clear-filters" href={clearAllHref}>
+											{t("content.clearFilters")}
+										</a>
+									</div>
+								)}
+							</nav>
+						)}
+
+						{hasFacetFilters && centerId !== "knowledge" && (
+							<dialog
+								class="commercial-filter-dialog"
+								data-filter-dialog
+								aria-labelledby="mobile-filter-title"
+							>
+							<div class="commercial-filter-drawer__head">
+								<strong id="mobile-filter-title">{t("content.filters")}</strong>
+								<button type="button" data-filter-close aria-label={t("common.close")}>
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+										<path d="m6 6 12 12M18 6 6 18" />
+									</svg>
+								</button>
+							</div>
+							{parsed && (
+								<ContentFilters
+									centerId={centerId}
+									locale={locale}
+									initial={parsed}
+									actionPath={basePath}
+									visibleModules={visibleModules}
+									knowledgeTypeLinks={knowledgeTypeLinks}
+									selectedKnowledgeType={selectedKnowledgeType}
+									knowledgeTagLinks={knowledgeTagLinks}
+									activeCategorySlug={filterCategorySlug}
+								/>
+							)}
+							</dialog>
+						)}
+
+						<section
+							class:list={[
+								"commercial-results",
+								`commercial-results--${centerId}`,
+								centerId === "knowledge" && knowledgeView === "grid" && "commercial-results--knowledge-grid",
+							]}
+							aria-labelledby="results-title"
+						>
+							<div class="commercial-mobile-tools">
+								{hasFacetFilters && (
+									<button
+										class="commercial-filter-trigger"
+										type="button"
+										data-filter-open
+										aria-controls="mobile-filter-title"
+									>
+										{t("content.filters")}
+										{activeFilterCount > 0 && (
+											<span class="commercial-filter-count">{activeFilterCount}</span>
+										)}
+									</button>
+								)}
+								<form
+									class="commercial-mobile-sort"
+									method="get"
+									action={basePath}
+									data-mobile-sort-form
+								>
+									<label for="mobile-sort-select">{t("content.sort")}</label>
+									<select id="mobile-sort-select" name="sort" data-mobile-sort-select>
+										<option value="newest" selected={selectedSort === "newest"}>{t("content.sort.newest")}</option>
+										<option value="oldest" selected={selectedSort === "oldest"}>{t("content.sort.oldest")}</option>
+										<option value="title" selected={selectedSort === "title"}>{t("content.sort.title")}</option>
+									</select>
+									{
+										preservedFilterPairs.map((pair) => (
+											<input type="hidden" name={pair.key} value={pair.value} />
+										))
+									}
+									<button class="visually-hidden" type="submit">{t("content.applyFilters")}</button>
+								</form>
+							</div>
+
+							<div class="commercial-results__toolbar">
+								<div>
+									<p class="commercial-section-head__eyebrow">{centerTitle}</p>
+									<h2 id="results-title">
+										{archiveType ? pageHeading : t("content.results")}
+									</h2>
+								</div>
+								{
+									result?.status === "ready" && (
+										<span class="commercial-results__count">
+											{t("list.resultsCount", { count: result.entries.length })}
+										</span>
+									)
+								}
+							</div>
+
+							{invalidFilters.length > 0 && (
+								<p class="notice" role="status">
+									{t("content.invalidFilter")}
+									{invalidFilters.some((item) => item.reason === "invalid_cursor") &&
+										` ${t("content.invalidCursor")}`}
+								</p>
+							)}
+
+							{
+								result?.status === "error" ? (
+									<StatePanel
+										kind="error"
+										title={t("content.errorTitle")}
+										message={t("content.errorBody")}
+										actionHref={basePath}
+										actionLabel={t("content.clearFilters")}
+									/>
+								) : !result || result.entries.length === 0 ? (
+									<StatePanel
+										kind="empty"
+										title={t("content.emptyTitle")}
+										message={
+											hasActiveFilters || invalidFilters.length > 0
+												? t("content.noResultsHint")
+												: t("content.emptyBody")
+										}
+										actionHref={hasActiveFilters ? clearHref : null}
+										actionLabel={t("content.clearFilters")}
+									/>
+								) : (
+									<ul class="content-grid commercial-content-grid">
+											{entryCards.map((card, index) => (
+											<li>
+												<CenterEntryCard
+													entry={card.entry}
+													centerId={centerId}
+													locale={locale}
+													terms={card.terms}
+													index={index}
+												/>
+											</li>
+										))}
+									</ul>
+								)
+							}
+
+							<Pagination
+								firstHref={firstHref}
+								nextHref={nextHref}
+								labels={{
+									first: t("content.firstPage"),
+									next: t("content.nextPage"),
+									ariaLabel: t("content.results"),
+								}}
+							/>
+						</section>
+
+						{centerId === "knowledge" && (
+							<div class="commercial-knowledge-aside">
+	<dialog
+									class="commercial-filter-dialog"
+									data-filter-dialog
+									aria-labelledby="mobile-filter-title"
+								>
+								<div class="commercial-filter-drawer__head">
+									<strong id="mobile-filter-title">{t("content.filters")}</strong>
+									<button type="button" data-filter-close aria-label={t("common.close")}>
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+											<path d="m6 6 12 12M18 6 6 18" />
+										</svg>
+									</button>
+								</div>
+								{parsed && (
+									<ContentFilters
+										centerId={centerId}
+										locale={locale}
+										initial={parsed}
+										actionPath={basePath}
+										visibleModules={visibleModules}
+										knowledgeTypeLinks={knowledgeTypeLinks}
+										selectedKnowledgeType={selectedKnowledgeType}
+										knowledgeTagLinks={knowledgeTagLinks}
+										activeCategorySlug={filterCategorySlug}
+									/>
+								)}
+								</dialog>
+	<aside class="commercial-knowledge-rail" aria-label={t("center.knowledge.title")}>
+									{knowledgeFaqs.length > 0 && (
+										<section class="commercial-knowledge-rail__panel">
+											<h2>{t("content.faqShort")}</h2>
+											<ul class="commercial-knowledge-rail__links">
+												{knowledgeFaqs.map((card) => <li><a href={card.url}>{card.title}</a></li>)}
+											</ul>
+										</section>
+									)}
+									{knowledgeLatest.length > 0 && (
+										<section class="commercial-knowledge-rail__panel">
+											<h2>{t("content.latestOnPage")}</h2>
+											<ol class="commercial-knowledge-rail__latest">
+												{knowledgeLatest.map((card, index) => (
+													<li><span>{String(index + 1).padStart(2, "0")}</span><a href={card.url}>{card.title}</a></li>
+												))}
+											</ol>
+										</section>
+									)}
+									<section class="commercial-knowledge-rail__consult">
+										<p class="commercial-section-head__eyebrow">{t("center.knowledge.title")}</p>
+										<h2>{t("list.supportTitle")}</h2>
+										<p>{t("list.supportBody")}</p>
+										<a class="button" href={localizedPath(locale, "/contact/")}>{t("content.ctaDefault")}</a>
+									</section>
+								</aside>
+							</div>
+						)}
+					</div>
+				</>
+			)
+		}
+
+		{
+			centerId === "services" &&
+				centerVisible &&
+				!invalidArchive &&
+				result?.status !== "error" && (
+					<section
+						class="commercial-service-process"
+						aria-labelledby="services-process-title"
+					>
+						<SectionHeader
+							id="services-process-title"
+							eyebrow={t("content.processTitle")}
+							title={t("services.processHeading")}
+						/>
+						<ProcessSteps locale={locale} variant="services" />
+					</section>
+				)
+		}
+
+		</div>
+
+		<div class="site-container commercial-list-cta">
+			<CtaBand
+				locale={locale}
+				title={centerId === "services" ? t("services.ctaTitle") : undefined}
+				body={centerId === "services" ? t("services.ctaBody") : undefined}
+				primaryLabel={centerId === "services" ? t("services.ctaPrimary") : undefined}
+				secondaryHref={centerId === "services" ? localizedPath(locale, "/cases/") : localizedPath(locale, "/")}
+				secondaryLabel={centerId === "services" ? t("services.ctaSecondary") : t("notFound.home")}
+			/>
+		</div>
+	</div>
+
+	<script>
+		const filterDialog = document.querySelector("[data-filter-dialog]") as HTMLDialogElement | null;
+		const filterOpen = document.querySelector("[data-filter-open]") as HTMLButtonElement | null;
+		const filterClose = document.querySelector("[data-filter-close]") as HTMLButtonElement | null;
+		let filterReturnFocus: HTMLElement | null = null;
+
+		if (filterDialog && filterOpen) {
+			filterOpen.addEventListener("click", () => {
+				filterReturnFocus = filterOpen;
+				document.body.classList.add("filter-dialog-open");
+				if (typeof filterDialog.showModal === "function") filterDialog.showModal();
+				else filterDialog.setAttribute("open", "");
+			});
+		}
+		const closeFilterDialog = () => {
+			if (!filterDialog) return;
+			document.body.classList.remove("filter-dialog-open");
+			if (typeof filterDialog.close === "function") filterDialog.close();
+			else filterDialog.removeAttribute("open");
+			filterReturnFocus?.focus({ preventScroll: true });
+		};
+		filterClose?.addEventListener("click", closeFilterDialog);
+		filterDialog?.addEventListener("click", (event) => {
+			if (event.target === filterDialog) closeFilterDialog();
+		});
+		filterDialog?.addEventListener("close", () => {
+			document.body.classList.remove("filter-dialog-open");
+			filterReturnFocus?.focus({ preventScroll: true });
+		});
+
+		for (const form of Array.from(document.querySelectorAll("[data-mobile-sort-form]"))) {
+			const select = form.querySelector("[data-mobile-sort-select]");
+			select?.addEventListener("change", () => {
+				if (form instanceof HTMLFormElement) form.requestSubmit();
+			});
+		}
+	</script>
+</Base>

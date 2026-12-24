@@ -1,0 +1,73 @@
+{
+  "id": "knowledge",
+  "collection": "knowledge",
+  "label": "知识中心",
+  "route": "/knowledge",
+  "listRoute": "/knowledge/",
+  "detailRoute": "/knowledge/[slug]",
+  "listTemplate": "content-center/list",
+  "detailTemplate": "content-center/detail",
+  "taxonomies": [
+    "knowledge_category",
+    "tag"
+  ],
+  "taxonomyRoutes": [
+    {
+      "taxonomy": "knowledge_category",
+      "listRoute": "/knowledge/category/[slug]",
+      "indexable": "by-audit",
+      "noindexByDefault": true
+    },
+    {
+      "taxonomy": "tag",
+      "listRoute": "/knowledge/tag/[slug]",
+      "indexable": false,
+      "noindexByDefault": true
+    }
+  ],
+  "filterFields": [
+    "article_type",
+    "content_format",
+    "primary_module"
+  ],
+  "excludedFilterFields": [
+    "sources",
+    "related_knowledge",
+    "evidence_refs"
+  ],
+  "excludedFilterReason": "关系/JSON 字段不作为普通标量索引或通用成员筛选。",
+  "moduleIds": [
+    "storefront",
+    "letters",
+    "lightbox",
+    "wayfinding",
+    "printing",
+    "metal",
+    "facility"
+  ],
+  "locales": [
+    "zh-cn",
+    "en",
+    "es",
+    "ru",
+    "ar"
+  ],
+  "indexable": true,
+  "indexPolicy": {
+    "detailIndexable": "仅已发布、作者/审核人/来源真实且公开声明已审核的知识详情页可索引",
+    "listIndexable": true,
+    "filteredOrSearchNoindex": true,
+    "tagAggregationNoindex": true,
+    "categoryAggregation": "by-audit"
+  },
+  "pagination": {
+    "mode": "cursor",
+    "defaultLimit": 12,
+    "maxLimit": 48
+  },
+  "publicOnly": true,
+  "publishedOnly": true,
+  "publicDataOnly": true,
+  "publishGate": "public_claim_status == 'public_approved'",
+  "translationPolicy": "缺译/自动翻译保持待验证草稿，不作为已人工审核的翻译发布。"
+}

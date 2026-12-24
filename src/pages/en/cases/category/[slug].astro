@@ -1,0 +1,16 @@
+---
+import Page from "../../../cases/category/[slug].astro";
+import {
+	applyContentCenterResponseStatus,
+	prepareContentCenterListRoute,
+} from "../../../../components/content/route-preflight.ts";
+
+const preflight = await prepareContentCenterListRoute(Astro, {
+	centerId: "cases",
+	archiveType: "category",
+	taxonomyName: "case_category",
+});
+applyContentCenterResponseStatus(Astro, preflight.status);
+---
+
+<Page preflight={preflight} />

@@ -1,0 +1,106 @@
+---
+interface Props {
+	readonly contentOrigin?: string | null;
+	readonly contentOriginLabel?: string | null;
+	readonly mediaLabel?: string | null;
+	readonly mediaDisclaimer?: string | null;
+}
+
+const {
+	contentOrigin = "unlabeled",
+	contentOriginLabel = "未标注",
+	mediaLabel = "草稿示意",
+	mediaDisclaimer = "图片 alt/caption 已按内容来源标注；标注“AI 示意”的图片不得作为加工、施工或安全依据。",
+} = Astro.props;
+const origin = contentOrigin?.trim() || "unlabeled";
+const originLabel = contentOriginLabel?.trim() || "未标注";
+const resolvedMediaLabel = mediaLabel?.trim() || "草稿示意";
+const resolvedMediaDisclaimer =
+	mediaDisclaimer?.trim() ||
+	"图片 alt/caption 已按内容来源标注；标注“AI 示意”的图片不得作为加工、施工或安全依据。";
+---
+
+<aside
+	class="signed-draft-notice"
+	role="status"
+	aria-live="polite"
+	lang="zh-CN"
+	dir="ltr"
+	data-signed-draft-notice
+	data-signed-draft-origin={origin}
+	data-signed-draft-media-label={resolvedMediaLabel}
+>
+	<div class="site-container signed-draft-notice__inner">
+		<strong class="signed-draft-notice__title">演示草稿 / AI 示意内容，未经企业核验，禁止公开</strong>
+		<p class="signed-draft-notice__origin">
+			内容来源：<span>{originLabel}</span>
+			<code>{origin}</code>
+		</p>
+		<p class="signed-draft-notice__media">{resolvedMediaDisclaimer}</p>
+	</div>
+</aside>
+
+<style is:inline>
+	.signed-draft-notice {
+		border-block-end: 2px solid var(--color-warning);
+		background: var(--color-warning-surface);
+		color: var(--color-text);
+	}
+
+	.signed-draft-notice__inner {
+		display: grid;
+		gap: 0.4rem;
+		padding-block: 0.85rem;
+	}
+
+	.signed-draft-notice__title {
+		color: var(--color-warning);
+		font-size: 1rem;
+		font-weight: 800;
+		line-height: 1.5;
+		overflow-wrap: anywhere;
+	}
+
+	.signed-draft-notice p {
+		margin: 0;
+		font-size: 0.875rem;
+		line-height: 1.6;
+		overflow-wrap: anywhere;
+	}
+
+	.signed-draft-notice__origin {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.45rem;
+		align-items: baseline;
+	}
+
+	.signed-draft-notice__origin span {
+		font-weight: 700;
+	}
+
+	.signed-draft-notice__origin code {
+		padding: 0.08rem 0.4rem;
+		border: 1px solid color-mix(in srgb, var(--color-warning) 45%, transparent);
+		border-radius: 0.35rem;
+		background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+		color: var(--color-warning);
+		font: inherit;
+		font-weight: 700;
+	}
+
+	.signed-draft-notice__media {
+		color: var(--color-text);
+	}
+
+	@media (max-width: 40rem) {
+		.signed-draft-notice__inner {
+			gap: 0.35rem;
+			padding-block: 0.7rem;
+		}
+
+		.signed-draft-notice__title {
+			font-size: 0.95rem;
+		}
+	}
+</style>

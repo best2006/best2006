@@ -1,0 +1,128 @@
+---
+import type { Locale } from "../../lib/emdash/types.ts";
+import { createTranslator } from "../../i18n/index.ts";
+import { localizedPath } from "../../lib/emdash/locales.ts";
+import type { HomeHeroSection } from "../../lib/content/public-home.ts";
+import {
+	homeCtaButtonClass,
+	homeHeroVariantClass,
+	resolveHomeButton,
+	resolveLocalizedText,
+} from "./home/home-data.ts";
+
+interface CenterLink {
+	readonly href: string;
+	readonly title: string;
+}
+
+interface Props {
+	locale: Locale;
+	centers: readonly CenterLink[];
+	section?: HomeHeroSection | null;
+}
+
+const { locale, centers, section = null } = Astro.props;
+const { t } = createTranslator(locale);
+const exploreHref = centers[0]?.href ?? localizedPath(locale, "/contact/");
+const contactHref = localizedPath(locale, "/contact/");
+const variant = section?.variant ?? "split";
+const variantClass = homeHeroVariantClass(variant);
+const heading = resolveLocalizedText(section?.heading, t("home.heroTitle"));
+const subheading = resolveLocalizedText(section?.subheading, t("home.heroLead"));
+const primary = resolveHomeButton(locale, section?.primary, {
+	label: t("home.explore"),
+	href: exploreHref,
+	variant: "primary",
+});
+const secondary = resolveHomeButton(locale, section?.secondary, {
+	label: t("home.contactCta"),
+	href: contactHref,
+	variant: "secondary",
+});
+const primaryClass = homeCtaButtonClass(primary.variant, "hero");
+const secondaryClass = homeCtaButtonClass(secondary.variant, "hero");
+const quickLinks = [
+	{ href: localizedPath(locale, "/products/"), key: "nav.products" as const },
+	{ href: localizedPath(locale, "/cases/"), key: "nav.cases" as const },
+	{ href: localizedPath(locale, "/services/"), key: "nav.services" as const },
+].flatMap((item) => {
+	const center = centers.find((entry) => entry.href === item.href);
+	return center ? [{ href: item.href, title: center.title || t(item.key) }] : [];
+});
+---
+
+<section
+	class:list={["commercial-hero precision-hero", variantClass]}
+	data-hero-variant={variant}
+	aria-labelledby="commercial-hero-title"
+>
+	<div class="site-container precision-hero__grid">
+		<div class="precision-hero__copy">
+			<h1 id="commercial-hero-title">{heading}</h1>
+			<p class="commercial-hero__lead">{subheading}</p>
+			<div class="commercial-hero__actions">
+				<a class={primaryClass} href={primary.href}>{primary.label}</a>
+				<a
+					class={secondaryClass}
+					href={secondary.href}
+					data-inquiry-open={secondary.href === contactHref ? "" : undefined}
+				>
+					{secondary.label}
+				</a>
+			</div>
+			{
+				quickLinks.length > 0 && (
+					<nav class="precision-hero__links" aria-label={t("home.overviewTitle")}>
+						{quickLinks.map((link) => (
+							<a href={link.href}>
+								<span aria-hidden="true">→</span>
+								{link.title}
+							</a>
+						))}
+					</nav>
+				)
+			}
+		</div>
+
+		{
+			variant !== "minimal" && (
+				<div class="precision-hero__visual precision-hero__visual--blueprint" role="group" aria-label={t("home.overviewTitle")}>
+					<svg class="precision-hero__blueprint" viewBox="0 0 520 400" role="img" aria-label={heading}>
+				<defs>
+					<pattern id="home-blueprint-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+						<path d="M20 0H0v20" fill="none" stroke="currentColor" stroke-opacity=".12" />
+					</pattern>
+					<linearGradient id="home-blueprint-bg" x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0" stop-color="var(--color-surface)" />
+						<stop offset="1" stop-color="var(--color-container)" />
+					</linearGradient>
+				</defs>
+				<rect width="520" height="400" rx="12" fill="url(#home-blueprint-bg)" />
+				<rect width="520" height="400" rx="12" fill="url(#home-blueprint-grid)" />
+				<g fill="none" stroke="var(--color-primary-text)" stroke-width="1.5">
+					<path d="M20 352h480" stroke-dasharray="6 5" />
+					<rect x="150" y="90" width="230" height="262" fill="var(--color-action-bg)" fill-opacity=".06" />
+					<path d="M150 140h230M150 190h230M150 240h230M150 290h230M205 90v262M265 90v262M325 90v262" opacity=".35" />
+					<rect x="200" y="58" width="130" height="26" rx="4" stroke="var(--color-action-bg)" />
+					<path d="M265 84v6" stroke="var(--color-action-bg)" />
+					<rect x="168" y="298" width="194" height="30" rx="4" fill="var(--color-action-bg)" fill-opacity=".1" />
+					<rect x="216" y="150" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
+					<rect x="276" y="150" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
+					<rect x="216" y="212" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
+					<rect x="276" y="212" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
+					<rect x="398" y="190" width="84" height="162" fill="var(--color-action-bg)" fill-opacity=".05" />
+					<path d="M80 352v-70" stroke-width="2" />
+					<rect x="58" y="252" width="44" height="30" rx="4" stroke="var(--color-action-bg)" />
+					<path d="M150 368h230M150 362v12M380 362v12M404 90v262M398 90h12M398 352h12" opacity=".45" />
+				</g>
+				<g fill="var(--color-muted)" font-family="system-ui,sans-serif" font-size="12">
+					<text x="215" y="77">BRAND</text>
+					<text x="214" y="318">SIGNAGE</text>
+					<text x="417" y="276">FACADE</text>
+				</g>
+			</svg>
+				</div>
+			)
+		}
+	</div>
+</section>

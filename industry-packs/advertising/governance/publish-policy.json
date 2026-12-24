@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "description": "发布/定时发布/撤回时由后续受信原生插件（content:beforePublish / beforeSchedule / beforeUnpublish）执行的策略输入。本文件只声明策略，不在保存草稿时拦截；BE-01 不实现或执行插件。",
+  "hooks": {
+    "beforePublish": "validate all rules for the target collection, then allow or reject with specific missing items",
+    "beforeSchedule": "same validation as beforePublish at schedule time and again at actual publish time",
+    "beforeUnpublish": "record reason/actor; demote related public references on next render; invalidate cache tags"
+  },
+  "saveTime": {
+    "draftIncompleteAllowed": true,
+    "forbidSaveTimeEnforcementOf": ["product image presence/count", "case source/authorization", "evidence completeness", "capability verification"],
+    "reason": "EmDash 的 required/minItems 在保存时即生效；为保证草稿允许不完整，schema 不设置产品图片的 required/minItems，相关校验留给 beforePublish/beforeSchedule 策略。"
+  },
+  "commonRules": [
+    { "id": "common.public_claim_status", "rule": "public_claim_status == 'public_approved' for all public collections (products/cases/solutions/services/knowledge)" },
+    { "id": "common.evidence", "rule": "evidence_refs non-empty; source_owner/reviewer/verified_at present; expires_at absent or in the future" },
+    { "id": "common.authorization", "rule": "authorization_scope present and covers public use, locale and channels" },
+    { "id": "common.origin", "rule": "content_origin in ['template_draft','demo_draft','ai_assisted_draft'] requires documented human reviewer approval before publish; origin never silently rewritten" },
+    { "id": "common.module", "rule": "if primary_module != 'general': module must be enabled in site-config and capabilityVerified; capability-gated claims require publicClaimAllowed. Disabled module content remains stored but hidden publicly." },
+    { "id": "common.relation_targets", "rule": "for related_* / solution_* relations, only published and public targets may be rendered; drafts/archived/private targets are omitted for anonymous visitors; target visibility must be re-checked at read time" },
+    { "id": "common.project_exclusion", "rule": "projects never publish publicly; any request to publish a Project publicly is rejected" },
+    { "id": "common.evidence_expiry", "rule": "expired evidence or revoked authorization triggers re-review/demotion before next publish or on scheduled revalidation" }
+  ],
+  "collectionRules": {
+    "products": [
+      { "id": "products.main_images", "rule": "1 <= main_images.length <= 4; each row has a valid image with media id; main_images[0] is default list cover when cover is empty" },
+      { "id": "products.detail_images", "rule": "detail_images.length <= 10; each row has a valid image with media id; content rule requires >= 1 unless an approved exception is documented in authorization_scope" },
+      { "id": "products.groups_separate", "rule": "main_images and detail_images are separate repeaters and must not be merged into one gallery" },
+      { "id": "products.certifications", "rule": "each certification claim has verified evidence and public display authorization" }
+    ],
+    "cases": [
+      { "id": "cases.source", "rule": "valid linked Project OR approved independent source policy + evidence; see governance/case-source-policy.json" },
+      { "id": "cases.redaction_authorization", "rule": "redaction_completed == true; client/project name and all public images authorized" }
+    ],
+    "solutions": [
+      { "id": "solutions.facts", "rule": "applicable/exclusion conditions, composition and CTA claims verified; no fabricated timeline/price/qualification" }
+    ],
+    "services": [
+      { "id": "services.capability", "rule": "service scope/area/after-sales/process claims within verified capability; metal module must not claim professional curtain-wall design/construction/contracting without evidence and qualification review" }
+    ],
+    "knowledge": [
+      { "id": "knowledge.authorship_sources", "rule": "author_name/author_role identify a real person or team; sources and evidence_refs non-empty; AI/auto-translated drafts require human reviewer approval" }
+    ]
+  },
+  "moduleBoundaries": {
+    "metal": "仅装饰配套构件；无证据和资质审核不得宣称专业幕墙设计、施工或总承包。",
+    "facility": "需企业能力核验；不含媒体广告位库存、投放排期、上下刊、监播。",
+    "printing": "仅制作与画面输出，不扩展为媒体广告投放系统。",
+    "display": "需设备/集成能力核验。",
+    "site-pack": "项目事实与公开案例必须分离。"
+  },
+  "cacheInvalidation": {
+    "note": "插件启用并写入/发布/撤回/模块切换后，须处理 Route/Object/Media/外部 CDN 失效与失败重放；BE-01 不启用缓存。"
+  },
+  "demotionOn": ["expires_at passed", "authorization revoked", "evidence removed", "module disabled", "linked project public_reuse_status downgraded"],
+  "aiDraftPolicyFile": "governance/ai-demo-policy.json"
+}

@@ -1,0 +1,43 @@
+---
+import { Image } from "emdash/ui";
+import type { MediaValue, TextDirection } from "../../lib/emdash/types.ts";
+import { isUsableMediaValue } from "./repeater.ts";
+
+interface Props {
+	image?: MediaValue | null;
+	alt?: string | null;
+	caption?: string | null;
+	className?: string;
+	priority?: boolean;
+	contentLang?: string;
+	contentDir?: TextDirection;
+}
+
+const {
+	image = null,
+	alt = null,
+	caption = null,
+	className = "",
+	priority = false,
+	contentLang,
+	contentDir,
+} = Astro.props;
+const media = isUsableMediaValue(image) ? image : null;
+const resolvedAlt = (alt ?? media?.alt ?? "").trim();
+---
+
+{
+	media && (
+		<figure class:list={["media-figure", className]} lang={contentLang} dir={contentDir}>
+			<Image
+				image={media}
+				alt={resolvedAlt}
+				width={media.width}
+				height={media.height}
+				loading={priority ? undefined : "lazy"}
+				priority={priority}
+			/>
+			{(caption ?? media.caption) && <figcaption>{caption ?? media.caption}</figcaption>}
+		</figure>
+	)
+}

@@ -1,0 +1,41 @@
+/* Density changes space, never typography or the minimum touch target. */
+:root,
+[data-density="comfortable"] {
+	--density-card-padding: 1.25rem;
+	--density-grid-gap: 1.25rem;
+	--density-section-space: 3.5rem;
+	--density-control-height: 2.75rem;
+}
+
+[data-density="compact"] {
+	--density-card-padding: 1rem;
+	--density-grid-gap: 1rem;
+	--density-section-space: 2.5rem;
+	--density-control-height: 2.75rem;
+}
+
+/* Motion owns duration, easing and displacement. The OS reduction wins last. */
+:root,
+[data-motion="system"],
+[data-motion="standard"] {
+	--motion-duration-fast: 160ms;
+	--motion-duration-base: 180ms;
+	--motion-ease-standard: ease-out;
+	--motion-hover-lift: -2px;
+}
+
+[data-motion="reduced"] {
+	--motion-duration-fast: 0.01ms;
+	--motion-duration-base: 0.01ms;
+	--motion-ease-standard: linear;
+	--motion-hover-lift: 0px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--motion-duration-fast: 0.01ms;
+		--motion-duration-base: 0.01ms;
+		--motion-ease-standard: linear;
+		--motion-hover-lift: 0px;
+	}
+}

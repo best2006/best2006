@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "description": "实体到通用模板/逻辑组件的映射（逻辑契约输入，不代表前端组件已实现；前端任务据此实现通用 List/Detail 模板与组件）。不得为每个方案/内容类型开发独立页面编辑器。",
+  "templates": {
+    "content-center/list": {
+      "kind": "generic-list",
+      "props": ["center", "entries", "locale", "filters", "taxonomy", "pagination", "moduleVisibility"],
+      "notes": "按 ContentCenterDefinition 驱动；只渲染 published 且可公开条目；模块关闭时隐藏对应入口内容。"
+    },
+    "content-center/detail": {
+      "kind": "generic-detail",
+      "props": ["center", "entry", "locale", "related", "taxonomyTerms", "seo"],
+      "notes": "使用 EmDash 官方查询返回类型与 MediaValue 对象；Repeater 由主题按语义渲染。"
+    }
+  },
+  "entityMappings": [
+    {
+      "collection": "products",
+      "center": "products",
+      "templates": { "list": "content-center/list", "detail": "content-center/detail" },
+      "components": {
+        "card": "ContentCard",
+        "gallery": "RepeaterGallery",
+        "galleryFields": ["main_images", "detail_images"],
+        "galleryCoverFallback": "main_images[0] or cover",
+        "parameters": "AttributeTable",
+        "body": "PortableTextBody",
+        "relations": "RelatedContent",
+        "relationFields": ["related_products"],
+        "evidenceBadge": "VerificationBadge"
+      }
+    },
+    {
+      "collection": "cases",
+      "center": "cases",
+      "templates": { "list": "content-center/list", "detail": "content-center/detail" },
+      "components": {
+        "card": "ContentCard",
+        "cover": "MediaFigure",
+        "body": "PortableTextBody",
+        "relations": "RelatedContent",
+        "relationFields": ["related_cases"],
+        "evidenceBadge": "VerificationBadge"
+      },
+      "neverRenderFields": ["project", "evidence_refs", "image_authorization_refs", "independent_source_evidence_refs", "independent_source_policy_ref", "source_owner"]
+    },
+    {
+      "collection": "solutions",
+      "center": "solutions",
+      "templates": { "list": "content-center/list", "detail": "content-center/detail" },
+      "components": {
+        "card": "ContentCard",
+        "cover": "MediaFigure",
+        "body": "PortableTextBody",
+        "composition": "RepeaterList(mapped from solution_components)",
+        "conditions": "ConditionList",
+        "cta": "CtaBlock",
+        "relations": "RelatedContent",
+        "relationFields": ["related_products", "related_cases", "related_services"],
+        "evidenceBadge": "VerificationBadge"
+      }
+    },
+    {
+      "collection": "services",
+      "center": "services",
+      "templates": { "list": "content-center/list", "detail": "content-center/detail" },
+      "components": {
+        "card": "ContentCard",
+        "cover": "MediaFigure",
+        "body": "PortableTextBody",
+        "process": "RepeaterSteps(mapped from process_stages)",
+        "boundaries": "TextSection",
+        "cta": "CtaBlock",
+        "relations": "RelatedContent",
+        "relationFields": ["related_services"],
+        "evidenceBadge": "VerificationBadge"
+      }
+    },
+    {
+      "collection": "knowledge",
+      "center": "knowledge",
+      "templates": { "list": "content-center/list", "detail": "content-center/detail" },
+      "components": {
+        "card": "ContentCard",
+        "cover": "MediaFigure",
+        "body": "PortableTextBody",
+        "sources": "SourceList",
+        "relations": "RelatedContent",
+        "relationFields": ["related_knowledge"],
+        "evidenceBadge": "VerificationBadge"
+      }
+    }
+  ],
+  "internalCollections": [
+    {
+      "collection": "projects",
+      "publicComponent": null,
+      "templates": null,
+      "reason": "内部工程事实记录；无公开路由、列表、详情、搜索、Sitemap 或公开引用解析。"
+    }
+  ],
+  "moduleVisibility": {
+    "selectorField": "primary_module",
+    "generalFallback": "general",
+    "rule": "模块处于 enabled 且未被企业关闭时才显示其入口与 primary_module 匹配的内容；模块关闭只隐藏前台入口，不删除后台数据；能力核验与公开声明状态独立管理。",
+    "formalModuleIdsSource": "modules/*.json"
+  },
+  "relationRendering": {
+    "publicRelations": ["related_products", "related_cases", "related_services", "related_knowledge", "solution_products", "solution_cases", "solution_services"],
+    "nonPublicRelations": ["project_cases"],
+    "publishedTargetsOnly": true,
+    "draftTargetBehavior": "omit",
+    "unavailableTargetBehavior": "omit-without-error",
+    "projectRelationPublic": false
+  }
+}

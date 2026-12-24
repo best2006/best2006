@@ -1,0 +1,70 @@
+{
+  "id": "replace-with-industry-id",
+  "name": "新行业名称",
+  "version": "0.1.0",
+  "schemaVersion": 1,
+  "status": "draft",
+  "description": "新行业包 Manifest 模板。新建行业包时只复制本文件作为起点，不要复制任何已发布行业包。",
+  "compatibility": {
+    "theme": ">=1.0.0 <2.0.0",
+    "emdash": "1.8.0"
+  },
+  "locales": ["zh-cn", "en", "es", "ru", "ar"],
+  "defaultLocale": "zh-cn",
+  "contentTypes": [],
+  "taxonomies": [],
+  "attributes": [],
+  "modules": [],
+  "contentCenters": [],
+  "relations": [],
+  "mappings": [],
+  "assets": [],
+  "migrations": [],
+  "template": {
+    "isTemplate": true,
+    "copyFrom": "industry-packs/_template/pack.json",
+    "instructions": [
+      "复制本文件到 industry-packs/<industry-id>/pack.json 后再填写；不得复制其他已发布行业包作为模板。",
+      "id 使用小写 ASCII、数字和连字符；版本采用 SemVer（MAJOR 不兼容模型/接口变化，MINOR 向后兼容新增，PATCH 兼容修复）。",
+      "compatibility.emdash 只写当前已核验的版本；扩大范围前必须重新安装、构建与回归。",
+      "contentTypes/taxonomies/attributes/modules/contentCenters/relations/mappings/assets/migrations 的条目必须指向实际接口输入文件，并与 seed.fragment.json 交叉校验。",
+      "模块 ID 与类型（core/conditional/optional）使用本行业 DEMO 基准键；旧规范键只允许作为迁移别名，不得成为正式模块 ID。",
+      "Project 等内部内容类型必须 routable:false，且不得进入公开路由、公开查询、搜索或 Sitemap；hidden 不是权限控制。",
+      "内容模板只能生成企业草稿；DEMO/AI 内容不得成为已发布企业事实。",
+      "动态内容翻译由 EmDash 翻译模型负责；缺译保持待验证，不写成已翻译。",
+      "补齐 tests/ 下的 Node 内置测试并运行 node --test industry-packs/<industry-id>/tests/*.test.mjs。"
+    ],
+    "requiredManifestKeys": [
+      "id",
+      "name",
+      "version",
+      "schemaVersion",
+      "status",
+      "compatibility",
+      "contentTypes",
+      "taxonomies",
+      "attributes",
+      "modules",
+      "contentCenters",
+      "mappings",
+      "assets",
+      "migrations",
+      "locales"
+    ],
+    "suggestedLayout": [
+      "pack.json",
+      "seed.fragment.json",
+      "content-types/*.json",
+      "taxonomies/*.json",
+      "attributes/*.json",
+      "modules/*.json",
+      "content-centers/*.json",
+      "mappings/*.json",
+      "dictionaries/*.json",
+      "templates/*.json",
+      "governance/*.json",
+      "migrations/*.json",
+      "tests/*.test.mjs"
+    ]
+  }
+}

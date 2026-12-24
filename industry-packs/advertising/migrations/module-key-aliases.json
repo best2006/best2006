@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "description": "历史规范旧键到 Advertising V1.0 正式模块键的只读迁移别名映射。旧键仅用于读取旧草稿/迁移记录，命中后必须转换为正式键再参与组合与公开渲染；不得作为正式模块 ID、路由、ContentCenter slug 或组件映射键。",
+  "direction": "legacy-to-formal",
+  "aliases": {
+    "outdoor-facility": "facility",
+    "metal-facade": "metal",
+    "digital-display": "display"
+  },
+  "legacyKeys": ["outdoor-facility", "metal-facade", "digital-display"],
+  "formalKeys": ["facility", "metal", "display"],
+  "rules": [
+    "alias 只允许出现在读取旧草稿/迁移记录的适配层；输出前转换为正式键。",
+    "pack.json、modules/、content-centers/、mappings/、active.json 严禁出现旧键作为机器 ID。",
+    "P01 的“店招/招牌/门头店招与商业门面”仅为显示文案别名，不新增机器键。",
+    "遇到未知键或旧键指向未知正式键时，记录冲突并失败，不得猜测映射。"
+  ],
+  "consumers": [
+    "src/lib/content/module-state.ts (normalizeModuleKey)",
+    "future seed composer / migration runner during explicit controlled migration"
+  ],
+  "executedByBE01": false
+}

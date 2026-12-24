@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "collection": "cases",
+  "principle": "公开案例必须有有效 Project 关联，或经批准的独立来源策略与证据；不得为了绕过审核而创建无来源案例。Project 事实永不直接公开，Case 只展示经过脱敏、授权和审核的公开表达。",
+  "sourceModes": {
+    "linked_project": {
+      "requiredRelation": "project_cases",
+      "side": "child",
+      "count": "exactly 1 (relation maxParentsPerChild = 1)",
+      "projectConditions": [
+        "Project exists and is not archived",
+        "Project public_reuse_status == 'public_approved'",
+        "Project reviewer/verified_at present and evidence_refs non-empty",
+        "Project authorization_scope covers the Case's public use, channels and media",
+        "Project expires_at absent or in the future at publish time"
+      ],
+      "publicRule": "Project 本身及其字段/ID/媒体永不进入公开响应；仅用于服务端发布校验与内部关联。"
+    },
+    "approved_independent_source": {
+      "allowedOnlyWhen": "Case has zero project links (relation count == 0)",
+      "requiredFlags": {
+        "independent_source_approved": true,
+        "independent_source_policy_ref": "non-empty reference to an approved independent-source policy record",
+        "independent_source_evidence_refs": "non-empty array of verifiable source evidence"
+      },
+      "note": "独立来源策略批准记录与证据必须真实可追溯；不得用虚假、占位或模板来源通过校验。"
+    }
+  },
+  "publishChecks": {
+    "hook": "content:beforePublish",
+    "alsoOn": ["content:beforeSchedule"],
+    "rules": [
+      { "id": "case.source_present", "rule": "exactly one of: valid linked Project; or approved independent source policy + evidence" },
+      { "id": "case.client_or_project_name_authorization", "rule": "client/project name public use authorization present in authorization_scope and evidence_refs" },
+      { "id": "case.image_authorization", "rule": "image_authorization_refs covers every public image used in cover/body and media delivery approval" },
+      { "id": "case.redaction", "rule": "redaction_completed == true for people, license plates, addresses, contact details and other sensitive identifiers" },
+      { "id": "case.fact_accuracy", "rule": "scope, materials, parameters and outcomes match verified evidence; no unverified performance/qualification claims" },
+      { "id": "case.review", "rule": "reviewer non-empty, verified_at present, public_claim_status == 'public_approved', expires_at absent or in the future" },
+      { "id": "case.module_capability", "rule": "capability-gated modules (facility/metal/display/landscape) require capabilityVerified and publicClaimAllowed before any related claim is published" }
+    ],
+    "failureBehavior": "reject publish/schedule with specific missing items; drafts remain saveable"
+  },
+  "demotionTriggers": [
+    "evidence expired (expires_at passed)",
+    "authorization revoked or scope narrowed",
+    "linked Project facts changed or Project public_reuse_status downgraded",
+    "module disabled or capability claim withdrawn"
+  ],
+  "publicRendering": {
+    "expose": ["title", "slug", "excerpt", "cover", "body", "primary_module", "public_client_name", "seo_title", "seo_description", "approved taxonomy terms"],
+    "neverExpose": ["project", "project link id", "evidence_refs", "image_authorization_refs", "independent_source_evidence_refs", "independent_source_policy_ref", "source_owner", "reviewer contact details"],
+    "notes": "评审人姓名等审核元数据是否公开展示需企业审核决定；默认仅展示已审核公开字段。"
+  }
+}

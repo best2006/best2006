@@ -1,0 +1,79 @@
+---
+import Base from "../layouts/Base.astro";
+import StatePanel from "../components/common/StatePanel.astro";
+import PageHero from "../components/commercial/PageHero.astro";
+import {
+	centerTitleKey,
+	getContentCenter,
+	PUBLIC_CENTER_COLLECTIONS,
+} from "../components/content/catalog.ts";
+import { getRobotsDirective } from "../components/seo/seo-policy.ts";
+import { createTranslator } from "../i18n/index.ts";
+import { resolveRequestLocale } from "../i18n/routing.ts";
+import { localizedPath } from "../lib/emdash/locales.ts";
+import {
+	isCenterVisible,
+	resolveModuleRuntime,
+} from "../theme/module-visibility.ts";
+
+const locale = resolveRequestLocale({
+	originPathname: Astro.originPathname,
+	currentLocale: Astro.currentLocale,
+	url: Astro.url,
+});
+const { t } = createTranslator(locale);
+const runtime = resolveModuleRuntime();
+const visibleCenters = PUBLIC_CENTER_COLLECTIONS.filter((centerId) =>
+	isCenterVisible(centerId, runtime),
+)
+	.slice(0, 3)
+	.map((centerId) => ({
+		title: t(centerTitleKey(centerId)),
+		href: localizedPath(locale, getContentCenter(centerId).listRoute),
+	}));
+Astro.response.status = 404;
+if (Astro.cache?.enabled) Astro.cache.set(false);
+---
+
+<Base
+	title={t("notFound.title")}
+	description={t("notFound.description")}
+	locale={locale}
+	robots={getRobotsDirective({ kind: "notFound" })}
+	noCache
+	languageTargets={{
+		"zh-cn": "/",
+		en: "/",
+		es: "/",
+		ru: "/",
+		ar: "/",
+	}}
+>
+	<div class="site-container commercial-error-page">
+		<PageHero
+			eyebrow={t("home.eyebrow")}
+			title={t("notFound.title")}
+			description={t("notFound.description")}
+			compact
+		/>
+		<StatePanel
+			kind="not-found"
+			title={t("notFound.title")}
+			message={t("notFound.description")}
+			actionHref={localizedPath(locale, "/")}
+			actionLabel={t("notFound.home")}
+		/>
+		<nav class="commercial-error-links" aria-label={t("home.explore")}>
+			{visibleCenters.map((center) => (
+				<a class="commercial-mini-card" href={center.href}>
+					<h2>{center.title}</h2>
+					<p>{t("home.overviewBody")}</p>
+				</a>
+			))}
+			<a class="commercial-mini-card" href={localizedPath(locale, "/search/")}>
+				<h2>{t("search.title")}</h2>
+				<p>{t("search.description")}</p>
+			</a>
+		</nav>
+	</div>
+</Base>

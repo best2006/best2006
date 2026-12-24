@@ -1,0 +1,22 @@
+---
+interface Props {
+	eyebrow?: string;
+	title: string;
+	description?: string | null;
+	compact?: boolean;
+	contained?: boolean;
+}
+
+const { eyebrow = "", title, description = null, compact = false, contained = false } = Astro.props;
+---
+
+<section class:list={["commercial-page-hero", compact && "commercial-page-hero--compact"]}>
+	<div class="commercial-page-hero__pattern" aria-hidden="true"></div>
+	<div class:list={["commercial-page-hero__content", contained && "site-container"]}>
+		<slot name="breadcrumbs" />
+		{eyebrow && <p class="commercial-page-hero__eyebrow">{eyebrow}</p>}
+		<h1>{title}</h1>
+		{description && <p class="commercial-page-hero__description">{description}</p>}
+		<slot />
+	</div>
+</section>

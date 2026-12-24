@@ -1,0 +1,166 @@
+---
+import { Image } from "emdash/ui";
+import type { Locale } from "../../lib/emdash/types.ts";
+import type { NormalizedRepeaterImage } from "./repeater.ts";
+import { createTranslator } from "../../i18n/index.ts";
+
+interface Props {
+	images: readonly NormalizedRepeaterImage[];
+	fallbackAlt: string;
+	locale: Locale;
+}
+
+const { images, fallbackAlt, locale } = Astro.props;
+const { t } = createTranslator(locale);
+---
+
+<div class="product-gallery" data-product-gallery>
+	<div class="product-gallery__stage">
+		{
+			images.map((item, index) => (
+				<figure
+					class="product-gallery__slide"
+					data-product-gallery-slide
+					data-active={index === 0 ? "true" : "false"}
+					hidden={index !== 0}
+				>
+					<button
+						type="button"
+						class="product-gallery__zoom"
+						data-product-gallery-zoom={index}
+						aria-label={t("content.galleryZoom")}
+					>
+						<Image
+							image={item.image}
+							alt={item.alt || fallbackAlt}
+							width={item.image.width}
+							height={item.image.height}
+							loading={index === 0 ? "eager" : "lazy"}
+						/>
+					</button>
+					{item.caption && <figcaption>{item.caption}</figcaption>}
+				</figure>
+			))
+		}
+		<span class="product-gallery__count" data-product-gallery-count aria-live="polite">1 / {images.length}</span>
+	</div>
+
+	{
+		images.length > 1 && (
+			<ol class="product-gallery__thumbs" aria-label={t("product.galleryThumbs")}>
+				{images.map((item, index) => (
+					<li>
+						<button
+							type="button"
+							class="product-gallery__thumb"
+							data-product-gallery-thumb={index}
+							aria-pressed={index === 0 ? "true" : "false"}
+							aria-label={t("product.thumbnailLabel", { index: String(index + 1) })}
+						>
+							<Image
+								image={item.image}
+								alt=""
+								width={item.image.width}
+								height={item.image.height}
+								loading="lazy"
+							/>
+						</button>
+					</li>
+				))}
+			</ol>
+		)
+	}
+
+	<dialog class="product-gallery__lightbox" data-product-gallery-lightbox aria-label={t("content.galleryLightbox")}>
+		<div class="product-gallery__lightbox-inner">
+			<button
+				type="button"
+				class="product-gallery__lightbox-close"
+				data-product-gallery-close
+				aria-label={t("content.galleryClose")}
+			>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<path d="m6 6 12 12M18 6 6 18"></path>
+				</svg>
+			</button>
+			<img class="product-gallery__lightbox-image" data-product-gallery-lightbox-image alt="" width="1200" height="900" />
+			<p class="product-gallery__lightbox-caption" data-product-gallery-lightbox-caption></p>
+			<div class="product-gallery__lightbox-controls">
+				<button type="button" data-product-gallery-lightbox-prev>{t("content.galleryPrevious")}</button>
+				<span data-product-gallery-lightbox-count aria-live="polite"></span>
+				<button type="button" data-product-gallery-lightbox-next>{t("content.galleryNext")}</button>
+			</div>
+		</div>
+	</dialog>
+</div>
+
+<script>
+	for (const gallery of Array.from(document.querySelectorAll("[data-product-gallery]"))) {
+		if (!(gallery instanceof HTMLElement)) continue;
+		const slides = Array.from(gallery.querySelectorAll("[data-product-gallery-slide]")) as HTMLElement[];
+		const thumbs = Array.from(gallery.querySelectorAll("[data-product-gallery-thumb]")) as HTMLButtonElement[];
+		const counter = gallery.querySelector("[data-product-gallery-count]") as HTMLElement | null;
+		const dialog = gallery.querySelector("[data-product-gallery-lightbox]") as HTMLDialogElement | null;
+		const dialogImage = gallery.querySelector("[data-product-gallery-lightbox-image]") as HTMLImageElement | null;
+		const dialogCaption = gallery.querySelector("[data-product-gallery-lightbox-caption]") as HTMLElement | null;
+		const dialogCount = gallery.querySelector("[data-product-gallery-lightbox-count]") as HTMLElement | null;
+		if (slides.length === 0) continue;
+		let current = 0;
+
+		const currentImage = (index: number) =>
+			slides[index]?.querySelector("img") as HTMLImageElement | null;
+
+		const show = (index: number) => {
+			current = (index + slides.length) % slides.length;
+			for (const [slideIndex, slide] of slides.entries()) {
+				slide.hidden = slideIndex !== current;
+				slide.dataset.active = slideIndex === current ? "true" : "false";
+			}
+			for (const [thumbIndex, thumb] of thumbs.entries()) {
+				thumb.setAttribute("aria-pressed", thumbIndex === current ? "true" : "false");
+			}
+			if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+			const image = currentImage(current);
+			if (dialogImage && image) {
+				dialogImage.src = image.currentSrc || image.src;
+				dialogImage.alt = image.alt;
+				dialogImage.width = image.naturalWidth || image.width;
+				dialogImage.height = image.naturalHeight || image.height;
+			}
+			if (dialogCaption) {
+				dialogCaption.textContent =
+					slides[current]?.querySelector("figcaption")?.textContent?.trim() ?? "";
+			}
+			if (dialogCount) dialogCount.textContent = `${current + 1} / ${slides.length}`;
+		};
+
+		for (const [index, thumb] of thumbs.entries()) {
+			thumb.addEventListener("click", () => show(index));
+		}
+		for (const zoom of Array.from(gallery.querySelectorAll("[data-product-gallery-zoom]"))) {
+			zoom.addEventListener("click", () => {
+				const index = Number.parseInt((zoom as HTMLElement).dataset.productGalleryZoom ?? "0", 10) || 0;
+				show(index);
+				if (!dialog) return;
+				if (typeof dialog.showModal === "function") dialog.showModal();
+				else dialog.setAttribute("open", "");
+			});
+		}
+		if (dialog) {
+			const close = () => {
+				if (typeof dialog.close === "function") dialog.close();
+				else dialog.removeAttribute("open");
+			};
+			gallery.querySelector("[data-product-gallery-close]")?.addEventListener("click", close);
+			gallery.querySelector("[data-product-gallery-lightbox-prev]")?.addEventListener("click", () => show(current - 1));
+			gallery.querySelector("[data-product-gallery-lightbox-next]")?.addEventListener("click", () => show(current + 1));
+			dialog.addEventListener("click", (event) => {
+				if (event.target === dialog) close();
+			});
+			dialog.addEventListener("keydown", (event) => {
+				if (event.key === "ArrowLeft") show(current - 1);
+				if (event.key === "ArrowRight") show(current + 1);
+			});
+		}
+	}
+</script>

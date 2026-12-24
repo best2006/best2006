@@ -1,0 +1,40 @@
+{
+  "code": "P06",
+  "id": "printing",
+  "name": "广告喷印与画面输出",
+  "nameEn": "Advertising Printing & Graphic Output",
+  "type": "core",
+  "summary": "喷绘布、条幅、UV 平板喷印、车贴与装饰贴膜等画面输出。",
+  "requiredCollections": [
+    "products",
+    "projects",
+    "cases",
+    "services",
+    "knowledge"
+  ],
+  "contentCenters": [
+    "products",
+    "cases",
+    "services",
+    "knowledge"
+  ],
+  "dependencies": [],
+  "defaultEnabled": true,
+  "defaultState": {
+    "supported": true,
+    "enabled": true,
+    "capabilityVerified": false,
+    "publicClaimAllowed": false
+  },
+  "enablementPolicy": {
+    "capabilityVerification": "before-public-claim",
+    "capabilityVerificationScope": "行业包支持不推断企业实际能力；企业公开宣称喷印能力前必须完成能力核验和公开许可。"
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "boundary": "仅覆盖广告喷印与画面输出制作；不扩展为媒体广告投放、排期或代理经营系统。",
+  "publicRules": {
+    "hideEntryWhenDisabled": true,
+    "preserveAdminDataWhenDisabled": true,
+    "publicClaimRequiresVerifiedCapability": true
+  }
+}

@@ -1,0 +1,42 @@
+---
+import type { Locale } from "../../../lib/emdash/types.ts";
+import type { CmsClientLogo } from "../../../lib/content/cms-client-logos.ts";
+import { createTranslator } from "../../../i18n/index.ts";
+import SectionHeader from "../SectionHeader.astro";
+
+interface Props {
+	locale: Locale;
+	brands: readonly CmsClientLogo[];
+}
+
+const { locale, brands } = Astro.props;
+const { t } = createTranslator(locale);
+const brandRows: CmsClientLogo[][] = [];
+const rowPattern = [7, 8, 7];
+for (let cursor = 0, rowIndex = 0; cursor < brands.length && rowIndex < rowPattern.length; rowIndex += 1) {
+	const size = rowPattern[rowIndex] ?? 0;
+	brandRows.push(brands.slice(cursor, cursor + size));
+	cursor += size;
+}
+---
+
+<section class="home-clients" aria-labelledby="home-clients-title">
+	<div class="site-container">
+		<SectionHeader
+			id="home-clients-title"
+			title={t("home.clientsTitle")}
+			description={t("home.clientsBody")}
+		/>
+		<div class="home-clients__honeycomb">
+			{brandRows.map((row) => (
+				<ul class="home-clients__row">
+					{row.map((brand) => (
+						<li class="home-clients__card">
+							<img src={brand.src} alt={brand.alt || brand.name} width="160" height="160" loading="lazy" />
+						</li>
+					))}
+				</ul>
+			))}
+		</div>
+	</div>
+</section>

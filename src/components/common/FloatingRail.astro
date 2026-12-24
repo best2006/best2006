@@ -1,0 +1,602 @@
+---
+import { createTranslator } from "../../i18n/index.ts";
+import type { Locale } from "../../lib/emdash/types.ts";
+import { localizedPath } from "../../lib/emdash/locales.ts";
+import { PREVIEW_FIXTURE_ENABLED } from "../commercial/runtime-mode.ts";
+import type { PublicContactLinks } from "./public-enterprise.ts";
+import type { PublicSocialAccount } from "../../lib/content/public-site-profile.ts";
+import qrcode from "../../lib/qr/qrcode-generator.mjs";
+
+interface Props {
+	locale: Locale;
+	contact: PublicContactLinks;
+	socialAccounts: readonly PublicSocialAccount[];
+	wechatQr?: { readonly src: string; readonly alt: string } | null;
+}
+
+const { locale, contact, socialAccounts, wechatQr = null } = Astro.props;
+const { t } = createTranslator(locale);
+const previewCopy =
+	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1"
+		? (await import("../commercial/preview-copy.ts")).getPreviewCopy(locale)
+		: null;
+const contactHref = localizedPath(locale, "/contact/");
+const configuredPhone = contact.phone?.value ?? "";
+const previewPhone = PREVIEW_FIXTURE_ENABLED
+	? previewCopy?.["preview.hotline"] ?? ""
+	: "";
+const displayPhone = configuredPhone || previewPhone;
+const phoneDigits = displayPhone.replace(/\D/g, "");
+const phoneHref = contact.phone?.href ?? (displayPhone ? `tel:${phoneDigits}` : null);
+const phoneHours =
+	contact.serviceHours ||
+	(PREVIEW_FIXTURE_ENABLED ? previewCopy?.["float.phoneHours"] ?? "" : "");
+const configuredWechat =
+	socialAccounts.find((account) => account.platform === "wechat") ?? null;
+const wechatHref = configuredWechat?.url ?? null;
+let wechatQrSrc = wechatQr?.src ?? null;
+if (!wechatQrSrc && wechatHref && !PREVIEW_FIXTURE_ENABLED) {
+	try {
+		const code = qrcode(0, "M");
+		code.addData(wechatHref);
+		code.make();
+		wechatQrSrc = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+			code.createSvgTag({ cellSize: 4, margin: 2, scalable: true }),
+		)}`;
+	} catch {
+		// Keep the external-link-only fallback when QR generation is unavailable.
+		wechatQrSrc = null;
+	}
+}
+const showWechatItem = PREVIEW_FIXTURE_ENABLED || Boolean(wechatHref) || Boolean(wechatQrSrc);
+---
+
+<aside
+	class="floating-rail precision-rail"
+	data-floating-rail
+	data-copied-message={t("float.linkCopied")}
+	data-copy-failed-message={t("float.copyFailed")}
+	aria-label={t("float.tools")}
+>
+	<div class="floating-rail__desktop">
+	{
+		showWechatItem && (
+			<div class="floating-rail__item" data-float-item>
+				{PREVIEW_FIXTURE_ENABLED || wechatQrSrc ? (
+					<>
+						<button
+							class="floating-rail__button"
+							type="button"
+							data-float-toggle
+							data-float-target="floating-wechat-popup"
+							aria-expanded="false"
+							aria-controls="floating-wechat-popup"
+							aria-label={t("float.wechatTitle")}
+						>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+								<path d="M9.5 5C5.9 5 3 7.3 3 10.3c0 1.7.9 3.2 2.4 4.2L4.8 17l2.8-1.4c.6.2 1.2.3 1.9.3 3.6 0 6.5-2.3 6.5-5.3S13.1 5 9.5 5Z" />
+								<path d="M15 9.5c3.1 0 6 2.1 6 4.8 0 1.5-.8 2.8-2.1 3.7l.5 2.1-2.5-1.2c-.6.2-1.2.2-1.9.2-3.1 0-5.8-2-6-4.7" />
+							</svg>
+							<span>{t("float.wechat")}</span>
+						</button>
+						<div
+							class="floating-rail__popup"
+							id="floating-wechat-popup"
+							data-float-popup
+							data-state="closed"
+							role="dialog"
+							aria-label={t("float.wechatTitle")}
+						>
+							<h2>{t("float.wechatTitle")}</h2>
+							<p>{t("float.wechatBody")}</p>
+							<div class="floating-rail__qr">
+								{wechatQrSrc ? (
+									<img src={wechatQrSrc} alt={wechatQr?.alt || t("float.wechatTitle")} loading="lazy" />
+								) : (
+									<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+										<path d="M6 6h26v26H6zM12 12v14h14V12zM68 6h26v26H68zM74 12v14h14V12zM6 68h26v26H6zM12 74v14h14V12zM38 8h6v6h-6zM50 8h6v6h-6zM38 20h12v6H38zM56 20h6v6h-6zM38 32h6v6h-6zM50 38h12v6H50zM8 38h6v6H8zM20 44h12v6H20zM38 50h6v12h-6zM56 50h6v6h-6zM68 38h6v12h-6zM80 44h12v6H80zM68 56h12v6H68zM86 56h6v6h-6zM38 68h6v6h-6zM50 68h18v6H50zM74 74h6v6h-6zM86 68h6v6h-6zM38 86h12v6H38zM56 80h6v12h-6zM68 86h24v6H68z" />
+									</svg>
+								)}
+							</div>
+							<p class="floating-rail__note">{t("float.wechatQrNote")}</p>
+							<a
+								class="button floating-rail__primary-link"
+								href={wechatHref ?? contactHref}
+								target={wechatHref ? "_blank" : undefined}
+								rel={wechatHref ? "noopener noreferrer" : undefined}
+							>
+								{t("float.chat")}
+							</a>
+						</div>
+					</>
+				) : (
+					wechatHref && (
+						<a
+							class="floating-rail__button"
+							href={wechatHref}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={configuredWechat?.label ?? t("float.wechat")}
+						>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+								<path d="M9.5 5C5.9 5 3 7.3 3 10.3c0 1.7.9 3.2 2.4 4.2L4.8 17l2.8-1.4c.6.2 1.2.3 1.9.3 3.6 0 6.5-2.3 6.5-5.3S13.1 5 9.5 5Z" />
+								<path d="M15 9.5c3.1 0 6 2.1 6 4.8 0 1.5-.8 2.8-2.1 3.7l.5 2.1-2.5-1.2c-.6.2-1.2.2-1.9.2-3.1 0-5.8-2-6-4.7" />
+							</svg>
+							<span>{t("float.wechat")}</span>
+						</a>
+					)
+				)}
+			</div>
+		)
+	}
+
+	<div class="floating-rail__item" data-float-item>
+		<button
+			class="floating-rail__button"
+			type="button"
+			data-float-toggle
+			data-float-target="floating-phone-popup"
+			aria-expanded="false"
+			aria-controls="floating-phone-popup"
+			aria-label={t("float.phoneTitle")}
+		>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+				<path d="M6.5 3.5h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" />
+			</svg>
+			<span>{t("float.phone")}</span>
+		</button>
+		<div
+			class="floating-rail__popup"
+			id="floating-phone-popup"
+			data-float-popup
+			data-state="closed"
+			role="dialog"
+			aria-label={t("float.phoneTitle")}
+		>
+			<h2>{t("float.phoneTitle")}</h2>
+			<p>{t("float.phoneBody")}</p>
+			{
+				displayPhone ? (
+					<p class="floating-rail__hotline">{displayPhone}</p>
+				) : (
+					<p>{t("contact.channelsNotConfigured")}</p>
+				)
+			}
+			{PREVIEW_FIXTURE_ENABLED && !configuredPhone && (
+				<p>
+					{previewCopy?.["float.phoneMobile"]} · {previewCopy?.["preview.mobilePhone"]} · {previewCopy?.["preview.badge"]}
+				</p>
+			)}
+			{phoneHours && <p>{phoneHours}</p>}
+			{
+				phoneHref && displayPhone && (
+					<a class="button floating-rail__primary-link" href={phoneHref}>
+						{t("float.call")}
+					</a>
+				)
+			}
+			<a class="button button--secondary floating-rail__secondary-link" href={contactHref}>
+				{t("float.bookSurvey")}
+			</a>
+		</div>
+	</div>
+
+	<div class="floating-rail__item" data-float-item>
+		<button
+			class="floating-rail__button"
+			type="button"
+			data-float-toggle
+			data-float-target="floating-share-popup"
+			aria-expanded="false"
+			aria-controls="floating-share-popup"
+			aria-label={t("float.shareTitle")}
+		>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+				<circle cx="18" cy="5" r="2.2" />
+				<circle cx="6" cy="12" r="2.2" />
+				<circle cx="18" cy="19" r="2.2" />
+				<path d="m8 11 8-5M8 13l8 5" />
+			</svg>
+			<span>{t("float.share")}</span>
+		</button>
+		<div
+			class="floating-rail__popup"
+			id="floating-share-popup"
+			data-float-popup
+			data-state="closed"
+			role="dialog"
+			aria-label={t("float.shareTitle")}
+		>
+			<h2>{t("float.shareTitle")}</h2>
+			<p>{t("float.shareBody")}</p>
+			<div class="floating-rail__share-grid">
+				<button type="button" data-share-network="wechat">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+						<path d="M9.5 5C5.9 5 3 7.3 3 10.3c0 1.7.9 3.2 2.4 4.2L4.8 17l2.8-1.4c.6.2 1.2.3 1.9.3 3.6 0 6.5-2.3 6.5-5.3S13.1 5 9.5 5Z" />
+						<path d="M15 9.5c3.1 0 6 2.1 6 4.8 0 1.5-.8 2.8-2.1 3.7l.5 2.1-2.5-1.2c-.6.2-1.2.2-1.9.2-3.1 0-5.8-2-6-4.7" />
+					</svg>
+					<span>{t("float.shareWechat")}</span>
+				</button>
+				<button type="button" data-share-network="weibo">Weibo</button>
+				<button type="button" data-share-network="qq">QQ</button>
+				<button type="button" data-share-network="linkedin">LinkedIn</button>
+				<button type="button" data-share-network="facebook">Facebook</button>
+				<button type="button" data-share-network="x">X</button>
+			</div>
+			<button class="button button--secondary floating-rail__secondary-link" type="button" data-share-network="copy">
+				{t("float.copyLink")}
+			</button>
+		</div>
+	</div>
+
+	<button
+		class="floating-rail__button floating-rail__top"
+		type="button"
+		data-float-top
+		data-visible="false"
+		aria-label={t("float.top")}
+	>
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+			<path d="M12 19V6M6.5 11.5 12 6l5.5 5.5M5 3.5h14" />
+		</svg>
+		<span>{t("float.top")}</span>
+	</button>
+	</div>
+
+	<div class="floating-rail__mobile">
+		<button
+			class="floating-rail__mobile-trigger"
+			type="button"
+			data-float-mobile-toggle
+			aria-expanded="false"
+			aria-controls="floating-mobile-actions"
+			aria-label={t("float.consult")}
+		>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+				<path d="M9.5 5C5.9 5 3 7.3 3 10.3c0 1.7.9 3.2 2.4 4.2L4.8 17l2.8-1.4c.6.2 1.2.3 1.9.3 3.6 0 6.5-2.3 6.5-5.3S13.1 5 9.5 5Z" />
+				<path d="M15 9.5c3.1 0 6 2.1 6 4.8 0 1.5-.8 2.8-2.1 3.7l.5 2.1-2.5-1.2c-.6.2-1.2.2-1.9.2-3.1 0-5.8-2-6-4.7" />
+			</svg>
+			<span>{t("float.consult")}</span>
+		</button>
+		<div
+			class="floating-rail__mobile-actions"
+			id="floating-mobile-actions"
+			data-float-mobile-sheet
+			data-state="closed"
+		>
+			<a class="floating-rail__mobile-action" href={contactHref}>
+				<span>{t("float.chat")}</span>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<path d="M5 12h14M13 6l6 6-6 6" />
+				</svg>
+			</a>
+			{
+				phoneHref && displayPhone && (
+					<a class="floating-rail__mobile-action" href={phoneHref}>
+						<span>{t("float.call")}</span>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+							<path d="M5 12h14M13 6l6 6-6 6" />
+						</svg>
+					</a>
+				)
+			}
+			<button class="floating-rail__mobile-action" type="button" data-float-mobile-copy>
+				<span>{t("float.copyLink")}</span>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<path d="M9 9h10v10H9zM5 15H4V4h11v1" />
+				</svg>
+			</button>
+			<button
+				class="floating-rail__mobile-close"
+				type="button"
+				data-float-mobile-close
+				aria-label={t("common.close")}
+			>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<path d="m6 6 12 12M18 6 6 18" />
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div
+		class="floating-rail__toast"
+		role="status"
+		aria-live="polite"
+		data-float-toast
+		data-state="hidden"
+	></div>
+</aside>
+
+<script>
+	const rail = document.querySelector("[data-floating-rail]") as HTMLElement | null;
+	const items = Array.from(document.querySelectorAll("[data-float-item]")) as HTMLElement[];
+	const toggles = Array.from(document.querySelectorAll("[data-float-toggle]")) as HTMLButtonElement[];
+	const popups = Array.from(document.querySelectorAll("[data-float-popup]")) as HTMLElement[];
+	const topButton = document.querySelector("[data-float-top]") as HTMLButtonElement | null;
+	const toast = document.querySelector("[data-float-toast]") as HTMLElement | null;
+	const mobileToggle = document.querySelector("[data-float-mobile-toggle]") as HTMLButtonElement | null;
+	const mobileSheet = document.querySelector("[data-float-mobile-sheet]") as HTMLElement | null;
+	const mobileClose = document.querySelector("[data-float-mobile-close]") as HTMLButtonElement | null;
+	const mobileCopy = document.querySelector("[data-float-mobile-copy]") as HTMLButtonElement | null;
+	const mobileTabbar = document.querySelector(".mobile-tabbar") as HTMLElement | null;
+	const headerDrawer = document.querySelector("[data-mobile-nav]") as HTMLElement | null;
+	const hoverAllowed = globalThis.matchMedia("(hover: hover)").matches;
+	const hoverOpenDelay = 260;
+	const hoverCloseDelay = 450;
+	let hoverOpenTimer: ReturnType<typeof setTimeout> | undefined;
+	let hoverCloseTimer: ReturnType<typeof setTimeout> | undefined;
+	let toastTimer: ReturnType<typeof setTimeout> | undefined;
+	let mobileSheetFocusFrame = 0;
+	let mobileSheetFocusTimer: ReturnType<typeof setTimeout> | undefined;
+	let mobileSheetOwnsTabbarInert = false;
+
+	function cancelHoverClose() {
+		if (hoverCloseTimer) clearTimeout(hoverCloseTimer);
+		hoverCloseTimer = undefined;
+	}
+
+	function cancelHoverOpen() {
+		if (hoverOpenTimer) clearTimeout(hoverOpenTimer);
+		hoverOpenTimer = undefined;
+	}
+
+	function closeAllFloatPopups() {
+		cancelHoverOpen();
+		cancelHoverClose();
+		for (const popup of popups) popup.dataset.state = "closed";
+		for (const toggle of toggles) {
+			toggle.classList.remove("is-open");
+			toggle.setAttribute("aria-expanded", "false");
+		}
+	}
+
+	function cancelScheduledMobileFocus() {
+		if (mobileSheetFocusFrame !== 0) {
+			cancelAnimationFrame(mobileSheetFocusFrame);
+			mobileSheetFocusFrame = 0;
+		}
+		if (mobileSheetFocusTimer !== undefined) {
+			clearTimeout(mobileSheetFocusTimer);
+			mobileSheetFocusTimer = undefined;
+		}
+	}
+
+	function focusInitialMobileAction() {
+		if (
+			!mobileSheet ||
+			mobileSheet.dataset.state !== "open" ||
+			mobileSheet.contains(document.activeElement)
+		) {
+			cancelScheduledMobileFocus();
+			return false;
+		}
+		const firstAction = mobileSheet.querySelector<HTMLElement>(
+			"a, button:not([data-float-mobile-close])",
+		);
+		const target = firstAction ?? mobileClose;
+		if (!target) return false;
+		const style = getComputedStyle(target);
+		if (
+			style.visibility !== "visible" ||
+			style.display === "none" ||
+			target.getClientRects().length === 0
+		) {
+			return false;
+		}
+		target.focus({ preventScroll: true });
+		const focused = mobileSheet.contains(document.activeElement);
+		if (focused) cancelScheduledMobileFocus();
+		return focused;
+	}
+
+	function scheduleInitialMobileFocus() {
+		cancelScheduledMobileFocus();
+		focusInitialMobileAction();
+		if (mobileSheetFocusTimer !== undefined || mobileSheet?.contains(document.activeElement)) return;
+		mobileSheetFocusFrame = requestAnimationFrame(() => {
+			mobileSheetFocusFrame = requestAnimationFrame(() => {
+				mobileSheetFocusFrame = 0;
+				if (focusInitialMobileAction()) return;
+				if (mobileSheet?.dataset.state === "open" && !mobileSheet.contains(document.activeElement)) {
+					mobileSheetFocusTimer = setTimeout(() => {
+						mobileSheetFocusTimer = undefined;
+						focusInitialMobileAction();
+					}, 220);
+				}
+			});
+		});
+	}
+
+	mobileSheet?.addEventListener("transitionend", (event) => {
+		if (event.target === mobileSheet && mobileSheet.dataset.state === "open") {
+			focusInitialMobileAction();
+		}
+	});
+
+	function setMobileSheet(open: boolean, returnFocus = false) {
+		if (!mobileSheet || !mobileToggle) return;
+		const wasOpen = mobileSheet.dataset.state === "open";
+		if (wasOpen === open) {
+			if (!open && returnFocus) mobileToggle.focus({ preventScroll: true });
+			return;
+		}
+		cancelScheduledMobileFocus();
+		mobileSheet.dataset.state = open ? "open" : "closed";
+		mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
+		mobileToggle.classList.toggle("is-open", open);
+		document.body.classList.toggle("floating-sheet-open", open);
+		if (open) {
+			if (mobileTabbar && !mobileTabbar.inert) {
+				mobileTabbar.inert = true;
+				mobileSheetOwnsTabbarInert = true;
+			}
+			scheduleInitialMobileFocus();
+		} else {
+			const shouldReleaseTabbarInert =
+				mobileSheetOwnsTabbarInert && headerDrawer?.dataset.state !== "open";
+			mobileSheetOwnsTabbarInert = false;
+			if (mobileTabbar && shouldReleaseTabbarInert) {
+				mobileTabbar.inert = false;
+			}
+			if (returnFocus) mobileToggle.focus({ preventScroll: true });
+		}
+	}
+
+	function scheduleHoverClose() {
+		if (!hoverAllowed) return;
+		cancelHoverClose();
+		hoverCloseTimer = setTimeout(closeAllFloatPopups, hoverCloseDelay);
+	}
+
+	function showFloatToast(message: string) {
+		if (!toast) return;
+		toast.textContent = message;
+		toast.dataset.state = "visible";
+		if (toastTimer) clearTimeout(toastTimer);
+		toastTimer = setTimeout(() => {
+			toast.dataset.state = "hidden";
+		}, 2200);
+	}
+
+	async function copyCurrentLink() {
+		const url = globalThis.location.href;
+		try {
+			if (navigator.clipboard?.writeText) {
+				await navigator.clipboard.writeText(url);
+				showFloatToast(rail?.dataset.copiedMessage ?? "");
+				return;
+			}
+		} catch {
+			// Fall through to the legacy clipboard path.
+		}
+		const textarea = document.createElement("textarea");
+		textarea.value = url;
+		textarea.setAttribute("readonly", "");
+		textarea.style.position = "fixed";
+		textarea.style.opacity = "0";
+		document.body.appendChild(textarea);
+		textarea.select();
+		let copied = false;
+		try {
+			copied = (
+				document as unknown as { execCommand(command: string): boolean }
+			).execCommand("copy");
+		} catch {
+			copied = false;
+		}
+		textarea.remove();
+		showFloatToast(
+			copied
+				? rail?.dataset.copiedMessage ?? ""
+				: rail?.dataset.copyFailedMessage ?? "",
+		);
+	}
+
+	for (const toggle of toggles) {
+		toggle.addEventListener("click", (event) => {
+			event.stopPropagation();
+			cancelHoverClose();
+			setMobileSheet(false);
+			const target = document.getElementById(toggle.dataset.floatTarget ?? "");
+			const willOpen = target?.dataset.state !== "open";
+			closeAllFloatPopups();
+			if (willOpen && target) {
+				target.dataset.state = "open";
+				toggle.classList.add("is-open");
+				toggle.setAttribute("aria-expanded", "true");
+			}
+		});
+	}
+	for (const item of items) {
+		item.addEventListener("mouseenter", () => {
+			if (!hoverAllowed) return;
+			cancelHoverClose();
+			cancelHoverOpen();
+			hoverOpenTimer = setTimeout(() => {
+				const toggle = item.querySelector("[data-float-toggle]") as HTMLButtonElement | null;
+				const target = document.getElementById(toggle?.dataset.floatTarget ?? "");
+				if (!toggle || !target || target.dataset.state === "open") return;
+				for (const popup of popups) popup.dataset.state = popup === target ? "open" : "closed";
+				for (const candidate of toggles) {
+					const open = candidate === toggle;
+					candidate.classList.toggle("is-open", open);
+					candidate.setAttribute("aria-expanded", open ? "true" : "false");
+				}
+			}, hoverOpenDelay);
+		});
+		item.addEventListener("mouseleave", () => {
+			cancelHoverOpen();
+			scheduleHoverClose();
+		});
+	}
+	for (const popup of popups) {
+		popup.addEventListener("click", (event) => event.stopPropagation());
+	}
+	mobileToggle?.addEventListener("click", (event) => {
+		event.stopPropagation();
+		closeAllFloatPopups();
+		setMobileSheet(mobileSheet?.dataset.state !== "open");
+	});
+	mobileClose?.addEventListener("click", () => setMobileSheet(false, true));
+	mobileCopy?.addEventListener("click", () => {
+		void copyCurrentLink();
+		setMobileSheet(false, true);
+	});
+	mobileSheet?.addEventListener("click", (event) => event.stopPropagation());
+	document.addEventListener("click", (event) => {
+		closeAllFloatPopups();
+		const target = event.target;
+		if (
+			mobileSheet?.dataset.state === "open" &&
+			target instanceof Node &&
+			!mobileSheet.contains(target) &&
+			!mobileToggle?.contains(target)
+		) {
+			setMobileSheet(false);
+		}
+	});
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape" || event.defaultPrevented) return;
+		const openToggle = toggles.find((toggle) => toggle.getAttribute("aria-expanded") === "true");
+		const mobileOpen = mobileSheet?.dataset.state === "open";
+		if (!mobileOpen && !openToggle) return;
+		event.preventDefault();
+		if (mobileOpen) {
+			setMobileSheet(false, true);
+			return;
+		}
+		closeAllFloatPopups();
+		openToggle?.focus({ preventScroll: true });
+	});
+
+	for (const shareButton of Array.from(document.querySelectorAll("[data-share-network]"))) {
+		shareButton.addEventListener("click", () => {
+			const network = (shareButton as HTMLElement).dataset.shareNetwork;
+			if (!network || network === "copy" || network === "wechat") {
+				void copyCurrentLink();
+				return;
+			}
+			const url = encodeURIComponent(globalThis.location.href);
+			const title = encodeURIComponent(document.title);
+			const shareUrls: Record<string, string> = {
+				weibo: `https://service.weibo.com/share/share.php?url=${url}&title=${title}`,
+				qq: `https://connect.qq.com/widget/shareqq/index.html?url=${url}&title=${title}`,
+				linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+				facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+				x: `https://twitter.com/intent/tweet?url=${url}&text=${title}`,
+			};
+			const target = shareUrls[network];
+			if (target) globalThis.open(target, "_blank", "noopener,noreferrer");
+		});
+	}
+
+	const updateFloatVisibility = () => {
+		if (topButton) topButton.dataset.visible = window.scrollY > 320 ? "true" : "false";
+	};
+	updateFloatVisibility();
+	window.addEventListener("scroll", updateFloatVisibility, { passive: true });
+	topButton?.addEventListener("click", () => {
+		globalThis.scrollTo({ top: 0, behavior: "smooth" });
+	});
+</script>

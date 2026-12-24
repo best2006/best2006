@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "collection": "projects",
+  "classification": "internal-controlled-data",
+  "publicExposure": {
+    "publicRoute": false,
+    "publicSearch": false,
+    "publicSitemap": false,
+    "publicReferenceResolution": false,
+    "publicCache": false,
+    "publicMediaDelivery": false,
+    "publicQueryType": false,
+    "publicContentCenter": false
+  },
+  "routable": false,
+  "supports": ["drafts", "revisions"],
+  "hiddenIsNotPermission": {
+    "statement": "EmDash hidden 只从后台侧栏、仪表盘快捷操作和内容卡片隐藏；集合仍可通过 API、MCP、plugin hooks 与直接 /content/:collection URL 访问。因此不能以 hidden 作为权限结论。",
+    "source": "node_modules/emdash/src/seed/types.ts SeedCollection.hidden 文档注释（EmDash 1.8.0）"
+  },
+  "serverSidePermission": {
+    "required": true,
+    "enforcementPoint": "服务端（EmDash API/插件路由/服务端页面数据读取）；不得依赖前端隐藏、robots.txt、preview token 或 hidden 标志。",
+    "model": {
+      "anonymous": "无任何读取权限；公开查询/搜索/Sitemap/引用解析统一排除。",
+      "enterprise_editor": "仅可读取/编辑被授权的 Project；受控字段（客户联系人、详细地址、合同、授权文件）需额外角色权限。",
+      "reviewer": "可审核并设置 public_reuse_status；不得绕过证据与授权范围。",
+      "admin": "可管理权限与审计日志；所有访问仍记录审计。"
+    },
+    "roleEnforcement": "EmDash 固定角色不等同于 Collection ACL；Project 的最小权限读/写/字段级控制必须由受信原生插件或服务端访问层实现并测试。",
+    "denyByDefault": true,
+    "fieldLevelControls": {
+      "extraRestrictedFields": ["client_contact", "site_address", "contract_refs", "authorization_refs", "internal_notes", "evidence_refs"],
+      "note": "上述字段仅授权角色可读；任何公开响应、错误信息、日志摘要不得包含原值。"
+    }
+  },
+  "privateEvidenceStorage": {
+    "required": true,
+    "storageClass": "independent-private-bucket",
+    "mustNotUse": ["R2 MEDIA public binding / R2 Custom Domain", "/_emdash/api/media/file", "public CDN", "public cache"],
+    "access": "服务端鉴权读取，返回 Cache-Control: no-store，记录访问审计",
+    "retention": "留存期限、删除/导出与撤回流程在实施前冻结；撤回授权后立即停止复用并触发复核/下架。"
+  },
+  "audit": {
+    "required": true,
+    "appendOnly": true,
+    "events": [
+      { "action": "project.read", "fields": ["actorId", "projectId", "result", "timestamp", "requestId"] },
+      { "action": "project.create", "fields": ["actorId", "projectId", "result", "timestamp", "requestId"] },
+      { "action": "project.update", "fields": ["actorId", "projectId", "changedFieldsSummary", "result", "timestamp", "requestId"] },
+      { "action": "project.publish_state_change", "fields": ["actorId", "projectId", "from", "to", "result", "timestamp"] },
+      { "action": "project.private_media.read", "fields": ["actorId", "mediaId", "projectId", "result", "timestamp", "requestId"] },
+      { "action": "project.private_media.download", "fields": ["actorId", "mediaId", "projectId", "result", "timestamp", "requestId"] },
+      { "action": "project.export", "fields": ["actorId", "projectId", "format", "result", "timestamp", "requestId"] }
+    ],
+    "redaction": "审计日志不得记录客户联系人、详细地址、合同原文或证据原文，只记录资源 ID 与脱敏摘要。"
+  },
+  "preview": {
+    "tokenSufficient": false,
+    "rule": "预览 Token 无用户身份且不可单独撤销；Project/证据不得仅靠预览链接访问，必须使用身份权限与独立访问策略。"
+  },
+  "editorialBoundary": {
+    "projectIsNotPublicCase": true,
+    "rule": "Project 不是 Case 的别名；不得把 Project 改为公开状态、复制为公开路由或直接输出到公开缓存。公开 Case 必须经 case-source-policy 审核发布。"
+  }
+}

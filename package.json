@@ -1,0 +1,39 @@
+{
+  "name": "multi-industry-theme",
+  "version": "0.0.3",
+  "private": true,
+  "type": "module",
+  "emdash": {
+    "label": "Starter",
+    "seed": "seed/seed.json"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && cf deploy --prebuilt",
+    "typecheck": "astro check",
+    "validate-packs": "node scripts/validate-packs.mjs",
+    "compose-seed": "node scripts/compose-seed.mjs",
+    "generate-content-routes": "node scripts/generate-content-routes.mjs",
+    "validate-deployment": "node scripts/validate-deployment.mjs",
+    "test:deployment": "node --test tests/deployment/*.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/react": "^7.1.10",
+    "@emdash-cms/cloudflare": "^1.8.0",
+    "astro": "^7.5.0",
+    "emdash": "^1.8.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20260820.1",
+    "@tailwindcss/vite": "4.3.5",
+    "cf": "^1.1.0",
+    "tailwindcss": "4.3.5",
+    "wrangler": "^4.171.0"
+  }
+}

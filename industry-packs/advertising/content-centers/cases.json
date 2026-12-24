@@ -1,0 +1,35 @@
+{
+  "id": "cases",
+  "collection": "cases",
+  "label": "案例中心",
+  "route": "/cases",
+  "listRoute": "/cases/",
+  "detailRoute": "/cases/[slug]",
+  "listTemplate": "content-center/list",
+  "detailTemplate": "content-center/detail",
+  "taxonomies": ["case_category", "tag"],
+  "taxonomyRoutes": [
+    { "taxonomy": "case_category", "listRoute": "/cases/category/[slug]", "indexable": "by-audit", "noindexByDefault": true },
+    { "taxonomy": "tag", "listRoute": "/cases/tag/[slug]", "indexable": false, "noindexByDefault": true }
+  ],
+  "filterFields": ["primary_module"],
+  "excludedFilterFields": ["project", "evidence_refs", "image_authorization_refs", "independent_source_evidence_refs"],
+  "excludedFilterReason": "project 为内部关联引用，不得作为公开筛选或引用解析入口；证据字段不公开筛选。",
+  "moduleIds": ["storefront", "letters", "lightbox", "wayfinding", "facility", "printing", "landscape", "metal", "display", "site-pack"],
+  "locales": ["zh-cn", "en", "es", "ru", "ar"],
+  "indexable": true,
+  "indexPolicy": {
+    "detailIndexable": "仅已发布、已审批且完成脱敏/授权的案例详情页可索引",
+    "listIndexable": true,
+    "filteredOrSearchNoindex": true,
+    "tagAggregationNoindex": true,
+    "categoryAggregation": "by-audit"
+  },
+  "pagination": { "mode": "cursor", "defaultLimit": 12, "maxLimit": 48 },
+  "publicOnly": true,
+  "publishedOnly": true,
+  "publicDataOnly": true,
+  "publishGate": "public_claim_status == 'public_approved' and (project_cases child link count == 1 or approved independent source)",
+  "neverExpose": ["project", "projects", "evidence_refs", "internal_notes", "client_contact", "site_address", "contract_refs"],
+  "governanceFile": "governance/case-source-policy.json"
+}

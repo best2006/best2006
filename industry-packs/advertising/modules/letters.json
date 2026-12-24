@@ -1,0 +1,42 @@
+{
+  "code": "P02",
+  "id": "letters",
+  "name": "发光字与立体字",
+  "nameEn": "Illuminated & Dimensional Letters",
+  "type": "core",
+  "summary": "背发光字、正面发光字、不发光立体字及字牌制作。",
+  "requiredCollections": [
+    "products",
+    "projects",
+    "cases",
+    "solutions",
+    "knowledge"
+  ],
+  "contentCenters": [
+    "products",
+    "cases",
+    "solutions",
+    "knowledge"
+  ],
+  "dependencies": [
+    "storefront"
+  ],
+  "defaultEnabled": true,
+  "defaultState": {
+    "supported": true,
+    "enabled": true,
+    "capabilityVerified": false,
+    "publicClaimAllowed": false
+  },
+  "enablementPolicy": {
+    "capabilityVerification": "before-public-claim",
+    "capabilityVerificationScope": "行业包支持不推断企业实际能力；依赖模块 storefront 必须处于 supported，企业启用状态独立管理。"
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "boundary": "仅覆盖发光字与立体字产品、工程与内容表达；不推断企业生产能力或资质。",
+  "publicRules": {
+    "hideEntryWhenDisabled": true,
+    "preserveAdminDataWhenDisabled": true,
+    "publicClaimRequiresVerifiedCapability": true
+  }
+}

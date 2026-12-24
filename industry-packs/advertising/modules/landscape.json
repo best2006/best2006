@@ -1,0 +1,38 @@
+{
+  "code": "P07",
+  "id": "landscape",
+  "name": "绿植墙与景观装置",
+  "nameEn": "Living Walls & Landscape Installations",
+  "type": "optional",
+  "summary": "绿植墙、仿真/真植景观装置与商业空间景观配套。",
+  "requiredCollections": [
+    "products",
+    "projects",
+    "cases",
+    "solutions"
+  ],
+  "contentCenters": [
+    "products",
+    "cases",
+    "solutions"
+  ],
+  "dependencies": [],
+  "defaultEnabled": false,
+  "defaultState": {
+    "supported": true,
+    "enabled": false,
+    "capabilityVerified": false,
+    "publicClaimAllowed": false
+  },
+  "enablementPolicy": {
+    "capabilityVerification": "before-enable",
+    "capabilityVerificationScope": "企业按需启用；启用与公开宣称前必须完成能力核验，涉及养护、防火或灌溉等事实须有证据。"
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "boundary": "可选业务；不推断企业具备绿植墙设计、施工或养护能力。",
+  "publicRules": {
+    "hideEntryWhenDisabled": true,
+    "preserveAdminDataWhenDisabled": true,
+    "publicClaimRequiresVerifiedCapability": true
+  }
+}

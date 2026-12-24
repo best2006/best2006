@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "status": "placeholder",
+  "globalBaseUrl": null,
+  "chinaBaseUrl": null,
+  "publicDeliveryRequiresApproval": true,
+  "privateEvidence": {
+    "publicBucketAllowed": false,
+    "publicCdnAllowed": false,
+    "requiresServerAuthorization": true,
+    "requiresAuditRecord": true,
+    "cacheControl": "no-store"
+  },
+  "note": "Public CDN origins are deployment configuration. No secrets or vendor-account facts belong here."
+}

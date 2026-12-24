@@ -1,0 +1,40 @@
+{
+  "code": "P04",
+  "id": "wayfinding",
+  "name": "标识导视与信息展示",
+  "nameEn": "Wayfinding & Information Signage",
+  "type": "core",
+  "summary": "楼层索引、门牌功能标识、安全警示标识与信息展示系统。",
+  "requiredCollections": [
+    "products",
+    "projects",
+    "cases",
+    "solutions",
+    "knowledge"
+  ],
+  "contentCenters": [
+    "products",
+    "cases",
+    "solutions",
+    "knowledge"
+  ],
+  "dependencies": [],
+  "defaultEnabled": true,
+  "defaultState": {
+    "supported": true,
+    "enabled": true,
+    "capabilityVerified": false,
+    "publicClaimAllowed": false
+  },
+  "enablementPolicy": {
+    "capabilityVerification": "before-public-claim",
+    "capabilityVerificationScope": "行业包支持不推断企业实际能力；企业公开宣称导视标识能力前必须完成能力核验和公开许可。"
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "boundary": "覆盖标识导视与信息展示；安全与消防类标识事实须以已核验标准与证据为准，不虚构合规认证。",
+  "publicRules": {
+    "hideEntryWhenDisabled": true,
+    "preserveAdminDataWhenDisabled": true,
+    "publicClaimRequiresVerifiedCapability": true
+  }
+}

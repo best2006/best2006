@@ -1,0 +1,35 @@
+---
+interface Props {
+	kind?: "empty" | "error" | "not-found" | "disabled" | "success" | "info" | "loading";
+	title: string;
+	message?: string | null;
+	actionHref?: string | null;
+	actionLabel?: string | null;
+}
+
+const {
+	kind = "info",
+	title,
+	message = null,
+	actionHref = null,
+	actionLabel = null,
+} = Astro.props;
+const role = kind === "error" || kind === "not-found" ? "alert" : "status";
+---
+
+<section
+	class:list={["state-panel", `state-panel--${kind}`]}
+	role={role}
+	aria-busy={kind === "loading" ? "true" : undefined}
+	data-state={kind}
+>
+	<h2>{title}</h2>
+	{message && <p>{message}</p>}
+	{
+		actionHref && actionLabel && (
+			<a class="button" href={actionHref}>
+				{actionLabel}
+			</a>
+		)
+	}
+</section>

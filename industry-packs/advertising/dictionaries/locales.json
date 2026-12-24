@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "owner": "industry-pack-input; runtime i18n configuration belongs to the generic theme / Astro i18n task",
+  "defaultLocale": "zh-cn",
+  "prefixDefaultLocale": false,
+  "defaultLocalePrefix": "",
+  "locales": [
+    {
+      "code": "zh-cn",
+      "bcp47": "zh-CN",
+      "label": "简体中文",
+      "nativeLabel": "简体中文",
+      "dir": "ltr",
+      "routePrefix": "",
+      "contentStatus": "source-locale",
+      "fallbackChain": []
+    },
+    {
+      "code": "en",
+      "bcp47": "en",
+      "label": "English",
+      "nativeLabel": "English",
+      "dir": "ltr",
+      "routePrefix": "/en",
+      "contentStatus": "translation-owned-by-emdash",
+      "fallbackChain": ["zh-cn"]
+    },
+    {
+      "code": "es",
+      "bcp47": "es",
+      "label": "Español",
+      "nativeLabel": "Español",
+      "dir": "ltr",
+      "routePrefix": "/es",
+      "contentStatus": "translation-owned-by-emdash",
+      "fallbackChain": ["en", "zh-cn"]
+    },
+    {
+      "code": "ru",
+      "bcp47": "ru",
+      "label": "Русский",
+      "nativeLabel": "Русский",
+      "dir": "ltr",
+      "routePrefix": "/ru",
+      "contentStatus": "translation-owned-by-emdash",
+      "fallbackChain": ["en", "zh-cn"]
+    },
+    {
+      "code": "ar",
+      "bcp47": "ar",
+      "label": "العربية",
+      "nativeLabel": "العربية",
+      "dir": "rtl",
+      "routePrefix": "/ar",
+      "contentStatus": "translation-owned-by-emdash",
+      "fallbackChain": ["en", "zh-cn"]
+    }
+  ],
+  "translationModel": {
+    "owner": "emdash",
+    "description": "动态内容翻译（Content types/entries、Taxonomy terms、Menus）由 EmDash 翻译模型负责；本包只提供语言输入、默认语言与缺失翻译策略，不建立第二套翻译表。",
+    "astroI18nConfig": "not modified by BE-01; enabling Astro i18n (zh-cn/en/es/ru/ar, default zh-cn without prefix, prefixDefaultLocale false, ar dir=rtl with CSS logical properties) is handed off to the generic theme/frontend task"
+  },
+  "missingTranslationPolicy": {
+    "fallbackRenderAllowed": true,
+    "renderLocaleMustBeAnnotated": true,
+    "recordAsTranslated": false,
+    "publishUnverifiedTranslation": false,
+    "rule": "缺译内容保持待验证/未翻译状态，可回退显示源语言或已人工审核的回退语言并标注实际语言；不得把缺译或自动翻译写成已翻译，也不得让未审核的自动翻译直接作为已发布事实。",
+    "machineTranslationDraftStatus": "draft",
+    "hreflangRule": "仅对实际存在且已人工审核的翻译输出 hreflang/alternate；缺译不输出虚假 alternate。"
+  }
+}

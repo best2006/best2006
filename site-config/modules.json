@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "placeholder-enterprise-enablement",
+  "packId": "advertising",
+  "packVersion": "1.0.0",
+  "defaults": {
+    "storefront": {
+      "enabled": true,
+      "capabilityVerified": false,
+      "publicClaimAllowed": false
+    },
+    "letters": {
+      "enabled": true,
+      "capabilityVerified": false,
+      "publicClaimAllowed": false
+    },
+    "lightbox": {
+      "enabled": true,
+      "capabilityVerified": false,
+      "publicClaimAllowed": false
+    },
+    "wayfinding": {
+      "enabled": true,
+      "capabilityVerified": false,
+      "publicClaimAllowed": false
+    },
+    "facility": {
+      "enabled": false,
+      "capabilityVerified": false,
+      "publicClaimAllowed": false
+    },
+    "printing": {
+      "enabled": true,
+      "capabilityVerified": false,
+      "publicClaimAllowed": false
+    },
+    "landscape": {
+      "enabled": false,
+      "capabilityVerified": false,
+      "publicClaimAllowed": false
+    },
+    "metal": {
+      "enabled": false,
+      "capabilityVerified": false,
+      "publicClaimAllowed": false
+    },
+    "display": {
+      "enabled": false,
+      "capabilityVerified": false,
+      "publicClaimAllowed": false
+    },
+    "site-pack": {
+      "enabled": true,
+      "capabilityVerified": false,
+      "publicClaimAllowed": false
+    }
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "note": "Enterprise enablement placeholders only. Enabling or hiding an entry never deletes CMS data and does not verify enterprise capability."
+}

@@ -1,0 +1,43 @@
+{
+  "code": "P01",
+  "id": "storefront",
+  "name": "门头招牌与商业门面",
+  "nameEn": "Storefront Signage & Commercial Facade",
+  "type": "core",
+  "summary": "门头招牌、门头底板与商业门面整体形象。",
+  "requiredCollections": [
+    "products",
+    "projects",
+    "cases",
+    "solutions",
+    "services",
+    "knowledge"
+  ],
+  "contentCenters": [
+    "products",
+    "cases",
+    "solutions",
+    "services",
+    "knowledge"
+  ],
+  "dependencies": [],
+  "defaultEnabled": true,
+  "defaultState": {
+    "supported": true,
+    "enabled": true,
+    "capabilityVerified": false,
+    "publicClaimAllowed": false
+  },
+  "enablementPolicy": {
+    "capabilityVerification": "before-public-claim",
+    "capabilityVerificationScope": "行业包支持不推断企业实际能力；企业公开宣称门头招牌与商业门面能力前必须完成能力核验和公开许可。"
+  },
+  "offBehavior": "hide-entry-preserve-data",
+  "boundary": "覆盖门头招牌与商业门面相关的产品、案例、方案、服务与知识；DEMO 显示标签“门头店招与商业门面”仅为显示别名，正式名称为“门头招牌与商业门面”。",
+  "publicRules": {
+    "hideEntryWhenDisabled": true,
+    "preserveAdminDataWhenDisabled": true,
+    "publicClaimRequiresVerifiedCapability": true,
+    "displayAliasFile": "dictionaries/display-aliases.json"
+  }
+}

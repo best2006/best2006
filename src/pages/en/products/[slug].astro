@@ -1,0 +1,12 @@
+---
+import Page from "../../products/[slug].astro";
+import {
+	applyContentCenterResponseStatus,
+	prepareContentCenterDetailRoute,
+} from "../../../components/content/route-preflight.ts";
+
+const preflight = await prepareContentCenterDetailRoute(Astro, "products");
+applyContentCenterResponseStatus(Astro, preflight.status);
+---
+
+<Page preflight={preflight} />

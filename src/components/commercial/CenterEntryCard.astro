@@ -1,0 +1,221 @@
+---
+import type { TaxonomyTerm } from "emdash";
+import type { ContentEntry, Locale } from "../../lib/emdash/types.ts";
+import type { PublicCenterCollection } from "../../lib/content/contracts.ts";
+import { toPublicCard } from "../content/card.ts";
+import { entryDataLocale, publicEntryPath } from "../content/routing.ts";
+import MediaFigure from "../content/MediaFigure.astro";
+import { createTranslator, describeContentLocale } from "../../i18n/index.ts";
+import { formatPublicDate } from "../../i18n/format.ts";
+import { localizedPath } from "../../lib/emdash/locales.ts";
+import { estimateReadingMinutes } from "../../lib/content/reading-time.ts";
+import { resolveModuleRuntime, visibleModuleIds } from "../../theme/module-visibility.ts";
+import {
+	cleanText,
+	publicFieldLabel,
+	publicOptionLabel,
+	recordList,
+	textList,
+} from "./center-card-data.ts";
+
+interface Props {
+	entry: ContentEntry<Record<string, unknown>>;
+	centerId: PublicCenterCollection;
+	locale: Locale;
+	terms?: readonly TaxonomyTerm[];
+	index?: number;
+}
+
+const { entry, centerId, locale, terms = [], index = 0 } = Astro.props;
+const data = entry.data;
+const card = toPublicCard(entry, centerId);
+const href = publicEntryPath(centerId, entry, locale) ?? undefined;
+const { t } = createTranslator(locale);
+const published = formatPublicDate(card.publishedAt, locale);
+const actualLocale = entryDataLocale(data);
+const fallbackDescription =
+	actualLocale && actualLocale !== locale
+		? describeContentLocale(locale, actualLocale)
+		: null;
+const fallbackContentLang =
+	fallbackDescription?.isFallback === true ? fallbackDescription.renderedBcp47 : undefined;
+const fallbackContentDir =
+	fallbackDescription?.isFallback === true ? fallbackDescription.renderedDir : undefined;
+const isPreviewFixture =
+	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1" && data.preview_fixture === true;
+let previewLabel = "";
+if (isPreviewFixture) {
+	previewLabel = (await import("./preview-copy.ts")).getPreviewCopy(locale)["preview.badge"];
+}
+
+const serviceDeliverables =
+	centerId === "services" ? textList(data.deliverables).slice(0, 3) : [];
+const problemStatement = centerId === "solutions" ? cleanText(data.problem_statement) : "";
+const applicableConditions = centerId === "solutions" ? cleanText(data.applicable_conditions) : "";
+const solutionComponents =
+	centerId === "solutions"
+		? recordList(data.solution_components)
+				.map((component) => cleanText(component.component_label))
+				.filter(Boolean)
+				.slice(0, 4)
+		: [];
+const publicClient = centerId === "cases" ? cleanText(data.public_client_name) : "";
+const isFaq = centerId === "knowledge" && card.articleType === "faq_explain";
+const contentFormat = centerId === "knowledge" ? cleanText(data.content_format) : "";
+const articleType =
+	centerId === "knowledge" && card.articleType
+		? isFaq
+			? t("content.faqShort")
+			: contentFormat
+				? publicOptionLabel("content_format", contentFormat, locale)
+				: publicOptionLabel("article_type", card.articleType, locale)
+		: "";
+const author = centerId === "knowledge" ? cleanText(data.author_name) : "";
+const readingMinutes =
+	centerId === "knowledge" ? estimateReadingMinutes(data.body) : null;
+const primaryModule = centerId === "knowledge" ? cleanText(data.primary_module) : "";
+const relatedModule =
+	primaryModule &&
+	primaryModule !== "general" &&
+	(visibleModuleIds(resolveModuleRuntime()) as readonly string[]).includes(primaryModule)
+		? primaryModule
+		: "";
+const relatedProductHref = relatedModule
+	? `${localizedPath(locale, "/products/")}?filter.primary_module=${encodeURIComponent(relatedModule)}`
+	: null;
+const relatedServiceHref = relatedModule
+	? `${localizedPath(locale, "/services/")}?filter.primary_module=${encodeURIComponent(relatedModule)}`
+	: null;
+const hasMedia = Boolean(card.media) && centerId !== "services";
+const serviceIconPaths = [
+	"M4 19h16M6 16l3-8 3 5 3-9 3 12M4 5h4",
+	"M4 5h16v14H4zM8 9h8M8 13h5M8 17h3",
+	"M5 4h14v16H5zM8 8h8M8 12h8M8 16h5",
+	"M4 17h16M6 17V8l6-4 6 4v9M9 12h6",
+	"M3 16h18M5 16V7h9v9M14 10h4l3 3v3M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
+	"m5 12 4 4L19 6M4 4h7M4 8h4M4 20h16",
+];
+const serviceIconPath = serviceIconPaths[index % serviceIconPaths.length]!;
+---
+
+<article
+	class:list={[
+		"commercial-entry-card",
+		`commercial-entry-card--${centerId}`,
+		!hasMedia && "commercial-entry-card--text",
+		isFaq && "commercial-entry-card--faq",
+		isPreviewFixture && "commercial-entry-card--preview",
+	]}
+>
+	{
+		hasMedia && (
+			<a
+				class="commercial-entry-card__media"
+				href={href}
+				aria-disabled={href ? undefined : "true"}
+				aria-hidden={centerId === "products" ? "true" : undefined}
+				tabindex={centerId === "products" || !href ? -1 : undefined}
+			>
+				<MediaFigure
+					image={card.media}
+					alt={card.title}
+					className="commercial-entry-card__figure"
+					priority={index < 3}
+					contentLang={fallbackContentLang}
+					contentDir={fallbackContentDir}
+				/>
+				{isPreviewFixture && <span class="commercial-entry-card__media-label">{previewLabel}</span>}
+			</a>
+		)
+	}
+	<div class="commercial-entry-card__body">
+		<div class="commercial-entry-card__meta">
+			{isPreviewFixture && !hasMedia && <span class="badge">{previewLabel}</span>}
+			{articleType && <span class="commercial-entry-card__type">{articleType}</span>}
+			{terms.slice(0, 2).map((term) => <span class="chip">{term.label}</span>)}
+		</div>
+
+		{
+			centerId === "services" && (
+				<span class="commercial-entry-card__icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+						<path d={serviceIconPath} />
+					</svg>
+				</span>
+			)
+		}
+
+		<h3 lang={fallbackContentLang} dir={fallbackContentDir}>
+			{centerId === "products" ? (
+				card.title
+			) : (
+				<a href={href} aria-disabled={href ? undefined : "true"}>{card.title}</a>
+			)}
+		</h3>
+		{centerId !== "products" && card.excerpt && (
+			<p class="commercial-entry-card__excerpt" lang={fallbackContentLang} dir={fallbackContentDir}>{card.excerpt}</p>
+		)}
+		{
+			fallbackDescription?.isFallback && (
+				<span class="chip commercial-entry-card__fallback">
+					{t("fallback.renderedIn", { language: fallbackDescription.renderedLabel })}
+				</span>
+			)
+		}
+
+		{
+			centerId === "services" && serviceDeliverables.length > 0 && (
+				<ul class="commercial-entry-card__checks">
+					{serviceDeliverables.map((item) => <li><span aria-hidden="true">✓</span>{item}</li>)}
+				</ul>
+			)
+		}
+
+		{
+			centerId === "solutions" && (problemStatement || solutionComponents.length > 0 || applicableConditions) && (
+				<div class="commercial-entry-card__solution-facts">
+					{problemStatement && <p><strong>{publicFieldLabel(centerId, "problem_statement", locale)}</strong>{problemStatement}</p>}
+					{solutionComponents.length > 0 && <p><strong>{t("content.compositionTitle")}</strong>{solutionComponents.join(" + ")}</p>}
+					{applicableConditions && <p><strong>{publicFieldLabel(centerId, "applicable_conditions", locale)}</strong>{applicableConditions}</p>}
+				</div>
+			)
+		}
+
+		{
+			centerId === "cases" && publicClient && (
+				<p class="commercial-entry-card__client"><span>{publicFieldLabel(centerId, "public_client_name", locale)}</span>{publicClient}</p>
+			)
+		}
+
+		{
+			centerId === "knowledge" && (author || published || readingMinutes !== null) && (
+				<div class="commercial-entry-card__byline">
+					{published && <time datetime={card.publishedAt?.toISOString()}>{published}</time>}
+					{readingMinutes !== null && (
+						<span>{t("content.readingTime", { minutes: readingMinutes })}</span>
+					)}
+					{author && <span>{t("content.author", { author })}</span>}
+				</div>
+			)
+		}
+		{
+			centerId === "knowledge" && relatedProductHref && relatedServiceHref && (
+				<div class="commercial-entry-card__related">
+					<a href={relatedProductHref}>{t("content.relatedProducts")}</a>
+					<a href={relatedServiceHref}>{t("content.relatedServices")}</a>
+				</div>
+			)
+		}
+
+		{
+			centerId !== "services" && centerId !== "cases" && centerId !== "products" && (
+				<a class="commercial-entry-card__cta" href={href} aria-disabled={href ? undefined : "true"}>
+					{t("common.viewDetails")}<span class="precision-arrow" aria-hidden="true">→</span>
+				</a>
+			)
+		}
+	</div>
+	{centerId === "products" && (
+		<a class="commercial-entry-card__overlay" href={href} aria-disabled={href ? undefined : "true"} aria-label={card.title}></a>
+	)}
+</article>

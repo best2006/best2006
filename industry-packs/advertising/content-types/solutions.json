@@ -1,0 +1,228 @@
+{
+  "id": "solutions",
+  "label": "解决方案",
+  "public": true,
+  "taxonomies": ["solution_category", "tag"],
+  "tagTaxonomy": "tag",
+  "collection": {
+    "slug": "solutions",
+    "label": "解决方案",
+    "labelSingular": "解决方案",
+    "description": "场景/问题导向的解决方案：场景问题、方案定义、适用与排除条件、方案组成、关联内容与 CTA。首期使用 Portable Text 与结构化 Repeater，不启用任意拖拽 Blocks 页面编辑器。",
+    "urlPattern": "/solutions/{slug}",
+    "routable": true,
+    "supports": ["drafts", "revisions", "preview", "search", "seo"],
+    "sortOrder": 40,
+    "group": "content",
+    "titleField": "title",
+    "fields": [
+      {
+        "slug": "title",
+        "label": "方案标题",
+        "type": "string",
+        "required": true,
+        "searchable": true,
+        "validation": { "minLength": 1, "maxLength": 200 }
+      },
+      {
+        "slug": "excerpt",
+        "label": "摘要",
+        "type": "text",
+        "validation": { "maxLength": 600 }
+      },
+      {
+        "slug": "cover",
+        "label": "封面图",
+        "type": "image"
+      },
+      {
+        "slug": "body",
+        "label": "正文",
+        "type": "portableText",
+        "searchable": true
+      },
+      {
+        "slug": "primary_module",
+        "label": "主业务模块",
+        "type": "select",
+        "defaultValue": "general",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "general",
+            "storefront",
+            "letters",
+            "lightbox",
+            "wayfinding",
+            "facility",
+            "printing",
+            "landscape",
+            "metal",
+            "display",
+            "site-pack"
+          ]
+        }
+      },
+      {
+        "slug": "problem_statement",
+        "label": "场景与问题",
+        "type": "text"
+      },
+      {
+        "slug": "solution_definition",
+        "label": "方案定义",
+        "type": "text"
+      },
+      {
+        "slug": "applicable_conditions",
+        "label": "适用条件",
+        "type": "text"
+      },
+      {
+        "slug": "exclusion_conditions",
+        "label": "排除条件",
+        "type": "text"
+      },
+      {
+        "slug": "solution_components",
+        "label": "方案组成",
+        "type": "repeater",
+        "validation": {
+          "maxItems": 20,
+          "subFields": [
+            { "slug": "component_label", "label": "组成项", "type": "string" },
+            { "slug": "component_note", "label": "说明", "type": "text" }
+          ]
+        }
+      },
+      {
+        "slug": "cta_label",
+        "label": "CTA 文案",
+        "type": "string",
+        "validation": { "maxLength": 80 }
+      },
+      {
+        "slug": "cta_url",
+        "label": "CTA 链接",
+        "type": "url"
+      },
+      {
+        "slug": "related_products",
+        "label": "关联产品",
+        "type": "reference",
+        "validation": {
+          "relation": "solution_products",
+          "relationSide": "parent",
+          "multiple": true
+        }
+      },
+      {
+        "slug": "related_cases",
+        "label": "关联案例",
+        "type": "reference",
+        "validation": {
+          "relation": "solution_cases",
+          "relationSide": "parent",
+          "multiple": true
+        }
+      },
+      {
+        "slug": "related_services",
+        "label": "关联服务",
+        "type": "reference",
+        "validation": {
+          "relation": "solution_services",
+          "relationSide": "parent",
+          "multiple": true
+        }
+      },
+      {
+        "slug": "evidence_refs",
+        "label": "证据引用",
+        "type": "json"
+      },
+      {
+        "slug": "source_owner",
+        "label": "来源责任人",
+        "type": "string"
+      },
+      {
+        "slug": "reviewer",
+        "label": "审核人",
+        "type": "string"
+      },
+      {
+        "slug": "verified_at",
+        "label": "核验日期",
+        "type": "datetime"
+      },
+      {
+        "slug": "expires_at",
+        "label": "复核期限",
+        "type": "datetime"
+      },
+      {
+        "slug": "public_claim_status",
+        "label": "公开声明状态",
+        "type": "select",
+        "defaultValue": "pending_verification",
+        "indexed": true,
+        "validation": {
+          "options": ["pending_verification", "public_approved", "prohibited"]
+        }
+      },
+      {
+        "slug": "authorization_scope",
+        "label": "授权用途与范围",
+        "type": "text"
+      },
+      {
+        "slug": "content_origin",
+        "label": "内容来源类型",
+        "type": "select",
+        "defaultValue": "enterprise_authored",
+        "validation": {
+          "options": [
+            "enterprise_authored",
+            "ai_assisted_draft",
+            "template_draft",
+            "demo_draft"
+          ]
+        }
+      },
+      {
+        "slug": "seo_title",
+        "label": "SEO 标题",
+        "type": "string",
+        "validation": { "maxLength": 120 }
+      },
+      {
+        "slug": "seo_description",
+        "label": "SEO 描述",
+        "type": "text",
+        "validation": { "maxLength": 320 }
+      }
+    ]
+  },
+  "governance": {
+    "access": "public-after-publish-and-approval",
+    "evidenceRequiredForPublish": true,
+    "publicClaimStatusMustBe": "public_approved",
+    "draftIncompleteAllowed": true,
+    "notes": [
+      "方案组成使用受控 Repeater（字符串/文本子字段），不假设可筛选或可比较。",
+      "事实与能力描述必须核验；不得虚构实施范围、工期、价格或资质。",
+      "关联产品/案例/服务只解析 published 且可公开的目标；草稿或不可见目标必须省略。"
+    ]
+  },
+  "publishPolicy": {
+    "hook": "content:beforePublish",
+    "alsoOn": ["content:beforeSchedule"],
+    "rules": [
+      { "id": "solutions.public_claim_status", "rule": "public_claim_status == 'public_approved'" },
+      { "id": "solutions.evidence", "rule": "evidence_refs non-empty; reviewer and verified_at present; expires_at absent or in the future" },
+      { "id": "solutions.relations", "rule": "all referenced products/cases/services resolve to published public entries at publish time; unpublished targets are omitted from public rendering" },
+      { "id": "solutions.content_origin", "rule": "content_origin in ['template_draft','demo_draft','ai_assisted_draft'] requires reviewer approval before publish" }
+    ]
+  }
+}

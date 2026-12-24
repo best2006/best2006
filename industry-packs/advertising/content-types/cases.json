@@ -1,0 +1,215 @@
+{
+  "id": "cases",
+  "label": "案例",
+  "public": true,
+  "taxonomies": ["case_category", "tag"],
+  "tagTaxonomy": "tag",
+  "collection": {
+    "slug": "cases",
+    "label": "案例",
+    "labelSingular": "案例",
+    "description": "面向公众的案例表达。与内部工程项目（projects）分离；发布前必须关联有效 Project，或具备经批准的独立来源策略与证据，并完成脱敏、授权、审核。",
+    "urlPattern": "/cases/{slug}",
+    "routable": true,
+    "supports": ["drafts", "revisions", "preview", "search", "seo"],
+    "sortOrder": 30,
+    "group": "content",
+    "titleField": "title",
+    "fields": [
+      {
+        "slug": "title",
+        "label": "案例标题",
+        "type": "string",
+        "required": true,
+        "searchable": true,
+        "validation": { "minLength": 1, "maxLength": 200 }
+      },
+      {
+        "slug": "excerpt",
+        "label": "摘要",
+        "type": "text",
+        "validation": { "maxLength": 600 }
+      },
+      {
+        "slug": "cover",
+        "label": "封面图",
+        "type": "image"
+      },
+      {
+        "slug": "body",
+        "label": "正文",
+        "type": "portableText",
+        "searchable": true
+      },
+      {
+        "slug": "primary_module",
+        "label": "主业务模块",
+        "type": "select",
+        "defaultValue": "general",
+        "indexed": true,
+        "validation": {
+          "options": [
+            "general",
+            "storefront",
+            "letters",
+            "lightbox",
+            "wayfinding",
+            "facility",
+            "printing",
+            "landscape",
+            "metal",
+            "display",
+            "site-pack"
+          ]
+        }
+      },
+      {
+        "slug": "project",
+        "label": "关联工程项目（内部引用，最多 1 个）",
+        "type": "reference",
+        "description": "仅用于内部来源核验与关联计数；不得向匿名访客解析或暴露 Project 字段。为空时必须满足独立来源策略。",
+        "validation": {
+          "relation": "project_cases",
+          "relationSide": "child",
+          "multiple": false
+        }
+      },
+      {
+        "slug": "independent_source_approved",
+        "label": "独立来源策略已批准",
+        "type": "boolean",
+        "defaultValue": false
+      },
+      {
+        "slug": "independent_source_policy_ref",
+        "label": "独立来源策略批准记录引用",
+        "type": "string",
+        "validation": { "maxLength": 200 }
+      },
+      {
+        "slug": "independent_source_evidence_refs",
+        "label": "独立来源证据引用",
+        "type": "json"
+      },
+      {
+        "slug": "public_client_name",
+        "label": "可公开客户名称（脱敏后）",
+        "type": "string",
+        "validation": { "maxLength": 200 }
+      },
+      {
+        "slug": "redaction_completed",
+        "label": "人员/车牌/地址等脱敏已完成",
+        "type": "boolean",
+        "defaultValue": false
+      },
+      {
+        "slug": "image_authorization_refs",
+        "label": "图片授权引用",
+        "type": "json"
+      },
+      {
+        "slug": "evidence_refs",
+        "label": "事实证据引用",
+        "type": "json"
+      },
+      {
+        "slug": "authorization_scope",
+        "label": "授权用途与范围",
+        "type": "text"
+      },
+      {
+        "slug": "source_owner",
+        "label": "来源责任人",
+        "type": "string"
+      },
+      {
+        "slug": "reviewer",
+        "label": "审核人",
+        "type": "string"
+      },
+      {
+        "slug": "verified_at",
+        "label": "核验日期",
+        "type": "datetime"
+      },
+      {
+        "slug": "expires_at",
+        "label": "复核期限",
+        "type": "datetime"
+      },
+      {
+        "slug": "public_claim_status",
+        "label": "公开声明状态",
+        "type": "select",
+        "defaultValue": "pending_verification",
+        "indexed": true,
+        "validation": {
+          "options": ["pending_verification", "public_approved", "prohibited"]
+        }
+      },
+      {
+        "slug": "content_origin",
+        "label": "内容来源类型",
+        "type": "select",
+        "defaultValue": "enterprise_authored",
+        "validation": {
+          "options": [
+            "enterprise_authored",
+            "ai_assisted_draft",
+            "template_draft",
+            "demo_draft"
+          ]
+        }
+      },
+      {
+        "slug": "related_cases",
+        "label": "关联案例",
+        "type": "reference",
+        "validation": {
+          "relation": "related_cases",
+          "relationSide": "parent",
+          "multiple": true
+        }
+      },
+      {
+        "slug": "seo_title",
+        "label": "SEO 标题",
+        "type": "string",
+        "validation": { "maxLength": 120 }
+      },
+      {
+        "slug": "seo_description",
+        "label": "SEO 描述",
+        "type": "text",
+        "validation": { "maxLength": 320 }
+      }
+    ]
+  },
+  "governance": {
+    "access": "public-after-publish-and-approval",
+    "sourceRequirement": "valid_linked_project_or_approved_independent_source_with_evidence",
+    "independentSourcePolicyFile": "governance/case-source-policy.json",
+    "linkedProjectMustBeValid": true,
+    "linkedProjectDataPublic": false,
+    "draftIncompleteAllowed": true,
+    "notes": [
+      "发布前必须二选一：存在有效 Project 关联（project_cases 子端）；或 independent_source_approved=true 且 independent_source_policy_ref 指向已批准策略且 independent_source_evidence_refs 非空。",
+      "公开页面只展示 Case 自身字段与脱敏内容；不得解析或泄露关联 Project 的客户联系人、详细地址、合同、内部备注、证据或任何 Project ID。",
+      "发布前检查客户/项目名称授权、图片授权、人员/车牌/地址脱敏、事实准确性、审核人和核验时间。"
+    ]
+  },
+  "publishPolicy": {
+    "hook": "content:beforePublish",
+    "alsoOn": ["content:beforeSchedule"],
+    "rules": [
+      { "id": "cases.source_xor", "rule": "(project link count == 1) XOR (independent_source_approved == true and independent_source_policy_ref is approved and independent_source_evidence_refs is non-empty)" },
+      { "id": "cases.linked_project", "rule": "when project link exists, target Project exists, is not archived, public_reuse_status == 'public_approved', and its authorization_scope covers the case's public use" },
+      { "id": "cases.public_claim_status", "rule": "public_claim_status == 'public_approved'" },
+      { "id": "cases.redaction", "rule": "redaction_completed == true and public_client_name contains no unapproved client identifiers" },
+      { "id": "cases.authorization", "rule": "image_authorization_refs and evidence_refs non-empty; authorization_scope present; reviewer and verified_at present; expires_at absent or in the future" },
+      { "id": "cases.content_origin", "rule": "content_origin in ['template_draft','demo_draft','ai_assisted_draft'] requires reviewer approval before publish" }
+    ],
+    "saveTimeEnforcement": "draft-incomplete allowed; source/authorization rules enforced only at publish/schedule time"
+  }
+}

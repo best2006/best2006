@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "generator": "scripts/generate-content-routes.mjs",
+  "scope": "Backend content-centers route plan and non-runtime candidate skeletons only",
+  "ownership": {
+    "runtimePages": "src/pages/** is owned by FE-01 and is never written by VER-01",
+    "verOwnerOutputs": [
+      "src/industry/routes.manifest.json",
+      "infra/generated/routes/**"
+    ]
+  },
+  "packId": "advertising",
+  "packVersion": "1.0.0",
+  "manifestHash": "sha256:0c2ec04a3345f170a8d5ff4300a0f2cf06682b59c465195bd2ddc83cbee33c98",
+  "routesDigest": "sha256:08403fae419ca8857a8aa848242f375a39e3b95cb091aa87e6accc168e9279e9",
+  "validPaths": [
+    "/products/",
+    "/products/[slug]",
+    "/products/category/[slug]",
+    "/products/tag/[slug]",
+    "/cases/",
+    "/cases/[slug]",
+    "/cases/category/[slug]",
+    "/cases/tag/[slug]",
+    "/solutions/",
+    "/solutions/[slug]",
+    "/solutions/category/[slug]",
+    "/solutions/tag/[slug]",
+    "/services/",
+    "/services/[slug]",
+    "/services/category/[slug]",
+    "/services/tag/[slug]",
+    "/knowledge/",
+    "/knowledge/[slug]",
+    "/knowledge/category/[slug]",
+    "/knowledge/tag/[slug]"
+  ],
+  "invalidPaths": [
+    {
+      "path": "/projects",
+      "allowed": false,
+      "code": "PROJECT_ROUTE_FORBIDDEN",
+      "reason": "Project 永不公开、不生成公开路由。",
+      "detail": "Project content is internal-only and must never have a public route",
+      "reservedMatch": null
+    },
+    {
+      "path": "/projects/[slug]",
+      "allowed": false,
+      "code": "PROJECT_ROUTE_FORBIDDEN",
+      "reason": "Project 永不公开、不生成公开路由。",
+      "detail": "Project content is internal-only and must never have a public route",
+      "reservedMatch": null
+    },
+    {
+      "path": "/projects/*",
+      "allowed": false,
+      "code": "PROJECT_ROUTE_FORBIDDEN",
+      "reason": "Project 永不公开、不生成公开路由。",
+      "detail": "Project content is internal-only and must never have a public route",
+      "reservedMatch": null
+    },
+    {
+      "path": "/[[...slug]]",
+      "allowed": false,
+      "code": "CATCH_ALL_FORBIDDEN",
+      "reason": "禁止根级 catch-all 路由。",
+      "detail": "catch-all route segments are forbidden",
+      "reservedMatch": null
+    },
+    {
+      "path": "/[slug]",
+      "allowed": false,
+      "code": "ROOT_DYNAMIC_ROUTE_FORBIDDEN",
+      "reason": "Starter/system reserved route",
+      "detail": "/[slug] is reserved for the Starter static page route and must not be occupied",
+      "reservedMatch": null
+    },
+    {
+      "path": "/",
+      "allowed": false,
+      "code": "RESERVED_ROUTE_CONFLICT",
+      "reason": "Starter/system reserved route",
+      "detail": "route \"/\" conflicts with reserved route \"/\"",
+      "reservedMatch": "/"
+    },
+    {
+      "path": "/posts/",
+      "allowed": false,
+      "code": "RESERVED_ROUTE_CONFLICT",
+      "reason": "Starter/system reserved route",
+      "detail": "route \"/posts\" conflicts with reserved route \"/posts\"",
+      "reservedMatch": "/posts/"
+    },
+    {
+      "path": "/posts/[slug]",
+      "allowed": false,
+      "code": "RESERVED_ROUTE_CONFLICT",
+      "reason": "Starter/system reserved route",
+      "detail": "route \"/posts/[slug]\" conflicts with reserved route \"/posts/[slug]\"",
+      "reservedMatch": "/posts/[slug]"
+    },
+    {
+      "path": "/category/[slug]",
+      "allowed": false,
+      "code": "RESERVED_ROUTE_CONFLICT",
+      "reason": "Starter/system reserved route",
+      "detail": "route \"/category/[slug]\" conflicts with reserved route \"/category/[slug]\"",
+      "reservedMatch": "/category/[slug]"
+    },
+    {
+      "path": "/tag/[slug]",
+      "allowed": false,
+      "code": "RESERVED_ROUTE_CONFLICT",
+      "reason": "Starter/system reserved route",
+      "detail": "route \"/tag/[slug]\" conflicts with reserved route \"/tag/[slug]\"",
+      "reservedMatch": "/tag/[slug]"
+    },
+    {
+      "path": "/search",
+      "allowed": false,
+      "code": "RESERVED_ROUTE_CONFLICT",
+      "reason": "Starter/system reserved route",
+      "detail": "route \"/search\" conflicts with reserved route \"/search\"",
+      "reservedMatch": "/search"
+    },
+    {
+      "path": "/404",
+      "allowed": false,
+      "code": "INVALID_ROUTE_SEGMENT",
+      "reason": "Starter/system reserved route",
+      "detail": "invalid static route segment \"404\"",
+      "reservedMatch": null
+    },
+    {
+      "path": "/sitemap.xml",
+      "allowed": false,
+      "code": "INVALID_ROUTE_SEGMENT",
+      "reason": "Starter/system reserved route",
+      "detail": "invalid static route segment \"sitemap.xml\"",
+      "reservedMatch": null
+    },
+    {
+      "path": "/robots.txt",
+      "allowed": false,
+      "code": "INVALID_ROUTE_SEGMENT",
+      "reason": "Starter/system reserved route",
+      "detail": "invalid static route segment \"robots.txt\"",
+      "reservedMatch": null
+    },
+    {
+      "path": "/api/inquiry",
+      "allowed": false,
+      "code": "RESERVED_ROUTE_CONFLICT",
+      "reason": "Starter/system reserved route",
+      "detail": "route \"/api/inquiry\" conflicts with reserved route \"/api/inquiry\"",
+      "reservedMatch": "/api/inquiry"
+    },
+    {
+      "path": "/projects/example",
+      "allowed": false,
+      "code": "PROJECT_ROUTE_FORBIDDEN",
+      "reason": "negative path probe",
+      "detail": "Project content is internal-only and must never have a public route",
+      "reservedMatch": null
+    },
+    {
+      "path": "/[...path]",
+      "allowed": false,
+      "code": "CATCH_ALL_FORBIDDEN",
+      "reason": "negative path probe",
+      "detail": "catch-all route segments are forbidden",
+      "reservedMatch": null
+    },
+    {
+      "path": "/_emdash/admin",
+      "allowed": false,
+      "code": "INVALID_ROUTE_SEGMENT",
+      "reason": "negative path probe",
+      "detail": "invalid static route segment \"_emdash\"",
+      "reservedMatch": null
+    }
+  ],
+  "reservedSystemRoutes": [
+    "/",
+    "/posts/",
+    "/posts/[slug]",
+    "/category/[slug]",
+    "/tag/[slug]",
+    "/[slug]",
+    "/search",
+    "/404",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/api/inquiry",
+    "/_emdash/*",
+    "/_emdash/api/*"
+  ],
+  "reservedRouteChecks": [
+    {
+      "route": "/",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "RESERVED_ROUTE_CONFLICT",
+      "message": "route \"/\" conflicts with reserved route \"/\""
+    },
+    {
+      "route": "/posts/",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "RESERVED_ROUTE_CONFLICT",
+      "message": "route \"/posts\" conflicts with reserved route \"/posts\""
+    },
+    {
+      "route": "/posts/[slug]",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "RESERVED_ROUTE_CONFLICT",
+      "message": "route \"/posts/[slug]\" conflicts with reserved route \"/posts/[slug]\""
+    },
+    {
+      "route": "/category/[slug]",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "RESERVED_ROUTE_CONFLICT",
+      "message": "route \"/category/[slug]\" conflicts with reserved route \"/category/[slug]\""
+    },
+    {
+      "route": "/tag/[slug]",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "RESERVED_ROUTE_CONFLICT",
+      "message": "route \"/tag/[slug]\" conflicts with reserved route \"/tag/[slug]\""
+    },
+    {
+      "route": "/[slug]",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "ROOT_DYNAMIC_ROUTE_FORBIDDEN",
+      "message": "/[slug] is reserved for the Starter static page route and must not be occupied"
+    },
+    {
+      "route": "/search",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "RESERVED_ROUTE_CONFLICT",
+      "message": "route \"/search\" conflicts with reserved route \"/search\""
+    },
+    {
+      "route": "/404",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "INVALID_ROUTE_SEGMENT",
+      "message": "invalid static route segment \"404\""
+    },
+    {
+      "route": "/sitemap.xml",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "INVALID_ROUTE_SEGMENT",
+      "message": "invalid static route segment \"sitemap.xml\""
+    },
+    {
+      "route": "/robots.txt",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "INVALID_ROUTE_SEGMENT",
+      "message": "invalid static route segment \"robots.txt\""
+    },
+    {
+      "route": "/api/inquiry",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "RESERVED_ROUTE_CONFLICT",
+      "message": "route \"/api/inquiry\" conflicts with reserved route \"/api/inquiry\""
+    },
+    {
+      "route": "/_emdash/*",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "INVALID_ROUTE_SEGMENT",
+      "message": "invalid static route segment \"_emdash\""
+    },
+    {
+      "route": "/_emdash/api/*",
+      "reserved": true,
+      "industryUseAllowed": false,
+      "rejectionCode": "INVALID_ROUTE_SEGMENT",
+      "message": "invalid static route segment \"_emdash\""
+    }
+  ],
+  "projectNonPublic": {
+    "collection": "projects",
+    "public": false,
+    "routable": false,
+    "publicRoute": null,
+    "hasContentCenter": false,
+    "declaredProjectRoutes": [],
+    "generatedProjectRoutes": [],
+    "checks": {
+      "manifestPublicFalse": true,
+      "manifestRoutableFalse": true,
+      "manifestUrlPatternNull": true,
+      "collectionRoutableFalse": true,
+      "collectionUrlPatternAbsent": true,
+      "publicRouteFalse": true,
+      "publicSearchFalse": true,
+      "publicSitemapFalse": true,
+      "publicReferenceResolutionFalse": true,
+      "noContentCenter": true,
+      "projectRoutesEmpty": true,
+      "noGeneratedProjectRoute": true,
+      "noEntityComponentMapping": true
+    },
+    "allPassed": true
+  },
+  "demoModuleKeys": {
+    "expectedFormalKeys": [
+      "storefront",
+      "letters",
+      "lightbox",
+      "wayfinding",
+      "facility",
+      "printing",
+      "landscape",
+      "metal",
+      "display",
+      "site-pack"
+    ],
+    "manifestModules": [
+      {
+        "code": "P01",
+        "id": "storefront"
+      },
+      {
+        "code": "P02",
+        "id": "letters"
+      },
+      {
+        "code": "P03",
+        "id": "lightbox"
+      },
+      {
+        "code": "P04",
+        "id": "wayfinding"
+      },
+      {
+        "code": "P05",
+        "id": "facility"
+      },
+      {
+        "code": "P06",
+        "id": "printing"
+      },
+      {
+        "code": "P07",
+        "id": "landscape"
+      },
+      {
+        "code": "P08",
+        "id": "metal"
+      },
+      {
+        "code": "P09",
+        "id": "display"
+      },
+      {
+        "code": "P10",
+        "id": "site-pack"
+      }
+    ],
+    "legacyAliases": {
+      "outdoor-facility": "facility",
+      "metal-facade": "metal",
+      "digital-display": "display"
+    },
+    "primaryModuleOptions": [
+      "general",
+      "storefront",
+      "letters",
+      "lightbox",
+      "wayfinding",
+      "facility",
+      "printing",
+      "landscape",
+      "metal",
+      "display",
+      "site-pack"
+    ],
+    "contentOriginOptions": [
+      "enterprise_authored",
+      "ai_assisted_draft",
+      "template_draft",
+      "demo_draft"
+    ],
+    "legacyKeysInFormalInterfaces": [],
+    "checks": {
+      "manifestMatchesExpected": true,
+      "manifestHasNoLegacyKeys": true,
+      "primaryModuleEnumMatches": true,
+      "primaryModuleEnumHasNoLegacyKeys": true,
+      "contentOriginEnumPresent": true,
+      "centersUseFormalKeysOnly": true
+    },
+    "valid": true
+  },
+  "explicitRoutes": [
+    {
+      "route": "/products/",
+      "canonicalRoute": "/products",
+      "center": "products",
+      "collection": "products",
+      "kind": "list",
+      "template": "content-center/list",
+      "targetFile": "src/pages/products/index.astro",
+      "candidateFile": "infra/generated/routes/products/index.astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/products/[slug]",
+      "canonicalRoute": "/products/[slug]",
+      "center": "products",
+      "collection": "products",
+      "kind": "detail",
+      "template": "content-center/detail",
+      "targetFile": "src/pages/products/[slug].astro",
+      "candidateFile": "infra/generated/routes/products/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/products/category/[slug]",
+      "canonicalRoute": "/products/category/[slug]",
+      "center": "products",
+      "collection": "products",
+      "kind": "taxonomy",
+      "template": "content-center/list",
+      "taxonomy": "product_category",
+      "indexable": "by-audit",
+      "noindexByDefault": true,
+      "targetFile": "src/pages/products/category/[slug].astro",
+      "candidateFile": "infra/generated/routes/products/category/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/products/tag/[slug]",
+      "canonicalRoute": "/products/tag/[slug]",
+      "center": "products",
+      "collection": "products",
+      "kind": "taxonomy",
+      "template": "content-center/list",
+      "taxonomy": "tag",
+      "indexable": false,
+      "noindexByDefault": true,
+      "targetFile": "src/pages/products/tag/[slug].astro",
+      "candidateFile": "infra/generated/routes/products/tag/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/cases/",
+      "canonicalRoute": "/cases",
+      "center": "cases",
+      "collection": "cases",
+      "kind": "list",
+      "template": "content-center/list",
+      "targetFile": "src/pages/cases/index.astro",
+      "candidateFile": "infra/generated/routes/cases/index.astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/cases/[slug]",
+      "canonicalRoute": "/cases/[slug]",
+      "center": "cases",
+      "collection": "cases",
+      "kind": "detail",
+      "template": "content-center/detail",
+      "targetFile": "src/pages/cases/[slug].astro",
+      "candidateFile": "infra/generated/routes/cases/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/cases/category/[slug]",
+      "canonicalRoute": "/cases/category/[slug]",
+      "center": "cases",
+      "collection": "cases",
+      "kind": "taxonomy",
+      "template": "content-center/list",
+      "taxonomy": "case_category",
+      "indexable": "by-audit",
+      "noindexByDefault": true,
+      "targetFile": "src/pages/cases/category/[slug].astro",
+      "candidateFile": "infra/generated/routes/cases/category/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/cases/tag/[slug]",
+      "canonicalRoute": "/cases/tag/[slug]",
+      "center": "cases",
+      "collection": "cases",
+      "kind": "taxonomy",
+      "template": "content-center/list",
+      "taxonomy": "tag",
+      "indexable": false,
+      "noindexByDefault": true,
+      "targetFile": "src/pages/cases/tag/[slug].astro",
+      "candidateFile": "infra/generated/routes/cases/tag/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/solutions/",
+      "canonicalRoute": "/solutions",
+      "center": "solutions",
+      "collection": "solutions",
+      "kind": "list",
+      "template": "content-center/list",
+      "targetFile": "src/pages/solutions/index.astro",
+      "candidateFile": "infra/generated/routes/solutions/index.astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/solutions/[slug]",
+      "canonicalRoute": "/solutions/[slug]",
+      "center": "solutions",
+      "collection": "solutions",
+      "kind": "detail",
+      "template": "content-center/detail",
+      "targetFile": "src/pages/solutions/[slug].astro",
+      "candidateFile": "infra/generated/routes/solutions/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/solutions/category/[slug]",
+      "canonicalRoute": "/solutions/category/[slug]",
+      "center": "solutions",
+      "collection": "solutions",
+      "kind": "taxonomy",
+      "template": "content-center/list",
+      "taxonomy": "solution_category",
+      "indexable": "by-audit",
+      "noindexByDefault": true,
+      "targetFile": "src/pages/solutions/category/[slug].astro",
+      "candidateFile": "infra/generated/routes/solutions/category/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/solutions/tag/[slug]",
+      "canonicalRoute": "/solutions/tag/[slug]",
+      "center": "solutions",
+      "collection": "solutions",
+      "kind": "taxonomy",
+      "template": "content-center/list",
+      "taxonomy": "tag",
+      "indexable": false,
+      "noindexByDefault": true,
+      "targetFile": "src/pages/solutions/tag/[slug].astro",
+      "candidateFile": "infra/generated/routes/solutions/tag/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/services/",
+      "canonicalRoute": "/services",
+      "center": "services",
+      "collection": "services",
+      "kind": "list",
+      "template": "content-center/list",
+      "targetFile": "src/pages/services/index.astro",
+      "candidateFile": "infra/generated/routes/services/index.astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/services/[slug]",
+      "canonicalRoute": "/services/[slug]",
+      "center": "services",
+      "collection": "services",
+      "kind": "detail",
+      "template": "content-center/detail",
+      "targetFile": "src/pages/services/[slug].astro",
+      "candidateFile": "infra/generated/routes/services/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/services/category/[slug]",
+      "canonicalRoute": "/services/category/[slug]",
+      "center": "services",
+      "collection": "services",
+      "kind": "taxonomy",
+      "template": "content-center/list",
+      "taxonomy": "service_category",
+      "indexable": "by-audit",
+      "noindexByDefault": true,
+      "targetFile": "src/pages/services/category/[slug].astro",
+      "candidateFile": "infra/generated/routes/services/category/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/services/tag/[slug]",
+      "canonicalRoute": "/services/tag/[slug]",
+      "center": "services",
+      "collection": "services",
+      "kind": "taxonomy",
+      "template": "content-center/list",
+      "taxonomy": "tag",
+      "indexable": false,
+      "noindexByDefault": true,
+      "targetFile": "src/pages/services/tag/[slug].astro",
+      "candidateFile": "infra/generated/routes/services/tag/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/knowledge/",
+      "canonicalRoute": "/knowledge",
+      "center": "knowledge",
+      "collection": "knowledge",
+      "kind": "list",
+      "template": "content-center/list",
+      "targetFile": "src/pages/knowledge/index.astro",
+      "candidateFile": "infra/generated/routes/knowledge/index.astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/knowledge/[slug]",
+      "canonicalRoute": "/knowledge/[slug]",
+      "center": "knowledge",
+      "collection": "knowledge",
+      "kind": "detail",
+      "template": "content-center/detail",
+      "targetFile": "src/pages/knowledge/[slug].astro",
+      "candidateFile": "infra/generated/routes/knowledge/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/knowledge/category/[slug]",
+      "canonicalRoute": "/knowledge/category/[slug]",
+      "center": "knowledge",
+      "collection": "knowledge",
+      "kind": "taxonomy",
+      "template": "content-center/list",
+      "taxonomy": "knowledge_category",
+      "indexable": "by-audit",
+      "noindexByDefault": true,
+      "targetFile": "src/pages/knowledge/category/[slug].astro",
+      "candidateFile": "infra/generated/routes/knowledge/category/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    },
+    {
+      "route": "/knowledge/tag/[slug]",
+      "canonicalRoute": "/knowledge/tag/[slug]",
+      "center": "knowledge",
+      "collection": "knowledge",
+      "kind": "taxonomy",
+      "template": "content-center/list",
+      "taxonomy": "tag",
+      "indexable": false,
+      "noindexByDefault": true,
+      "targetFile": "src/pages/knowledge/tag/[slug].astro",
+      "candidateFile": "infra/generated/routes/knowledge/tag/[slug].astro",
+      "targetOwner": "FE-01",
+      "runtime": false
+    }
+  ],
+  "checks": {
+    "valid": true,
+    "routeCount": 20,
+    "catchAllRoutes": [],
+    "projectRoutes": [],
+    "routeConflicts": [],
+    "conflicts": []
+  },
+  "conflicts": [],
+  "warnings": []
+}

@@ -1,0 +1,61 @@
+{
+  "id": "case_category",
+  "optional": false,
+  "governance": {
+    "owner": "enterprise-editorial",
+    "hierarchyRule": "首期单层（hierarchical:false）；不得创建子分类。",
+    "renameRule": "机器 slug 稳定；显示名称可翻译。"
+  },
+  "seed": {
+    "name": "case_category",
+    "label": "应用场景分类",
+    "labelSingular": "应用场景分类",
+    "hierarchical": false,
+    "collections": [
+      "cases"
+    ],
+    "locale": "zh-cn",
+    "terms": [
+      {
+        "slug": "store",
+        "label": "商业门店"
+      },
+      {
+        "slug": "mall",
+        "label": "商业综合体"
+      },
+      {
+        "slug": "office",
+        "label": "写字楼宇"
+      },
+      {
+        "slug": "park",
+        "label": "产业园区"
+      },
+      {
+        "slug": "hospital",
+        "label": "医疗空间"
+      },
+      {
+        "slug": "culture",
+        "label": "文旅与展览空间"
+      },
+      {
+        "slug": "campus",
+        "label": "校园"
+      },
+      {
+        "slug": "municipal",
+        "label": "市政公共空间"
+      },
+      {
+        "slug": "transport",
+        "label": "交通枢纽"
+      },
+      {
+        "slug": "site",
+        "label": "建筑工地"
+      }
+    ]
+  }
+}

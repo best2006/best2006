@@ -1,0 +1,15 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "zh-cn",
+  "meta": {
+    "name": "Multi-Industry Theme — Cross-Industry Base Seed",
+    "description": "跨行业必要基础资源清单（仅 Seed 信封、默认语言与空增量段）。不含广告业务、企业事实或生产示例；刻意不定义 posts/pages Collections、不包含 content、menus、settings 或会覆盖现有站点的资源，因此组合或应用时不会重置现有 Pages/Posts 与站点数据。",
+    "author": "Multi-Industry Theme"
+  },
+  "collections": [],
+  "relations": [],
+  "taxonomies": [],
+  "menus": [],
+  "content": {}
+}

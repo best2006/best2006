@@ -1,0 +1,752 @@
+{
+  "cases": [
+    {
+      "slug": "preview-demo-case-01",
+      "sequence": 0,
+      "module": "wayfinding",
+      "category": "mall",
+      "tags": [],
+      "variant": 0,
+      "title": "某商业综合体标识导视系统项目",
+      "excerpt": "项目内容：导向标识、楼层索引、车库导视的制作与安装。实施范围：设计深化、加工制作、夜间分区安装。",
+      "collection": "cases"
+    },
+    {
+      "slug": "preview-demo-case-02",
+      "sequence": 1,
+      "module": "storefront",
+      "category": "store",
+      "tags": [],
+      "variant": 1,
+      "title": "连锁品牌门店招牌更新项目",
+      "excerpt": "项目内容：多门店门头招牌与 LED 发光字更新。实施范围：测量、制作、安装与旧招牌拆除。",
+      "collection": "cases"
+    },
+    {
+      "slug": "preview-demo-case-03",
+      "sequence": 2,
+      "module": "site-pack",
+      "category": "site",
+      "tags": [],
+      "variant": 2,
+      "title": "产业园区围挡及现场包装项目",
+      "excerpt": "项目内容：招商围挡画面设计制作与现场安装维护。实施范围：画面输出、围挡安装、定期维护。",
+      "collection": "cases"
+    },
+    {
+      "slug": "preview-demo-case-04",
+      "sequence": 3,
+      "module": "lightbox",
+      "category": "mall",
+      "tags": [],
+      "variant": 3,
+      "title": "某商场中庭灯箱与画面更新",
+      "excerpt": "项目内容：中庭卡布灯箱更换与导视画面更新。实施范围：夜间施工、画面更换、亮灯调试。",
+      "collection": "cases"
+    },
+    {
+      "slug": "preview-demo-case-05",
+      "sequence": 4,
+      "module": "letters",
+      "category": "office",
+      "tags": [],
+      "variant": 4,
+      "title": "某写字楼大堂发光字制作安装",
+      "excerpt": "项目内容：大堂背景墙发光字与楼层标识制作。实施范围：深化设计、制作、现场安装。",
+      "collection": "cases"
+    },
+    {
+      "slug": "preview-demo-case-06",
+      "sequence": 5,
+      "module": "storefront",
+      "category": "mall",
+      "tags": [],
+      "variant": 5,
+      "title": "某商业街夜间照明与招牌改造",
+      "excerpt": "项目内容：街区招牌更新、照明升级与立面美化。实施范围：拆除更新、灯箱安装、电气改造。",
+      "collection": "cases"
+    },
+    {
+      "slug": "preview-demo-case-07",
+      "sequence": 6,
+      "module": "storefront",
+      "category": "park",
+      "tags": [],
+      "variant": 6,
+      "title": "某园区入口铝单板门头项目",
+      "excerpt": "项目内容：入口形象门头铝单板加工与安装。实施范围：钣金加工、钢结构配合、现场吊装。",
+      "collection": "cases"
+    },
+    {
+      "slug": "preview-demo-case-08",
+      "sequence": 7,
+      "module": "lightbox",
+      "category": "store",
+      "tags": [],
+      "variant": 7,
+      "title": "某连锁餐饮门店灯箱新建项目",
+      "excerpt": "项目内容：户外拉布灯箱与室内卡布灯箱配套。实施范围：测量、制作、安装与画面输出。",
+      "collection": "cases"
+    },
+    {
+      "slug": "preview-demo-case-09",
+      "sequence": 8,
+      "module": "wayfinding",
+      "category": "hospital",
+      "tags": [],
+      "variant": 8,
+      "title": "某医院院区导视与科室牌项目",
+      "excerpt": "现场情况：门诊动线复杂、老年患者识读需求高。交付结果：完成分级导视、科室牌与无障碍标识安装。",
+      "collection": "cases"
+    },
+    {
+      "slug": "preview-demo-case-10",
+      "sequence": 9,
+      "module": "wayfinding",
+      "category": "culture",
+      "tags": [],
+      "variant": 9,
+      "title": "某景区与博物馆导览标识更新项目",
+      "excerpt": "现场情况：户外耐候要求高，需融入景观风貌。交付结果：完成导览总平、景点说明牌与场馆字牌更新。",
+      "collection": "cases"
+    },
+    {
+      "slug": "preview-demo-case-11",
+      "sequence": 10,
+      "module": "wayfinding",
+      "category": "campus",
+      "tags": [],
+      "variant": 10,
+      "title": "某校园宣传栏与楼宇标识项目",
+      "excerpt": "现场情况：假期集中施工，需统一校园视觉规范。交付结果：完成宣传栏、楼栋牌与安全提示标识交付。",
+      "collection": "cases"
+    }
+  ],
+  "solutions": [
+    {
+      "slug": "preview-demo-solution-01",
+      "sequence": 0,
+      "module": "storefront",
+      "category": "store",
+      "tags": [],
+      "variant": 0,
+      "title": "商业门店形象升级",
+      "excerpt": "面向连锁门店与新开门店：门头招牌、发光字、橱窗灯箱整体形象设计与更新。",
+      "problemStatement": "多门店招牌样式不一、夜间识别弱",
+      "solutionComponents": [
+        "门头招牌",
+        "发光字",
+        "橱窗灯箱",
+        "勘测安装"
+      ],
+      "applicableConditions": "勘测 → 打样 → 分批安装",
+      "collection": "solutions"
+    },
+    {
+      "slug": "preview-demo-solution-02",
+      "sequence": 1,
+      "module": "wayfinding",
+      "category": "mall",
+      "tags": [],
+      "variant": 1,
+      "title": "商场标识导视系统",
+      "excerpt": "面向商业综合体：导向标识、楼层索引、信息标识与车库导视的规划、制作与安装。",
+      "problemStatement": "楼层多、动线复杂，顾客寻店寻车困难",
+      "solutionComponents": [
+        "导向标识",
+        "楼层索引",
+        "车库导视",
+        "深化验收"
+      ],
+      "applicableConditions": "动线规划 →",
+      "collection": "solutions"
+    },
+    {
+      "slug": "preview-demo-solution-03",
+      "sequence": 2,
+      "module": "wayfinding",
+      "category": "park",
+      "tags": [],
+      "variant": 2,
+      "title": "园区标识导视系统",
+      "excerpt": "面向产业园区、校园、医院：园区总平导览、楼栋导向与公共空间标识系统。",
+      "problemStatement": "楼栋分散、访客与车辆分流不清",
+      "solutionComponents": [
+        "总平导览",
+        "楼栋导向",
+        "停车场标识",
+        "项目管理"
+      ],
+      "applicableConditions": "踏勘 → 布点深化 → 分区交付 园区标识现场勘察项目管理 查看方案详情",
+      "collection": "solutions"
+    },
+    {
+      "slug": "preview-demo-solution-04",
+      "sequence": 3,
+      "module": "site-pack",
+      "category": "site",
+      "tags": [],
+      "variant": 3,
+      "title": "工地围挡与工程包装",
+      "excerpt": "面向地产与基建项目：围挡画面设计制作、现场品牌包装与安全文明画面。",
+      "problemStatement": "施工现场形象杂乱、画面易损需更换",
+      "solutionComponents": [
+        "围挡画面",
+        "形象墙",
+        "安全标识",
+        "维护更换"
+      ],
+      "applicableConditions": "测量 → 输出 →",
+      "collection": "solutions"
+    },
+    {
+      "slug": "preview-demo-solution-05",
+      "sequence": 4,
+      "module": "wayfinding",
+      "category": "office",
+      "tags": [],
+      "variant": 4,
+      "title": "楼顶大字及大型标识工程",
+      "excerpt": "面向楼宇与园区：楼顶发光字、大型标识设施的结构、安装与高空作业方案。",
+      "problemStatement": "高空可视距离远，结构与用电安全要求高",
+      "solutionComponents": [
+        "楼顶大字",
+        "支撑构件",
+        "高空安装",
+        "结构配合"
+      ],
+      "applicableConditions": "条件评估 → 深化 → 吊装调试",
+      "collection": "solutions"
+    },
+    {
+      "slug": "preview-demo-solution-06",
+      "sequence": 5,
+      "module": "storefront",
+      "category": "mall",
+      "tags": [],
+      "variant": 5,
+      "title": "商业空间更新改造",
+      "excerpt": "面向存量商业：老旧招牌拆除更新、形象翻新与夜间照明升级。",
+      "collection": "solutions"
+    }
+  ],
+  "services": [
+    {
+      "slug": "preview-demo-service-01",
+      "sequence": 0,
+      "module": "storefront",
+      "category": "s01",
+      "tags": [],
+      "variant": 0,
+      "title": "现场勘察",
+      "excerpt": "对门头、立面、围挡、楼顶等现场进行测量与作业条件评估，输出勘察记录。",
+      "deliverables": [
+        "尺寸测量与结构条件确认",
+        "安装环境与高空作业评估",
+        "供电与照明条件勘查"
+      ],
+      "serviceScope": "对门头、立面、围挡、楼顶等现场进行测量与作业条件评估，输出勘察记录。",
+      "collection": "services"
+    },
+    {
+      "slug": "preview-demo-service-02",
+      "sequence": 1,
+      "module": "storefront",
+      "category": "s02",
+      "tags": [],
+      "variant": 1,
+      "title": "设计与技术深化",
+      "excerpt": "方案设计、施工图深化，结构与电气技术配合，输出可施工的深化图纸。",
+      "deliverables": [
+        "概念方案与效果图",
+        "施工图与节点深化",
+        "结构/电气技术配合"
+      ],
+      "serviceScope": "方案设计、施工图深化，结构与电气技术配合，输出可施工的深化图纸。",
+      "collection": "services"
+    },
+    {
+      "slug": "preview-demo-service-03",
+      "sequence": 2,
+      "module": "printing",
+      "category": "s03",
+      "tags": [],
+      "variant": 2,
+      "title": "广告画面输出",
+      "excerpt": "喷绘、写真、UV 卷材/板材输出与覆膜裁切，按实际设备条件与工艺要求确定交付范围。",
+      "deliverables": [
+        "户外喷绘与室内写真",
+        "UV 软膜与平板输出",
+        "画面覆膜与后期加工"
+      ],
+      "serviceScope": "喷绘、写真、UV 卷材/板材输出与覆膜裁切，按实际设备条件与工艺要求确定交付范围。",
+      "collection": "services"
+    },
+    {
+      "slug": "preview-demo-service-04",
+      "sequence": 3,
+      "module": "storefront",
+      "category": "s04",
+      "tags": [],
+      "variant": 3,
+      "title": "标识与发光字制作",
+      "excerpt": "发光字、灯箱、标识标牌的加工制作、组装与出厂检验。",
+      "deliverables": [
+        "发光字与灯箱组装",
+        "标识标牌钣金与烤漆",
+        "出厂前质量检查"
+      ],
+      "serviceScope": "发光字、灯箱、标识标牌的加工制作、组装与出厂检验。",
+      "collection": "services"
+    },
+    {
+      "slug": "preview-demo-service-05",
+      "sequence": 4,
+      "module": "general",
+      "category": "s04",
+      "tags": [],
+      "variant": 4,
+      "title": "金属构件与板材加工",
+      "excerpt": "铝单板、金属格栅、装饰线条与结构构件切割折弯加工。",
+      "deliverables": [
+        "金属切割与折弯成型",
+        "铝单板与铝方通加工",
+        "焊接与表面处理"
+      ],
+      "serviceScope": "铝单板、金属格栅、装饰线条与结构构件切割折弯加工。",
+      "collection": "services"
+    },
+    {
+      "slug": "preview-demo-service-06",
+      "sequence": 5,
+      "module": "storefront",
+      "category": "s05",
+      "tags": [],
+      "variant": 5,
+      "title": "运输与安装施工",
+      "excerpt": "成品运输、现场安装、焊接固定、电气接线与成品保护。",
+      "deliverables": [
+        "成品包装与运输",
+        "高空与立面安装作业",
+        "电气接线与亮灯调试"
+      ],
+      "serviceScope": "成品运输、现场安装、焊接固定、电气接线与成品保护。",
+      "collection": "services"
+    },
+    {
+      "slug": "preview-demo-service-07",
+      "sequence": 6,
+      "module": "storefront",
+      "category": "s06",
+      "tags": [],
+      "variant": 6,
+      "title": "调试验收与交付",
+      "excerpt": "亮灯调试、整体验收、交付确认与竣工资料整理移交。",
+      "deliverables": [
+        "功能与观感验收",
+        "竣工资料与质保说明",
+        "客户交付确认"
+      ],
+      "serviceScope": "亮灯调试、整体验收、交付确认与竣工资料整理移交。",
+      "collection": "services"
+    },
+    {
+      "slug": "preview-demo-service-08",
+      "sequence": 7,
+      "module": "storefront",
+      "category": "s07",
+      "tags": [],
+      "variant": 7,
+      "title": "更新改造与维护维修",
+      "excerpt": "老旧招牌拆除更新、画面更换、光源维修与定期巡检维护。",
+      "deliverables": [
+        "拆除与更新改造",
+        "光源与画面维修",
+        "定期巡检保养"
+      ],
+      "serviceScope": "老旧招牌拆除更新、画面更换、光源维修与定期巡检维护。",
+      "collection": "services"
+    },
+    {
+      "slug": "preview-demo-service-09",
+      "sequence": 8,
+      "module": "storefront",
+      "category": "s08",
+      "tags": [],
+      "variant": 8,
+      "title": "项目统筹与工程管理",
+      "excerpt": "多门店、多专业交叉项目的进度计划、工作包管理与多方协同。",
+      "deliverables": [
+        "项目计划与里程碑管理",
+        "质量、安全与文明施工管理",
+        "物业与总包多方协调"
+      ],
+      "serviceScope": "多门店、多专业交叉项目的进度计划、工作包管理与多方协同。",
+      "collection": "services"
+    }
+  ],
+  "knowledge": [
+    {
+      "slug": "preview-demo-knowledge-01",
+      "sequence": 0,
+      "module": "letters",
+      "category": "product_selection_application",
+      "categoryTerms": [
+        "product_selection_application",
+        "k01_02"
+      ],
+      "tags": [
+        "letter",
+        "light_source",
+        "maintenance"
+      ],
+      "variant": 0,
+      "title": "发光字光源如何选择：LED 模组与灯带的适用场景",
+      "excerpt": "从亮度、功耗、防水等级与维护成本比较常用光源方案，附选型核对要点。",
+      "articleType": "selection_guide",
+      "contentFormat": "guide",
+      "publishedAt": "2026-11-28T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-02",
+      "sequence": 1,
+      "module": "letters",
+      "category": "product_selection_application",
+      "categoryTerms": [
+        "product_selection_application",
+        "k01_02"
+      ],
+      "tags": [
+        "letter",
+        "steel",
+        "acrylic"
+      ],
+      "variant": 1,
+      "title": "不锈钢发光字与亚克力发光字怎么选？",
+      "excerpt": "对比两种主流发光字的质感、耐候性、适用门头与预算差异，帮助快速排除不适合的工艺。",
+      "articleType": "selection_guide",
+      "contentFormat": "comparison",
+      "publishedAt": "2026-11-25T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-03",
+      "sequence": 2,
+      "module": "printing",
+      "category": "product_selection_application",
+      "categoryTerms": [
+        "product_selection_application",
+        "k01_06"
+      ],
+      "tags": [
+        "uv",
+        "printing",
+        "material"
+      ],
+      "variant": 2,
+      "title": "UV 打印与写真喷绘的区别及选用建议",
+      "excerpt": "从画质、耐候性、成本与适用画面分析两种输出方式，避免选错墨水与介质。",
+      "articleType": "selection_guide",
+      "contentFormat": "comparison",
+      "publishedAt": "2026-11-20T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-04",
+      "sequence": 3,
+      "module": "wayfinding",
+      "category": "material_component",
+      "categoryTerms": [
+        "material_component",
+        "k02_03"
+      ],
+      "tags": [
+        "baffle",
+        "grille",
+        "aluminum",
+        "ceiling"
+      ],
+      "variant": 3,
+      "title": "铝方通与铝格栅吊顶的选型与安装要点",
+      "excerpt": "间距、规格、表面处理与龙骨配套对空间效果的影响。",
+      "articleType": "selection_guide",
+      "contentFormat": "guide",
+      "publishedAt": "2026-11-16T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-05",
+      "sequence": 4,
+      "module": "lightbox",
+      "category": "making_process_technology",
+      "categoryTerms": [
+        "making_process_technology",
+        "k03_07"
+      ],
+      "tags": [
+        "lightbox",
+        "outdoor",
+        "waterproof",
+        "cooling"
+      ],
+      "variant": 4,
+      "title": "户外灯箱的防水结构与散热设计",
+      "excerpt": "密封结构、排水设计与散热方式对灯箱寿命的影响。",
+      "articleType": "process_technology",
+      "contentFormat": "technical",
+      "publishedAt": "2026-11-12T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-06",
+      "sequence": 5,
+      "module": "storefront",
+      "category": "installation_acceptance",
+      "categoryTerms": [
+        "installation_acceptance",
+        "k06_03"
+      ],
+      "tags": [
+        "storefront",
+        "structure",
+        "electrical",
+        "acceptance"
+      ],
+      "variant": 5,
+      "title": "门头招牌安装的安全要点与验收检查项",
+      "excerpt": "结构固定、电气安全与完工验收的基础检查清单，明确专业施工能力边界。",
+      "articleType": "process_technology",
+      "contentFormat": "process",
+      "publishedAt": "2026-10-26T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-07",
+      "sequence": 6,
+      "module": "wayfinding",
+      "category": "design_technical_development",
+      "categoryTerms": [
+        "design_technical_development",
+        "k04_03"
+      ],
+      "tags": [
+        "wayfinding",
+        "mall",
+        "layout"
+      ],
+      "variant": 6,
+      "title": "商场导视系统规划要点：从客流到标识布点",
+      "excerpt": "导视分级、布点原则与标识制作工艺选择要点。",
+      "articleType": "design_technical_development",
+      "contentFormat": "design",
+      "publishedAt": "2026-11-05T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-08",
+      "sequence": 7,
+      "module": "letters",
+      "category": "maintenance_troubleshooting",
+      "categoryTerms": [
+        "maintenance_troubleshooting",
+        "k07_03"
+      ],
+      "tags": [
+        "letter",
+        "outdoor",
+        "repair",
+        "electrical"
+      ],
+      "variant": 7,
+      "title": "户外发光字不亮或闪烁：常见原因与排查顺序",
+      "excerpt": "从电源、控制器、光源到线路接头的安全排查指引。",
+      "articleType": "maintenance_troubleshooting",
+      "contentFormat": "troubleshooting",
+      "publishedAt": "2026-10-30T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-09",
+      "sequence": 8,
+      "module": "storefront",
+      "category": "quote_procurement_project",
+      "categoryTerms": [
+        "quote_procurement_project",
+        "k05_09"
+      ],
+      "tags": [
+        "storefront",
+        "quote",
+        "install"
+      ],
+      "variant": 8,
+      "title": "门头招牌报价包含哪些内容？",
+      "excerpt": "通常需结合尺寸、基层骨架、面板字壳、光源电源、安装运输与售后范围核算，不能只比较单字或单平方价格。",
+      "articleType": "faq_explain",
+      "contentFormat": "guide",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-10",
+      "sequence": 9,
+      "module": "letters",
+      "category": "product_selection_application",
+      "categoryTerms": [
+        "product_selection_application",
+        "k01_02"
+      ],
+      "tags": [
+        "letter",
+        "steel",
+        "acrylic",
+        "commercial_store"
+      ],
+      "variant": 9,
+      "title": "不锈钢发光字和亚克力发光字怎么选？",
+      "excerpt": "应综合安装环境、质感、透光效果、尺寸、结构与维护方式判断，不能只按外观或单价选择。",
+      "articleType": "faq_explain",
+      "contentFormat": "comparison",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-11",
+      "sequence": 10,
+      "module": "lightbox",
+      "category": "making_process_technology",
+      "categoryTerms": [
+        "making_process_technology",
+        "k03_07"
+      ],
+      "tags": [
+        "lightbox",
+        "outdoor",
+        "waterproof",
+        "structure"
+      ],
+      "variant": 10,
+      "title": "户外灯箱需要考虑哪些防水问题？",
+      "excerpt": "需结合箱体结构、密封方式、排水、电气防护与现场安装条件评估，最终方案以现场勘测结果为准。",
+      "articleType": "faq_explain",
+      "contentFormat": "guide",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-12",
+      "sequence": 11,
+      "module": "wayfinding",
+      "category": "material_component",
+      "categoryTerms": [
+        "material_component",
+        "k02_03"
+      ],
+      "tags": [
+        "baffle",
+        "grille",
+        "aluminum",
+        "ceiling"
+      ],
+      "variant": 11,
+      "title": "铝方通和铝格栅有什么区别？",
+      "excerpt": "两者在外观节奏、安装结构、空间效果和适用位置上有差异，需结合吊顶造型、检修需求和设计效果选择。",
+      "articleType": "faq_explain",
+      "contentFormat": "comparison",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-13",
+      "sequence": 12,
+      "module": "printing",
+      "category": "product_selection_application",
+      "categoryTerms": [
+        "product_selection_application",
+        "k01_06"
+      ],
+      "tags": [
+        "uv",
+        "printing",
+        "material"
+      ],
+      "variant": 12,
+      "title": "UV 打印与写真喷绘应该如何选择？",
+      "excerpt": "应根据画面尺寸、观看距离、耐候要求和材料类型判断，同时确认墨水、介质与后加工方式。",
+      "articleType": "faq_explain",
+      "contentFormat": "comparison",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-14",
+      "sequence": 13,
+      "module": "wayfinding",
+      "category": "installation_acceptance",
+      "categoryTerms": [
+        "installation_acceptance",
+        "k06_07"
+      ],
+      "tags": [
+        "roof",
+        "high_altitude",
+        "approval",
+        "safety"
+      ],
+      "variant": 13,
+      "title": "楼顶大字安装需要哪些审批和条件？",
+      "excerpt": "各地管理要求不同，需确认物业、城管、结构安全和电气要求，必要时由专业机构配合评估。",
+      "articleType": "faq_explain",
+      "contentFormat": "guide",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-15",
+      "sequence": 14,
+      "module": "general",
+      "category": "installation_acceptance",
+      "categoryTerms": [
+        "installation_acceptance",
+        "k06_12"
+      ],
+      "tags": [
+        "acceptance",
+        "delivery",
+        "safety"
+      ],
+      "variant": 14,
+      "title": "广告工程通常需要哪些验收资料？",
+      "excerpt": "可按合同范围准备材料确认、隐蔽工程记录、安装检查、调试记录和完工照片，具体清单以项目要求为准。",
+      "articleType": "faq_explain",
+      "contentFormat": "standard",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "collection": "knowledge"
+    },
+    {
+      "slug": "preview-demo-knowledge-16",
+      "sequence": 15,
+      "module": "letters",
+      "category": "maintenance_troubleshooting",
+      "categoryTerms": [
+        "maintenance_troubleshooting",
+        "k07_03"
+      ],
+      "tags": [
+        "letter",
+        "outdoor",
+        "electrical",
+        "repair",
+        "maintenance"
+      ],
+      "variant": 15,
+      "title": "户外发光字不亮或闪烁如何排查？",
+      "excerpt": "应先由专业人员检查电源、控制器、线路接头和光源模块，涉及电气作业时不得在无安全措施情况下自行拆检。",
+      "articleType": "faq_explain",
+      "contentFormat": "troubleshooting",
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "collection": "knowledge"
+    }
+  ]
+}
