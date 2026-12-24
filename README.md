@@ -2,6 +2,8 @@
 
 基于 **Astro 7 + EmDash 1.8 + Cloudflare Workers** 的多行业企业官网主题与内容管理系统。正式工程当前以 Advertising Industry Pack V1.0、Commercial Theme V1.0、五语内容体系和十色视觉 Token 为基础，面向“同一通用主题承载多个行业包、内容中心、主题皮肤与企业配置”的场景。
 
+[![一键部署到Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/best2006/best2006)
+
 > **当前状态：`development / not-accepted`。** 商业主题 `commercial-theme@1.0.0` 是开发态身份，不代表 QA 已验收、生产就绪或已经上线。项目包 `multi-industry-theme@0.0.3` 与主题发布版本分离。所有远程部署、迁移、备份、恢复和缓存操作仍需单独书面批准；当前没有执行过这些远程操作。
 
 ## 当前版本与工具链
