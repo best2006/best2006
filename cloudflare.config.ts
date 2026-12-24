@@ -6,6 +6,13 @@ export default defineConfig({
 		compatibilityDate: "2026-02-24",
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "./src/worker.ts",
+		// Prefer the Asia-Pacific pool for fetch handlers so SSR requests can stay
+		// closer to the project's D1/R2 resources and visitors in this region.
+		// This is a best-effort Smart Placement hint, not a data-residency guarantee.
+		placement: {
+			mode: "smart",
+			hint: "apac",
+		},
 		// Site imports and exports need Workers Paid; Free's 10 ms CPU limit is unsuitable for media hashing.
 		// For larger transfers, optionally set a higher CPU limit and redeploy after changing the plan or setting.
 		// limits: {
@@ -17,6 +24,8 @@ export default defineConfig({
 			}),
 		],
 		env: {
+			// cf/config does not expose location hints for auto-provisioned D1/R2.
+			// For APAC placement, pre-create these once with the cf CLI hints.
 			DB: bindings.d1({
 				name: "my-emdash-site",
 			}),

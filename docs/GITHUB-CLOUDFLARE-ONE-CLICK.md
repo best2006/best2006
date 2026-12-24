@@ -60,6 +60,23 @@ storage: r2({ binding: "MEDIA" })
 - 首次 `cf deploy --prebuilt` 会按配置自动创建缺失资源并绑定到 Worker。若账户里已经存在同名资源，先确认是否要复用；避免把测试数据库和正式数据库混用。
 - 建议使用 Workers Paid 计划；EmDash 的 Sites 导入导出和媒体处理在文档中提示需要付费计划，免费计划的 CPU 限制可能不足。
 
+### 亚太区域默认策略
+
+- Worker 已在 `cloudflare.config.ts` 中设置 `placement: { mode: "smart", hint: "apac" }`，让 `fetch()` 执行优先考虑亚太后端与访问者。该提示只影响 `fetch()`，不影响 Cron、静态资源或 RPC。
+- `cf/config` 的 D1/R2 绑定当前不提供 location hint 字段，所以如果只依赖首次自动创建，资源位置由 Cloudflare 按创建请求的发起位置自动决定，不能保证亚太。
+- 要明确优先亚太，请先在目标账户预创建一次：
+
+```powershell
+npx cf d1 create --name my-emdash-site --primary-location-hint apac
+npx cf r2 buckets create --name my-emdash-media --location-hint apac
+```
+
+- 预创建后保持配置里的 `name` 不变即可使用同名已有资源；公开模板不要提交某个账户专属的资源 ID。
+- D1/R2 的 `jurisdiction` 只支持 `eu`、`us`、`fedramp`，不是性能区域，不能填 `apac`。
+- `SESSION` KV（Astro Cloudflare Adapter 的会话存储）没有 APAC location hint；KV 默认使用全球缓存，不提供亚太位置选择。
+- Durable Objects 的 location hint 需要在首次 `get()` 时按对象设置，当前 EmDash 的 `EMDASH_ROOMS` 运行时没有暴露项目级配置项。
+- 以上是性能/位置提示，不等同于中国大陆本地化、数据驻留或中国网络可用性承诺。
+
 ## 4. 构建变量和运行时 Secret
 
 ### 构建变量

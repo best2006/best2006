@@ -14,6 +14,10 @@
     "compatibilityFlags": [
       "nodejs_compat"
     ],
+    "placement": {
+      "mode": "smart",
+      "hint": "apac"
+    },
     "planNote": "Workers Paid may be required for media hashing or plugin sandboxing; no paid plan capability is claimed or enabled by this preflight."
   },
   "bindings": {
