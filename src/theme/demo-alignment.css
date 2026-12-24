@@ -1716,8 +1716,17 @@ body.contact-inquiry-dialog-open {
 
 /* Unified breadcrumb rendered by Base for every page that provides a trail. */
 .theme-commercial .commercial-breadcrumb-shell {
-	padding-block-start: 0.9rem;
-	padding-block-end: 0.15rem;
+	padding-block-start: 0.45rem;
+	padding-block-end: 0;
+}
+
+.theme-commercial main.has-breadcrumbs .commercial-page-hero {
+	padding-block-start: 0.55rem;
+	padding-block-end: 1.15rem;
+}
+
+.theme-commercial main.has-breadcrumbs .commercial-page-hero__description {
+	margin-block-start: 0;
 }
 
 .theme-commercial .commercial-breadcrumb-shell .breadcrumbs {
