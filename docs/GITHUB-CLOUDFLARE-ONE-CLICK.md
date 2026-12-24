@@ -40,8 +40,8 @@ README 可以放以下按钮：
 
 | Worker 绑定 | 类型 | 默认资源名 |
 |---|---|---|
-| `DB` | D1 | `my-emdash-site` |
-| `MEDIA` | R2 | `my-emdash-media` |
+| `DB` | D1 | `bestdb`（已有资源） |
+| `MEDIA` | R2 | `bestoss`（已有资源） |
 | `EMDASH_ROOMS` | Durable Object | Worker `my-emdash-site`，导出 `EmDashRoom` |
 
 同时还声明了 `EmDashRoom` 导出、SQLite 存储和每分钟 Cron。
@@ -55,7 +55,8 @@ storage: r2({ binding: "MEDIA" })
 
 对于这个 `cf` 仓库：
 
-- 不需要提前在 Cloudflare 控制台手工创建同名 D1、R2 或 Durable Object。
+- 本仓库已经将 D1 指向账户里已有的 `bestdb`，R2 指向已有的 `bestoss`；部署前请确认目标 Cloudflare 账户下存在这两个同名资源。
+- R2 通过 `name` 直接绑定已有 bucket；D1 通过 `name` 查找同名已有 database 并绑定。若目标账户没有这两个资源，部署时会报错或走自动创建，不能保证 APAC。
 - 不要往 `cloudflare.config.ts` 填入某个账户专属的数据库 ID / bucket ID；否则别的账户通过按钮部署时可能引用不存在的资源。
 - 首次 `cf deploy --prebuilt` 会按配置自动创建缺失资源并绑定到 Worker。若账户里已经存在同名资源，先确认是否要复用；避免把测试数据库和正式数据库混用。
 - 建议使用 Workers Paid 计划；EmDash 的 Sites 导入导出和媒体处理在文档中提示需要付费计划，免费计划的 CPU 限制可能不足。
@@ -64,11 +65,11 @@ storage: r2({ binding: "MEDIA" })
 
 - Worker 已在 `cloudflare.config.ts` 中设置 `placement: { mode: "smart", hint: "apac" }`，让 `fetch()` 执行优先考虑亚太后端与访问者。该提示只影响 `fetch()`，不影响 Cron、静态资源或 RPC。
 - `cf/config` 的 D1/R2 绑定当前不提供 location hint 字段，所以如果只依赖首次自动创建，资源位置由 Cloudflare 按创建请求的发起位置自动决定，不能保证亚太。
-- 要明确优先亚太，请先在目标账户预创建一次：
+- 如果这两个已有资源还没有创建或需要改为亚太优先，请先在目标账户预创建一次：
 
 ```powershell
-npx cf d1 create --name my-emdash-site --primary-location-hint apac
-npx cf r2 buckets create --name my-emdash-media --location-hint apac
+npx cf d1 create --name bestdb --primary-location-hint apac
+npx cf r2 buckets create --name bestoss --location-hint apac
 ```
 
 - 预创建后保持配置里的 `name` 不变即可使用同名已有资源；公开模板不要提交某个账户专属的资源 ID。

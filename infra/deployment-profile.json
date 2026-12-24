@@ -24,13 +24,13 @@
     "d1": {
       "bindingName": "DB",
       "type": "D1",
-      "resourceName": "my-emdash-site",
+      "resourceName": "bestdb",
       "officialHelper": "bindings.d1"
     },
     "r2": {
       "bindingName": "MEDIA",
       "type": "R2",
-      "resourceName": "my-emdash-media",
+      "resourceName": "bestoss",
       "officialHelper": "bindings.r2",
       "publicUrlEnabled": false
     },

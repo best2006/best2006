@@ -51,9 +51,9 @@ test("real local deployment preflight validates versions, official bindings, sec
 
 	assert.equal(result.cloudflare.workerName, "my-emdash-site");
 	assert.equal(result.cloudflare.d1Binding, "DB");
-	assert.equal(result.cloudflare.d1ResourceName, "my-emdash-site");
+	assert.equal(result.cloudflare.d1ResourceName, "bestdb");
 	assert.equal(result.cloudflare.r2Binding, "MEDIA");
-	assert.equal(result.cloudflare.r2ResourceName, "my-emdash-media");
+	assert.equal(result.cloudflare.r2ResourceName, "bestoss");
 	assert.equal(result.cloudflare.durableObjectBinding, "EMDASH_ROOMS");
 	assert.equal(result.cloudflare.durableObjectExportName, "EmDashRoom");
 	assert.equal(result.cloudflare.durableObjectExportStorage, "sqlite");

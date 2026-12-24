@@ -25,12 +25,13 @@ export default defineConfig({
 		],
 		env: {
 			// cf/config does not expose location hints for auto-provisioned D1/R2.
-			// For APAC placement, pre-create these once with the cf CLI hints.
+			// bestdb and bestoss are existing account resources; matching by name
+			// binds this Worker to them instead of provisioning new resources.
 			DB: bindings.d1({
-				name: "my-emdash-site",
+				name: "bestdb",
 			}),
 			MEDIA: bindings.r2({
-				name: "my-emdash-media",
+				name: "bestoss",
 			}),
 			EMDASH_ROOMS: bindings.durableObject({
 				worker: "my-emdash-site",
