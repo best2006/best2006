@@ -11,11 +11,13 @@ interface Props {
 
 const { locale, brands } = Astro.props;
 const { t } = createTranslator(locale);
-const brandRows: CmsClientLogo[][] = [];
+const brandRows: { brand: CmsClientLogo; index: number }[][] = [];
 const rowPattern = [7, 8, 7];
 for (let cursor = 0, rowIndex = 0; cursor < brands.length && rowIndex < rowPattern.length; rowIndex += 1) {
 	const size = rowPattern[rowIndex] ?? 0;
-	brandRows.push(brands.slice(cursor, cursor + size));
+	brandRows.push(
+		brands.slice(cursor, cursor + size).map((brand, offset) => ({ brand, index: cursor + offset })),
+	);
 	cursor += size;
 }
 ---
@@ -27,16 +29,42 @@ for (let cursor = 0, rowIndex = 0; cursor < brands.length && rowIndex < rowPatte
 			title={t("home.clientsTitle")}
 			description={t("home.clientsBody")}
 		/>
-		<div class="home-clients__honeycomb">
+		<div class="home-clients__honeycomb" id="home-clients-grid">
 			{brandRows.map((row) => (
 				<ul class="home-clients__row">
-					{row.map((brand) => (
-						<li class="home-clients__card">
+					{row.map(({ brand, index }) => (
+						<li class:list={["home-clients__card", index >= 12 && "home-clients__card--extra"]}>
 							<img src={brand.src} alt={brand.alt || brand.name} width="160" height="160" loading="lazy" />
 						</li>
 					))}
 				</ul>
 			))}
 		</div>
+		{brands.length > 12 && (
+			<button
+				class="home-clients__toggle"
+				type="button"
+				data-clients-toggle
+				aria-controls="home-clients-grid"
+				aria-expanded="false"
+			>
+				<span class="home-clients__toggle-open">{t("home.clientsShowMore")}</span>
+				<span class="home-clients__toggle-close">{t("home.clientsShowLess")}</span>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<path d="m6 9 6 6 6-6" />
+				</svg>
+			</button>
+		)}
 	</div>
 </section>
+
+<script>
+	const showcase = document.querySelector<HTMLElement>(".home-clients");
+	const toggle = showcase?.querySelector<HTMLButtonElement>("[data-clients-toggle]");
+	if (showcase && toggle) {
+		toggle.addEventListener("click", () => {
+			const expanded = showcase.classList.toggle("home-clients--expanded");
+			toggle.setAttribute("aria-expanded", String(expanded));
+		});
+	}
+</script>

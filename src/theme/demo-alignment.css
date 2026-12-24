@@ -1939,3 +1939,105 @@ body.contact-inquiry-dialog-open {
 		overflow-wrap: anywhere;
 	}
 }
+
+/* H5 client wall: 3 columns × 4 rows, with the remaining logos behind a toggle. */
+.theme-commercial .home-clients__toggle {
+	display: none;
+}
+
+@media (max-width: 47.99rem) {
+	.theme-commercial .home-clients__card--extra {
+		display: none;
+	}
+
+	.theme-commercial .home-clients--expanded .home-clients__card--extra {
+		display: grid;
+	}
+
+	.theme-commercial .home-clients__toggle {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		inline-size: max-content;
+		min-block-size: 2.75rem;
+		margin: 1rem auto 0;
+		padding: 0.5rem 1rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: var(--color-surface);
+		color: var(--color-primary-text);
+		font: inherit;
+		font-size: 0.8125rem;
+		font-weight: 650;
+		cursor: pointer;
+	}
+
+	.theme-commercial .home-clients__toggle svg {
+		inline-size: 1rem;
+		block-size: 1rem;
+		transition: transform 180ms ease;
+	}
+
+	.theme-commercial .home-clients__toggle-close {
+		display: none;
+	}
+
+	.theme-commercial .home-clients__toggle[aria-expanded="true"] .home-clients__toggle-open {
+		display: none;
+	}
+
+	.theme-commercial .home-clients__toggle[aria-expanded="true"] .home-clients__toggle-close {
+		display: inline;
+	}
+
+	.theme-commercial .home-clients__toggle[aria-expanded="true"] svg {
+		transform: rotate(180deg);
+	}
+}
+
+/* H5 floating tools use the same right-side rail position as the demo. */
+@media (max-width: 63.99rem) {
+	.theme-commercial .precision-rail.floating-rail {
+		position: fixed;
+		inset-inline-end: 0.75rem;
+		inset-block-start: 58%;
+		inset-block-end: auto;
+		z-index: 64;
+		transform: translateY(-50%);
+	}
+
+	.theme-commercial .precision-rail .floating-rail__desktop {
+		display: flex;
+		align-items: flex-end;
+		gap: 0.5rem;
+	}
+
+	.theme-commercial .precision-rail .floating-rail__mobile {
+		display: none;
+	}
+
+	.theme-commercial .precision-rail .floating-rail__button {
+		inline-size: 2.5rem;
+		block-size: 2.5rem;
+		min-block-size: 2.5rem;
+		padding: 0;
+		border-radius: 999px;
+	}
+
+	.theme-commercial .precision-rail .floating-rail__button > span {
+		display: none;
+	}
+
+	.theme-commercial .precision-rail .floating-rail__button svg {
+		inline-size: 1.05rem;
+		block-size: 1.05rem;
+	}
+
+	.theme-commercial .precision-rail .floating-rail__popup {
+		inset-inline-end: 3.125rem;
+		inset-block-end: 0;
+		inline-size: min(17rem, calc(100vw - 5.25rem));
+		max-block-size: min(70dvh, 28rem);
+		overflow: auto;
+	}
+}
