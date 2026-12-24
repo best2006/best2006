@@ -7,20 +7,20 @@
 ## 1. 先满足 GitHub 条件
 
 - 将当前项目根目录提交并推送到一个 **公开的** GitHub 仓库，确保 `package.json`、`cloudflare.config.ts`、`src/`、`seed/` 位于仓库根目录。
-- 当前本地目录没有 `.git` remote，因此不能在这里替你生成真实的仓库链接。
-- 假设仓库为 `https://github.com/OWNER/REPO`，一键部署链接是：
+- 当前仓库已推送到 `https://github.com/best2006/best2006`。
+- 对应的一键部署链接是：
 
 ```text
-https://deploy.workers.cloudflare.com/?url=https://github.com/OWNER/REPO
+https://deploy.workers.cloudflare.com/?url=https://github.com/best2006/best2006
 ```
 
 README 可以放以下按钮：
 
 ```md
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/OWNER/REPO)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/best2006/best2006)
 ```
 
-把 `OWNER/REPO` 替换成实际 GitHub 用户名和仓库名即可。仓库必须是公开的，Cloudflare 会在用户的 GitHub 账号中创建一份仓库副本。
+仓库必须是公开的，Cloudflare 会在用户的 GitHub 账号中创建一份仓库副本。
 
 ## 2. Cloudflare 识别出的构建命令
 
@@ -91,5 +91,5 @@ npx emdash seed seed/cms-sample-content.seed.json --database=<production-d1.sqli
 
 ## 6. 当前限制
 
-- Deploy to Cloudflare 按钮要求 GitHub / GitLab 公开仓库，当前本地项目没有 remote，无法生成带真实仓库地址的最终链接。
+- Deploy to Cloudflare 按钮要求 GitHub / GitLab 公开仓库；当前公开仓库地址为 `https://github.com/best2006/best2006`。
 - 远程部署、D1/R2 创建、迁移、Cron 和 Secrets 写入都应在正式环境获得明确授权后再执行；本地检查不等同于完成远程部署。
