@@ -28,7 +28,7 @@
       "version": "1.0.0",
       "schemaVersion": 1,
       "themeRange": ">=1.0.0 <2.0.0",
-      "manifestHash": "sha256:7f9b8081e70677916a70777e0bf12a054c0a691f51a28164c43382b44f311bbc"
+      "manifestHash": "sha256:521314165af61c1ffe545b09ae25f21d42df75b05260779ea76f3eac8015c805"
     }
   },
   "entries": {
@@ -38,6 +38,8 @@
       "src/layouts/ContentCenterListPage.astro"
     ],
     "components": [
+      "src/components/commercial/AboutCertificateCard.astro",
+      "src/components/commercial/AboutEquipmentCard.astro",
       "src/components/commercial/CenterEntryCard.astro",
       "src/components/commercial/CtaBand.astro",
       "src/components/commercial/HomeHero.astro",
@@ -49,6 +51,8 @@
       "src/components/commercial/SectionHeader.astro",
       "src/components/commercial/SolutionSpotlight.astro",
       "src/components/commercial/center-card-data.ts",
+      "src/components/commercial/demo-preview-content.json",
+      "src/components/commercial/home/HomeClientShowcase.astro",
       "src/components/commercial/home/HomeSections.astro",
       "src/components/commercial/home/home-data.ts",
       "src/components/commercial/preview-copy.ts",
@@ -70,6 +74,7 @@
       "src/components/content/CtaBlock.astro",
       "src/components/content/MediaFigure.astro",
       "src/components/content/PortableTextBody.astro",
+      "src/components/content/ProductHeroGallery.astro",
       "src/components/content/RelatedContent.astro",
       "src/components/content/RepeaterGallery.astro",
       "src/components/content/RepeaterList.astro",
@@ -88,6 +93,7 @@
       "src/components/content/routing.ts",
       "src/components/content/signed-draft-preview.ts",
       "src/components/content/taxonomy.ts",
+      "src/components/forms/InquiryDialog.astro",
       "src/components/forms/InquiryForm.astro",
       "src/components/forms/inquiry.ts",
       "src/components/navigation/Footer.astro",
@@ -105,6 +111,7 @@
     "theme": [
       "src/theme/commercial-v43.css",
       "src/theme/commercial.css",
+      "src/theme/demo-alignment.css",
       "src/theme/experience.css",
       "src/theme/global.css",
       "src/theme/materials.css",
@@ -353,8 +360,8 @@
   ],
   "files": {
     "site-config/brand.json": {
-      "bytes": 962,
-      "sha256": "sha256:8311779c07434338756c4c3407d06b306b288125a074a0cbd9a197d842736f17"
+      "bytes": 1046,
+      "sha256": "sha256:cd90fde47be7487bc1f8dda1044881917d893bc732a21583c434482ae5e15677"
     },
     "site-config/locales.json": {
       "bytes": 1707,
@@ -381,28 +388,36 @@
       "sha256": "sha256:9971585844a301151a8c907a0f723345504e40eff8b24f00d29899961e40fb92"
     },
     "site-config/theme.json": {
-      "bytes": 1633,
-      "sha256": "sha256:34f88872918ec8a2d8bb1734cfa1865e7b4ebecd8fb9761b90424861ce0a8880"
+      "bytes": 1629,
+      "sha256": "sha256:0632dc2138e865896183339132e8a6b11faacddc7643002fb6a05582563855a1"
+    },
+    "src/components/commercial/AboutCertificateCard.astro": {
+      "bytes": 1627,
+      "sha256": "sha256:e3fcda667a21de3b5867141ba43f71ebe91b9ae7d1787f4eb8347602b5a5e5e2"
+    },
+    "src/components/commercial/AboutEquipmentCard.astro": {
+      "bytes": 1339,
+      "sha256": "sha256:33622e11f1b00d57e359c24354ed3511411f7ad591035d789898690bf9ca4dbb"
     },
     "src/components/commercial/CenterEntryCard.astro": {
-      "bytes": 6418,
-      "sha256": "sha256:f1e227d41f6642881b78ff7b4639557352fcf14d3aca14c1e99b965a4ab03b48"
+      "bytes": 8478,
+      "sha256": "sha256:f491828a62bd64f0385420c4c7cd91ba9666c7f78664625caf4b94d0a7a22922"
     },
     "src/components/commercial/CtaBand.astro": {
-      "bytes": 1947,
-      "sha256": "sha256:a9093cc5b9101073a54f172a9fd6fd5a62fb74974ebbefc99fb7729d24f22c5b"
+      "bytes": 2049,
+      "sha256": "sha256:ddc589cdbdc76f7ed0583a406a81dd72c0e54dea0c0be7ae9d679895a22857fb"
     },
     "src/components/commercial/HomeHero.astro": {
-      "bytes": 5340,
-      "sha256": "sha256:c7e532f5a82fcd4350e9ba93000558d50b731e0824066de77c9385471261584a"
+      "bytes": 14215,
+      "sha256": "sha256:e43d7811824f9e2c67097b027d6caafff8facdb0346eb156c81d3d04f33c6487"
     },
     "src/components/commercial/HomeModuleGrid.astro": {
       "bytes": 2235,
       "sha256": "sha256:8332abfa2a9ae8b987aa667767381fe260b1568570883d59d147581d7f3a0eeb"
     },
     "src/components/commercial/PageHero.astro": {
-      "bytes": 716,
-      "sha256": "sha256:4c6ed70d842ebc308815641652550e65bd7332e3325cff18d3cb4cd3fec786ac"
+      "bytes": 814,
+      "sha256": "sha256:5ad4e15453087f6c586d4d9800bf0433a0957c37b7303c74023c0cccef728498"
     },
     "src/components/commercial/PreviewBanner.astro": {
       "bytes": 4119,
@@ -413,8 +428,8 @@
       "sha256": "sha256:89620f665c0b411a985f3250534465300c1e53c719d94dc64cf876187d3ea7a8"
     },
     "src/components/commercial/ProcessSteps.astro": {
-      "bytes": 1020,
-      "sha256": "sha256:513f2153ed212a4e155cb83fdee289e6c6f9186946f86fb3c7d914aa7b678e8f"
+      "bytes": 1274,
+      "sha256": "sha256:125835c8927a8ab32c41cb06e5cd61fefc1f239388b9a82a91d23bf9f8f6c479"
     },
     "src/components/commercial/SectionHeader.astro": {
       "bytes": 602,
@@ -428,21 +443,29 @@
       "bytes": 1410,
       "sha256": "sha256:07d40c0bf42acd8211b114db817d26000a193006408e4be83be0ba3f982dbfb0"
     },
+    "src/components/commercial/demo-preview-content.json": {
+      "bytes": 24983,
+      "sha256": "sha256:4138b05cc7366ae95213a6b0541bf08a95b0fe84395cc5f301d2cc47c96d91bc"
+    },
+    "src/components/commercial/home/HomeClientShowcase.astro": {
+      "bytes": 2332,
+      "sha256": "sha256:9d589bd52275850915ab777927264bad3924a1de395df03dd1838eca9a3787cf"
+    },
     "src/components/commercial/home/HomeSections.astro": {
-      "bytes": 6995,
-      "sha256": "sha256:70852e041371ec3526310f5ae53a896603b3fd8ccb49abd6d8f4ff730ed3adb6"
+      "bytes": 9060,
+      "sha256": "sha256:0b6b9a076b287ee3e22f5a78a5e72de455c54bc184075c4aedeed1a2af374936"
     },
     "src/components/commercial/home/home-data.ts": {
-      "bytes": 16466,
-      "sha256": "sha256:a2f1a117e19c377845fee5ec8ce0e8c2bc1701eabbde94376b63d293fc5a6f88"
+      "bytes": 16863,
+      "sha256": "sha256:5125c3605dae3cc4b350eb227f3f0941c78005e1b3dd22d53349876d3ced8001"
     },
     "src/components/commercial/preview-copy.ts": {
       "bytes": 4204,
       "sha256": "sha256:d7aeab7d8425bca9a08232ba39c73b08d112a39f3a3247780817a6a2f94dc3ee"
     },
     "src/components/commercial/preview-fixtures.ts": {
-      "bytes": 34376,
-      "sha256": "sha256:13ce24c6ffcf25deba59f399207c85c73e3aba979f86e9be1277ed209b58e83d"
+      "bytes": 31979,
+      "sha256": "sha256:9e7de7bd3bcedd54238848cbdeeab9a0f943a6f18237dbe9d01e48a5b0677868"
     },
     "src/components/commercial/public-source.ts": {
       "bytes": 5400,
@@ -457,8 +480,8 @@
       "sha256": "sha256:5b2dc01be3512a3e7ace58a030fb9f198dbc1f7d5ca1f0d158db7b24985199d7"
     },
     "src/components/common/FloatingRail.astro": {
-      "bytes": 19434,
-      "sha256": "sha256:8c551ba5f6e112105efc25ec63894b7e600882ba58f55427ac4bd33ddd3d6502"
+      "bytes": 21355,
+      "sha256": "sha256:e0ed26984ef02d97760eaeb420fbb52ba397d5f8ed13849b86cac503ae2be86c"
     },
     "src/components/common/Pagination.astro": {
       "bytes": 532,
@@ -469,8 +492,8 @@
       "sha256": "sha256:3a649a6c6d9c7bd63e9a0d017ee83236ac4be9f99f19704e2edefa98f20c09e9"
     },
     "src/components/common/ThemeControls.astro": {
-      "bytes": 12402,
-      "sha256": "sha256:20f5758a892e8766664b31828511b259750b382dba3a23c0e644a649a12ed8ef"
+      "bytes": 12858,
+      "sha256": "sha256:9400aed456f2ffe7df76d29284ae4859b56d148b56bc0636c8c1d590daa2f82c"
     },
     "src/components/common/TranslationFallbackNotice.astro": {
       "bytes": 728,
@@ -481,8 +504,8 @@
       "sha256": "sha256:89543e58bd19ca8ce36ef67334cccbdad0bbc875e670d595bdc1b15ad64f033d"
     },
     "src/components/content/AttributeTable.astro": {
-      "bytes": 1398,
-      "sha256": "sha256:3d18981c93e96060b44ab9ba0e4e4bd7e922e47d11d4fb3c25cda965affb2c37"
+      "bytes": 2064,
+      "sha256": "sha256:0ff7ddb0dc7e1df4d00f8fbe473cd4a2e3781586c949f4c54e271f2395da3d48"
     },
     "src/components/content/ConditionList.astro": {
       "bytes": 572,
@@ -497,8 +520,8 @@
       "sha256": "sha256:1e803d847b66afa760a980c97e9ab5f221b9e0e97b9dcd8ed769d8e0a20a5699"
     },
     "src/components/content/ContentFilters.astro": {
-      "bytes": 11475,
-      "sha256": "sha256:ce67218b349fb48b07265c17f20853be01c370a9db11837bf87cf6e7835802c3"
+      "bytes": 16088,
+      "sha256": "sha256:2561f5333a26f4e47794e1b9119e2998303305cf651d0048a18c676ce9fbecda"
     },
     "src/components/content/CtaBlock.astro": {
       "bytes": 747,
@@ -511,6 +534,10 @@
     "src/components/content/PortableTextBody.astro": {
       "bytes": 559,
       "sha256": "sha256:a8f830732558abee5d9b4a6bca24a01be31ec1ddc0eda01e2667b6911ee4d714"
+    },
+    "src/components/content/ProductHeroGallery.astro": {
+      "bytes": 6286,
+      "sha256": "sha256:eb88e0ae2db1b5ef297c3fb5e81e8525d0da223c531fca87c526df0c368beb3e"
     },
     "src/components/content/RelatedContent.astro": {
       "bytes": 1102,
@@ -553,20 +580,20 @@
       "sha256": "sha256:558b9ee5944ef3cbf4b5ef621da37fb7397ee2d32dcdcb510848f58bf2ebcf21"
     },
     "src/components/content/catalog.ts": {
-      "bytes": 8998,
-      "sha256": "sha256:eddb8442c127d53c8eafd962a76a13f95892a79f944c01ebbe7f3579f3e52537"
+      "bytes": 9488,
+      "sha256": "sha256:3c25dc6fef7d571f162d45cac8f263e166e6e13069f9112048469e0d6a5d4c0c"
     },
     "src/components/content/public-query.ts": {
-      "bytes": 21976,
-      "sha256": "sha256:b08fdc933890c7137d7c17c68da275ae9cad8c4a66ddf207d64c199c8dcada41"
+      "bytes": 22561,
+      "sha256": "sha256:d60b82474b1b52c0df8b80c60dba6b76c158a9f7a485bd20b8e240d99a308e49"
     },
     "src/components/content/query-params.ts": {
       "bytes": 1405,
       "sha256": "sha256:001b4aa2758d806ace7f4001bc31461245eae350e5d4b4204119da23a9bf1a2b"
     },
     "src/components/content/repeater.ts": {
-      "bytes": 5951,
-      "sha256": "sha256:3583282efbbc0bd0c2fd84069ce7178cfe4755d17279e177949d3ef4af65d757"
+      "bytes": 5868,
+      "sha256": "sha256:5a246e2f2517a268d79c2fdff9cca862f5f35be48c802a03d3f2ca44440267ef"
     },
     "src/components/content/route-preflight.ts": {
       "bytes": 7695,
@@ -584,37 +611,41 @@
       "bytes": 1049,
       "sha256": "sha256:ee2d174dd520d7ecc1abcd89ad292d889c7588f6870410a9f19d7ec6ffb82d5b"
     },
+    "src/components/forms/InquiryDialog.astro": {
+      "bytes": 2109,
+      "sha256": "sha256:cb96df81ed77d88f6d9fa0519209779b99515664944ea258f69949a9001a0876"
+    },
     "src/components/forms/InquiryForm.astro": {
-      "bytes": 11406,
-      "sha256": "sha256:b0ef5e37070b463508b0b2b8e0b42494d0ed8d8be2fd908f699fa0904382eba5"
+      "bytes": 11579,
+      "sha256": "sha256:f46d6e4753abe7414f45e8aebe46f8062a36d75328e04df2b708e48cb4ed6c12"
     },
     "src/components/forms/inquiry.ts": {
       "bytes": 8811,
       "sha256": "sha256:68b5a7124371ded15369cbff51e763d485dc5cb82742fec37f706754d19f0c7b"
     },
     "src/components/navigation/Footer.astro": {
-      "bytes": 9244,
-      "sha256": "sha256:6fd8cc7501efdd1fab925d57713fc46364148976029887b6cadc3b54d6194f60"
+      "bytes": 11627,
+      "sha256": "sha256:8c425d16bed1e4ae7a0329d228f3a15ac1886e264a0d90183c030ad570821116"
     },
     "src/components/navigation/Header.astro": {
-      "bytes": 16617,
-      "sha256": "sha256:b56a01bb3f4a38426d6736b413289c7815a344dc75e3ba30cb0a343c4f61d7cd"
+      "bytes": 17843,
+      "sha256": "sha256:a8b76481b85290a256d3cc2d5084f5cb54c2c7796677fa0843839abb95d6c111"
     },
     "src/components/navigation/LanguageSwitcher.astro": {
       "bytes": 960,
       "sha256": "sha256:495383f1b59af680e979171955d31306a5ca220bf69b5ecd0994727fe0b8beb3"
     },
     "src/components/navigation/MobileTabbar.astro": {
-      "bytes": 2462,
-      "sha256": "sha256:8ba6d5c98ec36a52d006bcacdca3a7d759da8808ec71f77907bee29d3c9c0cc6"
+      "bytes": 2684,
+      "sha256": "sha256:6369db36a30bfa13dc86296810e3a11cacabbd44df906a76ba23386d0586098d"
     },
     "src/components/navigation/footer-legal.ts": {
       "bytes": 2522,
       "sha256": "sha256:194407d6a12700c951edd2fc429fec1bdaea5762f65a3d8c6b4d56896aaa7fb0"
     },
     "src/components/navigation/navigation.ts": {
-      "bytes": 10942,
-      "sha256": "sha256:79760af610f3d3d709728ed959375aaa5cdeded61dd3ee6ae0c0394fbbd650d7"
+      "bytes": 11028,
+      "sha256": "sha256:a83c94387c52f79071e6c93c8801c74a324173bab8af5e2b68e8303f0249cd27"
     },
     "src/components/navigation/public-shell-cache.ts": {
       "bytes": 2419,
@@ -637,12 +668,12 @@
       "sha256": "sha256:9c031a196253e75ef2415c71138a07ad64f687c567d74ca3bf043eb35c399dbb"
     },
     "src/i18n/content-labels.ts": {
-      "bytes": 18400,
-      "sha256": "sha256:5476af06563dd8574309df73894dac9608c7f5a3ed47f9d18e611d68860ecc2e"
+      "bytes": 20653,
+      "sha256": "sha256:a77e4a0c1c48c18dd1e892ee33022b10e88340c0335342bceac0304420fa96e9"
     },
     "src/i18n/dictionaries.ts": {
-      "bytes": 84603,
-      "sha256": "sha256:f3487ab52c7153d07a9074d7dbfd13a334e81053f03b5d30b9d2d7d2ffb0210d"
+      "bytes": 125965,
+      "sha256": "sha256:571f0baec371dbfc686e6e537716bada7516d225d10616c1c2dca61a30d48bb3"
     },
     "src/i18n/format.ts": {
       "bytes": 899,
@@ -661,16 +692,16 @@
       "sha256": "sha256:495c8051072e2730da9bf5cdaa35558879f104f0ab341a5003dbf193cbf7b0a5"
     },
     "src/layouts/Base.astro": {
-      "bytes": 10418,
-      "sha256": "sha256:1acce21f5e07df4f723824f6a8ec23e9e68187f6bed65dbd52f0d0779df8471a"
+      "bytes": 12178,
+      "sha256": "sha256:36e995ae5ca45e178fcbd38d04ea48fac4f69e3cec5daf9f1a0ed2e9566d9228"
     },
     "src/layouts/ContentCenterDetailPage.astro": {
-      "bytes": 26464,
-      "sha256": "sha256:8e221433163d4bbc7df3de8558e82dae55800d36562ebf3a5275351d4e71b9aa"
+      "bytes": 40714,
+      "sha256": "sha256:02770953c3cc61f17b0b377f540cdccbfb8bb2bdcdc8c1ec6ae6dc83e702421a"
     },
     "src/layouts/ContentCenterListPage.astro": {
-      "bytes": 24022,
-      "sha256": "sha256:c77506d2b3f6324c46d3ad4fb9e34758abe46461f3d39fd042ae0c8433282aa8"
+      "bytes": 29979,
+      "sha256": "sha256:8646d859c3f58c7f9220a5f425855992d4cc4af8d6a0d10d447aabb5020e7372"
     },
     "src/pages/404.astro": {
       "bytes": 2216,
@@ -681,8 +712,8 @@
       "sha256": "sha256:16d209dc8df6f56eebf728abe7d36feb4435bdd2aa6aa1c94116aa19bfedf4e5"
     },
     "src/pages/about.astro": {
-      "bytes": 10239,
-      "sha256": "sha256:c25e6ac1c486b4800fabffffcec5f0fe9dabe28fff96e20365d682fca6b8aaeb"
+      "bytes": 24885,
+      "sha256": "sha256:3e0814cc372d39519eb56d899a358b73a76ada7b6ab4f7699168fc721eab9a2b"
     },
     "src/pages/cases/[slug].astro": {
       "bytes": 633,
@@ -705,8 +736,8 @@
       "sha256": "sha256:3984ba5b6352d78380f4199fbfb94531cfa2f0660ba7a4fa543ff5c5e6f9e3ed"
     },
     "src/pages/contact.astro": {
-      "bytes": 5536,
-      "sha256": "sha256:468fc5f889570e996a014349afc1cecf8eb2f22389cb475c5d697bf8b109c3cf"
+      "bytes": 14199,
+      "sha256": "sha256:6c67542d7daa72198f02a8f44ce0b1b6c085a16de9c74f1ed211080568c74a0d"
     },
     "src/pages/en/[slug].astro": {
       "bytes": 54,
@@ -829,8 +860,8 @@
       "sha256": "sha256:4297c841aceb3bdaef1e145e10e13daedaadfac621c8c26f6fb33c2ed3c61db9"
     },
     "src/pages/index.astro": {
-      "bytes": 4597,
-      "sha256": "sha256:188dc2cfed95336246bd9f444d5958f431d6c383421edc8c198ed24845ce76ad"
+      "bytes": 5324,
+      "sha256": "sha256:8c153ae75433be9c125345f2d18e7039626e67a75879e9c3fc2f3b8aef45c283"
     },
     "src/pages/knowledge/[slug].astro": {
       "bytes": 641,
@@ -857,8 +888,8 @@
       "sha256": "sha256:f67e6369093f6bbb81f80afd8bd3407d9237d6cded584c6409689feab933ea94"
     },
     "src/pages/privacy.astro": {
-      "bytes": 5766,
-      "sha256": "sha256:f037dcb5b8ed33a8e279a51ebf81e745c9476f41aba7606ddaa166793f97b88d"
+      "bytes": 5581,
+      "sha256": "sha256:2b50d1be113e9cbcaf2723e5fbad399040bedfcc9636408e213f246d71ac0c49"
     },
     "src/pages/products/[slug].astro": {
       "bytes": 639,
@@ -877,8 +908,8 @@
       "sha256": "sha256:e251e5e3a13cc92cf18ab14d0b4608c0e12d4c92523ceececfa1649506706308"
     },
     "src/pages/search.astro": {
-      "bytes": 6331,
-      "sha256": "sha256:6cbc7b79760a9010dba79f424bf8d472f3910518165817f9f334b3b65a4a67d2"
+      "bytes": 8230,
+      "sha256": "sha256:127aa0959b3091461665a947052ff4f298f9ff167454c5d02ef331a43bab90c6"
     },
     "src/pages/services/[slug].astro": {
       "bytes": 639,
@@ -925,12 +956,16 @@
       "sha256": "sha256:2f582756738198829a2ba66030ecc759cbd5d058febf7ac6ce983b16014f0597"
     },
     "src/theme/commercial-v43.css": {
-      "bytes": 63990,
-      "sha256": "sha256:c6ddbe660716ec20d1a1157be292a6fa18680d77918b49933aa68bb007ae4d98"
+      "bytes": 65452,
+      "sha256": "sha256:7d0d821c978054baffe4fa8da0b9021e29c41084b772b5366bbeaadd82413cf2"
     },
     "src/theme/commercial.css": {
-      "bytes": 199788,
-      "sha256": "sha256:f77b7544a1c78386b635ff39232fb778d120da84f4fa08a596b6b773522c4d13"
+      "bytes": 199818,
+      "sha256": "sha256:89fd0f5684437d2bb7dbde25de664d5e5ed92eba31671d332890f6acbd10842e"
+    },
+    "src/theme/demo-alignment.css": {
+      "bytes": 54344,
+      "sha256": "sha256:5c1d20d95955583bc44c530b9b76766a189353fe345aa370b0f271d9d876a659"
     },
     "src/theme/experience.css": {
       "bytes": 1018,
@@ -953,16 +988,16 @@
       "sha256": "sha256:1d2609a155e37b57d36fe80d120666e2183fb6cdbe00c775fac7a093b7210a09"
     },
     "src/theme/preferences.ts": {
-      "bytes": 9139,
-      "sha256": "sha256:3fe9eb2804e222a8acaf629f152f91d524ae66d59566edd01cde7393968221e8"
+      "bytes": 11069,
+      "sha256": "sha256:c7e8c25fa9ba8790853326006c4794349f5da3fe81aa60bcdcf0c3063947c404"
     },
     "src/theme/route-rules.mjs": {
       "bytes": 1576,
       "sha256": "sha256:551e23db0311cd6356ba044802d1eabf22bf87470847e9ec2006f237c6e9b589"
     },
     "src/theme/shapes.css": {
-      "bytes": 2466,
-      "sha256": "sha256:da7012e0fc400d313290d422866b9b63f973f20ebda1b1bcf96e0d74b00cc66f"
+      "bytes": 2407,
+      "sha256": "sha256:1beaa7c433706529b4d32e1642ed9754ccf5baf1994b2b47a30d6225bae455e0"
     },
     "src/theme/skins.css": {
       "bytes": 2719,
@@ -1006,9 +1041,9 @@
       "OS metadata: .DS_Store, Thumbs.db",
       "release record itself: infra/releases/commercial-theme.json"
     ],
-    "fileCount": 155
+    "fileCount": 162
   },
-  "sourceDigest": "sha256:fa791b2f22a406b85d3eccc3452fb38664e1cfcb82b18dafad7d0913666df608",
+  "sourceDigest": "sha256:8fdc1d6838759f20875fca8743693476a50da4160dff546f22028a4c7cc016d9",
   "combination": {
     "theme": {
       "id": "commercial-theme",
@@ -1018,7 +1053,7 @@
       "id": "advertising",
       "version": "1.0.0",
       "schemaVersion": 1,
-      "manifestHash": "sha256:7f9b8081e70677916a70777e0bf12a054c0a691f51a28164c43382b44f311bbc"
+      "manifestHash": "sha256:521314165af61c1ffe545b09ae25f21d42df75b05260779ea76f3eac8015c805"
     },
     "runtime": {
       "emdash": "1.8.0",
@@ -1036,10 +1071,10 @@
         "infra/version-matrix.json"
       ],
       "receivedHashes": {
-        "src/industry/routes.manifest.json": "sha256:2b4436290c6155702cc6241035ae84535c0b033d8123341f8949fda63ae47bea",
-        "src/industry/active.json": "sha256:a99232149ca9c7f4b0f8c0e1de096775353f663c3929f81416fff526440c8b17",
-        "seed/seed.json": "sha256:3574479b7817c79038d260d4694042a5d01e86bf98e1156374f1fb76ba6993a9",
-        "infra/version-matrix.json": "sha256:3f578071aab0c963717e1a2f6faecb0df4f66841ef033434774bba83466aed54"
+        "src/industry/routes.manifest.json": "sha256:c791e8a14c999ff6b3a01f4617b0956e954acf374431c5c021a36f1081d18ab7",
+        "src/industry/active.json": "sha256:65d155c8a0619072202607d165d0d578dd6b521bd25c7f51700cda1b6d080cf8",
+        "seed/seed.json": "sha256:e40f7f2d9266c52718339850af5b0d59629a8f140b30c1ab66b0ae712edebebc",
+        "infra/version-matrix.json": "sha256:191c6c7d97711f9d02e3f2175e1534e833ef07380e52a9d95f085f45f7685f18"
       },
       "note": "VER-006 received VERSION_OUTPUTS_HANDOFF and verified compose-seed --check, generate-content-routes --check, validate-packs, and validate-deployment. version-matrix.themeRelease remains not-yet-assigned/not released: commercial-theme@1.0.0 is a development identity without QA acceptance, so the existing THEME_RELEASE_UNASSIGNED warning remains truthful."
     }

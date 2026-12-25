@@ -129,8 +129,8 @@ test("projects access governance requires server-side permission, private storag
 test("taxonomy governance defines shared tag dedupe and synonym handling", () => {
 	const policy = readPackJson("governance/taxonomy-governance.json");
 	assert.deepEqual(policy.hierarchy.product_category, { hierarchical: true, maxDepth: 2 });
-	assert.equal(policy.hierarchy.case_category.hierarchical, false);
-	assert.equal(policy.hierarchy.solution_category.hierarchical, false);
+	assert.deepEqual(policy.hierarchy.case_category, { hierarchical: true, maxDepth: 2 });
+	assert.deepEqual(policy.hierarchy.solution_category, { hierarchical: true, maxDepth: 2 });
 	assert.equal(policy.hierarchy.knowledge_category.hierarchical, true);
 	assert.equal(policy.hierarchy.knowledge_category.firstPhaseTopLevelCount, 7);
 	assert.equal(policy.hierarchy.service_category.hierarchical, false);

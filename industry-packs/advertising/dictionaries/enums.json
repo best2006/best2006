@@ -87,6 +87,48 @@
       ]
     },
     {
+      "id": "manufacturing_process",
+      "label": "制作工艺",
+      "options": [
+        {
+          "code": "laser_cutting",
+          "label": "激光切割"
+        },
+        {
+          "code": "welding",
+          "label": "焊接"
+        },
+        {
+          "code": "bending",
+          "label": "折弯"
+        },
+        {
+          "code": "engraving",
+          "label": "雕刻"
+        },
+        {
+          "code": "uv_printing",
+          "label": "UV 打印"
+        },
+        {
+          "code": "screen_printing",
+          "label": "丝网印刷"
+        },
+        {
+          "code": "large_format_printing",
+          "label": "大幅面喷绘/写真"
+        },
+        {
+          "code": "thermoforming",
+          "label": "亚克力吸塑/热成型"
+        },
+        {
+          "code": "other",
+          "label": "其他"
+        }
+      ]
+    },
+    {
       "id": "light_source_type",
       "label": "光源类型",
       "options": [

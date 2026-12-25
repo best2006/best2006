@@ -29,7 +29,7 @@ test("real Advertising V1.0 pack passes manifest, reference, relation, and publi
 	assert.deepEqual(result.counts, {
 		contentTypes: 6,
 		taxonomies: 6,
-		attributes: 16,
+		attributes: 17,
 		modules: 10,
 		contentCenters: 5,
 		relations: 8,

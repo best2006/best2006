@@ -15,6 +15,7 @@
   "filterFields": [
     "primary_module",
     "material",
+    "manufacturing_process",
     "light_source_type",
     "power_watt",
     "input_voltage_v",

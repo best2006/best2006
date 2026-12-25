@@ -3,14 +3,14 @@
   "optional": false,
   "governance": {
     "owner": "enterprise-editorial",
-    "hierarchyRule": "首期单层（hierarchical:false）；不得创建子分类。",
+    "hierarchyRule": "支持一级/二级分类（hierarchical:true，最多两级）；一级用于场景分组，二级用于具体应用场景。",
     "renameRule": "机器 slug 稳定；显示名称可翻译。"
   },
   "seed": {
     "name": "solution_category",
     "label": "场景分类",
     "labelSingular": "场景分类",
-    "hierarchical": false,
+    "hierarchical": true,
     "collections": [
       "solutions"
     ],

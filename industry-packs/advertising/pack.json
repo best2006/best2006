@@ -173,7 +173,7 @@
       "id": "case_category",
       "name": "case_category",
       "label": "应用场景分类",
-      "hierarchical": false,
+      "hierarchical": true,
       "optional": false,
       "collections": [
         "cases"
@@ -187,7 +187,7 @@
       "id": "solution_category",
       "name": "solution_category",
       "label": "场景分类",
-      "hierarchical": false,
+      "hierarchical": true,
       "optional": false,
       "collections": [
         "solutions"
@@ -269,6 +269,20 @@
       "dataType": "enum",
       "unit": null,
       "enumDictionary": "material",
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "appliesTo": [
+        "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "manufacturing-process",
+      "label": "主要制作工艺",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "manufacturing_process",
       "filterable": true,
       "comparable": true,
       "public": "public",
@@ -730,6 +744,7 @@
       "filterFields": [
         "primary_module",
         "material",
+        "manufacturing_process",
         "light_source_type",
         "power_watt",
         "input_voltage_v",

@@ -3,8 +3,8 @@
   "scope": ["product_category", "case_category", "solution_category", "knowledge_category", "service_category", "tag"],
   "hierarchy": {
     "product_category": { "hierarchical": true, "maxDepth": 2 },
-    "case_category": { "hierarchical": false, "maxDepth": 1 },
-    "solution_category": { "hierarchical": false, "maxDepth": 1 },
+    "case_category": { "hierarchical": true, "maxDepth": 2 },
+    "solution_category": { "hierarchical": true, "maxDepth": 2 },
     "knowledge_category": { "hierarchical": true, "firstPhaseTopLevelCount": 7 },
     "service_category": { "hierarchical": false, "maxDepth": 1, "optional": true },
     "tag": { "hierarchical": false, "sharedAcross": ["products", "cases", "solutions", "services", "knowledge"] }

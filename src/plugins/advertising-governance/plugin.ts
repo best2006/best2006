@@ -31,6 +31,10 @@ import {
 	resolveTrustedProjectCaseRelation,
 	type ProjectCaseRelationResolver,
 } from "./project-case-relations.ts";
+import {
+	evaluateProductCategoryModuleConsistency,
+	type ProductCategoryTerm,
+} from "../../lib/content/product-module-map.ts";
 
 export const ADVERTISING_GOVERNANCE_PLUGIN_ID = "advertising-governance";
 export const ADVERTISING_GOVERNANCE_PLUGIN_VERSION = "1.0.0";
@@ -266,6 +270,56 @@ export function createPlugin(options: AdvertisingGovernancePluginOptions = {}) {
 	const saveGuardEnabled = options.projectAccessRepository !== undefined;
 	const publishPolicyEnabled = options.publishPolicyEnabled !== false;
 
+	const productCategoryModuleIssues = async (
+		event: { readonly collection: string; readonly content?: unknown },
+		ctx: unknown,
+	) => {
+		if (event.collection !== "products") return [];
+		const content = isRecord(event.content) ? event.content : null;
+		if (!content || typeof content.id !== "string" || content.id.length === 0) return [];
+
+		const taxonomies = (
+			ctx as
+				| {
+						readonly taxonomies?: {
+							readonly getEntryTerms?: (
+								collection: string,
+								entryId: string,
+								options?: { readonly taxonomy?: string },
+							) => Promise<readonly ProductCategoryTerm[]>;
+							readonly getTerms?: (taxonomy: string) => Promise<readonly ProductCategoryTerm[]>;
+						};
+				  }
+				| undefined
+		)?.taxonomies;
+		// Release 1.8 only provides taxonomy access to plugins that declare it.
+		// Unit tests that do not supply a taxonomy reader keep the older policy
+		// surface; production wiring declares taxonomies:read below.
+		if (!taxonomies?.getEntryTerms || !taxonomies.getTerms) return [];
+
+		try {
+			const [assigned, terms] = await Promise.all([
+				taxonomies.getEntryTerms(event.collection, content.id, {
+					taxonomy: "product_category",
+				}),
+				taxonomies.getTerms("product_category"),
+			]);
+			return evaluateProductCategoryModuleConsistency(
+				event.collection,
+				content.data,
+				assigned,
+				terms,
+			);
+		} catch {
+			return [
+				{
+					ruleId: "products.category_module",
+					message: "无法核验产品分类与主业务模块，请稍后重试。",
+				},
+			];
+		}
+	};
+
 	const projectReadRoute: PluginRoute = {
 		methods: ["POST"],
 		permission: "content:read_drafts",
@@ -362,8 +416,8 @@ export function createPlugin(options: AdvertisingGovernancePluginOptions = {}) {
 			"Native publish/schedule policy, Project server-side access control, private evidence access, and audit logging.",
 		version: ADVERTISING_GOVERNANCE_PLUGIN_VERSION,
 		capabilities: saveGuardEnabled
-			? (["hooks.content-policy:register", "content:read", "content:write"] as const)
-			: (["hooks.content-policy:register", "content:read"] as const),
+			? (["hooks.content-policy:register", "content:read", "content:write", "taxonomies:read"] as const)
+			: (["hooks.content-policy:register", "content:read", "taxonomies:read"] as const),
 		storage: {
 			project_access_grants: {
 				indexes: ["userId", "projectId"],
@@ -375,9 +429,12 @@ export function createPlugin(options: AdvertisingGovernancePluginOptions = {}) {
 				indexes: ["projectId", "mediaId"],
 			},
 		},
-		hooks: publishPolicyEnabled ? {
+		hooks: {
 			"content:beforePublish": async (event, ctx) => {
 				const content = isRecord(event.content) ? event.content : {};
+				const categoryIssues = await productCategoryModuleIssues(event, ctx);
+				if (categoryIssues.length > 0) return toPublishPolicyDecision(categoryIssues);
+				if (!publishPolicyEnabled) return undefined;
 				const originGateIssues = evaluateDemoOriginPublishGate(
 					event.collection,
 					content.data,
@@ -403,6 +460,9 @@ export function createPlugin(options: AdvertisingGovernancePluginOptions = {}) {
 			},
 			"content:beforeSchedule": async (event, ctx) => {
 				const content = isRecord(event.content) ? event.content : {};
+				const categoryIssues = await productCategoryModuleIssues(event, ctx);
+				if (categoryIssues.length > 0) return toPublishPolicyDecision(categoryIssues);
+				if (!publishPolicyEnabled) return undefined;
 				const originGateIssues = evaluateDemoOriginPublishGate(
 					event.collection,
 					content.data,
@@ -456,7 +516,7 @@ export function createPlugin(options: AdvertisingGovernancePluginOptions = {}) {
 						},
 					}
 				: {}),
-		} : {},
+		},
 		routes: {
 			"projects/read": projectReadRoute,
 			"projects/evidence/read": projectEvidenceReadRoute,

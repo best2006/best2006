@@ -125,21 +125,21 @@ const fields = center.filterFields
 
 const selectedSort = initialValues.get("sort") ?? "newest";
 const productFilterProfiles: Readonly<Record<string, readonly string[]>> = {
-	storefront_signage: ["material", "light_source_type"],
-	letters: ["material", "light_source_type"],
-	lightbox: ["light_source_type", "installation_method"],
-	wayfinding: ["material", "installation_method"],
-	outdoor_facility: ["material", "installation_method"],
-	printing_display: ["material", "light_source_type"],
-	landscape_installation: ["material", "installation_method"],
-	metal_component: ["material", "installation_method"],
-	display_led: ["light_source_type", "installation_method"],
-	site_pack: ["material", "installation_method"],
-	accessories: ["material", "light_source_type"],
+	storefront_signage: ["material", "manufacturing_process", "light_source_type"],
+	letters: ["material", "manufacturing_process", "light_source_type"],
+	lightbox: ["manufacturing_process", "light_source_type", "installation_method"],
+	wayfinding: ["material", "manufacturing_process", "installation_method"],
+	outdoor_facility: ["material", "manufacturing_process", "installation_method"],
+	printing_display: ["material", "manufacturing_process", "light_source_type"],
+	landscape_installation: ["material", "manufacturing_process", "installation_method"],
+	metal_component: ["material", "manufacturing_process", "installation_method"],
+	display_led: ["manufacturing_process", "light_source_type", "installation_method"],
+	site_pack: ["material", "manufacturing_process", "installation_method"],
+	accessories: ["material", "manufacturing_process", "light_source_type"],
 };
 const productVisibleFields = activeCategorySlug
-	? (productFilterProfiles[activeCategorySlug] ?? ["material", "light_source_type"])
-	: ["material", "light_source_type"];
+	? (productFilterProfiles[activeCategorySlug] ?? ["material", "manufacturing_process", "light_source_type"])
+	: ["material", "manufacturing_process", "light_source_type"];
 const orderedFields =
 	centerId === "products"
 		? fields.filter((field) => productVisibleFields.includes(field.slug))

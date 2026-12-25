@@ -16,6 +16,7 @@ export interface Product {
   primary_module?: "general" | "storefront" | "letters" | "lightbox" | "wayfinding" | "facility" | "printing" | "landscape" | "metal" | "display" | "site-pack";
   material?: "aluminum" | "stainless_steel" | "acrylic" | "galvanized_steel" | "pvc" | "wood" | "other";
   light_source_type?: "led_module" | "led_strip" | "led_neon_flex" | "backlit_led" | "frontlit_led" | "external_floodlight" | "none" | "other";
+  manufacturing_process?: "laser_cutting" | "welding" | "bending" | "engraving" | "uv_printing" | "screen_printing" | "large_format_printing" | "thermoforming" | "other";
   installation_method?: "wall_mounted" | "roof_mounted" | "freestanding" | "hanging" | "embedded" | "adhesive" | "other";
   width_min_mm?: number;
   width_max_mm?: number;

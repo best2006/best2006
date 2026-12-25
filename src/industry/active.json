@@ -1,7 +1,7 @@
 {
   "packId": "advertising",
   "packVersion": "1.0.0",
-  "manifestHash": "sha256:b697c7165d3da5d16468585e37c2efa565c33df571213ffe5b2b5f7a63e31d09",
+  "manifestHash": "sha256:521314165af61c1ffe545b09ae25f21d42df75b05260779ea76f3eac8015c805",
   "modules": [
     {
       "code": "P01",
@@ -329,6 +329,7 @@
       "filterFields": [
         "primary_module",
         "material",
+        "manufacturing_process",
         "light_source_type",
         "power_watt",
         "input_voltage_v",

@@ -80,7 +80,8 @@
               "display",
               "site-pack"
             ]
-          }
+          },
+          "description": "发布时按产品一级分类校验；一级产品分类决定该值，请保持两者一致。"
         },
         {
           "slug": "material",
@@ -95,6 +96,26 @@
               "galvanized_steel",
               "pvc",
               "wood",
+              "other"
+            ]
+          }
+        },
+        {
+          "slug": "manufacturing_process",
+          "label": "主要制作工艺",
+          "type": "select",
+          "indexed": true,
+          "description": "主要制作工艺单选，可留空；表面处理请填写“可选表面处理”。",
+          "validation": {
+            "options": [
+              "laser_cutting",
+              "welding",
+              "bending",
+              "engraving",
+              "uv_printing",
+              "screen_printing",
+              "large_format_printing",
+              "thermoforming",
               "other"
             ]
           }
@@ -1754,7 +1775,7 @@
       "name": "case_category",
       "label": "应用场景分类",
       "labelSingular": "应用场景分类",
-      "hierarchical": false,
+      "hierarchical": true,
       "collections": [
         "cases"
       ],
@@ -1806,7 +1827,7 @@
       "name": "solution_category",
       "label": "场景分类",
       "labelSingular": "场景分类",
-      "hierarchical": false,
+      "hierarchical": true,
       "collections": [
         "solutions"
       ],

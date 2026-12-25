@@ -3,7 +3,7 @@
   "optional": false,
   "governance": {
     "owner": "enterprise-editorial",
-    "hierarchyRule": "首期最多两级：一级为业务领域，二级为产品族；新增层级需经内容模型评审。",
+    "hierarchyRule": "首期最多两级：一级为业务领域并对应主业务模块，二级为产品族；新增一级分类须同步配置主业务模块映射。",
     "renameRule": "机器 slug 稳定；显示名称可翻译。删除分类前先迁移或归档其下内容。",
     "emptyCategoryRule": "不得为了填满分类而创建低质量内容。"
   },

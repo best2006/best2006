@@ -48,6 +48,23 @@
       "requiredForPublish": false
     },
     {
+      "id": "manufacturing-process",
+      "label": "主要制作工艺",
+      "dataType": "enum",
+      "unit": null,
+      "enumDictionary": "manufacturing_process",
+      "enumValues": ["laser_cutting", "welding", "bending", "engraving", "uv_printing", "screen_printing", "large_format_printing", "thermoforming", "other"],
+      "appliesTo": ["products"],
+      "storage": { "kind": "scalar", "fields": [
+        { "collection": "products", "field": "manufacturing_process", "fieldType": "select", "indexed": true }
+      ] },
+      "filterable": true,
+      "comparable": true,
+      "public": "public",
+      "requiredForPublish": false,
+      "notes": "主要制作工艺的单选筛选项；表面处理仍使用 finish_options 多选字段，两者不混用。"
+    },
+    {
       "id": "light-source-type",
       "label": "光源类型",
       "dataType": "enum",

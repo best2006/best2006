@@ -120,7 +120,7 @@
       "theme": ">=1.0.0 <2.0.0",
       "emdash": "1.8.0"
     },
-    "manifestHash": "sha256:0c2ec04a3345f170a8d5ff4300a0f2cf06682b59c465195bd2ddc83cbee33c98"
+    "manifestHash": "sha256:521314165af61c1ffe545b09ae25f21d42df75b05260779ea76f3eac8015c805"
   },
   "notExecuted": [
     "Seed or Migration apply against D1",

@@ -138,6 +138,38 @@ test("products keeps main_images (max 4) and detail_images (max 10) as separate 
 	assert.equal(publishPolicy.hooks.beforePublish.length > 0, true);
 });
 
+test("products exposes the common primary manufacturing process as a scalar filterable attribute", () => {
+	const processField = field("products", "manufacturing_process");
+	assert.equal(processField.label, "主要制作工艺");
+	assert.equal(processField.type, "select");
+	assert.equal(processField.indexed, true);
+	assert.deepEqual(processField.validation.options, [
+		"laser_cutting",
+		"welding",
+		"bending",
+		"engraving",
+		"uv_printing",
+		"screen_printing",
+		"large_format_printing",
+		"thermoforming",
+		"other",
+	]);
+	const center = readPackJson("content-centers/products.json");
+	assert.ok(center.filterFields.includes("manufacturing_process"));
+	const attribute = readPackJson("attributes/attributes.json").attributes.find(
+		(item) => item.id === "manufacturing-process",
+	);
+	assert.equal(attribute.filterable, true);
+	assert.equal(attribute.enumDictionary, "manufacturing_process");
+	assert.deepEqual(attribute.enumValues, processField.validation.options);
+	assert.equal(attribute.storage.fields[0].field, "manufacturing_process");
+	assert.equal(attribute.storage.fields[0].fieldType, "select");
+	const dictionary = readPackJson("dictionaries/enums.json").enums.find(
+		(item) => item.id === "manufacturing_process",
+	);
+	assert.deepEqual(dictionary.options.map((item) => item.code), processField.validation.options);
+});
+
 test("cases is separate from projects and requires linked Project XOR approved independent source", () => {
 	const cases = collection("cases");
 	const projects = collection("projects");
@@ -238,20 +270,21 @@ test("taxonomies match required shape: hierarchies, single-level, optional servi
 	for (const item of [product, cases, solution, knowledge, service, tag]) assert.ok(item);
 
 	assert.equal(product.hierarchical, true);
-	assert.equal(cases.hierarchical, false);
-	assert.equal(solution.hierarchical, false);
+	assert.equal(cases.hierarchical, true);
+	assert.equal(solution.hierarchical, true);
 	assert.equal(knowledge.hierarchical, true);
 	assert.equal(service.hierarchical, false);
 	assert.equal(tag.hierarchical, false);
 
-	// Hierarchical taxonomies must actually declare parent/child terms.
+	// Product categories ship with parent/child terms; the case and solution
+	// scenario taxonomies are now hierarchical-capable but start as roots.
 	assert.ok(product.terms.some((term) => term.parent), "product_category needs child terms");
 	for (const term of product.terms.slice(0, 5)) assert.ok(term.slug && term.label);
 	assert.deepEqual(cases.terms.map((term) => term.slug).sort(), [
 		"store", "mall", "office", "park", "hospital", "culture", "campus", "municipal", "transport", "site",
 	].sort());
-	for (const term of [...cases.terms, ...solution.terms, ...service.terms]) {
-		assert.equal(term.parent, undefined, `${term.slug} must be single-level`);
+	for (const term of service.terms) {
+		assert.equal(term.parent, undefined, `${term.slug} must stay single-level`);
 	}
 	const knowledgeTop = knowledge.terms.filter((term) => !term.parent);
 	assert.deepEqual(knowledgeTop.map((term) => term.label), [
