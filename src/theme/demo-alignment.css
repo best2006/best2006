@@ -2062,3 +2062,291 @@ body.contact-inquiry-dialog-open {
 	color: #ffffff;
 	text-decoration-color: rgba(255, 255, 255, 0.75);
 }
+
+/* Controlled homepage hero carousel. The existing blueprint remains the fallback. */
+.commercial-home .precision-hero__carousel {
+	position: relative;
+	inline-size: 100%;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border: 1px solid var(--color-border);
+	border-radius: 12px;
+	background: var(--color-surface-muted);
+	box-shadow: 0 12px 34px color-mix(in srgb, var(--color-shadow) 7%, transparent);
+	isolation: isolate;
+	touch-action: pan-y;
+}
+
+.precision-hero__carousel-viewport,
+.precision-hero__slide,
+.precision-hero__slide-link {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.precision-hero__slide[hidden] {
+	display: none;
+}
+
+.precision-hero__slide-link {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	color: #ffffff;
+	text-decoration: none;
+	background: var(--color-surface-muted);
+}
+
+.precision-hero__slide-link:not([href]) {
+	cursor: default;
+}
+
+.precision-hero__slide-link:focus-visible {
+	outline: 3px solid var(--color-action-bg);
+	outline-offset: -3px;
+}
+
+.precision-hero__slide-link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(
+		180deg,
+		rgba(4, 14, 30, 0) 30%,
+		rgba(4, 14, 30, 0.84) 100%
+	);
+	pointer-events: none;
+}
+
+.precision-hero__slide-image {
+	position: absolute;
+	inset: 0;
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	transition: transform 0.5s ease;
+}
+
+.precision-hero__slide-link[href]:hover .precision-hero__slide-image {
+	transform: scale(1.025);
+}
+
+.precision-hero__slide-caption {
+	position: absolute;
+	inset-inline: clamp(1rem, 2vw, 1.5rem);
+	inset-block-end: clamp(1rem, 2vw, 1.5rem);
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.35rem;
+	color: #ffffff;
+	text-align: start;
+}
+
+.precision-hero__slide-kind {
+	display: inline-flex;
+	padding: 0.22rem 0.55rem;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	border-radius: 999px;
+	background: rgba(4, 14, 30, 0.42);
+	color: #ffffff;
+	font-size: 0.72rem;
+	font-weight: 650;
+	letter-spacing: 0.04em;
+	line-height: 1.4;
+	backdrop-filter: blur(4px);
+}
+
+.precision-hero__slide-title {
+	max-inline-size: 34rem;
+	font-size: clamp(1.1rem, 1.9vw, 1.55rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.35;
+	text-wrap: balance;
+}
+
+.precision-hero__slide-excerpt {
+	display: -webkit-box;
+	max-inline-size: 36rem;
+	overflow: hidden;
+	color: rgba(255, 255, 255, 0.86);
+	font-size: 0.84rem;
+	line-height: 1.6;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.precision-hero__slide-more {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	color: #ffffff;
+	font-size: 0.78rem;
+	font-weight: 650;
+}
+
+.precision-hero__slide-more span {
+	transition: transform 0.2s ease;
+}
+
+.precision-hero__slide-link[href]:hover .precision-hero__slide-more span {
+	transform: translateX(0.2rem);
+}
+
+.precision-hero__carousel-controls {
+	position: absolute;
+	inset-block-start: 0.75rem;
+	inset-inline-end: 0.75rem;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.28rem 0.4rem;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 999px;
+	background: rgba(4, 14, 30, 0.62);
+	color: #ffffff;
+	backdrop-filter: blur(8px);
+}
+
+.precision-hero__carousel-counter {
+	padding-inline: 0.15rem;
+	font-size: 0.7rem;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+}
+
+.precision-hero__carousel-dots {
+	display: flex;
+	align-items: center;
+}
+
+.precision-hero__carousel-dot {
+	position: relative;
+	inline-size: 1.25rem;
+	block-size: 1.5rem;
+	min-inline-size: 0;
+	min-block-size: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+.precision-hero__carousel-dot::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-start: 50%;
+	inline-size: 0.4rem;
+	block-size: 0.4rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.48);
+	transform: translate(-50%, -50%);
+	transition:
+		inline-size 0.2s ease,
+		background-color 0.2s ease;
+}
+
+.precision-hero__carousel-dot[aria-current="true"]::before {
+	inline-size: 1rem;
+	background: #ffffff;
+}
+
+.precision-hero__carousel-dot:focus-visible,
+.precision-hero__carousel-button:focus-visible {
+	outline: 2px solid #ffffff;
+	outline-offset: 2px;
+}
+
+.precision-hero__carousel-divider {
+	inline-size: 1px;
+	block-size: 0.9rem;
+	background: rgba(255, 255, 255, 0.24);
+}
+
+.precision-hero__carousel-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	min-inline-size: 0;
+	min-block-size: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.12);
+	color: #ffffff;
+	cursor: pointer;
+}
+
+.precision-hero__carousel-button:hover {
+	background: rgba(255, 255, 255, 0.24);
+}
+
+.precision-hero__carousel-button svg {
+	inline-size: 1rem;
+	block-size: 1rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.7;
+}
+
+.precision-hero__carousel-toggle[aria-pressed="true"] {
+	background: #ffffff;
+	color: #0a1a35;
+}
+
+.precision-hero__carousel-toggle [data-hero-play-icon] {
+	display: none;
+}
+
+.precision-hero__carousel-toggle[aria-pressed="true"] [data-hero-pause-icon] {
+	display: none;
+}
+
+.precision-hero__carousel-toggle[aria-pressed="true"] [data-hero-play-icon] {
+	display: inline;
+}
+
+@media (max-width: 60rem) {
+	.commercial-home .precision-hero__carousel {
+		max-inline-size: 640px;
+	}
+}
+
+@media (max-width: 47.99rem) {
+	.precision-hero__carousel-counter,
+	.precision-hero__carousel-divider {
+		display: none;
+	}
+
+	.precision-hero__slide-title {
+		font-size: clamp(1rem, 4.2vw, 1.25rem);
+	}
+
+	.precision-hero__slide-excerpt {
+		font-size: 0.78rem;
+	}
+
+	.precision-hero__carousel-controls {
+		inset-block-start: 0.55rem;
+		inset-inline-start: 0.55rem;
+		inset-inline-end: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.precision-hero__slide-image,
+	.precision-hero__slide-more span {
+		transition: none;
+	}
+}

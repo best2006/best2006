@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "../../lib/emdash/types.ts";
+import type { HomeHeroSlide } from "../../lib/content/home-hero-slides.ts";
 import { createTranslator } from "../../i18n/index.ts";
 import { localizedPath } from "../../lib/emdash/locales.ts";
 import type { HomeHeroSection } from "../../lib/content/public-home.ts";
@@ -19,10 +20,19 @@ interface Props {
 	locale: Locale;
 	centers: readonly CenterLink[];
 	section?: HomeHeroSection | null;
+	slides?: readonly HomeHeroSlide[];
 }
 
-const { locale, centers, section = null } = Astro.props;
+const { locale, centers, section = null, slides = [] } = Astro.props;
 const { t } = createTranslator(locale);
+const heroSlides = slides.slice(0, 5);
+const slideKindLabelKeys = {
+	case: "nav.cases",
+	product: "nav.products",
+	solution: "nav.solutions",
+	knowledge: "nav.knowledge",
+	custom: "home.heroSlideCustom",
+} as const;
 const exploreHref = centers[0]?.href ?? localizedPath(locale, "/contact/");
 const contactHref = localizedPath(locale, "/contact/");
 const variant = section?.variant ?? "split";
@@ -86,43 +96,316 @@ const quickLinks = [
 
 		{
 			variant !== "minimal" && (
-				<div class="precision-hero__visual precision-hero__visual--blueprint" role="group" aria-label={t("home.overviewTitle")}>
-					<svg class="precision-hero__blueprint" viewBox="0 0 520 400" role="img" aria-label={heading}>
-				<defs>
-					<pattern id="home-blueprint-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-						<path d="M20 0H0v20" fill="none" stroke="currentColor" stroke-opacity=".12" />
-					</pattern>
-					<linearGradient id="home-blueprint-bg" x1="0" y1="0" x2="1" y2="1">
-						<stop offset="0" stop-color="var(--color-surface)" />
-						<stop offset="1" stop-color="var(--color-container)" />
-					</linearGradient>
-				</defs>
-				<rect width="520" height="400" rx="12" fill="url(#home-blueprint-bg)" />
-				<rect width="520" height="400" rx="12" fill="url(#home-blueprint-grid)" />
-				<g fill="none" stroke="var(--color-primary-text)" stroke-width="1.5">
-					<path d="M20 352h480" stroke-dasharray="6 5" />
-					<rect x="150" y="90" width="230" height="262" fill="var(--color-action-bg)" fill-opacity=".06" />
-					<path d="M150 140h230M150 190h230M150 240h230M150 290h230M205 90v262M265 90v262M325 90v262" opacity=".35" />
-					<rect x="200" y="58" width="130" height="26" rx="4" stroke="var(--color-action-bg)" />
-					<path d="M265 84v6" stroke="var(--color-action-bg)" />
-					<rect x="168" y="298" width="194" height="30" rx="4" fill="var(--color-action-bg)" fill-opacity=".1" />
-					<rect x="216" y="150" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
-					<rect x="276" y="150" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
-					<rect x="216" y="212" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
-					<rect x="276" y="212" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
-					<rect x="398" y="190" width="84" height="162" fill="var(--color-action-bg)" fill-opacity=".05" />
-					<path d="M80 352v-70" stroke-width="2" />
-					<rect x="58" y="252" width="44" height="30" rx="4" stroke="var(--color-action-bg)" />
-					<path d="M150 368h230M150 362v12M380 362v12M404 90v262M398 90h12M398 352h12" opacity=".45" />
-				</g>
-				<g fill="var(--color-muted)" font-family="system-ui,sans-serif" font-size="12">
-					<text x="215" y="77">BRAND</text>
-					<text x="214" y="318">SIGNAGE</text>
-					<text x="417" y="276">FACADE</text>
-				</g>
-			</svg>
-				</div>
+				heroSlides.length > 0 ? (
+					<div
+						class="precision-hero__carousel"
+						data-hero-carousel
+						role="group"
+						aria-roledescription="carousel"
+						aria-label={t("home.heroCarouselLabel")}
+					>
+						<div class="precision-hero__carousel-viewport">
+							{
+								heroSlides.map((slide, index) => (
+									<article
+										class="precision-hero__slide"
+										data-hero-slide
+										data-hero-slide-index={index}
+										role="group"
+										aria-roledescription="slide"
+										aria-label={`${index + 1} / ${heroSlides.length}`}
+										aria-hidden={index === 0 ? "false" : "true"}
+										hidden={index !== 0}
+									>
+										<a class="precision-hero__slide-link" href={slide.href ?? undefined}>
+											<img
+												class="precision-hero__slide-image"
+												src={slide.image.src}
+												alt={slide.image.alt}
+												width={slide.image.width}
+												height={slide.image.height}
+												loading={index === 0 ? "eager" : "lazy"}
+												decoding="async"
+												draggable="false"
+												fetchpriority={index === 0 ? "high" : undefined}
+											/>
+											<div class="precision-hero__slide-caption">
+												<span class="precision-hero__slide-kind">
+													{t(slideKindLabelKeys[slide.kind])}
+												</span>
+												<span class="precision-hero__slide-title">{slide.title}</span>
+												{slide.excerpt && (
+													<span class="precision-hero__slide-excerpt">{slide.excerpt}</span>
+												)}
+												{slide.href && (
+													<span class="precision-hero__slide-more">
+														{t("common.viewDetails")} <span aria-hidden="true">→</span>
+													</span>
+												)}
+											</div>
+										</a>
+									</article>
+								))
+							}
+						</div>
+
+						{
+							heroSlides.length > 1 && (
+								<div class="precision-hero__carousel-controls">
+									<span class="precision-hero__carousel-counter" data-hero-counter aria-hidden="true">
+										1 / {heroSlides.length}
+									</span>
+									<div class="precision-hero__carousel-dots">
+										{heroSlides.map((_, index) => (
+											<button
+												type="button"
+												class="precision-hero__carousel-dot"
+												data-hero-dot={index}
+												aria-label={t("home.heroSlideGo", { index: index + 1 })}
+												aria-current={index === 0 ? "true" : undefined}
+											/>
+										))}
+									</div>
+									<span class="precision-hero__carousel-divider" aria-hidden="true"></span>
+									<button
+										type="button"
+										class="precision-hero__carousel-button"
+										data-hero-prev
+										aria-label={t("content.galleryPrevious")}
+									>
+										<svg viewBox="0 0 20 20" aria-hidden="true">
+											<path d="m12.5 4.5-5.5 5.5 5.5 5.5" />
+										</svg>
+									</button>
+									<button
+										type="button"
+										class="precision-hero__carousel-button"
+										data-hero-next
+										aria-label={t("content.galleryNext")}
+									>
+										<svg viewBox="0 0 20 20" aria-hidden="true">
+											<path d="m7.5 4.5 5.5 5.5-5.5 5.5" />
+										</svg>
+									</button>
+									<button
+										type="button"
+										class="precision-hero__carousel-button precision-hero__carousel-toggle"
+										data-hero-toggle
+										data-label-pause={t("home.heroSlidePause")}
+										data-label-play={t("home.heroSlidePlay")}
+										aria-label={t("home.heroSlidePause")}
+										aria-pressed="false"
+									>
+										<svg data-hero-pause-icon viewBox="0 0 20 20" aria-hidden="true">
+											<path d="M7 5v10M13 5v10" />
+										</svg>
+										<svg data-hero-play-icon viewBox="0 0 20 20" aria-hidden="true">
+											<path d="m7 4.5 8 5.5-8 5.5Z" />
+										</svg>
+									</button>
+								</div>
+							)
+						}
+					</div>
+				) : (
+					<div class="precision-hero__visual precision-hero__visual--blueprint" role="group" aria-label={t("home.overviewTitle")}>
+						<svg class="precision-hero__blueprint" viewBox="0 0 520 400" role="img" aria-label={heading}>
+							<defs>
+								<pattern id="home-blueprint-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+									<path d="M20 0H0v20" fill="none" stroke="currentColor" stroke-opacity=".12" />
+								</pattern>
+								<linearGradient id="home-blueprint-bg" x1="0" y1="0" x2="1" y2="1">
+									<stop offset="0" stop-color="var(--color-surface)" />
+									<stop offset="1" stop-color="var(--color-container)" />
+								</linearGradient>
+							</defs>
+							<rect width="520" height="400" rx="12" fill="url(#home-blueprint-bg)" />
+							<rect width="520" height="400" rx="12" fill="url(#home-blueprint-grid)" />
+							<g fill="none" stroke="var(--color-primary-text)" stroke-width="1.5">
+								<path d="M20 352h480" stroke-dasharray="6 5" />
+								<rect x="150" y="90" width="230" height="262" fill="var(--color-action-bg)" fill-opacity=".06" />
+								<path d="M150 140h230M150 190h230M150 240h230M150 290h230M205 90v262M265 90v262M325 90v262" opacity=".35" />
+								<rect x="200" y="58" width="130" height="26" rx="4" stroke="var(--color-action-bg)" />
+								<path d="M265 84v6" stroke="var(--color-action-bg)" />
+								<rect x="168" y="298" width="194" height="30" rx="4" fill="var(--color-action-bg)" fill-opacity=".1" />
+								<rect x="216" y="150" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
+								<rect x="276" y="150" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
+								<rect x="216" y="212" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
+								<rect x="276" y="212" width="40" height="58" rx="3" fill="var(--color-action-bg)" fill-opacity=".07" />
+								<rect x="398" y="190" width="84" height="162" fill="var(--color-action-bg)" fill-opacity=".05" />
+								<path d="M80 352v-70" stroke-width="2" />
+								<rect x="58" y="252" width="44" height="30" rx="4" stroke="var(--color-action-bg)" />
+								<path d="M150 368h230M150 362v12M380 362v12M404 90v262M398 90h12M398 352h12" opacity=".45" />
+							</g>
+							<g fill="var(--color-muted)" font-family="system-ui,sans-serif" font-size="12">
+								<text x="215" y="77">BRAND</text>
+								<text x="214" y="318">SIGNAGE</text>
+								<text x="417" y="276">FACADE</text>
+							</g>
+						</svg>
+					</div>
+				)
 			)
 		}
 	</div>
 </section>
+
+<script>
+	const AUTOPLAY_INTERVAL_MS = 6500;
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+	for (const carousel of document.querySelectorAll<HTMLElement>("[data-hero-carousel]")) {
+		const slides = Array.from(carousel.querySelectorAll<HTMLElement>("[data-hero-slide]"));
+		if (slides.length < 2) continue;
+
+		const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>("[data-hero-dot]"));
+		const previousButton = carousel.querySelector<HTMLButtonElement>("[data-hero-prev]");
+		const nextButton = carousel.querySelector<HTMLButtonElement>("[data-hero-next]");
+		const toggleButton = carousel.querySelector<HTMLButtonElement>("[data-hero-toggle]");
+		const counter = carousel.querySelector<HTMLElement>("[data-hero-counter]");
+
+		let current = 0;
+		let paused = reducedMotion.matches;
+		let hovering = false;
+		let focused = false;
+		let forcePlay = false;
+		let timer: number | undefined;
+		let pointerStartX: number | null = null;
+		let suppressClick = false;
+
+		const clearTimer = () => {
+			if (timer !== undefined) {
+				window.clearInterval(timer);
+				timer = undefined;
+			}
+		};
+
+		const canAdvance = () =>
+			!paused && !document.hidden && (forcePlay || (!hovering && !focused));
+
+		const schedule = () => {
+			clearTimer();
+			if (!canAdvance()) return;
+			timer = window.setInterval(() => {
+				show((current + 1) % slides.length);
+			}, AUTOPLAY_INTERVAL_MS);
+		};
+
+		const updateToggle = () => {
+			if (!toggleButton) return;
+			const label = paused
+				? toggleButton.dataset.labelPlay ?? ""
+				: toggleButton.dataset.labelPause ?? "";
+			toggleButton.setAttribute("aria-label", label);
+			toggleButton.setAttribute("aria-pressed", String(paused));
+		};
+
+		const show = (nextIndex: number) => {
+			current = (nextIndex + slides.length) % slides.length;
+			slides.forEach((slide, index) => {
+				const active = index === current;
+				slide.hidden = !active;
+				slide.setAttribute("aria-hidden", String(!active));
+			});
+			dots.forEach((dot, index) => {
+				if (index === current) dot.setAttribute("aria-current", "true");
+				else dot.removeAttribute("aria-current");
+			});
+			if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+		};
+
+		previousButton?.addEventListener("click", () => {
+			show(current - 1);
+			forcePlay = true;
+			schedule();
+		});
+		nextButton?.addEventListener("click", () => {
+			show(current + 1);
+			forcePlay = true;
+			schedule();
+		});
+		dots.forEach((dot, index) => {
+			dot.addEventListener("click", () => {
+				show(index);
+				forcePlay = true;
+				schedule();
+			});
+		});
+		toggleButton?.addEventListener("click", () => {
+			paused = !paused;
+			forcePlay = !paused;
+			updateToggle();
+			schedule();
+		});
+
+		carousel.addEventListener("pointerenter", () => {
+			hovering = true;
+			schedule();
+		});
+		carousel.addEventListener("pointerleave", () => {
+			hovering = false;
+			if (!focused) forcePlay = false;
+			schedule();
+		});
+		carousel.addEventListener("focusin", () => {
+			focused = true;
+			schedule();
+		});
+		carousel.addEventListener("focusout", (event) => {
+			if (!carousel.contains(event.relatedTarget as Node | null)) {
+				focused = false;
+				if (!hovering) forcePlay = false;
+				schedule();
+			}
+		});
+		document.addEventListener("visibilitychange", schedule);
+
+		const handleReducedMotion = () => {
+			paused = reducedMotion.matches;
+			if (paused) forcePlay = false;
+			updateToggle();
+			schedule();
+		};
+		if (typeof reducedMotion.addEventListener === "function") {
+			reducedMotion.addEventListener("change", handleReducedMotion);
+		}
+
+		carousel.addEventListener("pointerdown", (event) => {
+			if (event.pointerType === "mouse" && event.button !== 0) return;
+			pointerStartX = event.clientX;
+		});
+		carousel.addEventListener("pointerup", (event) => {
+			if (pointerStartX === null) return;
+			const deltaX = event.clientX - pointerStartX;
+			pointerStartX = null;
+			if (Math.abs(deltaX) < 40) return;
+			const direction = getComputedStyle(carousel).direction === "rtl" ? -1 : 1;
+			show(current + (deltaX * direction < 0 ? 1 : -1));
+			forcePlay = true;
+			suppressClick = true;
+			window.setTimeout(() => {
+				suppressClick = false;
+			}, 60);
+			schedule();
+		});
+		carousel.addEventListener("pointercancel", () => {
+			pointerStartX = null;
+		});
+		carousel.addEventListener("dragstart", (event) => {
+			event.preventDefault();
+		});
+		carousel.addEventListener(
+			"click",
+			(event) => {
+				if (!suppressClick) return;
+				event.preventDefault();
+				event.stopPropagation();
+			},
+			true,
+		);
+
+		show(0);
+		updateToggle();
+		schedule();
+	}
+</script>

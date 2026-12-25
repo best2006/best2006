@@ -655,6 +655,91 @@
           "defaultValue": 0
         }
       ]
+    },
+    {
+      "slug": "home_hero_slides",
+      "label": "首页轮播",
+      "labelSingular": "首页轮播",
+      "description": "首页 Hero 右侧轮播。排序值越小越靠前，最多展示 5 条已发布条目。可选择工程案例、产品中心、解决方案或知识中心并自动读取标题、摘要、封面和链接；也可使用自定义图片与链接。",
+      "icon": "file",
+      "group": "首页内容",
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "sortOrder": 90,
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "轮播名称（后台识别）",
+          "type": "string",
+          "required": true,
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "source_type",
+          "label": "来源类型",
+          "type": "select",
+          "required": true,
+          "defaultValue": "工程案例",
+          "validation": {
+            "options": [
+              "工程案例",
+              "产品中心",
+              "解决方案",
+              "知识中心",
+              "自定义"
+            ]
+          }
+        },
+        {
+          "slug": "source_ref",
+          "label": "关联内容链接或 Slug（例如 /cases/cms-case-06/）",
+          "type": "string",
+          "validation": {
+            "maxLength": 500
+          }
+        },
+        {
+          "slug": "headline",
+          "label": "展示标题（可选，留空读取关联内容标题）",
+          "type": "string",
+          "validation": {
+            "maxLength": 120
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "简短说明（可选，留空读取关联内容摘要）",
+          "type": "text",
+          "validation": {
+            "maxLength": 240
+          }
+        },
+        {
+          "slug": "image",
+          "label": "轮播图片（可选，留空使用关联内容封面）",
+          "type": "image"
+        },
+        {
+          "slug": "link_url",
+          "label": "自定义链接（可选，自定义内容时填写）",
+          "type": "string",
+          "validation": {
+            "maxLength": 500
+          }
+        },
+        {
+          "slug": "sort_order",
+          "label": "排序",
+          "type": "integer",
+          "defaultValue": 10
+        }
+      ]
     }
   ],
   "content": {
@@ -1995,6 +2080,83 @@
             "caption": "示例 Logo，正式上线请替换为已授权品牌标识"
           },
           "sort_order": 220
+        }
+      }
+    ],
+    "home_hero_slides": [
+      {
+        "id": "cms-hero-01",
+        "slug": "hero-case-06",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "科创园区楼顶标识与夜间亮化项目",
+          "source_type": "工程案例",
+          "source_ref": "cms-case-06",
+          "headline": "",
+          "excerpt": "",
+          "link_url": "",
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "cms-hero-02",
+        "slug": "hero-solution-08",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "金属构件与建筑入口形象方案",
+          "source_type": "解决方案",
+          "source_ref": "cms-solution-08",
+          "headline": "",
+          "excerpt": "",
+          "link_url": "",
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "cms-hero-03",
+        "slug": "hero-product-06",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "户外喷绘 / 写真",
+          "source_type": "产品中心",
+          "source_ref": "cms-product-06",
+          "headline": "",
+          "excerpt": "",
+          "link_url": "",
+          "sort_order": 30
+        }
+      },
+      {
+        "id": "cms-hero-04",
+        "slug": "hero-knowledge-03",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "户外灯箱的防水结构与散热设计",
+          "source_type": "知识中心",
+          "source_ref": "cms-knowledge-03",
+          "headline": "",
+          "excerpt": "",
+          "link_url": "",
+          "sort_order": 40
+        }
+      },
+      {
+        "id": "cms-hero-05",
+        "slug": "hero-case-01",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "某商业综合体标识导视系统项目",
+          "source_type": "工程案例",
+          "source_ref": "cms-case-01",
+          "headline": "",
+          "excerpt": "",
+          "link_url": "",
+          "sort_order": 50
         }
       }
     ]

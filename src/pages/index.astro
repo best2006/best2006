@@ -17,6 +17,7 @@ import { createTranslator } from "../i18n/index.ts";
 import { resolveRequestLocale } from "../i18n/routing.ts";
 import { loadPublicHomeLayout } from "../lib/content/public-home.ts";
 import { loadCmsClientLogos } from "../lib/content/cms-client-logos.ts";
+import { loadHomeHeroSlides } from "../lib/content/home-hero-slides.ts";
 import { localizedPath } from "../lib/emdash/locales.ts";
 import { resolveModuleRuntime } from "../theme/module-visibility.ts";
 
@@ -55,20 +56,28 @@ const homeData = await buildHomePageData({ layout: homeLayout, locale, runtime }
 const clientLogos = PREVIEW_FIXTURE_ENABLED
 	? { items: [], cacheHint: { tags: [] as string[] } }
 	: await loadCmsClientLogos();
+const heroSlides = PREVIEW_FIXTURE_ENABLED
+	? { items: [], cacheHint: { tags: [] as string[] } }
+	: await loadHomeHeroSlides(locale);
 const cacheTags = mergeHomeCacheTags(
-	mergeHomeCacheTags(settingsResult.cacheHint?.tags ?? [], homeData.cacheTags),
-	clientLogos.cacheHint.tags ?? [],
+	mergeHomeCacheTags(
+		mergeHomeCacheTags(settingsResult.cacheHint?.tags ?? [], homeData.cacheTags),
+		clientLogos.cacheHint.tags ?? [],
+	),
+	heroSlides.cacheHint.tags ?? [],
 );
 const noCache =
 	PREVIEW_FIXTURE_ENABLED ||
 	homeLayout.status !== "ready" ||
 	homeData.hadError ||
-	Boolean(clientLogos.error);
+	Boolean(clientLogos.error) ||
+	Boolean(heroSlides.error);
 
 if (
 	Astro.cache?.enabled &&
 	shouldCachePublicHome(homeLayout, homeData, PREVIEW_FIXTURE_ENABLED) &&
-	!clientLogos.error
+	!clientLogos.error &&
+	!heroSlides.error
 ) {
 	Astro.cache.set({ tags: [...cacheTags] });
 }
@@ -119,7 +128,12 @@ const layoutEmpty = homeLayout.status === "missing" || homeLayout.status === "em
 							<p class="notice notice--danger" role="status">{t("content.errorBody")}</p>
 						</div>
 					)}
-					<HomeSections locale={locale} data={homeData} clientLogos={clientLogos.items} />
+					<HomeSections
+						locale={locale}
+						data={homeData}
+						clientLogos={clientLogos.items}
+						heroSlides={heroSlides.items}
+					/>
 					{!homeData.hasPublicEntries && !homeData.hadError && (
 						<section class="precision-home-section">
 							<div class="site-container commercial-state-shell">

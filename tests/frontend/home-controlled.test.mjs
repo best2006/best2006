@@ -771,9 +771,10 @@ test("English homepage mirror registers page-level widget and content cache tags
 	const dataSource = readText("src/components/commercial/home/home-data.ts");
 	assert.match(dataSource, /export async function registerHomeCacheHints\(/);
 	assert.match(dataSource, /cache\.set\(false\);\s*return false;/);
+	assert.match(dataSource, /loadHomeHeroSlides\(locale\)/);
 	assert.match(
 		dataSource,
-		/cache\.set\(\{ tags: \[\.\.\.data\.cacheTags, \.\.\.\(clientLogos\.cacheHint\.tags \?\? \[\]\)\] \}\)/,
+		/\.\.\.data\.cacheTags,\s*\.\.\.\(clientLogos\.cacheHint\.tags \?\? \[\]\),\s*\.\.\.\(heroSlides\.cacheHint\.tags \?\? \[\]\)/,
 	);
 });
 

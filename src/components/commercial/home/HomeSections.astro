@@ -15,6 +15,7 @@ import ProcessSteps from "../ProcessSteps.astro";
 import CtaBand from "../CtaBand.astro";
 import HomeClientShowcase from "./HomeClientShowcase.astro";
 import type { CmsClientLogo } from "../../../lib/content/cms-client-logos.ts";
+import type { HomeHeroSlide } from "../../../lib/content/home-hero-slides.ts";
 import { toPublicCard } from "../../content/card.ts";
 import { publicEntryPath } from "../../content/routing.ts";
 import { cleanText, publicOptionLabel } from "../center-card-data.ts";
@@ -31,9 +32,10 @@ interface Props {
 	locale: Locale;
 	data: HomePageData;
 	clientLogos: readonly CmsClientLogo[];
+	heroSlides?: readonly HomeHeroSlide[];
 }
 
-const { locale, data, clientLogos } = Astro.props;
+const { locale, data, clientLogos, heroSlides = [] } = Astro.props;
 const { t } = createTranslator(locale);
 const capabilityIconPaths = [
 	"M4 5h16v14H4zM8 9h8M8 13h5",
@@ -75,6 +77,7 @@ function collectionSectionClass(section: {
 					locale={locale}
 					centers={data.visibleCenters}
 					section={section}
+					slides={heroSlides}
 				/>
 			);
 		}

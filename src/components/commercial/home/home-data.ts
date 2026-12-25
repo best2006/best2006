@@ -39,6 +39,7 @@ import {
 	runCommercialListQuery,
 } from "../public-source.ts";
 import { loadCmsClientLogos } from "../../../lib/content/cms-client-logos.ts";
+import { loadHomeHeroSlides } from "../../../lib/content/home-hero-slides.ts";
 
 export type HomeRendererKind =
 	| "hero"
@@ -454,11 +455,18 @@ export async function registerHomeCacheHints(
 	const layout = await loadPublicHomeLayout(locale);
 	const data = await buildHomePageData({ layout, locale, runtime });
 	const clientLogos = await loadCmsClientLogos();
-	if (!shouldCachePublicHome(layout, data, false) || clientLogos.error) {
+	const heroSlides = await loadHomeHeroSlides(locale);
+	if (!shouldCachePublicHome(layout, data, false) || clientLogos.error || heroSlides.error) {
 		cache.set(false);
 		return false;
 	}
-	cache.set({ tags: [...data.cacheTags, ...(clientLogos.cacheHint.tags ?? [])] });
+	cache.set({
+		tags: [
+			...data.cacheTags,
+			...(clientLogos.cacheHint.tags ?? []),
+			...(heroSlides.cacheHint.tags ?? []),
+		],
+	});
 	return true;
 }
 
