@@ -11,6 +11,10 @@ import { localizedPath } from "../../lib/emdash/locales.ts";
 import { estimateReadingMinutes } from "../../lib/content/reading-time.ts";
 import { resolveModuleRuntime, visibleModuleIds } from "../../theme/module-visibility.ts";
 import {
+	publicCenterFilterHref,
+	publicTaxonomyTermHref,
+} from "../content/public-programmatic-links.ts";
+import {
 	cleanText,
 	publicFieldLabel,
 	publicOptionLabel,
@@ -86,6 +90,21 @@ const relatedProductHref = relatedModule
 const relatedServiceHref = relatedModule
 	? `${localizedPath(locale, "/services/")}?filter.primary_module=${encodeURIComponent(relatedModule)}`
 	: null;
+const termLinks = terms.slice(0, 2).map((term) => ({
+	label: term.label,
+	href: publicTaxonomyTermHref(centerId, term, locale),
+}));
+const manufacturingProcess =
+	centerId === "products" ? cleanText(data.manufacturing_process) : "";
+const manufacturingProcessLabel = manufacturingProcess
+	? publicOptionLabel("manufacturing_process", manufacturingProcess, locale)
+	: "";
+const manufacturingProcessHref = manufacturingProcess
+	? publicCenterFilterHref(centerId, "manufacturing_process", manufacturingProcess, locale)
+	: null;
+const manufacturingProcessFieldLabel = manufacturingProcess
+	? publicFieldLabel("products", "manufacturing_process", locale)
+	: "";
 const hasMedia = Boolean(card.media) && centerId !== "services";
 const serviceIconPaths = [
 	"M4 19h16M6 16l3-8 3 5 3-9 3 12M4 5h4",
@@ -132,7 +151,26 @@ const serviceIconPath = serviceIconPaths[index % serviceIconPaths.length]!;
 		<div class="commercial-entry-card__meta">
 			{isPreviewFixture && !hasMedia && <span class="badge">{previewLabel}</span>}
 			{articleType && <span class="commercial-entry-card__type">{articleType}</span>}
-			{terms.slice(0, 2).map((term) => <span class="chip">{term.label}</span>)}
+			{termLinks.map((term) =>
+				term.href ? (
+					<a class="chip commercial-entry-card__term-link" href={term.href}>{term.label}</a>
+				) : (
+					<span class="chip">{term.label}</span>
+				),
+			)}
+			{manufacturingProcessLabel &&
+				(manufacturingProcessHref ? (
+					<a
+						class="chip commercial-entry-card__term-link commercial-entry-card__attribute-link"
+						href={manufacturingProcessHref}
+					>
+						{manufacturingProcessFieldLabel} · {manufacturingProcessLabel}
+					</a>
+				) : (
+					<span class="chip commercial-entry-card__attribute-link">
+						{manufacturingProcessFieldLabel} · {manufacturingProcessLabel}
+					</span>
+				))}
 		</div>
 
 		{

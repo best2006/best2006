@@ -86,6 +86,7 @@
       "src/components/content/attributes.ts",
       "src/components/content/card.ts",
       "src/components/content/catalog.ts",
+      "src/components/content/public-programmatic-links.ts",
       "src/components/content/public-query.ts",
       "src/components/content/query-params.ts",
       "src/components/content/repeater.ts",
@@ -400,8 +401,8 @@
       "sha256": "sha256:33622e11f1b00d57e359c24354ed3511411f7ad591035d789898690bf9ca4dbb"
     },
     "src/components/commercial/CenterEntryCard.astro": {
-      "bytes": 8478,
-      "sha256": "sha256:f491828a62bd64f0385420c4c7cd91ba9666c7f78664625caf4b94d0a7a22922"
+      "bytes": 9822,
+      "sha256": "sha256:31c208dd9cf97beeb6be821ecd87add7a246a8b6bb57bb94a0e8cf358433f375"
     },
     "src/components/commercial/CtaBand.astro": {
       "bytes": 2049,
@@ -583,6 +584,10 @@
       "bytes": 9488,
       "sha256": "sha256:3c25dc6fef7d571f162d45cac8f263e166e6e13069f9112048469e0d6a5d4c0c"
     },
+    "src/components/content/public-programmatic-links.ts": {
+      "bytes": 1377,
+      "sha256": "sha256:80939d65f3b744a5855488729cc1e214403ef1ca9729168dc15be6fb364fb93f"
+    },
     "src/components/content/public-query.ts": {
       "bytes": 22561,
       "sha256": "sha256:d60b82474b1b52c0df8b80c60dba6b76c158a9f7a485bd20b8e240d99a308e49"
@@ -696,8 +701,8 @@
       "sha256": "sha256:36e995ae5ca45e178fcbd38d04ea48fac4f69e3cec5daf9f1a0ed2e9566d9228"
     },
     "src/layouts/ContentCenterDetailPage.astro": {
-      "bytes": 41034,
-      "sha256": "sha256:9a81c4fd0878a75dd1cef7640c85d3c08a8dd3e7273880221620112dea2c85ab"
+      "bytes": 43452,
+      "sha256": "sha256:e8ff7becc51da4d6e9471cdbb68250a88774632c629baf65524257be08247f48"
     },
     "src/layouts/ContentCenterListPage.astro": {
       "bytes": 29979,
@@ -960,12 +965,12 @@
       "sha256": "sha256:7d0d821c978054baffe4fa8da0b9021e29c41084b772b5366bbeaadd82413cf2"
     },
     "src/theme/commercial.css": {
-      "bytes": 199899,
-      "sha256": "sha256:ec5e39e82c5177684581620566d5bd36dc8cec9c842f79dd1fa576c90b175200"
+      "bytes": 190981,
+      "sha256": "sha256:ef0076cec272fc50e6c8a08f12d2ff176cb824bae556950a913de34283cc5ac4"
     },
     "src/theme/demo-alignment.css": {
-      "bytes": 54344,
-      "sha256": "sha256:5c1d20d95955583bc44c530b9b76766a189353fe345aa370b0f271d9d876a659"
+      "bytes": 55449,
+      "sha256": "sha256:3d2f96ea7659cfa4c253a838d84ee63b09c3b49d705974090f7850494eb79942"
     },
     "src/theme/experience.css": {
       "bytes": 1018,
@@ -1041,9 +1046,9 @@
       "OS metadata: .DS_Store, Thumbs.db",
       "release record itself: infra/releases/commercial-theme.json"
     ],
-    "fileCount": 162
+    "fileCount": 163
   },
-  "sourceDigest": "sha256:03b01f40094482d53a4a40dc05af71a9592fa255f385ce0b35d716007e4e464f",
+  "sourceDigest": "sha256:317426cc974b6b1cfcfbecaa5591db3ac43117888ea85d09660d59918d98ea3d",
   "combination": {
     "theme": {
       "id": "commercial-theme",

@@ -2350,3 +2350,49 @@ body.contact-inquiry-dialog-open {
 		transition: none;
 	}
 }
+
+/* Convert taxonomy/attribute chips into useful navigation, above card overlays. */
+.theme-commercial a.chip {
+	text-decoration: none;
+	transition:
+		border-color 0.16s ease,
+		background-color 0.16s ease,
+		color 0.16s ease;
+}
+
+.theme-commercial a.chip:hover {
+	border-color: var(--color-action-bg);
+	background: var(--color-action-bg);
+	color: var(--color-action-fg);
+}
+
+.theme-commercial .commercial-entry-card__meta a.chip {
+	position: relative;
+	z-index: 3;
+}
+
+.theme-commercial .commercial-section-head__eyebrow a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.theme-commercial .commercial-section-head__eyebrow a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.theme-commercial .product-spec-filter-link {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--color-action-bg) 42%, transparent);
+	text-underline-offset: 0.18em;
+}
+
+.theme-commercial .product-spec-filter-link:hover {
+	color: var(--color-action-bg);
+	text-decoration-color: currentColor;
+}
+
+.theme-commercial .commercial-detail-tags {
+	margin-block-start: 0.35rem;
+}

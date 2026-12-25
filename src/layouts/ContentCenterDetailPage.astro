@@ -39,6 +39,10 @@ import {
 import {
 	type PublicEntryLoadResult,
 } from "../components/content/public-query.ts";
+import {
+	publicCenterFilterHref,
+	publicTaxonomyTermHref,
+} from "../components/content/public-programmatic-links.ts";
 import type { ContentCenterDetailPreflight } from "../components/content/route-preflight.ts";
 import {
 	isUsableMediaValue,
@@ -427,6 +431,17 @@ function attributeDisplayValue(row: (typeof attributeRows)[number]): string {
 	return row.value;
 }
 
+function productSpecFilterHref(row: (typeof attributeRows)[number]): string | null {
+	if (centerId !== "products") return null;
+	if (!["material", "manufacturing_process", "light_source_type", "installation_method"].includes(row.key)) {
+		return null;
+	}
+	const rawValue = data[row.key];
+	return typeof rawValue === "string"
+		? publicCenterFilterHref("products", row.key, rawValue, locale)
+		: null;
+}
+
 const solutionComponents = normalizeTextRepeater(
 	data.solution_components,
 	["component_label", "component_note"],
@@ -471,10 +486,35 @@ const conditionItems = conditionFields
 	.filter((item) => item.text);
 
 const sourceItems = normalizePublicSources(data.sources);
-const categoryLabel = taxonomyTerms.find((term) => term.name !== "tag")?.label ?? null;
-const productTags = taxonomyTerms
-	.filter((term) => term.name === "tag" && term.label !== categoryLabel)
-	.slice(0, 3);
+const categoryTerm = taxonomyTerms.find((term) => term.name !== "tag") ?? null;
+const categoryLabel = categoryTerm?.label ?? null;
+const categoryHref = categoryTerm ? publicTaxonomyTermHref(centerId, categoryTerm, locale) : null;
+const productTagLinks = taxonomyTerms
+	.filter((term) => term.name === "tag")
+	.slice(0, 3)
+	.map((term) => ({
+		label: term.label,
+		href: publicTaxonomyTermHref(centerId, term, locale),
+	}));
+const knowledgeCategoryLinks =
+	centerId === "knowledge"
+		? taxonomyTerms
+				.filter((term) => term.name !== "tag")
+				.map((term) => ({
+					label: term.label,
+					href: publicTaxonomyTermHref(centerId, term, locale),
+				}))
+		: [];
+const knowledgeTagLinks =
+	centerId === "knowledge"
+		? taxonomyTerms
+				.filter((term) => term.name === "tag")
+				.slice(0, 3)
+				.map((term) => ({
+					label: term.label,
+					href: publicTaxonomyTermHref(centerId, term, locale),
+				}))
+		: [];
 const productHighlights =
 	centerId === "products"
 		? cleanText(data.highlights)
@@ -680,9 +720,21 @@ if (isPreviewFixture) {
 								<div class="product-detail-hero__summary">
 									<div class="precision-meta-row">
 										{isPreviewFixture && <span class="badge">{previewLabel}</span>}
-										{productTags.map((term) => <span class="chip">{term.label}</span>)}
+										{productTagLinks.map((tag) =>
+											tag.href ? (
+												<a class="chip" href={tag.href}>{tag.label}</a>
+											) : (
+												<span class="chip">{tag.label}</span>
+											),
+										)}
 									</div>
-									<p class="commercial-section-head__eyebrow">{categoryLabel ?? primaryModuleName ?? centerTitle}</p>
+									<p class="commercial-section-head__eyebrow">
+										{categoryLabel ? (
+											categoryHref ? <a href={categoryHref}>{categoryLabel}</a> : categoryLabel
+										) : (
+											primaryModuleName ?? centerTitle
+										)}
+									</p>
 									<h1 lang={fallbackContentLang} dir={fallbackContentDir}>{title}</h1>
 									{excerpt && (
 										<p class="commercial-detail-header__lead" lang={fallbackContentLang} dir={fallbackContentDir}>
@@ -705,12 +757,23 @@ if (isPreviewFixture) {
 									{
 										keySpecs.length > 0 && (
 											<dl class="product-key-specs">
-												{keySpecs.map((row) => (
-													<div class="product-key-specs__row">
-														<dt>{row.label}</dt>
-														<dd>{attributeDisplayValue(row)}</dd>
-													</div>
-												))}
+												{keySpecs.map((row) => {
+													const filterHref = productSpecFilterHref(row);
+													return (
+														<div class="product-key-specs__row">
+															<dt>{row.label}</dt>
+															<dd>
+																{filterHref ? (
+																	<a class="product-spec-filter-link" href={filterHref}>
+																		{attributeDisplayValue(row)}
+																	</a>
+																) : (
+																	attributeDisplayValue(row)
+																)}
+															</dd>
+														</div>
+													);
+												})}
 											</dl>
 										)
 									}
@@ -740,7 +803,13 @@ if (isPreviewFixture) {
 								<div class="precision-detail-hero__copy precision-detail-header">
 									<div class="precision-meta-row">
 										{isPreviewFixture && <span class="badge">{previewLabel}</span>}
-										{centerId === "knowledge" && categoryLabel && <span class="chip">{categoryLabel}</span>}
+										{centerId === "knowledge" && knowledgeCategoryLinks.map((link) =>
+											link.href ? (
+												<a class="chip" href={link.href}>{link.label}</a>
+											) : (
+												<span class="chip">{link.label}</span>
+											),
+										)}
 										{centerId === "knowledge" && knowledgeArticleTypeLabel && (
 											<span class="chip">{knowledgeArticleTypeLabel}</span>
 										)}
@@ -770,6 +839,15 @@ if (isPreviewFixture) {
 											<span>{t("content.readingTime", { minutes: readingMinutes })}</span>
 										)}
 									</div>
+									{centerId === "knowledge" && knowledgeTagLinks.length > 0 && (
+										<ul class="chip-list commercial-detail-tags" aria-label={t("content.tags")}>
+											{knowledgeTagLinks.map((tag) => (
+												<li>
+													{tag.href ? <a class="chip" href={tag.href}>{tag.label}</a> : <span class="chip">{tag.label}</span>}
+												</li>
+											))}
+										</ul>
+									)}
 									<div class="commercial-detail-actions">
 										{inquirySubjectRef && (
 											<a class="button" href="#inquiry">{t("home.contactCta")}</a>
