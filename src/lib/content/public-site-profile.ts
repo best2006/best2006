@@ -8,6 +8,7 @@ import {
 import brandConfigJson from "../../../site-config/brand.json" with { type: "json" };
 import seoConfigJson from "../../../site-config/seo.json" with { type: "json" };
 import socialConfigJson from "../../../site-config/social-accounts.json" with { type: "json" };
+import { buildPublicBrandWithCmsSettings, type CmsSiteSettings } from "./cms-site-settings.ts";
 
 /**
  * Whitelisted public site profile for the Commercial Theme shell.
@@ -356,10 +357,14 @@ export function resolvePublicSiteProfile(
  */
 export async function loadPublicSiteProfileWithCacheHint(
 	loader: typeof getSiteSettingsWithCacheHint = getSiteSettingsWithCacheHint,
+	options: { readonly cmsSettings?: CmsSiteSettings | null } = {},
 ): Promise<PublicSiteProfileLoadResult> {
 	const result = await loader();
+	const brand = options.cmsSettings
+		? buildPublicBrandWithCmsSettings(brandConfigJson, options.cmsSettings)
+		: brandConfigJson;
 	return {
-		data: resolvePublicSiteProfile(result.data),
+		data: resolvePublicSiteProfile(result.data, { brand }),
 		cacheHint: result.cacheHint,
 	};
 }

@@ -13,6 +13,7 @@ import type { ThemeControlPermissions } from "../../theme/preferences.ts";
 interface Props {
 	locale: Locale;
 	siteTitle: string;
+	siteTagline: string;
 	siteLogo: MediaValue | null;
 	navigation: ResolvedNavigation;
 	languageLinks: readonly LanguageLink[];
@@ -20,7 +21,7 @@ interface Props {
 	themeControls?: ThemeControlPermissions;
 }
 
-const { locale, siteTitle, siteLogo, navigation, languageLinks, pathname, themeControls } = Astro.props;
+const { locale, siteTitle, siteTagline, siteLogo, navigation, languageLinks, pathname, themeControls } = Astro.props;
 const { t } = createTranslator(locale);
 const homeHref = localizedPath(locale, "/");
 const searchHref = localizedPath(locale, "/search/");
@@ -46,7 +47,7 @@ const appearanceLabel = t("theme.preferences");
 			)}
 			<span class="site-brand__copy">
 				{siteTitle && <strong>{siteTitle}</strong>}
-				<small>{t("home.eyebrow")}</small>
+				<small>{siteTagline || t("home.eyebrow")}</small>
 			</span>
 		</a>
 

@@ -23,17 +23,17 @@ test("supplementary navigation is one-level direct navigation on PC and H5", () 
 	assert.match(header, /variant="menu"/);
 });
 
-test("footer legal information stays absent until real filing values are configured", () => {
+test("footer legal information keeps verified enterprise identity while filing values stay absent until configured", () => {
 	const brand = readJson("site-config/brand.json");
-	assert.equal(brand.legal.enterpriseName, "");
+	assert.equal(brand.legal.enterpriseName, "成都倍思特广告传媒有限公司");
 	assert.equal(brand.legal.icp.number, "");
 	assert.equal(brand.legal.icp.url, "");
 	assert.equal(brand.legal.publicSecurity.number, "");
 	assert.equal(brand.legal.publicSecurity.url, "");
 
 	const empty = resolveFooterLegal(brand.legal, "Verified Site", 2026);
-	assert.equal(empty.enterpriseName, "Verified Site");
-	assert.equal(empty.copyrightNotice, "© 2026 Verified Site");
+	assert.equal(empty.enterpriseName, "成都倍思特广告传媒有限公司");
+	assert.equal(empty.copyrightNotice, "© 2026 成都倍思特广告传媒有限公司");
 	assert.equal(empty.icp, null);
 	assert.equal(empty.publicSecurity, null);
 	assert.equal(empty.legalNoticeHref, null);

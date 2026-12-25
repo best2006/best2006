@@ -680,22 +680,22 @@
             "density",
             "motion"
           ],
-          "contact_phone": "400-000-0000",
-          "contact_email": "demo@example.com",
-          "contact_address": "示例地址（示例）",
-          "contact_service_hours": "周一至周六 9:00–18:00（示例）",
-          "enterprise_name": "",
+          "contact_phone": "028-85809729",
+          "contact_email": "",
+          "contact_address": "成都市双流区东升街道三强南路二段138、140、142号一层",
+          "contact_service_hours": "周一至周日 09:00–18:00",
+          "enterprise_name": "成都倍思特广告传媒有限公司",
           "copyright_notice": "",
           "icp_number": "",
           "icp_url": "",
           "public_security_number": "",
           "public_security_url": "",
           "legal_notice_href": "",
-          "floating_wechat_url": "https://work.weixin.qq.com/kfid/kfc863beaaca87c8e06?spm=wxz.ai.0.0.17bb26a7lVrnXX",
-          "contact_whatsapp": "+1 415 555 0123",
-          "contact_telegram_url": "https://t.me/example_signage",
-          "contact_middle_east_whatsapp": "+971 50 123 4567",
-          "contact_overseas_email": "overseas@example.com"
+          "floating_wechat_url": "https://work.weixin.qq.com/kfid/kfc863beaaca87c8e06",
+          "contact_whatsapp": "",
+          "contact_telegram_url": "",
+          "contact_middle_east_whatsapp": "",
+          "contact_overseas_email": ""
         }
       }
     ],

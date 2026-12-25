@@ -293,10 +293,10 @@ test("site-config contains the eight non-secret default/allow-list files only", 
 	const brand = readJson("site-config/brand.json");
 	assert.match(brand.status, /placeholder/);
 	assert.deepEqual(brand.contact, {
-		email: "demo@example.com",
-		phone: "400-000-0000",
-		address: "示例地址（示例）",
-		serviceHours: "周一至周六 9:00–18:00（示例）",
+		email: "",
+		phone: "028-85809729",
+		address: "成都市双流区东升街道三强南路二段138、140、142号一层",
+		serviceHours: "周一至周日 09:00–18:00",
 	});
 	const social = readJson("site-config/social-accounts.json");
 	assert.match(social.status, /placeholder/);

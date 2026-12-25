@@ -24,11 +24,12 @@ const previewCopy =
 	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1"
 		? (await import("../components/commercial/preview-copy.ts")).getPreviewCopy(locale)
 		: null;
+const cmsSettings = (await loadCmsSiteSettings()).settings;
 const profile = PREVIEW_FIXTURE_ENABLED
 	? resolvePublicSiteProfile({})
-	: (await loadPublicSiteProfileWithCacheHint()).data;
+	: (await loadPublicSiteProfileWithCacheHint(undefined, { cmsSettings })).data;
 const publicContact = resolvePublicContactLinks(profile.contact);
-const cmsSettings = (await loadCmsSiteSettings()).settings;
+const wechatHref = cmsSettings?.floating.wechatUrl ?? null;
 const email = publicContact.email?.value ?? "";
 const phone = publicContact.phone?.value ?? "";
 const address = publicContact.address ?? "";
@@ -78,16 +79,32 @@ const contactChannels = [
 		label: t("contact.phone"),
 		value: displayPhone,
 		href: publicContact.phone?.href ?? null,
+		external: false,
 	},
+	...(wechatHref
+		? [{
+				key: "wechat",
+				label: t("float.wechat"),
+				value: t("float.wechatTitle"),
+				href: wechatHref,
+				external: true,
+			}]
+		: []),
 	{
 		key: "email",
 		label: t("contact.email"),
 		value: displayEmail,
 		href: publicContact.email?.href ?? null,
+		external: false,
 	},
-	{ key: "address", label: t("contact.address"), value: displayAddress, href: null },
-	{ key: "hours", label: t("contact.hours"), value: displayHours, href: null },
+	{ key: "address", label: t("contact.address"), value: displayAddress, href: null, external: false },
+	{ key: "hours", label: t("contact.hours"), value: displayHours, href: null, external: false },
 ].filter((item) => Boolean(item.value));
+const localServiceAreaGroups = [
+	{ label: "核心城区", areas: ["武侯", "高新", "锦江", "青羊", "金牛", "成华"] },
+	{ label: "近郊与新区", areas: ["双流", "温江", "郫都", "新都", "龙泉驿", "天府新区", "新津"] },
+	{ label: "周边市县", areas: ["都江堰", "彭州", "崇州", "简阳", "金堂", "大邑", "蒲江", "邛崃"] },
+];
 const canonicalPath = localizedPath(locale, "/contact/");
 const breadcrumbs = [
 	{ name: t("nav.home"), href: localizedPath(locale, "/") },
@@ -129,6 +146,12 @@ const jsonLd = [
 									<path d="M6.5 3.5h3l1.5 4-2 1.5a15 15 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" />
 								</svg>
 							)}
+							{channel.key === "wechat" && (
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+									<path d="M4 5h16v11H9l-5 4V5Z" />
+									<path d="M8.5 9.5h7M8.5 12.5h4" />
+								</svg>
+							)}
 							{channel.key === "email" && (
 								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 									<rect x="3" y="5" width="18" height="14" rx="2" />
@@ -150,7 +173,13 @@ const jsonLd = [
 						</span>
 						<h2>{channel.label}</h2>
 						{channel.href ? (
-							<a href={channel.href}>{channel.value}</a>
+							<a
+								href={channel.href}
+								target={channel.external ? "_blank" : undefined}
+								rel={channel.external ? "noopener noreferrer" : undefined}
+							>
+								{channel.value}
+							</a>
 						) : (
 							<p>{channel.value}</p>
 						)}
@@ -159,6 +188,38 @@ const jsonLd = [
 			}
 		</section>
 
+		<section class="contact-service-area" id="service-area" aria-labelledby="contact-service-area-title">
+			<div class="contact-service-area__head">
+				<h2 id="contact-service-area-title">{t("contact.serviceAreaTitle")}</h2>
+				<p>{t("contact.serviceAreaBody")}</p>
+			</div>
+
+			{locale === "zh-cn" && (
+				<div class="contact-service-area__groups">
+					{localServiceAreaGroups.map((group) => (
+						<div class="contact-service-area__group">
+							<h3>{group.label}</h3>
+							<ul role="list">
+								{group.areas.map((area) => (
+									<li>{area}</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</div>
+			)}
+
+			<p class="contact-service-area__services">{t("contact.serviceAreaServices")}</p>
+			<a
+				class="button"
+				href={`${localizedPath(locale, "/contact/")}#quotationForm`}
+				data-inquiry-open
+			>
+				{t("contact.serviceAreaCta")}
+			</a>
+		</section>
+
+		{overseasChannels.length > 0 && (
 		<section class="contact-overseas" aria-labelledby="contact-overseas-title">
 			<div class="contact-overseas__copy">
 				<p class="commercial-section-head__eyebrow">Overseas / International</p>
@@ -205,6 +266,7 @@ const jsonLd = [
 				))}
 			</div>
 		</section>
+		)}
 
 		<section class="contact-map-section" aria-labelledby="contact-map-title">
 			<div class="contact-map-section__copy">
@@ -245,3 +307,119 @@ const jsonLd = [
 		</section>
 	</div>
 </Base>
+
+<style>
+	.contact-service-area {
+		margin-block-start: 28px;
+		padding: clamp(1.15rem, 2.2vw, 1.75rem);
+		border: 1px solid var(--color-border);
+		border-radius: 14px;
+		background: var(--color-surface);
+		box-shadow: var(--material-shadow-1);
+		scroll-margin-block-start: 6rem;
+	}
+
+	.contact-service-area__head {
+		display: grid;
+		grid-template-columns: minmax(8rem, 0.45fr) minmax(0, 1.55fr);
+		gap: 1.5rem;
+		align-items: start;
+	}
+
+	.contact-service-area__head h2 {
+		margin: 0;
+		color: var(--color-text);
+		font-size: clamp(1.3rem, 2vw, 1.65rem);
+		letter-spacing: var(--tracking-tight);
+		line-height: 1.3;
+	}
+
+	.contact-service-area__head p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.9rem;
+		line-height: 1.75;
+	}
+
+	.contact-service-area__groups {
+		display: grid;
+		gap: 0.65rem;
+		margin-block-start: 1.25rem;
+		padding-block-start: 1.05rem;
+		border-block-start: 1px solid var(--color-border);
+	}
+
+	.contact-service-area__group {
+		display: grid;
+		grid-template-columns: 5.25rem minmax(0, 1fr);
+		gap: 0.6rem;
+		align-items: start;
+	}
+
+	.contact-service-area__group h3 {
+		margin: 0.22rem 0 0;
+		color: var(--color-primary-text);
+		font-size: 0.78rem;
+		font-weight: 700;
+		line-height: 1.5;
+	}
+
+	.contact-service-area__group ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.contact-service-area__group li {
+		padding: 0.34rem 0.72rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: var(--color-container);
+		color: var(--color-on-container);
+		font-size: 0.84rem;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	.contact-service-area__services {
+		margin: 1.1rem 0 0;
+		padding-block-start: 0.85rem;
+		border-block-start: 1px dashed var(--color-border);
+		color: var(--color-muted);
+		font-size: 0.82rem;
+		line-height: 1.75;
+	}
+
+	.contact-service-area .button {
+		display: inline-flex;
+		margin-block-start: 1rem;
+	}
+
+	@media (max-width: 47.99rem) {
+		.contact-service-area__head {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.45rem;
+		}
+
+		.contact-service-area__group {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.35rem;
+		}
+
+		.contact-service-area__group h3 {
+			margin-block-start: 0;
+		}
+
+		.contact-service-area__group ul {
+			gap: 6px;
+		}
+
+		.contact-service-area__group li {
+			padding: 0.3rem 0.65rem;
+			font-size: 0.8rem;
+		}
+	}
+</style>

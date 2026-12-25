@@ -3,12 +3,12 @@
   "status": "placeholder",
   "name": "倍思特广告工程",
   "shortName": "倍思特",
-  "tagline": "户外广告 · 广告工程 · 金属装饰",
+  "tagline": "用品牌塑造品牌",
   "legal": {
     "privacyPolicyVersion": "placeholder-policy-v1",
     "privacyPolicyPath": "/privacy/",
     "reviewStatus": "placeholder-not-legal-advice",
-    "enterpriseName": "",
+    "enterpriseName": "成都倍思特广告传媒有限公司",
     "copyrightNotice": "",
     "icp": {
       "number": "",
@@ -23,10 +23,10 @@
     }
   },
   "contact": {
-    "phone": "400-000-0000",
-    "email": "demo@example.com",
-    "address": "示例地址（示例）",
-    "serviceHours": "周一至周六 9:00–18:00（示例）"
+    "phone": "028-85809729",
+    "email": "",
+    "address": "成都市双流区东升街道三强南路二段138、140、142号一层",
+    "serviceHours": "周一至周日 09:00–18:00"
   },
-  "note": "Theme-level placeholder only. Replace name, tagline, and contact details with verified enterprise settings in EmDash. Footer filing and legal fields stay empty until verified information and official https query links are supplied; never use invented values."
+  "note": "Theme-level fallback for verified enterprise contact details. Footer filing and legal fields stay empty until verified information and official https query links are supplied; never use invented values."
 }

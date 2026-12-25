@@ -335,7 +335,7 @@ test("public shell consumes profile server-side without raw enterprise config im
 	assert.match(rail, /wechatHref && \(/);
 	assert.match(rail, /href=\{wechatHref\}\s+target="_blank"\s+rel="noopener noreferrer"/);
 
-	assert.match(contact, /PREVIEW_FIXTURE_ENABLED\s*\? resolvePublicSiteProfile\(\{\}\)\s*:\s*\(await loadPublicSiteProfileWithCacheHint\(\)\)\.data/);
+	assert.match(contact, /PREVIEW_FIXTURE_ENABLED\s*\? resolvePublicSiteProfile\(\{\}\)\s*:\s*\(await loadPublicSiteProfileWithCacheHint\(undefined,\s*\{\s*cmsSettings\s*\}\)\)\.data/);
 	assert.match(contact, /resolvePublicContactLinks\(profile\.contact\)/);
 	assert.match(contact, /contact\.channelsNotConfigured/);
 	assert.match(contact, /publicContact\.phone\?\.href/);
