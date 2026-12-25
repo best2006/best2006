@@ -696,8 +696,8 @@
       "sha256": "sha256:36e995ae5ca45e178fcbd38d04ea48fac4f69e3cec5daf9f1a0ed2e9566d9228"
     },
     "src/layouts/ContentCenterDetailPage.astro": {
-      "bytes": 40714,
-      "sha256": "sha256:02770953c3cc61f17b0b377f540cdccbfb8bb2bdcdc8c1ec6ae6dc83e702421a"
+      "bytes": 41034,
+      "sha256": "sha256:9a81c4fd0878a75dd1cef7640c85d3c08a8dd3e7273880221620112dea2c85ab"
     },
     "src/layouts/ContentCenterListPage.astro": {
       "bytes": 29979,
@@ -960,8 +960,8 @@
       "sha256": "sha256:7d0d821c978054baffe4fa8da0b9021e29c41084b772b5366bbeaadd82413cf2"
     },
     "src/theme/commercial.css": {
-      "bytes": 199818,
-      "sha256": "sha256:89fd0f5684437d2bb7dbde25de664d5e5ed92eba31671d332890f6acbd10842e"
+      "bytes": 199899,
+      "sha256": "sha256:ec5e39e82c5177684581620566d5bd36dc8cec9c842f79dd1fa576c90b175200"
     },
     "src/theme/demo-alignment.css": {
       "bytes": 54344,
@@ -1043,7 +1043,7 @@
     ],
     "fileCount": 162
   },
-  "sourceDigest": "sha256:8fdc1d6838759f20875fca8743693476a50da4160dff546f22028a4c7cc016d9",
+  "sourceDigest": "sha256:03b01f40094482d53a4a40dc05af71a9592fa255f385ce0b35d716007e4e464f",
   "combination": {
     "theme": {
       "id": "commercial-theme",

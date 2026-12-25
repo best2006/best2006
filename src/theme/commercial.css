@@ -6999,6 +6999,10 @@ body.mobile-drawer-open .site-header {
 	background: var(--color-surface);
 }
 
+.product-key-specs__row:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}
+
 .product-key-specs dt {
 	color: var(--color-muted);
 	font-size: var(--text-xs);

@@ -376,9 +376,14 @@ if (centerId === "products") {
 		if (row) productParameterRows.push(row);
 	};
 	addRow("material");
+	addRow("manufacturing_process");
 	if (cleanText(data.light_source_type) !== "none") addRow("light_source_type");
+	if (cleanText(data.light_source_type) !== "none") addRow("power_watt");
+	if (cleanText(data.light_source_type) !== "none") addRow("input_voltage_v");
+	if (cleanText(data.light_source_type) !== "none") addRow("ip_rating");
 	addRow("installation_method");
 	addRow("finish_options");
+	addRow("model_no");
 	for (const [minKey, maxKey, labelKey] of [
 		["width_min_mm", "width_max_mm", "product.widthRange"],
 		["height_min_mm", "height_max_mm", "product.heightRange"],
@@ -398,9 +403,11 @@ if (centerId === "products") {
 	addRow("thickness_mm");
 	addRow("customizable");
 	addRow("warranty_months");
+	addRow("parameter_notes");
 }
 const productAttributeKeys = new Set([
 	"material",
+	"manufacturing_process",
 	"light_source_type",
 	"installation_method",
 	"finish_options",
@@ -411,7 +418,7 @@ const productAttributeRows = productParameterRows.filter((row) =>
 const productSpecRows = productParameterRows.filter(
 	(row) => !productAttributeKeys.has(row.key),
 );
-const keySpecs = productAttributeRows.slice(0, 4);
+const keySpecs = productAttributeRows;
 
 function attributeDisplayValue(row: (typeof attributeRows)[number]): string {
 	if (row.valueType === "boolean") {

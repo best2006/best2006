@@ -298,6 +298,7 @@ test("D-02 fixed filter, attribute, enum, module and condition labels are locali
 		for (const field of [
 			...CONDITION_FIELDS,
 			"material",
+			"manufacturing_process",
 			"light_source_type",
 			"power_watt",
 			"input_voltage_v",
@@ -362,11 +363,16 @@ test("D-02 fixed filter, attribute, enum, module and condition labels are locali
 	const extendedProduct = {
 		...productData,
 		warranty_months: 12,
+		manufacturing_process: "welding",
 		finish_options: ["brushed", "powder_coated"],
 		parameter_notes: "Preview parameter note",
 	};
 	const extendedEn = buildAttributeRows(extendedProduct, "products", "en");
 	assert.equal(extendedEn.find((row) => row.key === "warranty_months")?.value, "12 months");
+	assert.equal(
+		extendedEn.find((row) => row.key === "manufacturing_process")?.value,
+		"Welding",
+	);
 	assert.equal(
 		extendedEn.find((row) => row.key === "finish_options")?.value,
 		"Brushed / Powder coated",
@@ -792,4 +798,21 @@ test("Theme UI consumes semantic tokens only and industry packs do not supply co
 			`${relative} must not define theme color tokens`,
 		);
 	}
+});
+
+test("product detail exposes manufacturing_process as a common attribute and keeps every existing attribute visible", () => {
+	const source = readText("src/layouts/ContentCenterDetailPage.astro");
+	assert.match(
+		source,
+		/addRow\("material"\);\s*addRow\("manufacturing_process"\);/,
+	);
+	const attributeKeys = /const productAttributeKeys = new Set\(\[([\s\S]*?)\]\);/.exec(source)?.[1] ?? "";
+	for (const key of ["material", "manufacturing_process", "light_source_type", "installation_method", "finish_options"]) {
+		assert.match(attributeKeys, new RegExp(`"${key}"`));
+	}
+	for (const key of ["power_watt", "input_voltage_v", "ip_rating", "model_no", "parameter_notes"]) {
+		assert.match(source, new RegExp(`addRow\\("${key}"\\)`));
+	}
+	assert.match(source, /const keySpecs = productAttributeRows;/);
+	assert.match(readText("src/components/content/ContentFilters.astro"), /manufacturing_process/);
 });
