@@ -22,7 +22,7 @@
         "card": "ContentCard",
         "gallery": "RepeaterGallery",
         "galleryFields": ["main_images", "detail_images"],
-        "galleryCoverFallback": "main_images[0] or cover",
+        "galleryCoverFallback": "main_images[0]",
         "parameters": "AttributeTable",
         "body": "PortableTextBody",
         "relations": "RelatedContent",

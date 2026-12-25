@@ -351,7 +351,6 @@ function buildProducts(sourceRoot, mediaByKey) {
 				title: mapping.title,
 				excerpt,
 				body,
-				cover: { $media: mainKey, alt: mainAlt, caption: mainCaption },
 				primary_module: mapping.primaryModule,
 				parameter_notes: PARAMETER_NOTES,
 				main_images: [

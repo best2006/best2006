@@ -506,9 +506,13 @@ test("Repeater galleries enforce 1-4 / 1-10 limits, preserve MediaValue semantic
 	assert.equal(allInvalid.items.length, 0);
 	assert.equal(normalizeRepeaterImages("bad", "main_images").state, "error");
 
-	const cover = media("cover");
-	assert.equal(selectProductCover({ main_images: mainFour, cover })?.id, "main-1");
-	assert.equal(selectProductCover({ main_images: [], cover })?.id, "cover");
+	const legacyCover = media("cover");
+	assert.equal(selectProductCover({ main_images: mainFour, cover: legacyCover })?.id, "main-1");
+	assert.equal(
+		selectProductCover({ main_images: [], cover: legacyCover }),
+		null,
+		"products no longer use the removed separate cover field",
+	);
 	const textRows = normalizeTextRepeater(
 		[{ component_label: " A ", component_note: " note ", secret: "hidden" }],
 		["component_label", "component_note"],

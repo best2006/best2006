@@ -492,9 +492,6 @@ function validateDraftEntryInternal(draft, dataset, errors) {
 			if (!Array.isArray(detailImages) || detailImages.length < 1 || detailImages.length > 10) {
 				pushError(errors, "PRODUCT_DETAIL_IMAGES_INVALID", "detail_images", "detail_images must contain 1-10 media rows");
 			}
-			if (!isRecord(data.cover) || typeof data.cover.$media !== "string") {
-				pushError(errors, "PRODUCT_COVER_MISSING", "cover", "product cover must reference the main AI illustration");
-			}
 			for (const [field, rows] of [["main_images", mainImages], ["detail_images", detailImages]]) {
 				if (!Array.isArray(rows)) continue;
 				rows.forEach((row, index) => {

@@ -271,7 +271,7 @@ function buildFixtureData(
 		title,
 		excerpt,
 		body: portableText(definition.slug, [copy.paragraphOne, copy.paragraphTwo]),
-		cover,
+		...(definition.collection === "products" ? {} : { cover }),
 		primary_module: definition.module,
 		published_at: publishedAt,
 		updated_at: publishedAt,

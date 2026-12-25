@@ -6,6 +6,7 @@ import { getLocaleDefinition } from "../emdash/locales.ts";
 import type { CacheHint, Locale } from "../emdash/types.ts";
 import { resolveModuleRuntime } from "../../theme/module-visibility.ts";
 import type { PublicCenterCollection } from "./contracts.ts";
+import { selectProductCover } from "../../components/content/repeater.ts";
 
 export const HOME_HERO_SLIDE_LIMIT = 5;
 
@@ -193,7 +194,8 @@ export async function loadHomeHeroSlides(locale: Locale): Promise<HomeHeroSlides
 			const title = text(data.headline) || text(linkedData.title) || text(data.title);
 			if (!title) continue;
 			const excerpt = text(data.excerpt) || text(linkedData.excerpt);
-			const image = parseImage(data.image, title) || parseImage(linkedData.cover, title);
+			const linkedCover = target?.collection === "products" ? selectProductCover(linkedData) : linkedData.cover;
+			const image = parseImage(data.image, title) || parseImage(linkedCover, title);
 			if (!image) continue;
 
 			const linkedHref = target && linked ? publicEntryPath(target.collection, linked, locale) : null;

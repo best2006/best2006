@@ -34,6 +34,7 @@ test("homepage hero supports a curated five-slide CMS carousel with the blueprin
 	assert.match(loader, /loadPublicCenterEntry\(/);
 	assert.match(loader, /publicEntryPath\(/);
 	assert.match(loader, /lookup\.status !== "ready"/);
+	assert.match(loader, /selectProductCover\(linkedData\)/);
 	assert.match(sections, /slides=\{heroSlides\}/);
 	assert.match(index, /await loadHomeHeroSlides\(locale\)/);
 	assert.match(index, /heroSlides=\{heroSlides\.items\}/);

@@ -317,7 +317,7 @@ test("frozen product mapping writes verified categories and keeps unverified par
 		assert.equal(draft.data.parameter_notes, PARAMETER_NOTES);
 		assert.equal(draft.data.main_images.length, 1);
 		assert.equal(draft.data.detail_images.length, 3);
-		assert.equal(draft.data.cover.$media, `${mapping.id}:main`);
+		assert.equal(Object.hasOwn(draft.data, "cover"), false);
 		assert.equal(draft.data.main_images[0].image.$media, `${mapping.id}:main`);
 		for (const row of [...draft.data.main_images, ...draft.data.detail_images]) {
 			assert.ok(row.alt.includes(AI_LABEL));

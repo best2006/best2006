@@ -23,7 +23,7 @@
   ],
   "collectionRules": {
     "products": [
-      { "id": "products.main_images", "rule": "1 <= main_images.length <= 4; each row has a valid image with media id; main_images[0] is default list cover when cover is empty" },
+      { "id": "products.main_images", "rule": "1 <= main_images.length <= 4; each row has a valid image with media id; main_images[0] is the product list and detail cover" },
       { "id": "products.detail_images", "rule": "detail_images.length <= 10; each row has a valid image with media id; content rule requires >= 1 unless an approved exception is documented in authorization_scope" },
       { "id": "products.groups_separate", "rule": "main_images and detail_images are separate repeaters and must not be merged into one gallery" },
       { "id": "products.certifications", "rule": "each certification claim has verified evidence and public display authorization" }

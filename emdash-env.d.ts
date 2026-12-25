@@ -12,7 +12,6 @@ export interface Product {
   title: string;
   excerpt?: string;
   body?: PortableTextBlock[];
-  cover?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   model_no?: string;
   primary_module?: "general" | "storefront" | "letters" | "lightbox" | "wayfinding" | "facility" | "printing" | "landscape" | "metal" | "display" | "site-pack";
   material?: "aluminum" | "stainless_steel" | "acrylic" | "galvanized_steel" | "pvc" | "wood" | "other";
@@ -233,6 +232,26 @@ export interface CompanyCertificate {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface HomeHeroSlide {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  source_type: "工程案例" | "产品中心" | "解决方案" | "知识中心" | "自定义";
+  source_ref?: string;
+  headline?: string;
+  excerpt?: string;
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  link_url?: string;
+  sort_order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface FactoryEquipment {
   id: string;
   slug: string | null;
@@ -345,6 +364,7 @@ declare module "emdash" {
     knowledge: Knowledge;
     site_settings: SiteSetting;
     company_certificates: CompanyCertificate;
+    home_hero_slides: HomeHeroSlide;
     factory_equipment: FactoryEquipment;
     client_logos: ClientLogo;
     pages: Page;

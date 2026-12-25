@@ -52,11 +52,6 @@
           "searchable": true
         },
         {
-          "slug": "cover",
-          "label": "封面图",
-          "type": "image"
-        },
-        {
           "slug": "model_no",
           "label": "型号",
           "type": "string",

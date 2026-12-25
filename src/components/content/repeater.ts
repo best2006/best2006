@@ -124,13 +124,11 @@ export function normalizeRepeaterImages(
 	};
 }
 
-/** Mapping contract: product list/detail cover falls back to main_images[0], then cover. */
+/** Mapping contract: the first published main image is the product list/detail cover. */
 export function selectProductCover(data: unknown): MediaValue | null {
 	if (!isRecord(data)) return null;
 	const main = normalizeRepeaterImages(data.main_images, "main_images");
-	if (main.items[0]) return main.items[0].image;
-	if (isUsableMediaValue(data.cover)) return data.cover;
-	return null;
+	return main.items[0]?.image ?? null;
 }
 
 export function normalizeTextRepeater(

@@ -51,11 +51,6 @@
         "searchable": true
       },
       {
-        "slug": "cover",
-        "label": "封面图",
-        "type": "image"
-      },
-      {
         "slug": "model_no",
         "label": "型号",
         "type": "string",
@@ -476,7 +471,7 @@
       },
       {
         "id": "products.images_disjoint",
-        "rule": "main_images and detail_images remain separate groups; main_images[0] is the list cover unless cover is explicitly set"
+        "rule": "main_images and detail_images remain separate groups; main_images[0] is the product list and detail cover"
       },
       {
         "id": "products.certifications",

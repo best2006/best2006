@@ -111,6 +111,7 @@ test("products keeps main_images (max 4) and detail_images (max 10) as separate 
 	const products = collection("products");
 	const main = field("products", "main_images");
 	const detail = field("products", "detail_images");
+	assert.equal(products.fields.some((item) => item.slug === "cover"), false);
 	assert.notEqual(main, detail);
 	assert.equal(main.type, "repeater");
 	assert.equal(detail.type, "repeater");

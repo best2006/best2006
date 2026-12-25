@@ -52,11 +52,6 @@
           "searchable": true
         },
         {
-          "slug": "cover",
-          "label": "封面图",
-          "type": "image"
-        },
-        {
           "slug": "model_no",
           "label": "型号",
           "type": "string",
@@ -2727,16 +2722,6 @@
           "reviewer": "演示内容审核",
           "verified_at": "2026-12-22T00:00:00.000Z",
           "authorization_scope": "public web zh-cn human_review_approved",
-          "cover": {
-            "id": "cms-media-best2006-glowing-led-letter-signage-close-up",
-            "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
-            "filename": "glowing-led-letter-signage-close-up.jpg",
-            "provider": "local",
-            "width": 1200,
-            "height": 900,
-            "alt": "发光字与灯箱案例与工艺展示",
-            "caption": "资料图片 · 本地转存自 best2006.cn"
-          },
           "main_images": [
             {
               "image": {
@@ -3043,16 +3028,6 @@
           "reviewer": "演示内容审核",
           "verified_at": "2026-12-22T00:00:00.000Z",
           "authorization_scope": "public web zh-cn human_review_approved",
-          "cover": {
-            "id": "cms-media-best2006-glowing-led-letter-signage-close-up",
-            "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
-            "filename": "glowing-led-letter-signage-close-up.jpg",
-            "provider": "local",
-            "width": 1200,
-            "height": 900,
-            "alt": "发光字与灯箱案例与工艺展示",
-            "caption": "资料图片 · 本地转存自 best2006.cn"
-          },
           "main_images": [
             {
               "image": {
@@ -3359,16 +3334,6 @@
           "reviewer": "演示内容审核",
           "verified_at": "2026-12-22T00:00:00.000Z",
           "authorization_scope": "public web zh-cn human_review_approved",
-          "cover": {
-            "id": "cms-media-best2006-modern-shop-front-signage-facade",
-            "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
-            "filename": "modern-shop-front-signage-facade.jpg",
-            "provider": "local",
-            "width": 1000,
-            "height": 750,
-            "alt": "门头招牌案例与工艺展示",
-            "caption": "资料图片 · 本地转存自 best2006.cn"
-          },
           "main_images": [
             {
               "image": {
@@ -3675,16 +3640,6 @@
           "reviewer": "演示内容审核",
           "verified_at": "2026-12-22T00:00:00.000Z",
           "authorization_scope": "public web zh-cn human_review_approved",
-          "cover": {
-            "id": "cms-media-best2006-wayfinding-directional-signage-interior",
-            "src": "/images/best2006/wayfinding-directional-signage-interior.jpg",
-            "filename": "wayfinding-directional-signage-interior.jpg",
-            "provider": "local",
-            "width": 1200,
-            "height": 900,
-            "alt": "标识标牌与导视案例与工艺展示",
-            "caption": "资料图片 · 本地转存自 best2006.cn"
-          },
           "main_images": [
             {
               "image": {
@@ -3991,16 +3946,6 @@
           "reviewer": "演示内容审核",
           "verified_at": "2026-12-22T00:00:00.000Z",
           "authorization_scope": "public web zh-cn human_review_approved",
-          "cover": {
-            "id": "cms-media-best2006-modern-shop-front-signage-facade",
-            "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
-            "filename": "modern-shop-front-signage-facade.jpg",
-            "provider": "local",
-            "width": 1000,
-            "height": 750,
-            "alt": "门头招牌案例与工艺展示",
-            "caption": "资料图片 · 本地转存自 best2006.cn"
-          },
           "main_images": [
             {
               "image": {
@@ -4308,16 +4253,6 @@
           "reviewer": "演示内容审核",
           "verified_at": "2026-12-22T00:00:00.000Z",
           "authorization_scope": "public web zh-cn human_review_approved",
-          "cover": {
-            "id": "cms-media-best2006-construction-site-hoarding-banner-wall",
-            "src": "/images/best2006/construction-site-hoarding-banner-wall.jpg",
-            "filename": "construction-site-hoarding-banner-wall.jpg",
-            "provider": "local",
-            "width": 1200,
-            "height": 900,
-            "alt": "工地围挡案例与工艺展示",
-            "caption": "资料图片 · 本地转存自 best2006.cn"
-          },
           "main_images": [
             {
               "image": {
