@@ -188,37 +188,6 @@ const jsonLd = [
 			}
 		</section>
 
-		<section class="contact-service-area" id="service-area" aria-labelledby="contact-service-area-title">
-			<div class="contact-service-area__head">
-				<h2 id="contact-service-area-title">{t("contact.serviceAreaTitle")}</h2>
-				<p>{t("contact.serviceAreaBody")}</p>
-			</div>
-
-			{locale === "zh-cn" && (
-				<div class="contact-service-area__groups">
-					{localServiceAreaGroups.map((group) => (
-						<div class="contact-service-area__group">
-							<h3>{group.label}</h3>
-							<ul role="list">
-								{group.areas.map((area) => (
-									<li>{area}</li>
-								))}
-							</ul>
-						</div>
-					))}
-				</div>
-			)}
-
-			<p class="contact-service-area__services">{t("contact.serviceAreaServices")}</p>
-			<a
-				class="button"
-				href={`${localizedPath(locale, "/contact/")}#quotationForm`}
-				data-inquiry-open
-			>
-				{t("contact.serviceAreaCta")}
-			</a>
-		</section>
-
 		{overseasChannels.length > 0 && (
 		<section class="contact-overseas" aria-labelledby="contact-overseas-title">
 			<div class="contact-overseas__copy">
@@ -305,10 +274,45 @@ const jsonLd = [
 				)}
 			</div>
 		</section>
+
+		<section class="contact-service-area" id="service-area" aria-labelledby="contact-service-area-title">
+			<div class="contact-service-area__head">
+				<h2 id="contact-service-area-title">{t("contact.serviceAreaTitle")}</h2>
+				<p>{t("contact.serviceAreaBody")}</p>
+			</div>
+
+			{locale === "zh-cn" && (
+				<div class="contact-service-area__groups">
+					{localServiceAreaGroups.map((group) => (
+						<div class="contact-service-area__group">
+							<h3>{group.label}</h3>
+							<ul role="list">
+								{group.areas.map((area) => (
+									<li>{area}</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</div>
+			)}
+
+			<p class="contact-service-area__services">{t("contact.serviceAreaServices")}</p>
+			<a
+				class="button"
+				href={`${localizedPath(locale, "/contact/")}#quotationForm`}
+				data-inquiry-open
+			>
+				{t("contact.serviceAreaCta")}
+			</a>
+		</section>
 	</div>
 </Base>
 
 <style>
+	.contact-map-section {
+		margin-block-end: 0;
+	}
+
 	.contact-service-area {
 		margin-block-start: 28px;
 		padding: clamp(1.15rem, 2.2vw, 1.75rem);

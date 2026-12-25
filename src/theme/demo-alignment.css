@@ -2050,3 +2050,15 @@ body.contact-inquiry-dialog-open {
 		overflow: auto;
 	}
 }
+
+.theme-commercial .precision-footer .footer-legal-info a {
+	color: rgba(255, 255, 255, 0.8);
+	text-decoration: underline;
+	text-decoration-color: rgba(255, 255, 255, 0.35);
+	text-underline-offset: 0.16em;
+}
+
+.theme-commercial .precision-footer .footer-legal-info a:hover {
+	color: #ffffff;
+	text-decoration-color: rgba(255, 255, 255, 0.75);
+}

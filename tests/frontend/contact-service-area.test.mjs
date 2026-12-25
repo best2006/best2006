@@ -48,4 +48,9 @@ test("contact page exposes the grouped Chengdu service area and free measurement
 	assert.match(contact, /contact\.serviceAreaBody/);
 	assert.match(contact, /contact\.serviceAreaCta/);
 	assert.match(contact, /data-inquiry-open/);
+	assert.ok(
+		contact.indexOf('<section class="contact-service-area"') >
+			contact.indexOf('<section class="contact-map-section"'),
+		"service-area section should follow the map section at the bottom of the contact page",
+	);
 });
