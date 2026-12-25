@@ -736,7 +736,8 @@
         "products",
         "cases",
         "solutions",
-        "services"
+        "services",
+        "knowledge"
       ],
       "offBehavior": "hide-entry-preserve-data",
       "file": "modules/site-pack.json"
@@ -887,7 +888,8 @@
       "indexable": true,
       "file": "content-centers/knowledge.json",
       "moduleIds": [
-        "facility"
+        "facility",
+        "site-pack"
       ]
     }
   ],

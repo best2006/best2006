@@ -16,7 +16,8 @@
     "products",
     "cases",
     "solutions",
-    "services"
+    "services",
+    "knowledge"
   ],
   "dependencies": [
     "printing"

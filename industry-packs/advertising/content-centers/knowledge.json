@@ -44,7 +44,8 @@
     "wayfinding",
     "printing",
     "metal",
-    "facility"
+    "facility",
+    "site-pack"
   ],
   "locales": [
     "zh-cn",

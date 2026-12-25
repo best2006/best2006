@@ -1,0 +1,332 @@
+---
+import type { Locale } from "../../lib/emdash/types.ts";
+import { createTranslator } from "../../i18n/index.ts";
+import { localizedPath } from "../../lib/emdash/locales.ts";
+import SectionHeader from "./SectionHeader.astro";
+
+interface ProductRootLink {
+	readonly label: string;
+	readonly href: string;
+	readonly children: readonly { readonly label: string; readonly href: string }[];
+}
+
+interface AttributeGroupLink {
+	readonly label: string;
+	readonly links: readonly { readonly label: string; readonly href: string }[];
+}
+
+interface ScenarioLink {
+	readonly label: string;
+	readonly caseHref: string | null;
+	readonly solutionHref: string | null;
+}
+
+interface Props {
+	locale: Locale;
+	productRoots: readonly ProductRootLink[];
+	attributeGroups: readonly AttributeGroupLink[];
+	scenarios: readonly ScenarioLink[];
+}
+
+const { locale, productRoots, attributeGroups, scenarios } = Astro.props;
+const { t } = createTranslator(locale);
+---
+
+<section class="services-keyword-hub" data-services-keyword-hub aria-labelledby="services-keyword-title">
+	<SectionHeader
+		id="services-keyword-title"
+		eyebrow={t("services.hubEyebrow")}
+		title={t("services.hubTitle")}
+		description={t("services.hubBody")}
+	/>
+
+	<div class="services-keyword-hub__layout">
+		<article class="services-keyword-hub__panel services-keyword-hub__panel--areas">
+			<header class="services-keyword-hub__panel-head">
+				<div>
+					<h3>{t("services.hubProductsTitle")}</h3>
+					<p>{t("services.hubProductsBody")}</p>
+				</div>
+				<a class="services-keyword-hub__all" href={localizedPath(locale, "/products/")}>
+					{t("services.hubProductsLink")}
+					<span aria-hidden="true">→</span>
+				</a>
+			</header>
+
+			<ul class="services-keyword-hub__category-grid">
+				{
+					productRoots.map((root) => (
+						<li class="services-keyword-hub__category">
+							<a class="services-keyword-hub__category-link" href={root.href}>
+								<span>{root.label}</span>
+								<span aria-hidden="true">↗</span>
+							</a>
+							{root.children.length > 0 && (
+								<ul class="services-keyword-hub__category-children">
+									{root.children.map((child) => (
+										<li><a href={child.href}>{child.label}</a></li>
+									))}
+								</ul>
+							)}
+						</li>
+					))
+				}
+			</ul>
+		</article>
+
+		<div class="services-keyword-hub__secondary">
+			{
+				attributeGroups.length > 0 && (
+					<section class="services-keyword-hub__panel" aria-labelledby="services-keyword-attributes">
+						<h3 id="services-keyword-attributes">{t("services.hubAttributesTitle")}</h3>
+						<p>{t("services.hubAttributesBody")}</p>
+						<div class="services-keyword-hub__attribute-groups">
+							{attributeGroups.map((group) => (
+								<div class="services-keyword-hub__attribute-group">
+									<h4>{group.label}</h4>
+									<ul class="chip-list">
+										{group.links.map((link) => (
+											<li><a class="chip" href={link.href}>{link.label}</a></li>
+										))}
+									</ul>
+								</div>
+							))}
+						</div>
+					</section>
+				)
+			}
+
+			{
+				scenarios.length > 0 && (
+					<section class="services-keyword-hub__panel" aria-labelledby="services-keyword-scenarios">
+						<h3 id="services-keyword-scenarios">{t("services.hubScenariosTitle")}</h3>
+						<p>{t("services.hubScenariosBody")}</p>
+						<ul class="services-keyword-hub__scenarios">
+							{scenarios.map((scenario) => (
+								<li>
+									<span>{scenario.label}</span>
+									<span class="services-keyword-hub__scenario-links">
+										{scenario.caseHref && (
+											<a href={scenario.caseHref}>{t("services.hubCaseLink")}</a>
+										)}
+										{scenario.solutionHref && (
+											<a href={scenario.solutionHref}>{t("services.hubSolutionLink")}</a>
+										)}
+									</span>
+								</li>
+							))}
+						</ul>
+					</section>
+				)
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.services-keyword-hub {
+		margin-block: clamp(1rem, 2.5vw, 1.75rem) clamp(1.75rem, 3vw, 2.5rem);
+	}
+
+	.services-keyword-hub :global(.commercial-section-head) {
+		margin-block-end: 1.1rem;
+	}
+
+	.services-keyword-hub__layout {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.services-keyword-hub__panel {
+		min-inline-size: 0;
+		padding: clamp(1rem, 2vw, 1.5rem);
+		border: 1px solid var(--color-border);
+		border-radius: var(--shape-radius-lg);
+		background: var(--color-surface);
+		box-shadow: var(--material-shadow-1);
+	}
+
+	.services-keyword-hub__panel h3,
+	.services-keyword-hub__panel h4,
+	.services-keyword-hub__panel p {
+		margin: 0;
+	}
+
+	.services-keyword-hub__panel h3 {
+		color: var(--color-text);
+		font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+		font-weight: 760;
+		line-height: 1.35;
+	}
+
+	.services-keyword-hub__panel h4 {
+		margin-block-end: 0.4rem;
+		color: var(--color-muted);
+		font-size: 0.76rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+	}
+
+	.services-keyword-hub__panel p {
+		margin-block-start: 0.28rem;
+		color: var(--color-muted);
+		font-size: 0.86rem;
+		line-height: 1.65;
+	}
+
+	.services-keyword-hub__panel-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.55rem 1rem;
+		margin-block-end: 0.9rem;
+	}
+
+	.services-keyword-hub__all {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 0.35rem;
+		color: var(--color-action-bg);
+		font-size: 0.82rem;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.services-keyword-hub__all:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+
+	.services-keyword-hub__category-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.services-keyword-hub__category {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		min-inline-size: 0;
+		padding: 0.75rem 0.85rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--shape-radius-md);
+		background: var(--color-surface-muted);
+	}
+
+	.services-keyword-hub__category-link {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.5rem;
+		color: var(--color-text);
+		font-size: 0.86rem;
+		font-weight: 740;
+		line-height: 1.45;
+		text-decoration: none;
+	}
+
+	.services-keyword-hub__category-link:hover {
+		color: var(--color-action-bg);
+	}
+
+	.services-keyword-hub__category-children {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.65rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.services-keyword-hub__category-children a {
+		color: var(--color-muted);
+		font-size: 0.78rem;
+		line-height: 1.55;
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.18em;
+	}
+
+	.services-keyword-hub__category-children a:hover {
+		color: var(--color-action-bg);
+		text-decoration-color: currentColor;
+	}
+
+	.services-keyword-hub__secondary {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		align-items: start;
+		gap: 1rem;
+	}
+
+	.services-keyword-hub__secondary > section > p {
+		margin-block-end: 0.8rem;
+	}
+
+	.services-keyword-hub__attribute-groups {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+		gap: 0.8rem 1rem;
+	}
+
+	.services-keyword-hub__attribute-group {
+		min-inline-size: 0;
+	}
+
+	.services-keyword-hub__scenarios {
+		display: grid;
+		gap: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.services-keyword-hub__scenarios > li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.25rem 0.75rem;
+		padding-block: 0.42rem;
+		border-block-start: 1px solid var(--color-border);
+		font-size: 0.83rem;
+	}
+
+	.services-keyword-hub__scenarios > li:first-child {
+		border-block-start: 0;
+	}
+
+	.services-keyword-hub__scenarios > li > span:first-child {
+		color: var(--color-text);
+		font-weight: 620;
+	}
+
+	.services-keyword-hub__scenario-links {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 0.2rem 0.65rem;
+	}
+
+	.services-keyword-hub__scenario-links a {
+		color: var(--color-action-bg);
+		font-size: 0.75rem;
+		text-decoration: none;
+	}
+
+	.services-keyword-hub__scenario-links a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+
+	@media (max-width: 63.99rem) {
+		.services-keyword-hub__secondary {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

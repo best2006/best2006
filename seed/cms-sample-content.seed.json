@@ -6033,6 +6033,345 @@
             "s06"
           ]
         }
+      },
+      {
+        "id": "cms-service-6",
+        "slug": "cms-service-06",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "制作加工",
+          "excerpt": "按确认图纸完成下料、折弯、焊接、表面处理、灯体装配与预组装，按工序自检并交付。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k0",
+                  "text": "制作加工是把确认的图纸和材料转化为可安装成品的关键环节。按项目范围开展板材下料、折弯、焊接、打磨、表面处理、灯体装配、画面输出与预组装，制作前核对材质、尺寸、字体、颜色、光源电源和安装接口。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2",
+                  "text": "工序与交接",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4",
+                  "text": "下料和成型阶段确认板材与型材规格、切割尺寸和折弯方向；焊接与打磨阶段检查结构强度、焊缝和外观；表面处理与装配阶段确认颜色、涂层、灯珠、电源与接线。关键工序完成后进行尺寸复核、外观检查和通电自检。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6",
+                  "text": "交付与边界",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8",
+                  "text": "出厂前清点配件、做好包装保护，并随交付清单向现场安装方交接。来料、图纸或工艺变更需先确认；涉及结构安全、消防、电气改造或专业资质的部分，由相应责任主体确认并实施。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "seo_title": "制作加工｜广告字、灯箱、标识与画面制作",
+          "seo_description": "按确认图纸完成下料、折弯、焊接、表面处理、灯体装配与预组装，按工序自检并交付。",
+          "primary_module": "general",
+          "service_scope": "按确认图纸完成下料、折弯、焊接、表面处理、灯体装配与预组装，按工序自检并交付。",
+          "deliverables": "按图下料、成型、焊接与打磨\n灯体与部件装配、接线及通电自检\n按工序记录与交接清单交付",
+          "boundaries": "制作加工按双方确认的图纸、工艺与交货范围执行；来料复验、图纸变更、表面处理色差及现场安装配合以项目确认记录为准。涉及结构安全、消防或电气改造的，由相应责任主体确认并实施。",
+          "after_sales": "制作质量与可归责的加工问题按双方确认的售后条款处理；运输、安装或使用不当造成的损坏不纳入制作质量责任。",
+          "evidence_refs": [
+            "倍思特广告工程官网业务范围与工厂产能参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "cover": {
+            "id": "cms-media-best2006-led-module-assembly-workbench-cms-product-01-detail-1",
+            "src": "/images/best2006/led-module-assembly-workbench.jpg",
+            "filename": "led-module-assembly-workbench.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "发光字灯珠装配工作台",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "service_category": [
+            "s04"
+          ]
+        }
+      },
+      {
+        "id": "cms-service-7",
+        "slug": "cms-service-07",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "更新维护",
+          "excerpt": "对已交付的发光字、灯箱、门头与导视设施提供巡检、清洁、换画、灯珠电源更换、紧固与局部修补。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "kb",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ka",
+                  "text": "广告设施投入使用后，受日晒、雨水、粉尘、温差和正常老化影响，光源、电源、画面、涂层和紧固件可能出现不亮、闪烁、褪色、渗水或松动。更新维护服务围绕已交付设施进行巡检、清洁、换画、灯珠与电源更换、紧固、防水处理和局部修补。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kd",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kc",
+                  "text": "维护前先判断",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kf",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ke",
+                  "text": "维护前先确认故障现象、使用环境与断电条件。现场检查亮灯状态、线路与电源、固定件、密封防水、表面涂层和画面老化程度；能够现场修复的及时处理，需要返厂、定制或更换较大部件的，先说明规格、周期和费用。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kh",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kg",
+                  "text": "维修与安全边界",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kj",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ki",
+                  "text": "涉及屋顶、外立面、高处吊装或带电作业时，应先确认作业安全条件，并由具备相应条件的专业人员实施。维修和更换后的检查结果、使用材料及保修范围以双方确认的维护记录为准。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "seo_title": "更新维护｜发光字、灯箱、门头与导视维修",
+          "seo_description": "对已交付的发光字、灯箱、门头与导视设施提供巡检、清洁、换画、灯珠电源更换、紧固与局部修补。",
+          "primary_module": "general",
+          "service_scope": "对已交付的发光字、灯箱、门头与导视设施提供巡检、清洁、换画、灯珠电源更换、紧固与局部修补。",
+          "deliverables": "亮灯、线路、固定与防水巡检\n灯珠、电源、画面及部件更换\n维修记录、复测与维护建议",
+          "boundaries": "更新维护按双方确认的设施范围、故障描述和服务方式执行；非原制作方原因或未经授权的改造，可能影响原质保。涉及高空、吊装或带电作业的，应先确认安全条件与专业责任。",
+          "after_sales": "更换的部件或维护项目按双方确认的记录与保修范围执行；人为损坏、不可抗力、超期使用或未按要求使用的设施另议。",
+          "evidence_refs": [
+            "倍思特广告工程官网业务范围与工厂产能参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "cover": {
+            "id": "cms-media-best2006-glowing-led-letter-signage-close-up-cms-product-01-main-1",
+            "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+            "filename": "glowing-led-letter-signage-close-up.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "发光字与灯箱案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "service_category": [
+            "s07"
+          ]
+        }
+      },
+      {
+        "id": "cms-service-8",
+        "slug": "cms-service-08",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "项目统筹",
+          "excerpt": "为包含多个品类或环节的广告项目梳理需求、范围、节点与责任界面，协调设计、制作、安装和验收。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "kl",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kk",
+                  "text": "当项目同时包含门头、发光字、灯箱、标识、画面、围挡或金属构件等多个品类，或需要设计、制作、安装、售后多环节配合时，项目统筹提供一个对接窗口，减少多头沟通与责任交叉。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kn",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "km",
+                  "text": "统筹内容",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kp",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ko",
+                  "text": "启动阶段确认项目目标、范围、现场条件、预算、关键节点和各方责任；执行阶段跟踪图纸、报价、样品、排产、进场、变更与进度；交付阶段整理验收资料、交付清单和售后联系。重要变更以书面记录确认。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kr",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kq",
+                  "text": "责任边界",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kt",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ks",
+                  "text": "项目统筹服务不替代设计、施工、监理等专业单位的法定职责，也不替代属地审批。涉及结构安全、消防、用电、高空作业或需要相应资质的环节，应由相应责任主体确认和实施。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "seo_title": "项目统筹｜广告工程设计、制作与安装协同",
+          "seo_description": "为包含多个品类或环节的广告项目梳理需求、范围、节点与责任界面，协调设计、制作、安装和验收。",
+          "primary_module": "general",
+          "service_scope": "为包含多个品类或环节的广告项目梳理需求、范围、节点与责任界面，协调设计、制作、安装和验收。",
+          "deliverables": "项目范围、里程碑与责任清单\n沟通、变更与进度记录\n报价、交付及验收资料整理",
+          "boundaries": "项目统筹按双方确认的项目范围与授权开展工作，不替代设计、施工、监理、检测或审批机构的法定职责；涉及结构安全、消防、用电、高空作业或专业资质的环节，由相应责任主体确认并实施。",
+          "after_sales": "项目交付后的维护响应与质保责任按合同约定执行；不属于统筹范围的第三方工作由相应责任方负责。",
+          "evidence_refs": [
+            "倍思特广告工程官网业务范围与工厂产能参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "public_claim_status": "public_approved",
+          "content_origin": "template_draft",
+          "cover": {
+            "id": "cms-media-best2006-store-renovation-construction-interior-cms-product-04-detail-3",
+            "src": "/images/best2006/store-renovation-construction-interior.jpg",
+            "filename": "store-renovation-construction-interior.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "店铺改造与现场施工",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "service_category": [
+            "s08"
+          ]
+        }
       }
     ],
     "knowledge": [
@@ -6448,6 +6787,2211 @@
             "high_altitude",
             "approval",
             "safety"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-7",
+        "slug": "illuminated-letter-process-options",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "发光字有哪些工艺可选？",
+          "excerpt": "从吸塑、树脂、亚克力面板、不锈钢围边到冲孔、背发光和无边字，了解常见工艺的特点、适用场景与选型要点。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "kv",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ku",
+                  "text": "发光字没有一种工艺适合所有门头。常见选择可以按字壳、面板和发光方式来理解；工艺名称有时按材料命名，有时按结构命名，比较时需要先确认具体配置。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ky",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kw",
+                  "text": "吸塑字",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kx",
+                  "text": "：把亚克力面板加热吸塑成型，立体感强，适合有一定字高和造型要求的门头。会涉及字形、模具和加热成型，价格与最小笔画有关。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k11",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kz",
+                  "text": "树脂字",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k10",
+                  "text": "：以树脂面板和字壳组合，表面光洁、颜色表现丰富。需要关注发黄、重量和后期维修便利性。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k14",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k12",
+                  "text": "亚克力面板发光字",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k13",
+                  "text": "：亚克力透光较均匀，适合门店门头、室内形象墙。字壳可选不锈钢或铝边，耐用性与外观需结合预算。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k17",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k15",
+                  "text": "不锈钢围边发光字",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k16",
+                  "text": "：金属质感强、户外耐候性好，可做正面发光、背发光等形式；重量、焊接和表面处理会影响成本。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k1a",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k18",
+                  "text": "冲孔字",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k19",
+                  "text": "：在金属板或字壳上冲孔透光，白天呈现金属质感，夜间通过孔阵发光；适合较大字高与建筑立面。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k1d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1b",
+                  "text": "背发光字 / 侧发光字",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1c",
+                  "text": "：光线从背面或侧面反射到墙面，轮廓感强，但对安装间距、墙面平整度和基层条件有要求。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k1g",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1e",
+                  "text": "无边字",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1f",
+                  "text": "：面板与字壳衔接更简洁，视觉更轻薄；实际耐用性、维修方式和防水处理要提前确认。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k1i",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1h",
+                  "text": "选型时先看安装高度、观看距离、墙面或钢架基层、户外耐候要求、每天亮灯时长、颜色与预算，再决定工艺。建议让制作方给出结构节点、光源与电源配置、表面处理及打样确认，不要只按“字高 × 字数”比较单价。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "primary_module": "letters",
+          "article_type": "faq_explain",
+          "content_format": "guide",
+          "related_processes": [
+            "thermoforming",
+            "laser_cutting",
+            "welding"
+          ],
+          "author_name": "倍思特广告工程",
+          "author_role": "广告制作与工程知识编辑",
+          "sources": [
+            {
+              "label": "倍思特广告工程官网 · 知识问答",
+              "url": "https://best2006.cn/faq"
+            },
+            {
+              "label": "倍思特广告工程官网 · 业务范围",
+              "url": "https://best2006.cn/services"
+            }
+          ],
+          "evidence_refs": [
+            "倍思特广告工程官网知识问答与服务页面参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "public_claim_status": "public_approved",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "content_origin": "template_draft",
+          "seo_title": "发光字有哪些工艺可选？",
+          "seo_description": "从吸塑、树脂、亚克力面板、不锈钢围边到冲孔、背发光和无边字，了解常见工艺的特点、适用场景与选型要点。",
+          "cover": {
+            "id": "cms-media-best2006-glowing-led-letter-signage-close-up-cms-product-01-main-1",
+            "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+            "filename": "glowing-led-letter-signage-close-up.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "发光字与灯箱案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "product_selection_application",
+            "k01_02"
+          ],
+          "tag": [
+            "letter",
+            "steel",
+            "acrylic",
+            "laser",
+            "welding"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-8",
+        "slug": "storefront-backing-material-selection",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "门头底板材料怎么选？",
+          "excerpt": "对比铝塑板、镀锌板、不锈钢、铝单板等常见门头底板的质感、耐候性、适用场景与选材注意事项。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k1k",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1j",
+                  "text": "门头底板没有绝对“最好”的材料，要看基层条件、门头尺寸、造型、预算、耐候要求和维护方式。常见选择有铝塑板、镀锌板、不锈钢和铝单板，室内轻型场景也会用 PVC、亚克力等材料。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1l",
+                  "text": "铝塑板",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1m",
+                  "text": "：重量较轻、加工方便、可做多种颜色，适合常规店铺门头。重点看板厚、涂层、芯材与龙骨固定；大面积平面时要关注平整度和板缝。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k1q",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1o",
+                  "text": "镀锌板",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1p",
+                  "text": "：钢板强度较好，便于焊接和造型，适合需要钢架、底板和造型组合的门头。表面通常还需底漆与面漆处理，切割和焊接位置要做好防锈与收口。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k1t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1r",
+                  "text": "不锈钢",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1s",
+                  "text": "：强度与质感较好，可做拉丝、镜面等表面处理；常见于中高端门头和较小面积的重点部位。重量、成本、反光、指纹和基层承载需要一并考虑。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k1w",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1u",
+                  "text": "铝单板",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1v",
+                  "text": "：平整度好、耐候性较好，可做折弯、造型与烤漆，适合商业门头、建筑立面的大型饰面。造价相对高，对加工、龙骨、板缝和安装精度要求高。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k1z",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1x",
+                  "text": "PVC、亚克力等",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1y",
+                  "text": "：适合室内、短期或轻质展示；户外长期使用时要谨慎评估强度、老化、褪色和固定方式。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k21",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k20",
+                  "text": "比较报价时，除了材料名称，还应对齐板厚、涂层、表面处理、基层与龙骨、板缝收口、运输安装和质保范围。最好提供现场照片、尺寸和基层条件，再确定材料组合。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "primary_module": "storefront",
+          "article_type": "faq_explain",
+          "content_format": "comparison",
+          "related_processes": [
+            "bending"
+          ],
+          "author_name": "倍思特广告工程",
+          "author_role": "广告制作与工程知识编辑",
+          "sources": [
+            {
+              "label": "倍思特广告工程官网 · 知识问答",
+              "url": "https://best2006.cn/faq"
+            },
+            {
+              "label": "倍思特广告工程官网 · 业务范围",
+              "url": "https://best2006.cn/services"
+            }
+          ],
+          "evidence_refs": [
+            "倍思特广告工程官网知识问答与服务页面参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "public_claim_status": "public_approved",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "content_origin": "template_draft",
+          "seo_title": "门头底板材料怎么选？",
+          "seo_description": "对比铝塑板、镀锌板、不锈钢、铝单板等常见门头底板的质感、耐候性、适用场景与选材注意事项。",
+          "cover": {
+            "id": "cms-media-best2006-modern-shop-front-signage-facade-cms-product-01-main-2",
+            "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+            "filename": "modern-shop-front-signage-facade.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "门头招牌案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "material_component",
+            "k02_02"
+          ],
+          "tag": [
+            "storefront",
+            "panel",
+            "steel",
+            "aluminum",
+            "galvanized",
+            "material"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-9",
+        "slug": "indoor-outdoor-graphic-material-selection",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "户外与室内画面材料怎么选？",
+          "excerpt": "户外看耐候、抗风与防水，室内看色彩、细节与表面质感；了解喷绘布、车贴、写真、软膜和 UV 板材的选择方法。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k23",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k22",
+                  "text": "画面材料主要看“放在哪里、给谁看、装多久、怎么固定”。户外要优先考虑耐候、防水、抗风和更换成本；室内更看重色彩、细节和表面质感。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k26",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k24",
+                  "text": "户外喷绘布",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k25",
+                  "text": "：适合围挡、临时活动和大面积背景，重量、透光性、撕裂强度和涂层因产品而异；要问清克重、墨水与覆膜方式。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k29",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k27",
+                  "text": "刀刮布等耐候布",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k28",
+                  "text": "：表面平整、强度较高，常用于需要绷紧或较长周期使用的户外画面；要结合画面尺寸、风荷载和固定方式选择。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k2c",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2a",
+                  "text": "网格布",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2b",
+                  "text": "：有透风孔，适合大面积受风的围挡或建筑外立面；近距离细节表现不如实心布，固定和拼缝要处理到位。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k2f",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2d",
+                  "text": "车贴 / 地贴",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2e",
+                  "text": "：适合贴附平整车身、玻璃或地面等表面，需确认基材、胶型、耐候与可移除性；粗糙、潮湿或吸水性基层要先处理。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k2i",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2g",
+                  "text": "写真纸 / PP 背胶等室内材料",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2h",
+                  "text": "：适合海报、展板、室内装饰，对色彩和细节表现较好；一般不应替代户外耐候材料。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k2l",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2j",
+                  "text": "软膜 / 灯箱布",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2k",
+                  "text": "：用于卡布或软膜灯箱时，应同时确认透光性、色差、绷紧方式和灯箱散热；灯片材料与普通不干胶不能混用。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k2o",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2m",
+                  "text": "UV 打印硬质板材",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2n",
+                  "text": "：可直接在亚克力、PVC、铝板等基材上输出，适合导视牌、展板与装饰板；固化、附着力、耐候与防刮要结合场景确认。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k2q",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2p",
+                  "text": "下单前提供安装环境、成品尺寸、观看距离、预计使用周期及是否通电发光，建议先做小样或色样。户外画面还应问明拼缝、包边、打扣、覆膜与更换方式。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "primary_module": "printing",
+          "article_type": "faq_explain",
+          "content_format": "comparison",
+          "related_processes": [
+            "large_format_printing",
+            "uv_printing"
+          ],
+          "author_name": "倍思特广告工程",
+          "author_role": "广告制作与工程知识编辑",
+          "sources": [
+            {
+              "label": "倍思特广告工程官网 · 知识问答",
+              "url": "https://best2006.cn/faq"
+            },
+            {
+              "label": "倍思特广告工程官网 · 业务范围",
+              "url": "https://best2006.cn/services"
+            }
+          ],
+          "evidence_refs": [
+            "倍思特广告工程官网知识问答与服务页面参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "public_claim_status": "public_approved",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "content_origin": "template_draft",
+          "seo_title": "户外与室内画面材料怎么选？",
+          "seo_description": "户外看耐候、抗风与防水，室内看色彩、细节与表面质感；了解喷绘布、车贴、写真、软膜和 UV 板材的选择方法。",
+          "cover": {
+            "id": "cms-media-best2006-large-format-printing-workshop-machine-cms-product-03-main-3",
+            "src": "/images/best2006/large-format-printing-workshop-machine.jpg",
+            "filename": "large-format-printing-workshop-machine.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "喷绘写真与印刷设备",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "material_component",
+            "k02_05"
+          ],
+          "tag": [
+            "printing",
+            "uv",
+            "pvc",
+            "soft_film",
+            "board",
+            "outdoor",
+            "indoor"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-10",
+        "slug": "signage-quotation-inclusions",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "报价包含哪些内容？",
+          "excerpt": "门头与广告工程报价通常包含设计、材料、制作、运输安装与税费等；了解常见包含项、容易漏掉的项目和比价要点。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k2s",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2r",
+                  "text": "“报价包含哪些内容”要以逐项报价单为准。较完整的项目通常会列出以下费用：",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2v",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2t",
+                  "text": "勘测、设计深化与出图",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2u",
+                  "text": "：现场测量、效果图或施工图、结构与电气配合；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k2y",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2w",
+                  "text": "材料与制作",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2x",
+                  "text": "：底板、字壳、面板、灯体 / 灯珠、电源、龙骨钢架、表面处理及加工；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k31",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2z",
+                  "text": "画面与输出",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k30",
+                  "text": "：喷绘、写真、UV、软膜、覆膜、裁切与包边；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k34",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k32",
+                  "text": "运输与现场安装",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k33",
+                  "text": "：包装运输、上门安装、固定、收边、接线、通电与调试；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k37",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k35",
+                  "text": "配套工程",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k36",
+                  "text": "：旧招拆除、脚手架 / 吊装 / 高空设备、电路改造、墙面修复、垃圾清运；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k3a",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k38",
+                  "text": "管理、税费与其他",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k39",
+                  "text": "：项目管理、开票、保险、报批协助、加急或夜间施工等。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k3e",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3b",
+                  "text": "其中 ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3c",
+                  "text": "高空作业、吊装、旧招拆除、新增电路、报批、远距离运输、夜间施工",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3d",
+                  "text": " 等，可能按现场条件单列，不一定包含在基础报价里。报价单最好同时写明“包含项”和“不包含项”，以及材料规格、光源电源、工艺、工期、付款节点和质保范围。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3g",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3f",
+                  "text": "如果报价只有总价，没有材料厚度、工艺配置与交付边界，后期变更或追加费用就容易产生争议。建议用统一项目清单请供应商逐项填写后再比较。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "primary_module": "general",
+          "article_type": "faq_explain",
+          "content_format": "guide",
+          "related_processes": [],
+          "author_name": "倍思特广告工程",
+          "author_role": "广告制作与工程知识编辑",
+          "sources": [
+            {
+              "label": "倍思特广告工程官网 · 知识问答",
+              "url": "https://best2006.cn/faq"
+            },
+            {
+              "label": "倍思特广告工程官网 · 业务范围",
+              "url": "https://best2006.cn/services"
+            }
+          ],
+          "evidence_refs": [
+            "倍思特广告工程官网知识问答与服务页面参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "public_claim_status": "public_approved",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "content_origin": "template_draft",
+          "seo_title": "报价包含哪些内容？",
+          "seo_description": "门头与广告工程报价通常包含设计、材料、制作、运输安装与税费等；了解常见包含项、容易漏掉的项目和比价要点。",
+          "cover": {
+            "id": "cms-media-best2006-store-renovation-construction-interior-cms-product-04-detail-3",
+            "src": "/images/best2006/store-renovation-construction-interior.jpg",
+            "filename": "store-renovation-construction-interior.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "店铺改造与现场施工",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "quote_procurement_project",
+            "k05_09"
+          ],
+          "tag": [
+            "quote",
+            "storefront",
+            "install",
+            "delivery"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-11",
+        "slug": "same-size-signage-price-differences",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "同样尺寸为什么报价不同？",
+          "excerpt": "同样尺寸不等于同样配置；材料、工艺、光源电源、结构、安装条件、项目管理和质保都可能造成报价差异。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k3i",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3h",
+                  "text": "同一尺寸只是价格比较的起点，并不等于配置相同。常见差异来自：",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3l",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3j",
+                  "text": "板材",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3k",
+                  "text": "：板厚、平整度、涂层与芯材不同；铝板、铝塑板、镀锌板、不锈钢的强度和寿命不同。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k3o",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3m",
+                  "text": "字壳与工艺",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3n",
+                  "text": "：激光切割、折弯、焊接、打磨、烤漆或打样道数不同；吸塑、树脂、无边字等工艺所需工序不同。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k3r",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3p",
+                  "text": "光源与电源",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3q",
+                  "text": "：灯珠 / 模组类型、亮度、色温、显色、防护等级、电源余量与品牌不同；显色好、均匀度高、散热设计完整的方案成本更高。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k3u",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3s",
+                  "text": "表面处理",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3t",
+                  "text": "：拉丝、镜面、喷涂或烤漆的工艺、涂层与质保范围不同。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k3x",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3v",
+                  "text": "结构与安装",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3w",
+                  "text": "：龙骨、钢架、基层加固、安装高度、脚手架 / 吊装、电路改造、拆除与收口是否包含。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k40",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3y",
+                  "text": "项目条件",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3z",
+                  "text": "：数量、异形程度、现场环境、工期、是否需要打样、报批、夜间施工与售后响应。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k42",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k41",
+                  "text": "因此，比价时应提交同一份需求清单，让各家逐项报：材料与厚度、工艺、发光配置与 IP、电源、钢架、运输安装、高空设备、拆除、税费和质保。不要只比较“每平方米”或“每个字”的单价，也不要把低于配置的低价直接当作同等方案。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "primary_module": "general",
+          "article_type": "faq_explain",
+          "content_format": "comparison",
+          "related_processes": [],
+          "author_name": "倍思特广告工程",
+          "author_role": "广告制作与工程知识编辑",
+          "sources": [
+            {
+              "label": "倍思特广告工程官网 · 知识问答",
+              "url": "https://best2006.cn/faq"
+            },
+            {
+              "label": "倍思特广告工程官网 · 业务范围",
+              "url": "https://best2006.cn/services"
+            }
+          ],
+          "evidence_refs": [
+            "倍思特广告工程官网知识问答与服务页面参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "public_claim_status": "public_approved",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "content_origin": "template_draft",
+          "seo_title": "同样尺寸为什么报价不同？",
+          "seo_description": "同样尺寸不等于同样配置；材料、工艺、光源电源、结构、安装条件、项目管理和质保都可能造成报价差异。",
+          "cover": {
+            "id": "cms-media-best2006-modern-shop-front-signage-facade-cms-product-01-main-2",
+            "src": "/images/best2006/modern-shop-front-signage-facade.jpg",
+            "filename": "modern-shop-front-signage-facade.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "门头招牌案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "quote_procurement_project",
+            "k05_09"
+          ],
+          "tag": [
+            "quote",
+            "material",
+            "surface",
+            "install",
+            "light_source"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-12",
+        "slug": "signage-project-lead-time",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "工期多久？",
+          "excerpt": "工期取决于图纸与打样确认、生产工序、现场条件、审批和排产；了解各阶段时间变量与签约前应确认的排期节点。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k44",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k43",
+                  "text": "工期没有单一的固定答案，通常从“方案、报价和打样确认并具备进场条件”开始计算，受以下因素影响：",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k46",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k45",
+                  "text": "需求与图纸：尺寸、字体、结构、颜色是否确认；是否需要现场复尺或结构深化；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k48",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k47",
+                  "text": "打样与生产：是否有色样或打样，是否异形，是否需要吸塑、焊接、表面处理或画面输出；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k4a",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k49",
+                  "text": "安装现场：基层是否完成，电是否到位，是否需要脚手架、吊装或夜间施工；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k4c",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4b",
+                  "text": "审批与物业：门头报批、物业施工证、围挡备案或占道手续的时间；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k4e",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4d",
+                  "text": "排产与天气：旺季排期、雨天、高温、重污染天气或活动节点可能导致延期。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k4g",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4f",
+                  "text": "一般简单的标准化招牌、画面或标识会快于需要结构、电气、审批和多品类协同的项目；大型门头、楼顶大字、定制灯箱和店铺改造需预留更充分的确认、生产与现场安装时间。正式工期应写入项目排期，并约定延期与变更的处理方式。建议倒推开业或活动日期，先提交现场照片、尺寸、位置与是否夜间施工等信息，让服务方给出分阶段计划。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "primary_module": "general",
+          "article_type": "faq_explain",
+          "content_format": "guide",
+          "related_processes": [],
+          "author_name": "倍思特广告工程",
+          "author_role": "广告制作与工程知识编辑",
+          "sources": [
+            {
+              "label": "倍思特广告工程官网 · 知识问答",
+              "url": "https://best2006.cn/faq"
+            },
+            {
+              "label": "倍思特广告工程官网 · 业务范围",
+              "url": "https://best2006.cn/services"
+            }
+          ],
+          "evidence_refs": [
+            "倍思特广告工程官网知识问答与服务页面参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "public_claim_status": "public_approved",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "content_origin": "template_draft",
+          "seo_title": "工期多久？",
+          "seo_description": "工期取决于图纸与打样确认、生产工序、现场条件、审批和排产；了解各阶段时间变量与签约前应确认的排期节点。",
+          "cover": {
+            "id": "cms-media-best2006-office-building-rooftop-signage-night-cms-product-01-main-3",
+            "src": "/images/best2006/office-building-rooftop-signage-night.jpg",
+            "filename": "office-building-rooftop-signage-night.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "写字楼楼顶发光大字夜景",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "quote_procurement_project",
+            "k05_05"
+          ],
+          "tag": [
+            "delivery",
+            "quote",
+            "approval",
+            "install"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-13",
+        "slug": "led-module-flicker-repair",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "灯珠坏了怎么维修？",
+          "excerpt": "先断电检查供电与回路，再判断灯珠、模组、电源或接线故障；了解常见症状、维修方式与安全注意事项。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k4i",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4h",
+                  "text": "先断电并确认不会带电作业；高空、屋顶或复杂电气故障应交由具备相应条件的专业人员处理，不要自行攀高或带电拆灯。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4k",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4j",
+                  "text": "常见现象可以先初步判断：",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4l",
+                  "text": "整字不亮或整片灯箱不亮",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4m",
+                  "text": "：可能是总电源、回路、定时器或主供电故障；先查空气开关、插头、电源指示灯和进线。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k4q",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4o",
+                  "text": "单个字不亮",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4p",
+                  "text": "：可能是该字的电源、灯珠模组或接线故障；不要直接反复通电尝试。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k4t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4r",
+                  "text": "部分灯珠不亮、亮度不均",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4s",
+                  "text": "：可能是模组损坏、进水、虚焊或电压降过大；应检查防水密封和接线端子。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k4w",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4u",
+                  "text": "闪烁或熄灭后复亮",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4v",
+                  "text": "：常见于电源余量不足、接头松动、受潮漏电或灯珠老化；需要电气检测，不能只换灯珠掩盖原因。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k4y",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4x",
+                  "text": "维修时建议选择与原配置一致的灯珠、模组和电源，确认电压、功率、色温与防护等级；拆装后应重新固定、密封与收边，再做通电和防水检查。仍在质保期内先联系原安装或服务方，保留故障照片和维修记录；若需更换整灯、驱动或防水处理，先确认费用、停业时间与恢复方案。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "primary_module": "letters",
+          "article_type": "faq_explain",
+          "content_format": "troubleshooting",
+          "related_processes": [],
+          "author_name": "倍思特广告工程",
+          "author_role": "广告制作与工程知识编辑",
+          "sources": [
+            {
+              "label": "倍思特广告工程官网 · 知识问答",
+              "url": "https://best2006.cn/faq"
+            },
+            {
+              "label": "倍思特广告工程官网 · 业务范围",
+              "url": "https://best2006.cn/services"
+            }
+          ],
+          "evidence_refs": [
+            "倍思特广告工程官网知识问答与服务页面参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "public_claim_status": "public_approved",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "content_origin": "template_draft",
+          "seo_title": "灯珠坏了怎么维修？",
+          "seo_description": "先断电检查供电与回路，再判断灯珠、模组、电源或接线故障；了解常见症状、维修方式与安全注意事项。",
+          "cover": {
+            "id": "cms-media-best2006-led-module-assembly-workbench-cms-product-01-detail-1",
+            "src": "/images/best2006/led-module-assembly-workbench.jpg",
+            "filename": "led-module-assembly-workbench.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "发光字灯珠装配工作台",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "maintenance_troubleshooting",
+            "k07_03"
+          ],
+          "tag": [
+            "letter",
+            "lightbox",
+            "light_source",
+            "repair",
+            "maintenance",
+            "electrical"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-14",
+        "slug": "signage-warranty-coverage",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "质保范围包含什么？",
+          "excerpt": "质保范围以合同或售后服务单为准；了解常见覆盖项、除外情形、响应方式、部件更换与签约前应写清的内容。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k50",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4z",
+                  "text": "质保范围以合同、报价单或售后服务单的书面约定为准。签约或下单前建议逐项确认：",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k53",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k51",
+                  "text": "质保起算日与期限",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k52",
+                  "text": "：从安装验收、交付还是开票日起算；不同部件是否分别计算。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k56",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k54",
+                  "text": "覆盖内容",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k55",
+                  "text": "：制作与安装质量问题，如松脱、虚焊、电源或灯珠在正常使用下的故障、密封失效等。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k59",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k57",
+                  "text": "不包括的常见情形",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k58",
+                  "text": "：人为碰撞、擅自拆改、未按要求供电、进水、雷击、不可抗力、自然老化或超出质保期的使用；耗材和易损件是否单独约定。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k5c",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5a",
+                  "text": "响应方式与费用",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5b",
+                  "text": "：报修渠道、响应时间、上门或返修费用、更换部件的规格与费用。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k5f",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5d",
+                  "text": "维护条件",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5e",
+                  "text": "：是否要求定期清洁、散热通风或做防水检查；违规改造后是否继续承保。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k5i",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5g",
+                  "text": "凭证",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5h",
+                  "text": "：保留合同、图纸确认记录、验收单、付款凭证及维修记录。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k5k",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5j",
+                  "text": "口头说的“质保几年”不能替代书面条款。建议在购买或合同确认阶段把“包什么、不包什么、多久响应、部件怎么换、费用怎么算”写清楚；如果是在保修期内，先拍照并联系原服务方，不要自行拆装。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "primary_module": "general",
+          "article_type": "faq_explain",
+          "content_format": "guide",
+          "related_processes": [],
+          "author_name": "倍思特广告工程",
+          "author_role": "广告制作与工程知识编辑",
+          "sources": [
+            {
+              "label": "倍思特广告工程官网 · 知识问答",
+              "url": "https://best2006.cn/faq"
+            },
+            {
+              "label": "倍思特广告工程官网 · 业务范围",
+              "url": "https://best2006.cn/services"
+            }
+          ],
+          "evidence_refs": [
+            "倍思特广告工程官网知识问答与服务页面参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "public_claim_status": "public_approved",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "content_origin": "template_draft",
+          "seo_title": "质保范围包含什么？",
+          "seo_description": "质保范围以合同或售后服务单为准；了解常见覆盖项、除外情形、响应方式、部件更换与签约前应写清的内容。",
+          "cover": {
+            "id": "cms-media-best2006-glowing-led-letter-signage-close-up-cms-product-01-main-1",
+            "src": "/images/best2006/glowing-led-letter-signage-close-up.jpg",
+            "filename": "glowing-led-letter-signage-close-up.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "发光字与灯箱案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "quote_procurement_project",
+            "k05_11"
+          ],
+          "tag": [
+            "repair",
+            "maintenance",
+            "quote",
+            "delivery"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-15",
+        "slug": "construction-hoarding-public-service-ad-rules",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "围挡公益广告比例和报批要求？",
+          "excerpt": "围挡公益广告比例与报批没有全国统一标准；需按项目所在地要求确认公益占比、画面审核、结构安全、备案与验收资料。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k5m",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5l",
+                  "text": "围挡公益广告比例和报批没有全国统一、所有项目通用的固定比例。不同城市、不同路段、不同项目和不同时期的属地管理要求可能不同，面积计算方式、公益画面内容、发布载体和提交材料也不一致。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5o",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5n",
+                  "text": "通常应先向项目所在地城管、住建或规划等主管部门以及建设或物业单位核实：",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5q",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5p",
+                  "text": "围挡可设置的位置、长度、高度与结构安全要求；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k5s",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5r",
+                  "text": "公益广告面积占比、公益画面来源或统一模板及审核方式；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k5u",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5t",
+                  "text": "是否需要报批、备案、设置许可或提供结构、施工、消防等资料；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k5w",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5v",
+                  "text": "审批后的画面、位置和期限能否变更，以及到期如何续办或拆除；",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k5y",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5x",
+                  "text": "公益画面与项目商业画面的排版、落款和验收要求。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k60",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5z",
+                  "text": "在取得书面要求后再设计、打印和安装。公益广告不宜擅自覆盖或缩水；审批后的画面和位置如要调整，应先重新确认是否需要变更手续。建议把“公益比例、报批责任、审批资料、审批未通过时的处理、安装与拆除”写入报价或合同，避免施工中反复整改。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "primary_module": "site-pack",
+          "article_type": "faq_explain",
+          "content_format": "standard",
+          "related_processes": [],
+          "author_name": "倍思特广告工程",
+          "author_role": "广告制作与工程知识编辑",
+          "sources": [
+            {
+              "label": "倍思特广告工程官网 · 知识问答",
+              "url": "https://best2006.cn/faq"
+            },
+            {
+              "label": "倍思特广告工程官网 · 业务范围",
+              "url": "https://best2006.cn/services"
+            }
+          ],
+          "evidence_refs": [
+            "倍思特广告工程官网知识问答与服务页面参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "public_claim_status": "public_approved",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "content_origin": "template_draft",
+          "seo_title": "围挡公益广告比例和报批要求？",
+          "seo_description": "围挡公益广告比例与报批没有全国统一标准；需按项目所在地要求确认公益占比、画面审核、结构安全、备案与验收资料。",
+          "cover": {
+            "id": "cms-media-best2006-construction-site-hoarding-banner-wall-cms-product-04-detail-2",
+            "src": "/images/best2006/construction-site-hoarding-banner-wall.jpg",
+            "filename": "construction-site-hoarding-banner-wall.jpg",
+            "provider": "local",
+            "width": 1200,
+            "height": 900,
+            "alt": "工地围挡案例与工艺展示",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "installation_acceptance",
+            "k06_06"
+          ],
+          "tag": [
+            "hoarding",
+            "approval",
+            "safety_compliance",
+            "outdoor"
+          ]
+        }
+      },
+      {
+        "id": "cms-knowledge-16",
+        "slug": "high-altitude-installation-old-sign-removal",
+        "status": "published",
+        "locale": "zh-cn",
+        "data": {
+          "title": "高空安装和旧招拆除是否包含？",
+          "excerpt": "高空安装和旧招拆除通常按现场条件单列，是否包含应以报价清单和合同为准；了解费用范围与签约前确认事项。",
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k62",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k61",
+                  "text": "不一定。高空安装和旧招拆除通常属于按项目条件单列的费用，是否包含应看报价单和合同；不能只凭总价默认“全包”。",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k65",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k63",
+                  "text": "高空安装",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k64",
+                  "text": "：是否含高空作业人工、脚手架 / 登高车 / 吊车、起重或吊装、临时用电、地面围挡、安全防护与成品保护；屋顶大字、幕墙等高处可能还需额外的结构固定设备。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k68",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k66",
+                  "text": "旧招拆除",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k67",
+                  "text": "：是否含旧字、底板、钢架、灯箱、电线的拆除、建筑垃圾清运、墙面修复、防水修补与隐藏线路处理。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k6b",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k69",
+                  "text": "电路与报批",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k6a",
+                  "text": "：新增或改造供电、夜间施工、物业押金、道路占用、报批或备案等往往需单列费用或另行配合。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k6e",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6c",
+                  "text": "施工条件",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k6d",
+                  "text": "：营业期间施工、夜间施工、交叉作业、进场时间限制等也会影响费用和排期。",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k6g",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6f",
+                  "text": "建议在报价前让服务方到现场确认安装高度、墙面基层、旧招固定方式、线路与物业要求，并在清单中逐项写明“包含 / 不包含 / 现场确认”。拆除旧招前应确认断电和结构安全，避免破坏防水、结构或相邻建筑；如涉及产权、外墙或消防要求，应由物业、房东及主管部门确认。",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "primary_module": "storefront",
+          "article_type": "faq_explain",
+          "content_format": "guide",
+          "related_processes": [],
+          "author_name": "倍思特广告工程",
+          "author_role": "广告制作与工程知识编辑",
+          "sources": [
+            {
+              "label": "倍思特广告工程官网 · 知识问答",
+              "url": "https://best2006.cn/faq"
+            },
+            {
+              "label": "倍思特广告工程官网 · 业务范围",
+              "url": "https://best2006.cn/services"
+            }
+          ],
+          "evidence_refs": [
+            "倍思特广告工程官网知识问答与服务页面参考"
+          ],
+          "source_owner": "倍思特广告工程",
+          "reviewer": "倍思特广告工程",
+          "verified_at": "2026-12-25T00:00:00.000Z",
+          "public_claim_status": "public_approved",
+          "authorization_scope": "public web zh-cn human_review_approved",
+          "content_origin": "template_draft",
+          "seo_title": "高空安装和旧招拆除是否包含？",
+          "seo_description": "高空安装和旧招拆除通常按现场条件单列，是否包含应以报价清单和合同为准；了解费用范围与签约前确认事项。",
+          "cover": {
+            "id": "cms-media-best2006-worker-welding-metal-frame-workshop-cms-product-01-main-4",
+            "src": "/images/best2006/worker-welding-metal-frame-workshop.jpg",
+            "filename": "worker-welding-metal-frame-workshop.jpg",
+            "provider": "local",
+            "width": 1000,
+            "height": 750,
+            "alt": "金属框架焊接现场",
+            "caption": "资料图片 · 本地转存自 best2006.cn"
+          }
+        },
+        "taxonomies": {
+          "knowledge_category": [
+            "quote_procurement_project",
+            "k05_11"
+          ],
+          "tag": [
+            "quote",
+            "install",
+            "high_altitude",
+            "safety",
+            "storefront"
           ]
         }
       }

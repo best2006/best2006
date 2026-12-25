@@ -1,7 +1,7 @@
 {
   "packId": "advertising",
   "packVersion": "1.0.0",
-  "manifestHash": "sha256:d93e6c9874d3ca2241e5f1283165797c329654a7683a2ecc0b390dcc893c0d7e",
+  "manifestHash": "sha256:536c4facc461983b08c990f03375179be8c7abf494465e0c1362a7aa8c7cbb35",
   "modules": [
     {
       "code": "P01",
@@ -295,7 +295,8 @@
         "products",
         "cases",
         "solutions",
-        "services"
+        "services",
+        "knowledge"
       ],
       "dependencies": [
         "printing"

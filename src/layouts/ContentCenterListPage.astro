@@ -4,7 +4,11 @@ import Base from "./Base.astro";
 import Pagination from "../components/common/Pagination.astro";
 import StatePanel from "../components/common/StatePanel.astro";
 import CenterEntryCard from "../components/commercial/CenterEntryCard.astro";
-import { publicOptionLabel } from "../components/commercial/center-card-data.ts";
+import ServicesKeywordHub from "../components/commercial/ServicesKeywordHub.astro";
+import {
+	publicFieldLabel,
+	publicOptionLabel,
+} from "../components/commercial/center-card-data.ts";
 import ContentFilters from "../components/content/ContentFilters.astro";
 import CtaBand from "../components/commercial/CtaBand.astro";
 import PageHero from "../components/commercial/PageHero.astro";
@@ -208,12 +212,117 @@ const robots =
 						? getRobotsDirective({ kind: "category", centerId, slug: slug ?? undefined })
 						: getRobotsDirective({ kind: "list" });
 
+interface ServiceHubProps {
+	readonly productRoots: readonly {
+		readonly label: string;
+		readonly href: string;
+		readonly children: readonly { readonly label: string; readonly href: string }[];
+	}[];
+	readonly attributeGroups: readonly {
+		readonly label: string;
+		readonly links: readonly { readonly label: string; readonly href: string }[];
+	}[];
+	readonly scenarios: readonly {
+		readonly label: string;
+		readonly caseHref: string | null;
+		readonly solutionHref: string | null;
+	}[];
+}
+let serviceHubProps: ServiceHubProps | null = null;
+const serviceHubCacheHints: CacheHint[] = [];
+if (
+	centerId === "services" &&
+	!archiveType &&
+	centerVisible &&
+	isCenterVisible("products", runtime)
+) {
+	try {
+		const casesVisible = isCenterVisible("cases", runtime);
+		const solutionsVisible = isCenterVisible("solutions", runtime);
+		const [productCategoryResult, productResult, caseCategoryResult, solutionCategoryResult] =
+			await Promise.all([
+				loadCommercialTaxonomyTerms("product_category", { locale, includeCounts: false }),
+				runCommercialListQuery({
+					centerId: "products",
+					locale,
+					searchParams: new URLSearchParams(),
+					runtime,
+					limit: 48,
+				}),
+				casesVisible
+					? loadCommercialTaxonomyTerms("case_category", { locale, includeCounts: false })
+					: Promise.resolve(null),
+				solutionsVisible
+					? loadCommercialTaxonomyTerms("solution_category", { locale, includeCounts: false })
+					: Promise.resolve(null),
+			]);
+
+		const productRoots = productCategoryResult.data
+			.filter((term) => !term.parentId && term.slug !== "accessories")
+			.map((term) => ({
+				label: term.label,
+				href: localizedPath(locale, `/products/category/${term.slug}/`),
+				children: (term.children ?? []).map((child) => ({
+					label: child.label,
+					href: localizedPath(locale, `/products/category/${child.slug}/`),
+				})),
+			}));
+		const productEntries = productResult.status === "ready" ? productResult.entries : [];
+		const attributeGroups = (
+			["material", "manufacturing_process", "light_source_type", "installation_method"] as const
+		)
+			.map((field) => {
+				const counts = new Map<string, number>();
+				for (const entry of productEntries) {
+					const value = entry.data[field];
+					if (typeof value === "string" && value.trim()) {
+						counts.set(value, (counts.get(value) ?? 0) + 1);
+					}
+				}
+				const links = [...counts.entries()]
+					.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+					.map(([code]) => ({
+						label: publicOptionLabel(field, code, locale),
+						href: `${localizedPath(locale, "/products/")}?filter.${field}=${encodeURIComponent(code)}`,
+					}));
+				return { label: publicFieldLabel("products", field, locale), links };
+			})
+			.filter((group) => group.links.length > 0);
+		const caseRoots = (caseCategoryResult?.data ?? []).filter((term) => !term.parentId);
+		const solutionSlugs = new Set(
+			(solutionCategoryResult?.data ?? [])
+				.filter((term) => !term.parentId)
+				.map((term) => term.slug),
+		);
+		const scenarios = caseRoots.map((term) => ({
+			label: term.label,
+			caseHref: localizedPath(locale, `/cases/category/${term.slug}/`),
+			solutionHref: solutionSlugs.has(term.slug)
+				? localizedPath(locale, `/solutions/category/${term.slug}/`)
+				: null,
+		}));
+
+		serviceHubProps = { productRoots, attributeGroups, scenarios };
+		for (const cacheHint of [
+			productCategoryResult.cacheHint,
+			productResult.cacheHint,
+			caseCategoryResult?.cacheHint,
+			solutionCategoryResult?.cacheHint,
+		]) {
+			if (cacheHint) serviceHubCacheHints.push(cacheHint);
+		}
+	} catch {
+		serviceHubProps = null;
+	}
+}
+
 if (Astro.cache?.enabled) {
 	if (noCache || invalidArchive) {
 		Astro.cache.set(false);
 	} else {
 		if (result?.cacheHint) Astro.cache.set(result.cacheHint);
 		if (taxonomyCacheHint) Astro.cache.set(taxonomyCacheHint);
+		for (const cacheHint of serviceHubCacheHints) Astro.cache.set(cacheHint);
 	}
 }
 
@@ -400,6 +509,17 @@ const languageTargets =
 			contained
 			hideTitle
 		/>
+
+		{centerId === "services" && !archiveType && serviceHubProps && (
+			<div class="site-container">
+				<ServicesKeywordHub
+					locale={locale}
+					productRoots={serviceHubProps.productRoots}
+					attributeGroups={serviceHubProps.attributeGroups}
+					scenarios={serviceHubProps.scenarios}
+				/>
+			</div>
+		)}
 
 		<div class="site-container commercial-list-main">
 

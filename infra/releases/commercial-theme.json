@@ -28,7 +28,7 @@
       "version": "1.0.0",
       "schemaVersion": 1,
       "themeRange": ">=1.0.0 <2.0.0",
-      "manifestHash": "sha256:d93e6c9874d3ca2241e5f1283165797c329654a7683a2ecc0b390dcc893c0d7e"
+      "manifestHash": "sha256:536c4facc461983b08c990f03375179be8c7abf494465e0c1362a7aa8c7cbb35"
     }
   },
   "entries": {
@@ -47,6 +47,7 @@
       "src/components/commercial/PageHero.astro",
       "src/components/commercial/ProcessSteps.astro",
       "src/components/commercial/SectionHeader.astro",
+      "src/components/commercial/ServicesKeywordHub.astro",
       "src/components/commercial/SolutionSpotlight.astro",
       "src/components/commercial/card-label-priority.ts",
       "src/components/commercial/center-card-data.ts",
@@ -413,6 +414,10 @@
       "bytes": 602,
       "sha256": "sha256:7922ae25e6b9ebb91735e1bf48bec8a8c6f99c80cc8b536fdadf7ca609833ae2"
     },
+    "src/components/commercial/ServicesKeywordHub.astro": {
+      "bytes": 8262,
+      "sha256": "sha256:769f3f2c18908902d5257a2bf70cd7e7e3baeb37498f2ed91985e08d8551cb31"
+    },
     "src/components/commercial/SolutionSpotlight.astro": {
       "bytes": 2546,
       "sha256": "sha256:9d57ac9a2927309c060759decda24e0814fe7e05649d079800cab8f09c5d8450"
@@ -642,8 +647,8 @@
       "sha256": "sha256:81886578ed9e435e51d4bd4b4f399831f899a394923522be4866d3dc8dd3a4a0"
     },
     "src/i18n/dictionaries.ts": {
-      "bytes": 125965,
-      "sha256": "sha256:571f0baec371dbfc686e6e537716bada7516d225d10616c1c2dca61a30d48bb3"
+      "bytes": 131910,
+      "sha256": "sha256:eb341c687a8c7ae5f3849ae057f1189d7516e90b2100793224ab578077ff6417"
     },
     "src/i18n/format.ts": {
       "bytes": 899,
@@ -670,8 +675,8 @@
       "sha256": "sha256:e43184c49bfb1394b3b28d764bbfe13304c16b0cf3a2c41e66b6d5347adaa64a"
     },
     "src/layouts/ContentCenterListPage.astro": {
-      "bytes": 29867,
-      "sha256": "sha256:6d5d84e7f2b112e8ccecb642dfb9768b5ad0e463ae6528dfc088fa1c909934e3"
+      "bytes": 33969,
+      "sha256": "sha256:b7ad40705b74f88bfe613e0277152df07a718ce514b9df0d7557e19fb4d3dee6"
     },
     "src/pages/404.astro": {
       "bytes": 2216,
@@ -1011,9 +1016,9 @@
       "OS metadata: .DS_Store, Thumbs.db",
       "release record itself: infra/releases/commercial-theme.json"
     ],
-    "fileCount": 158
+    "fileCount": 159
   },
-  "sourceDigest": "sha256:2287e67bae5275da9278bfe3ace29a0d178af0c8d01c3be4af073c77ec3b0c01",
+  "sourceDigest": "sha256:8a3c6c5b172ff6df2db4f0ae16c1f2e4a72eee747c0edb3462cede47faf3ce60",
   "combination": {
     "theme": {
       "id": "commercial-theme",
@@ -1023,7 +1028,7 @@
       "id": "advertising",
       "version": "1.0.0",
       "schemaVersion": 1,
-      "manifestHash": "sha256:d93e6c9874d3ca2241e5f1283165797c329654a7683a2ecc0b390dcc893c0d7e"
+      "manifestHash": "sha256:536c4facc461983b08c990f03375179be8c7abf494465e0c1362a7aa8c7cbb35"
     },
     "runtime": {
       "emdash": "1.8.0",
@@ -1041,10 +1046,10 @@
         "infra/version-matrix.json"
       ],
       "receivedHashes": {
-        "src/industry/routes.manifest.json": "sha256:989d0e422f305960fae081fac1df657221e972a30783ac6f2984758568c5bad5",
-        "src/industry/active.json": "sha256:92a0bc4530a816289f7309772f4488d49aacee408688a53007d5f6ef7f7beffc",
+        "src/industry/routes.manifest.json": "sha256:fa728381e8ea8a1d35a8dea258951c935d40caf95c732ca056b9c59e5a0579e3",
+        "src/industry/active.json": "sha256:a2fb615d7f8736c3431910a861833f12a1381e1b01a47fd8c1351b785dd29e8b",
         "seed/seed.json": "sha256:71f51c2ea729b9f63a72d968f5bf265ba37029d20e7ce74fea2bad86a59e3610",
-        "infra/version-matrix.json": "sha256:15aa6bee246797f617d0b63506715df2b71c406a0914922e328ef5939ea8db8b"
+        "infra/version-matrix.json": "sha256:de9e655c28a11301a5614953ad6cee315786e91120f5d3b2c972badf9f35062d"
       },
       "note": "VER-006 received VERSION_OUTPUTS_HANDOFF and verified compose-seed --check, generate-content-routes --check, validate-packs, and validate-deployment. version-matrix.themeRelease remains not-yet-assigned/not released: commercial-theme@1.0.0 is a development identity without QA acceptance, so the existing THEME_RELEASE_UNASSIGNED warning remains truthful."
     }
