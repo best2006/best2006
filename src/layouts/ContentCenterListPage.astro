@@ -15,7 +15,6 @@ import {
 	loadCommercialTermsForEntries,
 	runCommercialListQuery,
 } from "../components/commercial/public-source.ts";
-import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
 import {
 	centerDescriptionKey,
 	centerNavigationKey,
@@ -190,7 +189,6 @@ const selectedSort =
 const preservedFilterPairs =
 	parsed?.filterPairs.filter((pair) => pair.key.startsWith("filter.")) ?? [];
 const noCache =
-	PREVIEW_FIXTURE_ENABLED ||
 	!centerVisible ||
 	Boolean(archiveType && invalidArchive) ||
 	result?.status === "error" ||

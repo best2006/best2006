@@ -29,6 +29,7 @@ const FIELD_LABELS: TranslationTable = {
 	primary_module: ["Primary business module", "Módulo comercial principal", "Основной бизнес-модуль", "الوحدة التجارية الرئيسية"],
 	material: ["Material", "Material", "Материал", "المادة"],
 	manufacturing_process: ["Primary manufacturing process", "Proceso principal de fabricación", "Основной производственный процесс", "عملية التصنيع الرئيسية"],
+	related_processes: ["Related processes", "Procesos relacionados", "Связанные технологии", "العمليات المرتبطة"],
 	light_source_type: ["Light source type", "Tipo de fuente de luz", "Тип источника света", "نوع مصدر الإضاءة"],
 	power_watt: ["Rated power (W)", "Potencia nominal (W)", "Номинальная мощность (Вт)", "القدرة المقدرة (واط)"],
 	input_voltage_v: ["Input voltage (V)", "Voltaje de entrada (V)", "Входное напряжение (В)", "جهد الدخل (فولت)"],

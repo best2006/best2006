@@ -170,6 +170,28 @@ test("products exposes the common primary manufacturing process as a scalar filt
 	assert.deepEqual(dictionary.options.map((item) => item.code), processField.validation.options);
 });
 
+test("knowledge exposes optional explicit related_processes linked to the product process filter", () => {
+	const relatedField = field("knowledge", "related_processes");
+	const processField = field("products", "manufacturing_process");
+	assert.equal(relatedField.label, "关联工艺");
+	assert.equal(relatedField.type, "multiSelect");
+	assert.deepEqual(relatedField.validation.options, processField.validation.options);
+	const attribute = readPackJson("attributes/attributes.json").attributes.find(
+		(item) => item.id === "related-processes",
+	);
+	assert.ok(attribute);
+	assert.equal(attribute.dataType, "multi-enum");
+	assert.equal(attribute.enumDictionary, "manufacturing_process");
+	assert.equal(attribute.filterable, false);
+	assert.equal(attribute.comparable, false);
+	assert.deepEqual(attribute.appliesTo, ["knowledge"]);
+	assert.equal(attribute.storage.fields[0].field, "related_processes");
+	assert.equal(attribute.storage.fields[0].fieldType, "multiSelect");
+	const center = readPackJson("content-centers/knowledge.json");
+	assert.equal(center.filterFields.includes("related_processes"), false);
+	assert.equal(center.excludedFilterFields.includes("related_processes"), true);
+});
+
 test("cases is separate from projects and requires linked Project XOR approved independent source", () => {
 	const cases = collection("cases");
 	const projects = collection("projects");

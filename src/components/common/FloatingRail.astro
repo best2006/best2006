@@ -2,7 +2,6 @@
 import { createTranslator } from "../../i18n/index.ts";
 import type { Locale } from "../../lib/emdash/types.ts";
 import { localizedPath } from "../../lib/emdash/locales.ts";
-import { PREVIEW_FIXTURE_ENABLED } from "../commercial/runtime-mode.ts";
 import type { PublicContactLinks } from "./public-enterprise.ts";
 import type { PublicSocialAccount } from "../../lib/content/public-site-profile.ts";
 import qrcode from "../../lib/qr/qrcode-generator.mjs";
@@ -16,26 +15,17 @@ interface Props {
 
 const { locale, contact, socialAccounts, wechatQr = null } = Astro.props;
 const { t } = createTranslator(locale);
-const previewCopy =
-	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1"
-		? (await import("../commercial/preview-copy.ts")).getPreviewCopy(locale)
-		: null;
 const contactHref = localizedPath(locale, "/contact/");
 const configuredPhone = contact.phone?.value ?? "";
-const previewPhone = PREVIEW_FIXTURE_ENABLED
-	? previewCopy?.["preview.hotline"] ?? ""
-	: "";
-const displayPhone = configuredPhone || previewPhone;
+const displayPhone = configuredPhone;
 const phoneDigits = displayPhone.replace(/\D/g, "");
 const phoneHref = contact.phone?.href ?? (displayPhone ? `tel:${phoneDigits}` : null);
-const phoneHours =
-	contact.serviceHours ||
-	(PREVIEW_FIXTURE_ENABLED ? previewCopy?.["float.phoneHours"] ?? "" : "");
+const phoneHours = contact.serviceHours;
 const configuredWechat =
 	socialAccounts.find((account) => account.platform === "wechat") ?? null;
 const wechatHref = configuredWechat?.url ?? null;
 let wechatQrSrc = wechatQr?.src ?? null;
-if (!wechatQrSrc && wechatHref && !PREVIEW_FIXTURE_ENABLED) {
+if (!wechatQrSrc && wechatHref) {
 	try {
 		const code = qrcode(0, "M");
 		code.addData(wechatHref);
@@ -48,7 +38,7 @@ if (!wechatQrSrc && wechatHref && !PREVIEW_FIXTURE_ENABLED) {
 		wechatQrSrc = null;
 	}
 }
-const showWechatItem = PREVIEW_FIXTURE_ENABLED || Boolean(wechatHref) || Boolean(wechatQrSrc);
+const showWechatItem = Boolean(wechatHref) || Boolean(wechatQrSrc);
 ---
 
 <aside
@@ -62,7 +52,7 @@ const showWechatItem = PREVIEW_FIXTURE_ENABLED || Boolean(wechatHref) || Boolean
 	{
 		showWechatItem && (
 			<div class="floating-rail__item" data-float-item>
-				{PREVIEW_FIXTURE_ENABLED || wechatQrSrc ? (
+				{wechatQrSrc ? (
 					<>
 						<button
 							class="floating-rail__button"
@@ -162,11 +152,6 @@ const showWechatItem = PREVIEW_FIXTURE_ENABLED || Boolean(wechatHref) || Boolean
 					<p>{t("contact.channelsNotConfigured")}</p>
 				)
 			}
-			{PREVIEW_FIXTURE_ENABLED && !configuredPhone && (
-				<p>
-					{previewCopy?.["float.phoneMobile"]} · {previewCopy?.["preview.mobilePhone"]} · {previewCopy?.["preview.badge"]}
-				</p>
-			)}
 			{phoneHours && <p>{phoneHours}</p>}
 			{
 				phoneHref && displayPhone && (

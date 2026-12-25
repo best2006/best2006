@@ -24,10 +24,13 @@ import {
 	loadCommercialTermsForEntries,
 	runCommercialListQuery,
 } from "../components/commercial/public-source.ts";
-import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
 import { buildAttributeRows } from "../components/content/attributes.ts";
 import { toPublicCard } from "../components/content/card.ts";
-import { publicOptionLabel } from "../components/commercial/center-card-data.ts";
+import {
+	publicFieldLabel,
+	publicOptionLabel,
+	textList,
+} from "../components/commercial/center-card-data.ts";
 import {
 	centerDescriptionKey,
 	centerNavigationKey,
@@ -170,7 +173,6 @@ const related =
 
 if (Astro.cache?.enabled) {
 	if (
-		PREVIEW_FIXTURE_ENABLED ||
 		lookup.status !== "ready" ||
 		!entry ||
 		!publicSlug ||
@@ -515,6 +517,14 @@ const knowledgeTagLinks =
 					href: publicTaxonomyTermHref(centerId, term, locale),
 				}))
 		: [];
+const knowledgeProcessFieldLabel = publicFieldLabel("knowledge", "related_processes", locale);
+const knowledgeProcessLinks =
+	centerId === "knowledge"
+		? textList(data.related_processes).map((process) => ({
+				label: publicOptionLabel("manufacturing_process", process, locale),
+				href: publicCenterFilterHref("products", "manufacturing_process", process, locale),
+			}))
+		: [];
 const productHighlights =
 	centerId === "products"
 		? cleanText(data.highlights)
@@ -622,25 +632,9 @@ const contentRef =
 			}
 		: undefined;
 const noCache =
-	PREVIEW_FIXTURE_ENABLED ||
 	lookup.status !== "ready" ||
 	!publicSlug ||
 	signedDraftPreview !== null;
-const previewEnabled = import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1";
-const isPreviewFixture =
-	previewEnabled && data.preview_fixture === true;
-let PreviewVisual:
-	| (typeof import("../components/commercial/PreviewVisual.astro"))["default"]
-	| null = null;
-let previewLabel = "";
-if (isPreviewFixture) {
-	const [visualModule, copyModule] = await Promise.all([
-		import("../components/commercial/PreviewVisual.astro"),
-		import("../components/commercial/preview-copy.ts"),
-	]);
-	PreviewVisual = visualModule.default;
-	previewLabel = copyModule.getPreviewCopy(locale)["preview.badge"];
-}
 ---
 
 <Base
@@ -719,7 +713,6 @@ if (isPreviewFixture) {
 								</div>
 								<div class="product-detail-hero__summary">
 									<div class="precision-meta-row">
-										{isPreviewFixture && <span class="badge">{previewLabel}</span>}
 										{productTagLinks.map((tag) =>
 											tag.href ? (
 												<a class="chip" href={tag.href}>{tag.label}</a>
@@ -802,7 +795,6 @@ if (isPreviewFixture) {
 							>
 								<div class="precision-detail-hero__copy precision-detail-header">
 									<div class="precision-meta-row">
-										{isPreviewFixture && <span class="badge">{previewLabel}</span>}
 										{centerId === "knowledge" && knowledgeCategoryLinks.map((link) =>
 											link.href ? (
 												<a class="chip" href={link.href}>{link.label}</a>
@@ -848,6 +840,22 @@ if (isPreviewFixture) {
 											))}
 										</ul>
 									)}
+									{centerId === "knowledge" && knowledgeProcessLinks.length > 0 && (
+										<div class="commercial-detail-processes">
+											<span class="commercial-detail-processes__label">{knowledgeProcessFieldLabel}</span>
+											<ul class="chip-list" aria-label={knowledgeProcessFieldLabel}>
+												{knowledgeProcessLinks.map((process) => (
+													<li>
+														{process.href ? (
+															<a class="chip" href={process.href}>{process.label}</a>
+														) : (
+															<span class="chip">{process.label}</span>
+														)}
+													</li>
+												))}
+											</ul>
+										</div>
+									)}
 									<div class="commercial-detail-actions">
 										{inquirySubjectRef && (
 											<a class="button" href="#inquiry">{t("home.contactCta")}</a>
@@ -865,20 +873,7 @@ if (isPreviewFixture) {
 								{
 									centerId !== "knowledge" && coverMedia && (
 										<div class="precision-detail-hero__media">
-											{isPreviewFixture && PreviewVisual && (
-												<PreviewVisual
-													previewLabel={previewLabel}
-													eyebrow={centerTitle}
-													title={title}
-													index={0}
-												/>
-											)}
-											<div
-												class:list={[
-													"precision-detail-media__native",
-													isPreviewFixture && "is-preview-source",
-												]}
-											>
+											<div class="precision-detail-media__native">
 												<MediaFigure
 													image={coverMedia}
 													alt={coverAlt}

@@ -165,6 +165,7 @@ export interface Knowledge {
   seo_title?: string;
   seo_description?: string;
   content_format?: "concept" | "guide" | "comparison" | "technical" | "process" | "design" | "standard" | "troubleshooting" | "project";
+  related_processes?: ("laser_cutting" | "welding" | "bending" | "engraving" | "uv_printing" | "screen_printing" | "large_format_printing" | "thermoforming" | "other")[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

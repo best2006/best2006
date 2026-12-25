@@ -30,7 +30,7 @@ const { t } = createTranslator(locale);
 const prefix = `${variant}-theme`;
 const themeConfig = resolveThemeConfig(
 	THEME_CONFIG,
-	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1" ? "preview" : "site",
+	"site",
 );
 const permissions = permissionsProp ?? themeConfig.visitorControls;
 const modeLabels: Record<(typeof MODES)[number], string> = {
@@ -322,7 +322,7 @@ const hasDesktopThemeControls = permissions.skin || hasAdvancedControls;
 	const controls = Array.from(document.querySelectorAll("[data-theme-controls]")) as unknown as any[];
 	const runtimeConfig = resolveThemeConfig(
 		THEME_CONFIG,
-		import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1" ? "preview" : "site",
+		"site",
 	);
 	const embeddedConfig = document.getElementById("theme-runtime-config")?.textContent;
 	let resolvedConfig = runtimeConfig;

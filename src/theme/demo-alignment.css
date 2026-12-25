@@ -2396,3 +2396,17 @@ body.contact-inquiry-dialog-open {
 .theme-commercial .commercial-detail-tags {
 	margin-block-start: 0.35rem;
 }
+
+.theme-commercial .commercial-detail-processes {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 0.55rem;
+	margin-block-start: 0.4rem;
+}
+
+.theme-commercial .commercial-detail-processes__label {
+	color: var(--color-muted);
+	font-size: var(--text-xs);
+	font-weight: 650;
+}

@@ -4,7 +4,6 @@ import TranslationFallbackNotice from "../components/common/TranslationFallbackN
 import PortableTextBody from "../components/content/PortableTextBody.astro";
 import CtaBand from "../components/commercial/CtaBand.astro";
 import { loadCommercialPageEntry } from "../components/commercial/public-source.ts";
-import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
 import { publicEntrySlug } from "../components/content/routing.ts";
 import { getRobotsDirective } from "../components/seo/seo-policy.ts";
 import { buildStructuredData } from "../components/seo/structured-data.ts";
@@ -38,7 +37,7 @@ try {
 }
 
 if (Astro.cache?.enabled) {
-	if (PREVIEW_FIXTURE_ENABLED || hadError) Astro.cache.set(false);
+	if (hadError) Astro.cache.set(false);
 	else if (cacheHint) Astro.cache.set(cacheHint);
 }
 
@@ -52,15 +51,6 @@ const fallbackContentLang = fallbackDescription.isFallback
 const fallbackContentDir = fallbackDescription.isFallback
 	? fallbackDescription.renderedDir
 	: undefined;
-const previewEnabled = import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1";
-const isPreviewFixture =
-	previewEnabled && entry?.data.preview_fixture === true;
-let previewLabel = "";
-if (isPreviewFixture) {
-	previewLabel = (await import("../components/commercial/preview-copy.ts")).getPreviewCopy(locale)[
-		"preview.badge"
-	];
-}
 const contentRef = entry && publicSlug
 	? {
 			collection: "pages",
@@ -91,7 +81,7 @@ const jsonLd = [
 	description={t("privacy.description")}
 	locale={locale}
 	robots={getRobotsDirective({ kind: "fixed" })}
-	noCache={hadError || PREVIEW_FIXTURE_ENABLED}
+	noCache={hadError}
 	breadcrumbs={breadcrumbs}
 	canonicalPath={canonicalPath}
 	jsonLd={jsonLd}
@@ -107,7 +97,6 @@ const jsonLd = [
 			<div class="commercial-page-hero__pattern" aria-hidden="true"></div>
 			<div class="commercial-page-hero__content">
 				<header class="page-header commercial-page-hero__header">
-					{isPreviewFixture && <span class="badge">{previewLabel}</span>}
 					<h1 class="visually-hidden">{t("privacy.title")}</h1>
 					<p>{t("privacy.description")}</p>
 				</header>

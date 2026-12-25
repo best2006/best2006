@@ -18,7 +18,6 @@ import MobileTabbar from "../components/navigation/MobileTabbar.astro";
 import FloatingRail from "../components/common/FloatingRail.astro";
 import InquiryDialog from "../components/forms/InquiryDialog.astro";
 import Breadcrumbs from "../components/common/Breadcrumbs.astro";
-import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
 import {
 	composePublicDocumentTitle,
 	listPublicSocialAccounts,
@@ -30,12 +29,7 @@ import { buildLanguageLinks, resolveRequestLocale } from "../i18n/routing.ts";
 import { createTranslator } from "../i18n/index.ts";
 import { getLocaleDefinition } from "../lib/emdash/locales.ts";
 import type { Locale, MediaValue } from "../lib/emdash/types.ts";
-import {
-	loadPublicMenuSet,
-	PUBLIC_MENU_NAMES,
-	PUBLIC_MENU_NAME_LIST,
-	type PublicMenuSet,
-} from "../lib/content/public-menus.ts";
+import { loadPublicMenuSet, PUBLIC_MENU_NAMES } from "../lib/content/public-menus.ts";
 import { resolvePublicSiteProfile } from "../lib/content/public-site-profile.ts";
 import {
 	buildPublicBrandWithCmsSettings,
@@ -122,34 +116,13 @@ const brandConfig = brandConfigJson as unknown as {
 	readonly tagline?: string;
 };
 
-let settingsResult: Awaited<ReturnType<typeof getSiteSettingsWithCacheHint>>;
-let menuSet: PublicMenuSet;
-if (PREVIEW_FIXTURE_ENABLED) {
-	settingsResult = {
-		data: {} as Awaited<ReturnType<typeof getSiteSettingsWithCacheHint>>["data"],
-		cacheHint: { tags: [] },
-	};
-	menuSet = {
-		menus: Object.fromEntries(
-			PUBLIC_MENU_NAME_LIST.map((name) => [name, null]),
-		) as unknown as PublicMenuSet["menus"],
-		cacheHint: { tags: [] },
-	};
-} else {
-	[settingsResult, menuSet] = await Promise.all([
-		getSiteSettingsWithCacheHint(),
-		loadPublicMenuSet(locale),
-	]);
-}
-let cmsSiteSettingsResult: Awaited<ReturnType<typeof loadCmsSiteSettings>> = {
-	settings: null,
-	cacheHint: { tags: [] },
-};
-if (!PREVIEW_FIXTURE_ENABLED) {
-	cmsSiteSettingsResult = await loadCmsSiteSettings();
-}
+const [settingsResult, menuSet, cmsSiteSettingsResult] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	loadPublicMenuSet(locale),
+	loadCmsSiteSettings(),
+]);
 if (Astro.cache?.enabled) {
-	if (PREVIEW_FIXTURE_ENABLED || noCache) {
+	if (noCache) {
 		Astro.cache.set(false);
 	} else {
 		Astro.cache.set(settingsResult.cacheHint);
@@ -180,7 +153,7 @@ if (
 		url: cmsWechatUrl,
 	});
 }
-const allowDevelopmentFallback = PREVIEW_FIXTURE_ENABLED || import.meta.env.DEV === true;
+const allowDevelopmentFallback = import.meta.env.DEV === true;
 const siteIdentity = resolvePublicSiteIdentity({
 	settings: settingsResult.data,
 	fallbackName: brandConfig.name,
@@ -275,17 +248,12 @@ if (
 ) {
 	Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
 }
-const themeControlSurface = import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1" ? "preview" : "site";
-const baseThemeConfig = resolveThemeConfig(THEME_CONFIG, themeControlSurface);
-const themeConfig =
-	themeControlSurface === "site"
-		? applyCmsThemeOverrides(baseThemeConfig, cmsSiteSettingsResult.settings?.theme)
-		: baseThemeConfig;
+const baseThemeConfig = resolveThemeConfig(THEME_CONFIG, "site");
+const themeConfig = applyCmsThemeOverrides(
+	baseThemeConfig,
+	cmsSiteSettingsResult.settings?.theme,
+);
 const themeBootScript = buildThemeBootScript(themeConfig);
-const PreviewBanner =
-	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1"
-		? (await import("../components/commercial/PreviewBanner.astro")).default
-		: null;
 ---
 
 <!doctype html>
@@ -338,7 +306,6 @@ const PreviewBanner =
 			pathname={requestPathname}
 			themeControls={themeConfig.visitorControls}
 		/>
-		{PreviewBanner && <PreviewBanner locale={locale} />}
 		<main
 			id="main-content"
 			tabindex="-1"

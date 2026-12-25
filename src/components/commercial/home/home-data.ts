@@ -423,9 +423,8 @@ export async function buildHomePageData(
 export function shouldCachePublicHome(
 	layout: PublicHomeLayout,
 	data: HomePageData,
-	previewEnabled = false,
 ): boolean {
-	return !previewEnabled && layout.status === "ready" && data.status === "ready" && !data.hadError;
+	return layout.status === "ready" && data.status === "ready" && !data.hadError;
 }
 
 export function mergeHomeCacheTags(
@@ -456,7 +455,7 @@ export async function registerHomeCacheHints(
 	const data = await buildHomePageData({ layout, locale, runtime });
 	const clientLogos = await loadCmsClientLogos();
 	const heroSlides = await loadHomeHeroSlides(locale);
-	if (!shouldCachePublicHome(layout, data, false) || clientLogos.error || heroSlides.error) {
+	if (!shouldCachePublicHome(layout, data) || clientLogos.error || heroSlides.error) {
 		cache.set(false);
 		return false;
 	}
@@ -468,120 +467,4 @@ export async function registerHomeCacheHints(
 		],
 	});
 	return true;
-}
-
-/**
- * Explicit opt-in sample composition mirroring the established v4.3 demo
- * homepage. It is never used as a production fallback and its content still
- * enters through the central sample public-query adapters.
- */
-export function createPreviewHomeLayout(): PublicHomeLayout {
-	const sections: PublicHomeSection[] = [
-		{
-			widgetId: "preview-hero",
-			order: 0,
-			component: "home.hero",
-			variant: "split",
-			eyebrow: null,
-			heading: null,
-			subheading: null,
-			primary: null,
-			secondary: null,
-		},
-		{
-			widgetId: "preview-modules",
-			order: 1,
-			component: "home.modules",
-			centers: ["products", "services", "solutions", "cases"],
-			heading: null,
-			subheading: null,
-		},
-		{
-			widgetId: "preview-products",
-			order: 2,
-			component: "home.products",
-			center: "products",
-			featuredSlugs: [],
-			limit: 6,
-			layout: "grid-3",
-			heading: null,
-			subheading: null,
-			cta: null,
-		},
-		{
-			widgetId: "preview-services-process",
-			order: 3,
-			component: "home.services",
-			center: "services",
-			featuredSlugs: [],
-			limit: 3,
-			layout: "grid-3",
-			heading: null,
-			subheading: null,
-			cta: null,
-			mode: "process",
-			showProcessSteps: true,
-		},
-		{
-			widgetId: "preview-solutions",
-			order: 4,
-			component: "home.solutions",
-			center: "solutions",
-			featuredSlugs: [],
-			limit: 6,
-			layout: "grid-3",
-			heading: null,
-			subheading: null,
-			cta: null,
-		},
-		{
-			widgetId: "preview-cases",
-			order: 5,
-			component: "home.cases",
-			center: "cases",
-			featuredSlugs: [],
-			limit: 3,
-			layout: "grid-3",
-			heading: null,
-			subheading: null,
-			cta: null,
-		},
-		{
-			widgetId: "preview-capabilities",
-			order: 6,
-			component: "home.capabilities",
-			heading: null,
-			subheading: null,
-			showCenterLinks: true,
-		},
-		{
-			widgetId: "preview-knowledge",
-			order: 7,
-			component: "home.knowledge",
-			center: "knowledge",
-			featuredSlugs: [],
-			limit: 3,
-			layout: "grid-3",
-			heading: null,
-			subheading: null,
-			cta: null,
-		},
-		{
-			widgetId: "preview-cta",
-			order: 8,
-			component: "home.cta",
-			variant: "band",
-			heading: null,
-			subheading: null,
-			primary: null,
-			secondary: null,
-		},
-	];
-	return {
-		status: "ready",
-		sections,
-		rejected: [],
-		dependencyTags: ["cases", "knowledge", "products", "services", "solutions"],
-		cacheHint: { tags: [] },
-	};
 }

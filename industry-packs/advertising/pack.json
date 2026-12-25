@@ -151,7 +151,7 @@
         "search",
         "seo"
       ],
-      "fieldCount": 21
+      "fieldCount": 22
     }
   ],
   "taxonomies": [
@@ -288,6 +288,20 @@
       "public": "public",
       "appliesTo": [
         "products"
+      ],
+      "file": "attributes/attributes.json"
+    },
+    {
+      "id": "related-processes",
+      "label": "关联工艺",
+      "dataType": "multi-enum",
+      "unit": null,
+      "enumDictionary": "manufacturing_process",
+      "filterable": false,
+      "comparable": false,
+      "public": "public",
+      "appliesTo": [
+        "knowledge"
       ],
       "file": "attributes/attributes.json"
     },

@@ -1,11 +1,10 @@
 ---
 import Page from "../index.astro";
 import { registerHomeCacheHints } from "../../components/commercial/home/home-data.ts";
-import { PREVIEW_FIXTURE_ENABLED } from "../../components/commercial/runtime-mode.ts";
 import { resolveRequestLocale } from "../../i18n/routing.ts";
 import { resolveModuleRuntime } from "../../theme/module-visibility.ts";
 
-if (!PREVIEW_FIXTURE_ENABLED && Astro.cache?.enabled) {
+if (Astro.cache?.enabled) {
 	const locale = resolveRequestLocale({
 		originPathname: Astro.originPathname,
 		currentLocale: Astro.currentLocale,

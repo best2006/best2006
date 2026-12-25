@@ -33,7 +33,8 @@
   "excludedFilterFields": [
     "sources",
     "related_knowledge",
-    "evidence_refs"
+    "evidence_refs",
+    "related_processes"
   ],
   "excludedFilterReason": "关系/JSON 字段不作为普通标量索引或通用成员筛选。",
   "moduleIds": [

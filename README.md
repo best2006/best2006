@@ -109,37 +109,30 @@ npm run dev
 | Astro/TypeScript 诊断 | `npm run typecheck` |
 | 商业主题发布记录一致性 | `node scripts/validate-theme-release.mjs --check` |
 | 前端/内容/治理/行业包 | `node --test tests/frontend/*.test.mjs`；`node --test tests/content/*.test.mjs`；`node --test tests/integration/advertising-governance/*.test.mjs tests/integration/site-operations/*.test.mjs`；`node --test industry-packs/advertising/tests/*.test.mjs` |
-| 部署、生成器、发布记录与生产预览回归 | `npm run test:deployment` |
+| 部署、生成器与发布记录回归 | `npm run test:deployment` |
 
 说明：
 
 - `validate-theme-release --check` 只读；只有经发布 Owner 授权后才可运行 `--update` 重算发布记录。
-- 2026-12-21 最终全量复验（Node `v24.22.0` / npm `11.19.1`）：`typecheck` 191 files / 0 errors、前端 84/84、部署 65/65（含真实 production-preview）、治理＋site-operations 集成 **49/49**、行业包 75/75、内容 13/13，静态校验与默认构建均退出 0。Owner 已授权最小更新旧 `plugins` 断言：旧版已能拒绝未知插件，但会误接受 descriptor 缺失、重复或顺序错误，且未在 EmDash 配置块断言 `fonts:false`；新版严格精确有序各一次，并补齐块内 `fonts:false`、`mcp:false`、`session:"disabled"`、`coalesce:false`、R2 `MEDIA` 配置断言。`astro.config.mjs` 的 `fonts:false` 已在最终增量起点进入 QA 基线（SHA-256 `fe3df3d4…` 未变），最终增量没有修改该文件。完整实测摘要见 [CHANGELOG](docs/CHANGELOG.md)。
+- 历史 QA 记录见 [CHANGELOG](docs/CHANGELOG.md)。
 
-## 构建与本地预览
+## 构建与本地运行
 
-默认生产构建（确保未设置 `PUBLIC_COMMERCIAL_PREVIEW`）：
+生产构建：
 
 ```powershell
-Remove-Item Env:PUBLIC_COMMERCIAL_PREVIEW -ErrorAction SilentlyContinue
 npm run build
 ```
 
 输出位于 `.cloudflare/output/v1/workers/default/`（Cloudflare Build Output，不是 Vite 默认 `dist/` 发布目录）。2026-12-21 最终实测为 838 文件、32,424,779 bytes、0 个字体资产；三类字体警告均为 0，仅剩 1 条后台大包 >500 kB 警告。客户端 `assets` 哈希稳定；EmDash 向服务端注入不同 `build-time` 仍会导致完整树哈希漂移，Owner 已接受为本阶段已知限制，不宣称完整树逐字节可复现。`fonts:false` 已在最终增量起点进入 QA 基线内，最终增量未改 `astro.config.mjs`。
 
-本地生产预览：
+本地运行已构建的站点：
 
 ```powershell
 npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-`PUBLIC_COMMERCIAL_PREVIEW=1` 会启用带明确横幅的示例数据，仅用于本地/CI 回归，绝不能进入 Staging/生产构建。PowerShell 示例：
-
-```powershell
-$env:PUBLIC_COMMERCIAL_PREVIEW = '1'
-npm run build
-Remove-Item Env:PUBLIC_COMMERCIAL_PREVIEW
-```
+站点只读取 EmDash 中已发布且通过公开审批的 CMS 内容，不再有预览样例构建或 `PUBLIC_COMMERCIAL_PREVIEW` 开关。开发服务器同样读取 CMS 数据；草稿可以继续使用 EmDash 自带的签名草稿预览流程。
 
 ## 发布校验与部署边界
 

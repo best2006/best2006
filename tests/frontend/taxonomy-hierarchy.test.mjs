@@ -1,22 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { runCommercialListQuery } from "../../src/components/commercial/public-source.ts";
 import {
-	loadCommercialTaxonomyTerms,
-	loadCommercialTermsForEntries,
-	runCommercialListQuery,
-} from "../../src/components/commercial/public-source.ts";
+	fixtureCollectionLoader,
+	previewFixtureTaxonomyTerms,
+	previewFixtureTermsForEntries,
+} from "../fixtures/commercial-test-fixtures.ts";
 import {
 	findTaxonomyTermPath,
 	flattenTaxonomyTerms,
+	taxonomyTermWithDescendants,
 } from "../../src/components/content/taxonomy.ts";
 import { readText } from "./helpers.mjs";
 
 test("preview product taxonomy preserves editorial parent and child levels", async () => {
-	const result = await loadCommercialTaxonomyTerms(
-		"product_category",
-		{ locale: "zh-cn", includeCounts: true },
-		true,
-	);
+	const result = { data: previewFixtureTaxonomyTerms("product_category", "zh-cn") };
 	const storefront = result.data.find((term) => term.slug === "storefront_signage");
 	assert.ok(storefront);
 	assert.equal(storefront.label, "门头招牌与商业门面");
@@ -38,14 +36,21 @@ test("preview product taxonomy preserves editorial parent and child levels", asy
 });
 
 test("parent archives include descendants while child archives stay specific", async () => {
+	const taxonomyTerms = previewFixtureTaxonomyTerms("product_category", "zh-cn");
 	const parentArchive = await runCommercialListQuery(
 		{
 			centerId: "products",
 			locale: "zh-cn",
 			searchParams: new URLSearchParams(),
-			taxonomy: { name: "product_category", slug: "storefront_signage" },
+			taxonomy: {
+				name: "product_category",
+				slug: "storefront_signage",
+				slugs: taxonomyTermWithDescendants(taxonomyTerms, "storefront_signage").map(
+					(term) => term.slug,
+				),
+			},
+			loader: fixtureCollectionLoader,
 		},
-		true,
 	);
 	assert.equal(parentArchive.status, "ready");
 	assert.deepEqual(
@@ -58,9 +63,16 @@ test("parent archives include descendants while child archives stay specific", a
 			centerId: "products",
 			locale: "zh-cn",
 			searchParams: new URLSearchParams(),
-			taxonomy: { name: "product_category", slug: "storefront_signage_lightbox" },
+			taxonomy: {
+				name: "product_category",
+				slug: "storefront_signage_lightbox",
+				slugs: taxonomyTermWithDescendants(
+					taxonomyTerms,
+					"storefront_signage_lightbox",
+				).map((term) => term.slug),
+			},
+			loader: fixtureCollectionLoader,
 		},
-		true,
 	);
 	assert.equal(childArchive.status, "ready");
 	assert.deepEqual(childArchive.entries.map((entry) => entry.data.slug), ["preview-product-d"]);
@@ -70,19 +82,22 @@ test("parent archives include descendants while child archives stay specific", a
 			centerId: "products",
 			locale: "zh-cn",
 			searchParams: new URLSearchParams(),
-			taxonomy: { name: "product_category", slug: "letters" },
+			taxonomy: {
+				name: "product_category",
+				slug: "letters",
+				slugs: taxonomyTermWithDescendants(taxonomyTerms, "letters").map((term) => term.slug),
+			},
+			loader: fixtureCollectionLoader,
 		},
-		true,
 	);
 	assert.deepEqual(lettersArchive.entries.map((entry) => entry.data.slug), ["preview-product-b"]);
 });
 
 test("preview products use precise leaf categories instead of unrelated parent categories", async () => {
-	const terms = await loadCommercialTermsForEntries(
+	const terms = previewFixtureTermsForEntries(
 		"products",
 		["preview-preview-product-d", "preview-preview-product-e", "preview-preview-product-f"],
-		{ locale: "zh-cn" },
-		true,
+		"zh-cn",
 	);
 	assert.deepEqual(
 		terms.get("preview-preview-product-d")?.product_category?.map((term) => term.label),

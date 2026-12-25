@@ -1,7 +1,6 @@
 import { getSiteSettingsWithCacheHint } from "emdash";
 import { loadPublicMenuSet, type PublicMenuSet } from "../../lib/content/public-menus.ts";
 import type { Locale } from "../../lib/emdash/types.ts";
-import { PREVIEW_FIXTURE_ENABLED } from "../commercial/runtime-mode.ts";
 
 interface CacheHintLike {
 	tags?: string[];
@@ -51,7 +50,6 @@ export async function registerPublicShellCache(
 	dependencies: PublicShellCacheDependencies = DEFAULT_DEPENDENCIES,
 ): Promise<boolean> {
 	if (
-		PREVIEW_FIXTURE_ENABLED ||
 		!target.cache?.enabled ||
 		!shouldRegisterPublicShellCache(target.method, target.pathname)
 	) {

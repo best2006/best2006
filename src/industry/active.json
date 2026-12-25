@@ -1,7 +1,7 @@
 {
   "packId": "advertising",
   "packVersion": "1.0.0",
-  "manifestHash": "sha256:521314165af61c1ffe545b09ae25f21d42df75b05260779ea76f3eac8015c805",
+  "manifestHash": "sha256:d93e6c9874d3ca2241e5f1283165797c329654a7683a2ecc0b390dcc893c0d7e",
   "modules": [
     {
       "code": "P01",

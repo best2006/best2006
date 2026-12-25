@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import { resolvePublicContactLinks } from "../components/common/public-enterprise.ts";
 import PageHero from "../components/commercial/PageHero.astro";
-import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
 import { getRobotsDirective } from "../components/seo/seo-policy.ts";
 import { buildStructuredData } from "../components/seo/structured-data.ts";
 import { createTranslator } from "../i18n/index.ts";
@@ -11,7 +10,6 @@ import { localizedPath } from "../lib/emdash/locales.ts";
 import { loadCmsSiteSettings } from "../lib/content/cms-site-settings.ts";
 import {
 	loadPublicSiteProfileWithCacheHint,
-	resolvePublicSiteProfile,
 } from "../lib/content/public-site-profile.ts";
 
 const locale = resolveRequestLocale({
@@ -20,28 +18,18 @@ const locale = resolveRequestLocale({
 	url: Astro.url,
 });
 const { t } = createTranslator(locale);
-const previewCopy =
-	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1"
-		? (await import("../components/commercial/preview-copy.ts")).getPreviewCopy(locale)
-		: null;
 const cmsSettings = (await loadCmsSiteSettings()).settings;
-const profile = PREVIEW_FIXTURE_ENABLED
-	? resolvePublicSiteProfile({})
-	: (await loadPublicSiteProfileWithCacheHint(undefined, { cmsSettings })).data;
+const profile = (await loadPublicSiteProfileWithCacheHint(undefined, { cmsSettings })).data;
 const publicContact = resolvePublicContactLinks(profile.contact);
 const wechatHref = cmsSettings?.floating.wechatUrl ?? null;
 const email = publicContact.email?.value ?? "";
 const phone = publicContact.phone?.value ?? "";
 const address = publicContact.address ?? "";
 const serviceHours = publicContact.serviceHours ?? "";
-const displayPhone =
-	phone || (PREVIEW_FIXTURE_ENABLED ? previewCopy?.["footer.previewPhone"] ?? "" : "");
-const displayEmail =
-	email || (PREVIEW_FIXTURE_ENABLED ? previewCopy?.["footer.previewEmail"] ?? "" : "");
-const displayAddress =
-	address || (PREVIEW_FIXTURE_ENABLED ? previewCopy?.["footer.previewAddress"] ?? "" : "");
-const displayHours =
-	serviceHours || (PREVIEW_FIXTURE_ENABLED ? previewCopy?.["footer.previewHours"] ?? "" : "");
+const displayPhone = phone;
+const displayEmail = email;
+const displayAddress = address;
+const displayHours = serviceHours;
 const northAmericaWhatsapp = cmsSettings?.contact.northAmericaWhatsapp ?? "";
 const middleEastWhatsapp = cmsSettings?.contact.middleEastWhatsapp ?? "";
 const northAmericaWhatsappDigits = northAmericaWhatsapp.replace(/\D/g, "");
@@ -125,7 +113,6 @@ const jsonLd = [
 	description={t("contact.description")}
 	locale={locale}
 	robots={getRobotsDirective({ kind: "fixed" })}
-	noCache={PREVIEW_FIXTURE_ENABLED}
 	breadcrumbs={breadcrumbs}
 	canonicalPath={canonicalPath}
 	jsonLd={jsonLd}

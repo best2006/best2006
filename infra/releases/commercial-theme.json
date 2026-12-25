@@ -28,7 +28,7 @@
       "version": "1.0.0",
       "schemaVersion": 1,
       "themeRange": ">=1.0.0 <2.0.0",
-      "manifestHash": "sha256:521314165af61c1ffe545b09ae25f21d42df75b05260779ea76f3eac8015c805"
+      "manifestHash": "sha256:d93e6c9874d3ca2241e5f1283165797c329654a7683a2ecc0b390dcc893c0d7e"
     }
   },
   "entries": {
@@ -45,20 +45,15 @@
       "src/components/commercial/HomeHero.astro",
       "src/components/commercial/HomeModuleGrid.astro",
       "src/components/commercial/PageHero.astro",
-      "src/components/commercial/PreviewBanner.astro",
-      "src/components/commercial/PreviewVisual.astro",
       "src/components/commercial/ProcessSteps.astro",
       "src/components/commercial/SectionHeader.astro",
       "src/components/commercial/SolutionSpotlight.astro",
+      "src/components/commercial/card-label-priority.ts",
       "src/components/commercial/center-card-data.ts",
-      "src/components/commercial/demo-preview-content.json",
       "src/components/commercial/home/HomeClientShowcase.astro",
       "src/components/commercial/home/HomeSections.astro",
       "src/components/commercial/home/home-data.ts",
-      "src/components/commercial/preview-copy.ts",
-      "src/components/commercial/preview-fixtures.ts",
       "src/components/commercial/public-source.ts",
-      "src/components/commercial/runtime-mode.ts",
       "src/components/common/Breadcrumbs.astro",
       "src/components/common/FloatingRail.astro",
       "src/components/common/Pagination.astro",
@@ -347,16 +342,6 @@
         "src/components/commercial/ProcessSteps.astro",
         "src/components/commercial/CtaBand.astro"
       ]
-    },
-    {
-      "id": "content.preview-switch",
-      "label": "Opt-in development Preview Fixture switch, central fixture data, explicit preview banner, and real CMS adapter boundary; disabled by default and not a substitute for CMS evidence",
-      "entries": [
-        "src/components/commercial/runtime-mode.ts",
-        "src/components/commercial/preview-fixtures.ts",
-        "src/components/commercial/public-source.ts",
-        "src/components/commercial/PreviewBanner.astro"
-      ]
     }
   ],
   "files": {
@@ -401,8 +386,8 @@
       "sha256": "sha256:33622e11f1b00d57e359c24354ed3511411f7ad591035d789898690bf9ca4dbb"
     },
     "src/components/commercial/CenterEntryCard.astro": {
-      "bytes": 9822,
-      "sha256": "sha256:31c208dd9cf97beeb6be821ecd87add7a246a8b6bb57bb94a0e8cf358433f375"
+      "bytes": 10243,
+      "sha256": "sha256:7d7755e7b9a75d291e1141c4ac9306ae5b08badc94afeefc806b4cf49d3019c3"
     },
     "src/components/commercial/CtaBand.astro": {
       "bytes": 2049,
@@ -420,14 +405,6 @@
       "bytes": 814,
       "sha256": "sha256:5ad4e15453087f6c586d4d9800bf0433a0957c37b7303c74023c0cccef728498"
     },
-    "src/components/commercial/PreviewBanner.astro": {
-      "bytes": 4119,
-      "sha256": "sha256:79f86837acd720c6e0166aa47f8528265cfbab9301916bf68f5b75dbd90eaf6f"
-    },
-    "src/components/commercial/PreviewVisual.astro": {
-      "bytes": 3998,
-      "sha256": "sha256:89620f665c0b411a985f3250534465300c1e53c719d94dc64cf876187d3ea7a8"
-    },
     "src/components/commercial/ProcessSteps.astro": {
       "bytes": 1274,
       "sha256": "sha256:125835c8927a8ab32c41cb06e5cd61fefc1f239388b9a82a91d23bf9f8f6c479"
@@ -440,13 +417,13 @@
       "bytes": 2546,
       "sha256": "sha256:9d57ac9a2927309c060759decda24e0814fe7e05649d079800cab8f09c5d8450"
     },
+    "src/components/commercial/card-label-priority.ts": {
+      "bytes": 744,
+      "sha256": "sha256:f23b969a563ad3539b27f168c8bcd28029d5f0beebcfd98badd5e01ae402c90c"
+    },
     "src/components/commercial/center-card-data.ts": {
       "bytes": 1410,
       "sha256": "sha256:07d40c0bf42acd8211b114db817d26000a193006408e4be83be0ba3f982dbfb0"
-    },
-    "src/components/commercial/demo-preview-content.json": {
-      "bytes": 24983,
-      "sha256": "sha256:4138b05cc7366ae95213a6b0541bf08a95b0fe84395cc5f301d2cc47c96d91bc"
     },
     "src/components/commercial/home/HomeClientShowcase.astro": {
       "bytes": 2332,
@@ -457,32 +434,20 @@
       "sha256": "sha256:0b6b9a076b287ee3e22f5a78a5e72de455c54bc184075c4aedeed1a2af374936"
     },
     "src/components/commercial/home/home-data.ts": {
-      "bytes": 16863,
-      "sha256": "sha256:5125c3605dae3cc4b350eb227f3f0941c78005e1b3dd22d53349876d3ced8001"
-    },
-    "src/components/commercial/preview-copy.ts": {
-      "bytes": 4204,
-      "sha256": "sha256:d7aeab7d8425bca9a08232ba39c73b08d112a39f3a3247780817a6a2f94dc3ee"
-    },
-    "src/components/commercial/preview-fixtures.ts": {
-      "bytes": 31979,
-      "sha256": "sha256:9e7de7bd3bcedd54238848cbdeeab9a0f943a6f18237dbe9d01e48a5b0677868"
+      "bytes": 14465,
+      "sha256": "sha256:0b0976b7fa509e45a5c70c393b442d184e5895644c35ddbd63f47bffac3b3359"
     },
     "src/components/commercial/public-source.ts": {
-      "bytes": 5400,
-      "sha256": "sha256:7c3bf870165091a32772e6f0ab9487ad4721d98a1cd06a5a89386a2e39f74f5b"
-    },
-    "src/components/commercial/runtime-mode.ts": {
-      "bytes": 794,
-      "sha256": "sha256:64a78ebd7cb464b0fe485bc809be8564d2884bceb7a872335ee0ecfc8c81f53d"
+      "bytes": 2995,
+      "sha256": "sha256:c7b40a55b99210faa758e76cc798fb9fd6fe14f4becf21b1e4d8ff3f3b34ce3e"
     },
     "src/components/common/Breadcrumbs.astro": {
       "bytes": 517,
       "sha256": "sha256:5b2dc01be3512a3e7ace58a030fb9f198dbc1f7d5ca1f0d158db7b24985199d7"
     },
     "src/components/common/FloatingRail.astro": {
-      "bytes": 21355,
-      "sha256": "sha256:e0ed26984ef02d97760eaeb420fbb52ba397d5f8ed13849b86cac503ae2be86c"
+      "bytes": 20660,
+      "sha256": "sha256:ed700ffde8d4b6fd591ca86663c63f8b2308597a65784b3e69bbdc6e9d814e86"
     },
     "src/components/common/Pagination.astro": {
       "bytes": 532,
@@ -493,8 +458,8 @@
       "sha256": "sha256:3a649a6c6d9c7bd63e9a0d017ee83236ac4be9f99f19704e2edefa98f20c09e9"
     },
     "src/components/common/ThemeControls.astro": {
-      "bytes": 12858,
-      "sha256": "sha256:9400aed456f2ffe7df76d29284ae4859b56d148b56bc0636c8c1d590daa2f82c"
+      "bytes": 12730,
+      "sha256": "sha256:91e3e3a3feb36201e1f200de1341d54d921d30773b3415104455cc27fe983d82"
     },
     "src/components/common/TranslationFallbackNotice.astro": {
       "bytes": 728,
@@ -517,8 +482,8 @@
       "sha256": "sha256:9d08b3fa6a6a8a8504edbef8c956ea3bcfcc0e522386825e9266ceb2af361172"
     },
     "src/components/content/ContentCard.astro": {
-      "bytes": 4222,
-      "sha256": "sha256:1e803d847b66afa760a980c97e9ab5f221b9e0e97b9dcd8ed769d8e0a20a5699"
+      "bytes": 3176,
+      "sha256": "sha256:e3556287a1ed084b48b4fa23a6e1a87b9019e855849a938fbf770f8a1c1b3466"
     },
     "src/components/content/ContentFilters.astro": {
       "bytes": 16088,
@@ -629,8 +594,8 @@
       "sha256": "sha256:68b5a7124371ded15369cbff51e763d485dc5cb82742fec37f706754d19f0c7b"
     },
     "src/components/navigation/Footer.astro": {
-      "bytes": 11627,
-      "sha256": "sha256:8c425d16bed1e4ae7a0329d228f3a15ac1886e264a0d90183c030ad570821116"
+      "bytes": 10053,
+      "sha256": "sha256:cdc47c32502c0d43c44e0916589534e0dff5da72fc55c4c261edb7c6edf5501e"
     },
     "src/components/navigation/Header.astro": {
       "bytes": 17843,
@@ -653,8 +618,8 @@
       "sha256": "sha256:a83c94387c52f79071e6c93c8801c74a324173bab8af5e2b68e8303f0249cd27"
     },
     "src/components/navigation/public-shell-cache.ts": {
-      "bytes": 2419,
-      "sha256": "sha256:34865c106a8ed0cb5a8c7cd16bcd180f9feb24af21eea6c30fe9fc676655d5d5"
+      "bytes": 2317,
+      "sha256": "sha256:c4fc935970bcb941c5e051320fafda98185adc33f13b10bdde3d4c35ac82afdf"
     },
     "src/components/navigation/site-identity.ts": {
       "bytes": 1310,
@@ -673,8 +638,8 @@
       "sha256": "sha256:9c031a196253e75ef2415c71138a07ad64f687c567d74ca3bf043eb35c399dbb"
     },
     "src/i18n/content-labels.ts": {
-      "bytes": 20653,
-      "sha256": "sha256:a77e4a0c1c48c18dd1e892ee33022b10e88340c0335342bceac0304420fa96e9"
+      "bytes": 20801,
+      "sha256": "sha256:81886578ed9e435e51d4bd4b4f399831f899a394923522be4866d3dc8dd3a4a0"
     },
     "src/i18n/dictionaries.ts": {
       "bytes": 125965,
@@ -697,16 +662,16 @@
       "sha256": "sha256:495c8051072e2730da9bf5cdaa35558879f104f0ab341a5003dbf193cbf7b0a5"
     },
     "src/layouts/Base.astro": {
-      "bytes": 12178,
-      "sha256": "sha256:36e995ae5ca45e178fcbd38d04ea48fac4f69e3cec5daf9f1a0ed2e9566d9228"
+      "bytes": 11003,
+      "sha256": "sha256:41b2ab06cf7aee5b84ab6b3794e114a6649c91da9c49c3cc3898150fe90c3b9a"
     },
     "src/layouts/ContentCenterDetailPage.astro": {
-      "bytes": 43452,
-      "sha256": "sha256:e8ff7becc51da4d6e9471cdbb68250a88774632c629baf65524257be08247f48"
+      "bytes": 43287,
+      "sha256": "sha256:e43184c49bfb1394b3b28d764bbfe13304c16b0cf3a2c41e66b6d5347adaa64a"
     },
     "src/layouts/ContentCenterListPage.astro": {
-      "bytes": 29979,
-      "sha256": "sha256:8646d859c3f58c7f9220a5f425855992d4cc4af8d6a0d10d447aabb5020e7372"
+      "bytes": 29867,
+      "sha256": "sha256:6d5d84e7f2b112e8ccecb642dfb9768b5ad0e463ae6528dfc088fa1c909934e3"
     },
     "src/pages/404.astro": {
       "bytes": 2216,
@@ -717,8 +682,8 @@
       "sha256": "sha256:16d209dc8df6f56eebf728abe7d36feb4435bdd2aa6aa1c94116aa19bfedf4e5"
     },
     "src/pages/about.astro": {
-      "bytes": 24885,
-      "sha256": "sha256:3e0814cc372d39519eb56d899a358b73a76ada7b6ab4f7699168fc721eab9a2b"
+      "bytes": 24252,
+      "sha256": "sha256:3eca01a026f5561eec6740fd265cd31070fa38322deb21023f9291c4028e9686"
     },
     "src/pages/cases/[slug].astro": {
       "bytes": 633,
@@ -741,8 +706,8 @@
       "sha256": "sha256:3984ba5b6352d78380f4199fbfb94531cfa2f0660ba7a4fa543ff5c5e6f9e3ed"
     },
     "src/pages/contact.astro": {
-      "bytes": 14199,
-      "sha256": "sha256:6c67542d7daa72198f02a8f44ce0b1b6c085a16de9c74f1ed211080568c74a0d"
+      "bytes": 13505,
+      "sha256": "sha256:d153cfaa23e10056b7f02daf67c017ab0d2e57f90fdfd01107c86e2bd3cf5fd3"
     },
     "src/pages/en/[slug].astro": {
       "bytes": 54,
@@ -777,8 +742,8 @@
       "sha256": "sha256:29e6eaa7dc89a2696e1651ffbf4b9a287227d367d584caf56773d6163e5e9e72"
     },
     "src/pages/en/index.astro": {
-      "bytes": 638,
-      "sha256": "sha256:b3b3f186deeabd540575c32d8bb70fa04bf5dce452929bb3d594c2f870664b81"
+      "bytes": 523,
+      "sha256": "sha256:1d34410b7dbf2af7b1e883819ac203b153353e66d75477e321b5aa700581fec0"
     },
     "src/pages/en/knowledge/[slug].astro": {
       "bytes": 361,
@@ -865,8 +830,8 @@
       "sha256": "sha256:4297c841aceb3bdaef1e145e10e13daedaadfac621c8c26f6fb33c2ed3c61db9"
     },
     "src/pages/index.astro": {
-      "bytes": 5324,
-      "sha256": "sha256:8c153ae75433be9c125345f2d18e7039626e67a75879e9c3fc2f3b8aef45c283"
+      "bytes": 4649,
+      "sha256": "sha256:0ced1b90059fe0c255e0412c9680f74bde73dd56967c23af05d800a06b95d107"
     },
     "src/pages/knowledge/[slug].astro": {
       "bytes": 641,
@@ -893,8 +858,8 @@
       "sha256": "sha256:f67e6369093f6bbb81f80afd8bd3407d9237d6cded584c6409689feab933ea94"
     },
     "src/pages/privacy.astro": {
-      "bytes": 5581,
-      "sha256": "sha256:2b50d1be113e9cbcaf2723e5fbad399040bedfcc9636408e213f246d71ac0c49"
+      "bytes": 5048,
+      "sha256": "sha256:52f9397dd6935f16c6423b6b0a79767d98e0e7ec475edbcfc52a5750d17c2fff"
     },
     "src/pages/products/[slug].astro": {
       "bytes": 639,
@@ -969,8 +934,8 @@
       "sha256": "sha256:ef0076cec272fc50e6c8a08f12d2ff176cb824bae556950a913de34283cc5ac4"
     },
     "src/theme/demo-alignment.css": {
-      "bytes": 55449,
-      "sha256": "sha256:3d2f96ea7659cfa4c253a838d84ee63b09c3b49d705974090f7850494eb79942"
+      "bytes": 55742,
+      "sha256": "sha256:2f6816d8018d06e3fa00db2b6e1e0b4c65b1904661b79985b9642141d5afcb73"
     },
     "src/theme/experience.css": {
       "bytes": 1018,
@@ -1046,9 +1011,9 @@
       "OS metadata: .DS_Store, Thumbs.db",
       "release record itself: infra/releases/commercial-theme.json"
     ],
-    "fileCount": 163
+    "fileCount": 158
   },
-  "sourceDigest": "sha256:317426cc974b6b1cfcfbecaa5591db3ac43117888ea85d09660d59918d98ea3d",
+  "sourceDigest": "sha256:2287e67bae5275da9278bfe3ace29a0d178af0c8d01c3be4af073c77ec3b0c01",
   "combination": {
     "theme": {
       "id": "commercial-theme",
@@ -1058,7 +1023,7 @@
       "id": "advertising",
       "version": "1.0.0",
       "schemaVersion": 1,
-      "manifestHash": "sha256:521314165af61c1ffe545b09ae25f21d42df75b05260779ea76f3eac8015c805"
+      "manifestHash": "sha256:d93e6c9874d3ca2241e5f1283165797c329654a7683a2ecc0b390dcc893c0d7e"
     },
     "runtime": {
       "emdash": "1.8.0",
@@ -1076,10 +1041,10 @@
         "infra/version-matrix.json"
       ],
       "receivedHashes": {
-        "src/industry/routes.manifest.json": "sha256:c791e8a14c999ff6b3a01f4617b0956e954acf374431c5c021a36f1081d18ab7",
-        "src/industry/active.json": "sha256:65d155c8a0619072202607d165d0d578dd6b521bd25c7f51700cda1b6d080cf8",
-        "seed/seed.json": "sha256:e40f7f2d9266c52718339850af5b0d59629a8f140b30c1ab66b0ae712edebebc",
-        "infra/version-matrix.json": "sha256:191c6c7d97711f9d02e3f2175e1534e833ef07380e52a9d95f085f45f7685f18"
+        "src/industry/routes.manifest.json": "sha256:989d0e422f305960fae081fac1df657221e972a30783ac6f2984758568c5bad5",
+        "src/industry/active.json": "sha256:92a0bc4530a816289f7309772f4488d49aacee408688a53007d5f6ef7f7beffc",
+        "seed/seed.json": "sha256:71f51c2ea729b9f63a72d968f5bf265ba37029d20e7ce74fea2bad86a59e3610",
+        "infra/version-matrix.json": "sha256:15aa6bee246797f617d0b63506715df2b71c406a0914922e328ef5939ea8db8b"
       },
       "note": "VER-006 received VERSION_OUTPUTS_HANDOFF and verified compose-seed --check, generate-content-routes --check, validate-packs, and validate-deployment. version-matrix.themeRelease remains not-yet-assigned/not released: commercial-theme@1.0.0 is a development identity without QA acceptance, so the existing THEME_RELEASE_UNASSIGNED warning remains truthful."
     }

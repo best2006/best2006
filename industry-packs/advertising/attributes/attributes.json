@@ -65,6 +65,23 @@
       "notes": "主要制作工艺的单选筛选项；表面处理仍使用 finish_options 多选字段，两者不混用。"
     },
     {
+      "id": "related-processes",
+      "label": "关联工艺",
+      "dataType": "multi-enum",
+      "unit": null,
+      "enumDictionary": "manufacturing_process",
+      "enumValues": ["laser_cutting", "welding", "bending", "engraving", "uv_printing", "screen_printing", "large_format_printing", "thermoforming", "other"],
+      "appliesTo": ["knowledge"],
+      "storage": { "kind": "multiSelect", "fields": [
+        { "collection": "knowledge", "field": "related_processes", "fieldType": "multiSelect", "indexed": false }
+      ] },
+      "filterable": false,
+      "comparable": false,
+      "public": "public",
+      "requiredForPublish": false,
+      "notes": "知识内容显式选择的关联制作工艺；用于把知识文章关联到产品的工艺筛选，不等同于产品自身的主制作工艺。非标量字段，不作知识列表成员筛选。"
+    },
+    {
       "id": "light-source-type",
       "label": "光源类型",
       "dataType": "enum",

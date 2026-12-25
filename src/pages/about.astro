@@ -9,7 +9,6 @@ import AboutCertificateCard from "../components/commercial/AboutCertificateCard.
 import AboutEquipmentCard from "../components/commercial/AboutEquipmentCard.astro";
 import { cleanText, recordList } from "../components/commercial/center-card-data.ts";
 import { loadCommercialPageEntry } from "../components/commercial/public-source.ts";
-import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
 import {
 	centerDescriptionKey,
 	centerTitleKey,
@@ -61,16 +60,10 @@ try {
 } catch {
 	hadError = true;
 }
-const companyResources = PREVIEW_FIXTURE_ENABLED
-	? {
-			certificates: [],
-			equipment: [],
-			cacheHint: { tags: [] },
-		}
-	: await loadCmsCompanyResources();
+const companyResources = await loadCmsCompanyResources();
 
 if (Astro.cache?.enabled) {
-	if (PREVIEW_FIXTURE_ENABLED || hadError) Astro.cache.set(false);
+	if (hadError) Astro.cache.set(false);
 	else {
 		if (cacheHint) Astro.cache.set(cacheHint);
 		Astro.cache.set(companyResources.cacheHint);
@@ -145,14 +138,6 @@ const fallbackContentLang = fallbackDescription.isFallback
 const fallbackContentDir = fallbackDescription.isFallback
 	? fallbackDescription.renderedDir
 	: undefined;
-const previewEnabled = import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1";
-const isPreviewFixture = previewEnabled && entry?.data.preview_fixture === true;
-let previewLabel = "";
-if (isPreviewFixture) {
-	previewLabel = (await import("../components/commercial/preview-copy.ts")).getPreviewCopy(locale)[
-		"preview.badge"
-	];
-}
 const contentRef = entry && publicSlug
 	? {
 			collection: "pages",
@@ -180,7 +165,7 @@ const jsonLd = [
 	description={t("about.description")}
 	locale={locale}
 	robots={getRobotsDirective({ kind: "fixed" })}
-	noCache={hadError || PREVIEW_FIXTURE_ENABLED}
+	noCache={hadError}
 	breadcrumbs={breadcrumbs}
 	canonicalPath={canonicalPath}
 	jsonLd={jsonLd}
@@ -188,7 +173,6 @@ const jsonLd = [
 >
 	<div class="precision-about-page">
 		<PageHero title={t("about.title")} description={t("about.description")} contained hideTitle>
-			{isPreviewFixture && <span class="badge">{previewLabel}</span>}
 		</PageHero>
 
 		<nav class="about-v2-anchor" aria-label={t("about.pageNav")}>

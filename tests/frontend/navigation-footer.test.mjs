@@ -276,7 +276,7 @@ test("mobile system tabs are locale-aware, module-filtered and independent of CM
 	]);
 });
 
-test("site identity uses real settings and only falls back to placeholder brand in explicit development or preview", () => {
+test("site identity uses real CMS settings and only falls back to placeholder brand in explicit development", () => {
 	const real = resolvePublicSiteIdentity({
 		settings: { title: "  Verified Company  ", tagline: "  Verified tagline  " },
 		fallbackName: "Commercial Theme",
@@ -314,7 +314,7 @@ test("shell source wires backend menu hints, safe links, fixed tabs and producti
 	assert.match(base, /Astro\.cache\.set\(menuSet\.cacheHint\)/);
 	assert.match(base, /Astro\.cache\.set\(false\)/);
 	assert.match(base, /allowPlaceholderFallback: allowDevelopmentFallback/);
-	assert.match(base, /PREVIEW_FIXTURE_ENABLED \|\| import\.meta\.env\.DEV === true/);
+	assert.match(base, /const allowDevelopmentFallback = import\.meta\.env\.DEV === true;/);
 	assert.match(base, /PUBLIC_MENU_NAMES\.footerLegal/);
 
 	const header = readText("src/components/navigation/Header.astro");
@@ -346,7 +346,7 @@ test("shell source wires backend menu hints, safe links, fixed tabs and producti
 
 	const home = readText("src/pages/index.astro");
 	assert.match(home, /resolvePublicSiteIdentity/);
-	assert.match(home, /PREVIEW_FIXTURE_ENABLED \|\| import\.meta\.env\.DEV === true/);
+	assert.match(home, /allowPlaceholderFallback: import\.meta\.env\.DEV === true/);
 	assert.doesNotMatch(home, /brandConfig\.name \|\| "Site"/);
 });
 

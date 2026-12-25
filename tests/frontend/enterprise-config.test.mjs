@@ -316,7 +316,7 @@ test("public shell consumes profile server-side without raw enterprise config im
 	assert.match(footer, /configuredContact\.phone\.href/);
 	assert.match(footer, /configuredContact\.email\.href/);
 	assert.match(footer, /hasConfiguredContact \?/);
-	assert.match(footer, /PREVIEW_FIXTURE_ENABLED \?/);
+	assert.doesNotMatch(footer, /PREVIEW_FIXTURE_ENABLED|previewCopy/);
 	assert.match(footer, /contact\.channelsNotConfigured/);
 
 	assert.match(rail, /contact: PublicContactLinks/);
@@ -324,18 +324,19 @@ test("public shell consumes profile server-side without raw enterprise config im
 	assert.match(rail, /contact\.phone\?\.href/);
 	assert.match(rail, /contact\.phone\?\.value/);
 	assert.match(rail, /contact\.serviceHours/);
-	assert.match(rail, /PREVIEW_FIXTURE_ENABLED/);
+	assert.doesNotMatch(rail, /PREVIEW_FIXTURE_ENABLED|previewCopy/);
 	assert.match(rail, /phoneHref && displayPhone/);
 	assert.match(rail, /const configuredWechat =[\s\S]*?account\.platform === "wechat"/);
 	assert.match(
 		rail,
-		/const showWechatItem = PREVIEW_FIXTURE_ENABLED \|\| Boolean\(wechatHref\) \|\| Boolean\(wechatQrSrc\)/,
+		/const showWechatItem = Boolean\(wechatHref\) \|\| Boolean\(wechatQrSrc\)/,
 	);
-	assert.match(rail, /PREVIEW_FIXTURE_ENABLED \|\| wechatQrSrc \? \(/);
+	assert.match(rail, /wechatQrSrc \? \(/);
 	assert.match(rail, /wechatHref && \(/);
 	assert.match(rail, /href=\{wechatHref\}\s+target="_blank"\s+rel="noopener noreferrer"/);
 
-	assert.match(contact, /PREVIEW_FIXTURE_ENABLED\s*\? resolvePublicSiteProfile\(\{\}\)\s*:\s*\(await loadPublicSiteProfileWithCacheHint\(undefined,\s*\{\s*cmsSettings\s*\}\)\)\.data/);
+	assert.match(contact, /await loadPublicSiteProfileWithCacheHint\(undefined,\s*\{\s*cmsSettings\s*\}\)\)\.data/);
+	assert.doesNotMatch(contact, /PREVIEW_FIXTURE_ENABLED|previewCopy/);
 	assert.match(contact, /resolvePublicContactLinks\(profile\.contact\)/);
 	assert.match(contact, /contact\.channelsNotConfigured/);
 	assert.match(contact, /publicContact\.phone\?\.href/);

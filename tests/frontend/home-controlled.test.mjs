@@ -12,7 +12,6 @@ import {
 } from "../../src/lib/content/public-home.ts";
 import {
 	buildHomePageData,
-	createPreviewHomeLayout,
 	homeCtaButtonClass,
 	homeCtaSectionClass,
 	homeCollectionLayoutClass,
@@ -208,7 +207,6 @@ test("ready layout keeps backend order, queries only enabled collection blocks, 
 		],
 	);
 	assert.equal(shouldCachePublicHome(layout, data), true);
-	assert.equal(shouldCachePublicHome(layout, data, true), false);
 });
 
 test("featuredSlugs load strictly in configured order and skip draft, hidden, missing or errored entries", async () => {
@@ -720,47 +718,6 @@ test("controlled Hero, module grid and CTA expose v4.3 variants, localized CTA h
 	assert.ok(cta.includes('href="/ar/contact/"'));
 	assert.ok(cta.includes('href="https://example.com/more"'));
 	assert.match(cta, /home-cta-button--text/);
-});
-
-test("Preview uses an explicit fixture-only layout, never reads the real Widget helper, and production never falls back to it", () => {
-	const preview = createPreviewHomeLayout();
-	assert.equal(preview.status, "ready");
-	assert.deepEqual(preview.sections.map((section) => section.component), [
-		"home.hero",
-		"home.modules",
-		"home.products",
-		"home.services",
-		"home.solutions",
-		"home.cases",
-		"home.capabilities",
-		"home.knowledge",
-		"home.cta",
-	]);
-	assert.equal(
-		preview.sections.filter((section) => section.component === "home.services").length,
-		1,
-		"Preview fixture must render exactly one services process block",
-	);
-	assert.deepEqual(preview.cacheHint.tags, []);
-	assert.deepEqual(preview.sections[1].centers, ["products", "services", "solutions", "cases"]);
-	assert.equal(preview.sections[2].layout, "grid-3");
-	assert.equal(preview.sections[4].layout, "grid-3");
-
-	const index = readText("src/pages/index.astro");
-	assert.match(
-		index,
-		/PREVIEW_FIXTURE_ENABLED\s*\?\s*createPreviewHomeLayout\(\)\s*:\s*await loadPublicHomeLayout\(locale\)/,
-	);
-	assert.doesNotMatch(index, /getWidgetArea(?:WithCacheHint)?\(|_emdash_widgets|HOME_CENTER_ORDER/);
-	assert.match(index, /PREVIEW_FIXTURE_ENABLED\s*\|\|\s*homeLayout\.status !== "ready"\s*\|\|\s*homeData\.hadError/);
-	assert.match(index, /shouldCachePublicHome\(homeLayout, homeData, PREVIEW_FIXTURE_ENABLED\)/);
-	assert.match(index, /Astro\.cache\.set\(\{ tags: \[\.\.\.cacheTags\] \}\)/);
-	assert.match(index, /homeLayout\.status === "missing" \|\| homeLayout\.status === "empty"/);
-	assert.match(index, /homeData\.hadError && homeData\.sections\.length === 0/);
-	assert.match(index, /kind="error"/);
-	assert.match(index, /kind="empty"/);
-	assert.match(index, /console\.warn/);
-	assert.doesNotMatch(index, /<p[^>]*>\{.*rejected|rejected\.map\([^)]*\)\s*=>\s*<[\s\S]*widgetId/);
 });
 
 test("English homepage mirror registers page-level widget and content cache tags before rendering its required Page wrapper", () => {

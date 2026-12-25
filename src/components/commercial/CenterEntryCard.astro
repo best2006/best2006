@@ -14,6 +14,8 @@ import {
 	publicCenterFilterHref,
 	publicTaxonomyTermHref,
 } from "../content/public-programmatic-links.ts";
+import { getContentCenter } from "../content/catalog.ts";
+import { prioritizeCardTaxonomyTerms } from "./card-label-priority.ts";
 import {
 	cleanText,
 	publicFieldLabel,
@@ -45,13 +47,6 @@ const fallbackContentLang =
 	fallbackDescription?.isFallback === true ? fallbackDescription.renderedBcp47 : undefined;
 const fallbackContentDir =
 	fallbackDescription?.isFallback === true ? fallbackDescription.renderedDir : undefined;
-const isPreviewFixture =
-	import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1" && data.preview_fixture === true;
-let previewLabel = "";
-if (isPreviewFixture) {
-	previewLabel = (await import("./preview-copy.ts")).getPreviewCopy(locale)["preview.badge"];
-}
-
 const serviceDeliverables =
 	centerId === "services" ? textList(data.deliverables).slice(0, 3) : [];
 const problemStatement = centerId === "solutions" ? cleanText(data.problem_statement) : "";
@@ -90,21 +85,35 @@ const relatedProductHref = relatedModule
 const relatedServiceHref = relatedModule
 	? `${localizedPath(locale, "/services/")}?filter.primary_module=${encodeURIComponent(relatedModule)}`
 	: null;
-const termLinks = terms.slice(0, 2).map((term) => ({
+const primaryCategoryTaxonomy =
+	getContentCenter(centerId).taxonomyRoutes.find((route) => route.taxonomy !== "tag")?.taxonomy ?? null;
+const termLinks = prioritizeCardTaxonomyTerms(terms, primaryCategoryTaxonomy).map((term) => ({
 	label: term.label,
 	href: publicTaxonomyTermHref(centerId, term, locale),
 }));
-const manufacturingProcess =
-	centerId === "products" ? cleanText(data.manufacturing_process) : "";
-const manufacturingProcessLabel = manufacturingProcess
-	? publicOptionLabel("manufacturing_process", manufacturingProcess, locale)
-	: "";
-const manufacturingProcessHref = manufacturingProcess
-	? publicCenterFilterHref(centerId, "manufacturing_process", manufacturingProcess, locale)
-	: null;
-const manufacturingProcessFieldLabel = manufacturingProcess
-	? publicFieldLabel("products", "manufacturing_process", locale)
-	: "";
+const productAttributeFields = ["manufacturing_process", "material", "installation_method"] as const;
+const productAttributeLinks =
+	centerId === "products"
+		? productAttributeFields.flatMap((field) => {
+				const rawValue = cleanText(data[field]);
+				if (!rawValue) return [];
+				return [
+					{
+						label: `${publicFieldLabel("products", field, locale)} · ${publicOptionLabel(field, rawValue, locale)}`,
+						href: publicCenterFilterHref("products", field, rawValue, locale),
+					},
+				];
+			})
+		: [];
+const knowledgeProcessLinks =
+	centerId === "knowledge"
+		? textList(data.related_processes)
+				.slice(0, 2)
+				.map((process) => ({
+					label: `${publicFieldLabel("knowledge", "related_processes", locale)} · ${publicOptionLabel("manufacturing_process", process, locale)}`,
+					href: publicCenterFilterHref("products", "manufacturing_process", process, locale),
+				}))
+		: [];
 const hasMedia = Boolean(card.media) && centerId !== "services";
 const serviceIconPaths = [
 	"M4 19h16M6 16l3-8 3 5 3-9 3 12M4 5h4",
@@ -123,7 +132,6 @@ const serviceIconPath = serviceIconPaths[index % serviceIconPaths.length]!;
 		`commercial-entry-card--${centerId}`,
 		!hasMedia && "commercial-entry-card--text",
 		isFaq && "commercial-entry-card--faq",
-		isPreviewFixture && "commercial-entry-card--preview",
 	]}
 >
 	{
@@ -143,13 +151,11 @@ const serviceIconPath = serviceIconPaths[index % serviceIconPaths.length]!;
 					contentLang={fallbackContentLang}
 					contentDir={fallbackContentDir}
 				/>
-				{isPreviewFixture && <span class="commercial-entry-card__media-label">{previewLabel}</span>}
 			</a>
 		)
 	}
 	<div class="commercial-entry-card__body">
 		<div class="commercial-entry-card__meta">
-			{isPreviewFixture && !hasMedia && <span class="badge">{previewLabel}</span>}
 			{articleType && <span class="commercial-entry-card__type">{articleType}</span>}
 			{termLinks.map((term) =>
 				term.href ? (
@@ -158,19 +164,30 @@ const serviceIconPath = serviceIconPaths[index % serviceIconPaths.length]!;
 					<span class="chip">{term.label}</span>
 				),
 			)}
-			{manufacturingProcessLabel &&
-				(manufacturingProcessHref ? (
+			{productAttributeLinks.map((attribute) =>
+				attribute.href ? (
 					<a
 						class="chip commercial-entry-card__term-link commercial-entry-card__attribute-link"
-						href={manufacturingProcessHref}
+						href={attribute.href}
 					>
-						{manufacturingProcessFieldLabel} · {manufacturingProcessLabel}
+						{attribute.label}
 					</a>
 				) : (
-					<span class="chip commercial-entry-card__attribute-link">
-						{manufacturingProcessFieldLabel} · {manufacturingProcessLabel}
-					</span>
-				))}
+					<span class="chip commercial-entry-card__attribute-link">{attribute.label}</span>
+				),
+			)}
+			{knowledgeProcessLinks.map((process) =>
+				process.href ? (
+					<a
+						class="chip commercial-entry-card__term-link commercial-entry-card__attribute-link"
+						href={process.href}
+					>
+						{process.label}
+					</a>
+				) : (
+					<span class="chip commercial-entry-card__attribute-link">{process.label}</span>
+				),
+			)}
 		</div>
 
 		{

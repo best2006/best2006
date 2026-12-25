@@ -4,30 +4,9 @@ import { dirname, resolve } from "node:path";
 import test from "node:test";
 import { fileExists, listFiles, projectPath, readText } from "./helpers.mjs";
 import { parseAstro, elementsNamed, renderAstroComponent } from "./astro-semantics.mjs";
-import {
-	loadCommercialEntry,
-	loadCommercialRelations,
-	runCommercialSearch,
-	runCommercialListQuery,
-	loadCommercialTaxonomyTerms,
-	loadCommercialTermsForEntries,
-} from "../../src/components/commercial/public-source.ts";
-import {
-	PREVIEW_FIXTURE_ENABLED,
-	previewPageEntry,
-	previewPageFallbackLocale,
-} from "../../src/components/commercial/preview-fixtures.ts";
 import { UI_DICTIONARIES } from "../../src/i18n/index.ts";
 
 const CONTENT_CENTERS = ["products", "services", "solutions", "cases", "knowledge"];
-const FORBIDDEN_PUBLIC_FIXTURE_FIELDS = [
-	"project",
-	"evidence_refs",
-	"source_owner",
-	"reviewer",
-	"authorization_scope",
-	"certifications",
-];
 
 function resolvesRelativeImport(relativeFile, specifier) {
 	const baseDirectory = dirname(projectPath(relativeFile));
@@ -139,177 +118,6 @@ test("Commercial Theme V1.0 maps nine page groups and 23 primary logic routes to
 	assert.match(readText("src/components/forms/InquiryDialog.astro"), /<InquiryForm/);
 });
 
-test("Preview Fixtures are opt-in, centralized, explicit and flow through the public query contracts", async () => {
-	assert.equal(PREVIEW_FIXTURE_ENABLED, false, "real CMS must remain the default source");
-	const runtimeModeSource = readText("src/components/commercial/runtime-mode.ts");
-	assert.match(runtimeModeSource, /PUBLIC_COMMERCIAL_PREVIEW === "1"/);
-	const fixtureSource = readText("src/components/commercial/preview-fixtures.ts");
-	assert.match(fixtureSource, /preview_fixture:\s*true/);
-	assert.match(fixtureSource, /content_origin:\s*"demo_draft"/);
-
-	const fixtureOwners = listFiles("src")
-		.filter((file) => /\.(astro|ts|mjs|json)$/.test(file))
-		.filter((file) => {
-			const source = readText(file.slice(file.indexOf("src/")));
-			return source.includes("preview-product-a") || source.includes("preview-solution-a");
-		})
-		.map((file) => file.slice(file.indexOf("src/")));
-	assert.deepEqual(fixtureOwners, ["src/components/commercial/preview-fixtures.ts"]);
-
-	assert.match(readText("src/layouts/Base.astro"), /PreviewBanner/);
-	assert.equal(readText("src/components/seo/sitemap.ts").includes("preview-fixtures"), false);
-	assert.equal(readText("src/pages/sitemap.xml.ts").includes("preview-fixtures"), false);
-	assert.equal(readText("src/pages/sitemap-[collection].xml.ts").includes("preview-fixtures"), false);
-
-	const allProducts = await runCommercialListQuery(
-		{
-			centerId: "products",
-			locale: "zh-cn",
-			searchParams: new URLSearchParams(),
-		},
-		true,
-	);
-	assert.equal(allProducts.status, "ready");
-	assert.equal(allProducts.entries.length, 5);
-	for (const entry of allProducts.entries) {
-		assert.equal(entry.data.preview_fixture, true);
-		assert.equal(entry.data.status, "published");
-		assert.equal(entry.data.public_claim_status, "public_approved");
-		assert.equal(entry.data.content_origin, "demo_draft");
-		for (const field of FORBIDDEN_PUBLIC_FIXTURE_FIELDS) {
-			assert.equal(Object.hasOwn(entry.data, field), false, `${field} must not exist in fixtures`);
-		}
-	}
-
-	const filtered = await runCommercialListQuery(
-		{
-			centerId: "products",
-			locale: "zh-cn",
-			searchParams: new URLSearchParams("filter.material=acrylic"),
-		},
-		true,
-	);
-	assert.equal(filtered.status, "ready");
-	assert.deepEqual(filtered.entries.map((entry) => entry.data.slug), ["preview-product-b"]);
-
-	const lettersArchive = await runCommercialListQuery(
-		{
-			centerId: "products",
-			locale: "zh-cn",
-			searchParams: new URLSearchParams(),
-			taxonomy: { name: "product_category", slug: "letters" },
-		},
-		true,
-	);
-	assert.equal(lettersArchive.status, "ready");
-	assert.deepEqual(lettersArchive.entries.map((entry) => entry.data.slug), ["preview-product-b"]);
-
-	const firstPage = await runCommercialListQuery(
-		{
-			centerId: "products",
-			locale: "zh-cn",
-			searchParams: new URLSearchParams(),
-			limit: 2,
-		},
-		true,
-	);
-	assert.equal(firstPage.entries.length, 2);
-	assert.equal(firstPage.nextCursor, "2");
-	assert.equal(firstPage.hasMore, true);
-	const secondPage = await runCommercialListQuery(
-		{
-			centerId: "products",
-			locale: "zh-cn",
-			searchParams: new URLSearchParams("cursor=2"),
-			limit: 2,
-		},
-		true,
-	);
-	assert.equal(secondPage.entries.length, 2);
-	assert.equal(secondPage.hasMore, true);
-	const thirdPage = await runCommercialListQuery(
-		{
-			centerId: "products",
-			locale: "zh-cn",
-			searchParams: new URLSearchParams("cursor=4"),
-			limit: 2,
-		},
-		true,
-	);
-	assert.equal(thirdPage.entries.length, 1);
-	assert.equal(thirdPage.hasMore, false);
-
-	const arabicProducts = await runCommercialListQuery(
-		{
-			centerId: "products",
-			locale: "ar",
-			searchParams: new URLSearchParams(),
-		},
-		true,
-	);
-	assert.equal(arabicProducts.status, "ready");
-	assert.ok(arabicProducts.entries.every((entry) => entry.data.locale === "en"));
-
-	const arabicEntry = await loadCommercialEntry(
-		{ centerId: "products", slug: "preview-product-a", locale: "ar" },
-		true,
-	);
-	assert.equal(arabicEntry.status, "ready");
-	assert.equal(arabicEntry.fallbackLocale, "en");
-	assert.equal(arabicEntry.entry?.data.preview_fixture, true);
-	const mainImage = Array.isArray(arabicEntry.entry?.data.main_images)
-		? arabicEntry.entry.data.main_images[0]?.image
-		: null;
-	assert.ok(mainImage && typeof mainImage.id === "string" && typeof mainImage.src === "string");
-	assert.equal(mainImage.mimeType, "image/svg+xml");
-
-	const missingEntry = await loadCommercialEntry(
-		{ centerId: "products", slug: "not-a-preview-product", locale: "zh-cn" },
-		true,
-	);
-	assert.equal(missingEntry.status, "not-found");
-
-	const related = await loadCommercialRelations(
-		{ centerId: "solutions", entryId: "preview-demo-solution-01", locale: "ar" },
-		true,
-	);
-	assert.deepEqual(related.groups.map((group) => group.target).sort(), [
-		"cases",
-		"products",
-		"services",
-	]);
-
-	const searchZh = await runCommercialSearch({ query: "发光字", locale: "zh-cn" }, true);
-	assert.equal(searchZh.status, "ready");
-	assert.ok(searchZh.items.length >= 10);
-	assert.ok(searchZh.items.every((item) => !item.collection.startsWith("projects")));
-	assert.ok(searchZh.items.every((item) => item.href.startsWith("/") && !item.href.includes("/projects")));
-	const searchAr = await runCommercialSearch({ query: "发光字", locale: "ar" }, true);
-	assert.equal(searchAr.status, "ready");
-	assert.ok(searchAr.items.every((item) => item.fallbackLocale === "en"));
-	assert.ok(searchAr.items.every((item) => item.href.startsWith("/ar/")));
-
-	const terms = await loadCommercialTaxonomyTerms("product_category", { locale: "zh-cn" }, true);
-	assert.ok(terms.data.length > 0);
-	const entryTerms = await loadCommercialTermsForEntries(
-		"products",
-		["preview-preview-product-a"],
-		{ locale: "zh-cn" },
-		true,
-	);
-	const firstTerms = entryTerms.get("preview-preview-product-a");
-	assert.ok(firstTerms && firstTerms.product_category?.length > 0);
-
-	const aboutPreview = previewPageEntry("about", "zh-cn");
-	const privacyPreview = previewPageEntry("privacy", "zh-cn");
-	assert.equal(aboutPreview?.data.preview_fixture, true);
-	assert.ok(Array.isArray(aboutPreview?.data.content) && aboutPreview.data.content.length > 0);
-	assert.equal(privacyPreview?.data.preview_fixture, true);
-	assert.equal(privacyPreview?.data.content, undefined);
-	assert.equal(previewPageFallbackLocale("ar"), "en");
-	assert.equal(previewPageFallbackLocale("zh-cn"), undefined);
-});
-
 test("Commercial shell renders localized hero, process and CTA modules with accessible navigation and filter contracts", async () => {
 	const centers = [
 		{ href: "/products/", title: UI_DICTIONARIES["zh-cn"]["nav.products"] },
@@ -353,11 +161,6 @@ test("Commercial shell renders localized hero, process and CTA modules with acce
 	});
 	assert.ok(arCta.includes('href="/ar/contact/"'));
 	assert.ok(arCta.includes(UI_DICTIONARIES.ar["home.ctaTitle"]));
-
-	const previewBanner = await renderAstroComponent("src/components/commercial/PreviewBanner.astro", {
-		locale: "zh-cn",
-	});
-	assert.equal(previewBanner.includes("preview-banner"), false, "default render must not show preview banner");
 
 	const header = readText("src/components/navigation/Header.astro");
 	assert.match(header, /<form class="header-search"[^>]*method="get"[^>]*role="search"/);

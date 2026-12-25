@@ -72,7 +72,8 @@ test("4322 Commercial shell keeps public entries in theme-owned components with 
 	assert.match(footer, /footerProductItems\.map/);
 	assert.match(footer, /legalGroup\.label/);
 	assert.match(footer, /siteTagline/);
-	assert.match(footer, /footer\.previewPhone/);
+	assert.match(footer, /configuredContact\.phone\.href/);
+	assert.doesNotMatch(footer, /PREVIEW_FIXTURE_ENABLED|previewCopy/);
 	assert.equal(footer.includes("footer.placeholderNote"), false);
 	assert.equal(footer.includes("theme.localOnly"), false);
 

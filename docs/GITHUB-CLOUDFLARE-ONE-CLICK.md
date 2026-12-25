@@ -85,7 +85,7 @@ npx cf r2 buckets create --name bestoss --location-hint apac
 基础站点部署不需要构建时 Secret。
 
 - 建议设置：`NODE_VERSION=24.22.0`，与 `.node-version` 保持一致。
-- 不要设置 `PUBLIC_COMMERCIAL_PREVIEW=1` 或 `PUBLIC_SIGNED_DRAFT_PREVIEW=1`。这两个只用于本地预览和签名预览，不应进入正式构建。
+- 不要设置 `PUBLIC_SIGNED_DRAFT_PREVIEW=1`。它只用于签名的草稿预览，不应进入正式构建。站点已不再提供独立的预览样例构建开关。
 - `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` 只用于本地 CLI 或 API 操作，不要暴露为 `PUBLIC_*`，普通 Workers Builds 也不需要手工复制 API Token。
 
 ### 可选运行时 Secret

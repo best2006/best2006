@@ -40,21 +40,6 @@ const fallbackContentLang =
 	fallbackDescription?.isFallback === true ? fallbackDescription.renderedBcp47 : undefined;
 const fallbackContentDir =
 	fallbackDescription?.isFallback === true ? fallbackDescription.renderedDir : undefined;
-const previewEnabled = import.meta.env.PUBLIC_COMMERCIAL_PREVIEW === "1";
-const isPreviewFixture =
-	previewEnabled && entry.data.preview_fixture === true;
-let PreviewVisual:
-	| (typeof import("../commercial/PreviewVisual.astro"))["default"]
-	| null = null;
-let previewLabel = "";
-if (isPreviewFixture) {
-	const [visualModule, copyModule] = await Promise.all([
-		import("../commercial/PreviewVisual.astro"),
-		import("../commercial/preview-copy.ts"),
-	]);
-	PreviewVisual = visualModule.default;
-	previewLabel = copyModule.getPreviewCopy(locale)["preview.badge"];
-}
 ---
 
 <article
@@ -64,7 +49,6 @@ if (isPreviewFixture) {
 		`commercial-card--${variant}`,
 		featured && "commercial-card--featured",
 		"overflow-hidden",
-		isPreviewFixture && "commercial-card--preview",
 	]}
 >
 	<a class="card-link commercial-card__link" href={href} aria-disabled={href ? undefined : "true"}>
@@ -72,17 +56,7 @@ if (isPreviewFixture) {
 			card.media && (
 				<div class="site-card__media commercial-card__media">
 					<span class="commercial-card__media-tag">{terms[0]?.label ?? t("home.eyebrow")}</span>
-					{isPreviewFixture && PreviewVisual && (
-						<div class="commercial-card__preview-visual">
-							<PreviewVisual
-								previewLabel={previewLabel}
-								eyebrow={terms[0]?.label ?? t("home.eyebrow")}
-								title={card.title}
-								index={index}
-							/>
-						</div>
-					)}
-					<div class:list={["commercial-card__media-native", isPreviewFixture && "is-preview-source"]}>
+					<div class="commercial-card__media-native">
 						<MediaFigure
 							image={card.media}
 							alt={card.title}
@@ -94,7 +68,6 @@ if (isPreviewFixture) {
 			)
 		}
 		<div class="site-card__body commercial-card__body">
-			{isPreviewFixture && <span class="badge commercial-card__preview">{previewLabel}</span>}
 			<h2 lang={fallbackContentLang} dir={fallbackContentDir}>{card.title}</h2>
 			{card.excerpt && <p lang={fallbackContentLang} dir={fallbackContentDir}>{card.excerpt}</p>}
 			{

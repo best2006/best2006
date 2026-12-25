@@ -1,29 +1,28 @@
 import type { TaxonomyTerm } from "emdash";
-import type { PublicCenterCollection } from "../../lib/content/contracts.ts";
+import type { PublicCenterCollection } from "../../src/lib/content/contracts.ts";
 import type {
 	CollectionResult,
 	ContentEntry,
 	Locale,
 	MediaValue,
-} from "../../lib/emdash/types.ts";
-import { PUBLIC_RELATION_TARGETS } from "../../lib/emdash/index.ts";
-import { getContentCenter, isPublicCenterCollection } from "../content/catalog.ts";
-import type { EmDashCollectionLoader } from "../../lib/emdash/query.ts";
+} from "../../src/lib/emdash/types.ts";
+import { PUBLIC_RELATION_TARGETS } from "../../src/lib/emdash/index.ts";
+import { getContentCenter, isPublicCenterCollection } from "../../src/components/content/catalog.ts";
+import type { EmDashCollectionLoader } from "../../src/lib/emdash/query.ts";
 import type {
 	PublicEntryReader,
 	PublicReferenceReader,
 	PublicSearchCandidateResponse,
 	PublicSearchFunction,
-} from "../content/public-query.ts";
-import productCategorySeed from "../../../industry-packs/advertising/taxonomies/product_category.json" with { type: "json" };
-import caseCategorySeed from "../../../industry-packs/advertising/taxonomies/case_category.json" with { type: "json" };
-import knowledgeCategorySeed from "../../../industry-packs/advertising/taxonomies/knowledge_category.json" with { type: "json" };
-import serviceCategorySeed from "../../../industry-packs/advertising/taxonomies/service_category.json" with { type: "json" };
-import solutionCategorySeed from "../../../industry-packs/advertising/taxonomies/solution_category.json" with { type: "json" };
-import tagSeed from "../../../industry-packs/advertising/taxonomies/tag.json" with { type: "json" };
-import demoPreviewContent from "./demo-preview-content.json" with { type: "json" };
+} from "../../src/components/content/public-query.ts";
+import productCategorySeed from "../../industry-packs/advertising/taxonomies/product_category.json" with { type: "json" };
+import caseCategorySeed from "../../industry-packs/advertising/taxonomies/case_category.json" with { type: "json" };
+import knowledgeCategorySeed from "../../industry-packs/advertising/taxonomies/knowledge_category.json" with { type: "json" };
+import serviceCategorySeed from "../../industry-packs/advertising/taxonomies/service_category.json" with { type: "json" };
+import solutionCategorySeed from "../../industry-packs/advertising/taxonomies/solution_category.json" with { type: "json" };
+import tagSeed from "../../industry-packs/advertising/taxonomies/tag.json" with { type: "json" };
+import demoPreviewContent from "./commercial-test-content.json" with { type: "json" };
 
-export { PREVIEW_FIXTURE_ENABLED } from "./runtime-mode.ts";
 export const PREVIEW_FIXTURE_TAG = "preview-fixture";
 export const PREVIEW_PAGE_SLUGS = ["about", "privacy"] as const;
 

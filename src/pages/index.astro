@@ -6,11 +6,9 @@ import StatePanel from "../components/common/StatePanel.astro";
 import HomeSections from "../components/commercial/home/HomeSections.astro";
 import {
 	buildHomePageData,
-	createPreviewHomeLayout,
 	mergeHomeCacheTags,
 	shouldCachePublicHome,
 } from "../components/commercial/home/home-data.ts";
-import { PREVIEW_FIXTURE_ENABLED } from "../components/commercial/runtime-mode.ts";
 import { resolvePublicSiteIdentity } from "../components/navigation/site-identity.ts";
 import { getRobotsDirective } from "../components/seo/seo-policy.ts";
 import { createTranslator } from "../i18n/index.ts";
@@ -29,36 +27,26 @@ const locale = resolveRequestLocale({
 const { t } = createTranslator(locale);
 const runtime = resolveModuleRuntime();
 const brandConfig = brandConfigJson as unknown as { name?: string; tagline?: string };
-const settingsResult = PREVIEW_FIXTURE_ENABLED
-	? { data: {}, cacheHint: { tags: [] as string[] } }
-	: await getSiteSettingsWithCacheHint();
+const settingsResult = await getSiteSettingsWithCacheHint();
 const siteIdentity = resolvePublicSiteIdentity({
 	settings: settingsResult.data,
 	fallbackName: brandConfig.name,
 	fallbackTagline: brandConfig.tagline,
-	allowPlaceholderFallback: PREVIEW_FIXTURE_ENABLED || import.meta.env.DEV === true,
+	allowPlaceholderFallback: import.meta.env.DEV === true,
 });
 const siteTitle = siteIdentity.title;
 const siteTagline = siteIdentity.tagline;
 
-// Preview keeps its explicit FE fixture composition and never reads the real
-// Widget Area. Formal builds only consume the backend-normalized public helper.
-const homeLayout = PREVIEW_FIXTURE_ENABLED
-	? createPreviewHomeLayout()
-	: await loadPublicHomeLayout(locale);
-if (import.meta.env.DEV && !PREVIEW_FIXTURE_ENABLED && homeLayout.rejected.length > 0) {
+const homeLayout = await loadPublicHomeLayout(locale);
+if (import.meta.env.DEV && homeLayout.rejected.length > 0) {
 	console.warn(
 		"[home-layout] ignored widgets",
 		homeLayout.rejected.map((item) => ({ widgetId: item.widgetId, code: item.code })),
 	);
 }
 const homeData = await buildHomePageData({ layout: homeLayout, locale, runtime });
-const clientLogos = PREVIEW_FIXTURE_ENABLED
-	? { items: [], cacheHint: { tags: [] as string[] } }
-	: await loadCmsClientLogos();
-const heroSlides = PREVIEW_FIXTURE_ENABLED
-	? { items: [], cacheHint: { tags: [] as string[] } }
-	: await loadHomeHeroSlides(locale);
+const clientLogos = await loadCmsClientLogos();
+const heroSlides = await loadHomeHeroSlides(locale);
 const cacheTags = mergeHomeCacheTags(
 	mergeHomeCacheTags(
 		mergeHomeCacheTags(settingsResult.cacheHint?.tags ?? [], homeData.cacheTags),
@@ -67,7 +55,6 @@ const cacheTags = mergeHomeCacheTags(
 	heroSlides.cacheHint.tags ?? [],
 );
 const noCache =
-	PREVIEW_FIXTURE_ENABLED ||
 	homeLayout.status !== "ready" ||
 	homeData.hadError ||
 	Boolean(clientLogos.error) ||
@@ -75,7 +62,7 @@ const noCache =
 
 if (
 	Astro.cache?.enabled &&
-	shouldCachePublicHome(homeLayout, homeData, PREVIEW_FIXTURE_ENABLED) &&
+	shouldCachePublicHome(homeLayout, homeData) &&
 	!clientLogos.error &&
 	!heroSlides.error
 ) {

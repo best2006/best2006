@@ -1402,6 +1402,24 @@
           "defaultValue": "guide"
         },
         {
+          "slug": "related_processes",
+          "label": "关联工艺",
+          "type": "multiSelect",
+          "validation": {
+            "options": [
+              "laser_cutting",
+              "welding",
+              "bending",
+              "engraving",
+              "uv_printing",
+              "screen_printing",
+              "large_format_printing",
+              "thermoforming",
+              "other"
+            ]
+          }
+        },
+        {
           "slug": "author_name",
           "label": "作者姓名（真实）",
           "type": "string",

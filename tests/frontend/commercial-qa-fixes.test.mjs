@@ -40,6 +40,7 @@ import {
 	shouldOpenFilterDisclosure,
 } from "../../src/components/content/query-params.ts";
 import { runCommercialListQuery } from "../../src/components/commercial/public-source.ts";
+import { fixtureCollectionLoader } from "../fixtures/commercial-test-fixtures.ts";
 import {
 	resolveModuleRuntime,
 	visibleModuleIds,
@@ -344,8 +345,12 @@ test("D-02 fixed filter, attribute, enum, module and condition labels are locali
 	assert.match(formatLocalizedContentLabel(zhFromAr), /\(简体中文\)$/);
 
 	const products = await runCommercialListQuery(
-		{ centerId: "products", locale: "zh-cn", searchParams: new URLSearchParams() },
-		true,
+		{
+			centerId: "products",
+			locale: "zh-cn",
+			searchParams: new URLSearchParams(),
+			loader: fixtureCollectionLoader,
+		},
 	);
 	assert.equal(products.status, "ready");
 	const productData = products.entries[0]?.data ?? {};
@@ -564,8 +569,8 @@ test("D-03/D-04 mobile filters start collapsed with native disclosure and GET UR
 			centerId: "products",
 			locale: "en",
 			searchParams: new URLSearchParams("filter.material=pvc"),
+			loader: fixtureCollectionLoader,
 		},
-		true,
 	);
 	assert.equal(noResults.status, "empty");
 	assert.equal(

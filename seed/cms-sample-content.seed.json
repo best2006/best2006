@@ -1402,6 +1402,24 @@
           "defaultValue": "guide"
         },
         {
+          "slug": "related_processes",
+          "label": "关联工艺",
+          "type": "multiSelect",
+          "validation": {
+            "options": [
+              "laser_cutting",
+              "welding",
+              "bending",
+              "engraving",
+              "uv_printing",
+              "screen_printing",
+              "large_format_printing",
+              "thermoforming",
+              "other"
+            ]
+          }
+        },
+        {
           "slug": "author_name",
           "label": "作者姓名（真实）",
           "type": "string",
@@ -2846,7 +2864,12 @@
             }
           ],
           "highlights": "不锈钢围边，金属质感强\n正发光 LED，夜间识别清晰\n尺寸、字体与表面处理可定制\n支持复尺与安装对接",
-          "usage_scenarios": "门店门头，商业街区，产业园区，写字楼外墙"
+          "usage_scenarios": "门店门头，商业街区，产业园区，写字楼外墙",
+          "manufacturing_process": "welding",
+          "finish_options": [
+            "brushed",
+            "mirror"
+          ]
         },
         "taxonomies": {
           "product_category": [
@@ -3152,7 +3175,8 @@
             }
           ],
           "highlights": "亚克力面板，透光均匀\n适合门店与室内形象墙\n颜色、厚度与字体可定制\n支持效果图确认",
-          "usage_scenarios": "连锁门店，商场专柜，企业前台，室内形象墙"
+          "usage_scenarios": "连锁门店，商场专柜，企业前台，室内形象墙",
+          "manufacturing_process": "laser_cutting"
         },
         "taxonomies": {
           "product_category": [
@@ -3458,7 +3482,8 @@
             }
           ],
           "highlights": "卡布画面平整，亮度均匀\n换画方便，适合长期使用\n边框颜色与尺寸可定制\n支持 LED 光源配置",
-          "usage_scenarios": "门店门头，橱窗展示，商场专柜，室内广告位"
+          "usage_scenarios": "门店门头，橱窗展示，商场专柜，室内广告位",
+          "manufacturing_process": "large_format_printing"
         },
         "taxonomies": {
           "product_category": [
@@ -3764,7 +3789,11 @@
             }
           ],
           "highlights": "立地结构，信息层级清晰\n适合园区与公共空间入口\n内容、颜色与尺寸可定制\n支持现场测量定位",
-          "usage_scenarios": "产业园区，商业综合体，医院，公共场馆"
+          "usage_scenarios": "产业园区，商业综合体，医院，公共场馆",
+          "manufacturing_process": "laser_cutting",
+          "finish_options": [
+            "painted"
+          ]
         },
         "taxonomies": {
           "product_category": [
@@ -4070,7 +4099,11 @@
             }
           ],
           "highlights": "铝板底板，整体感与立体感强\n可搭配发光字与灯箱\n颜色、尺寸与排版可定制\n支持复尺深化与安装",
-          "usage_scenarios": "连锁门店，企业门头，商业街铺，园区入口"
+          "usage_scenarios": "连锁门店，企业门头，商业街铺，园区入口",
+          "manufacturing_process": "bending",
+          "finish_options": [
+            "painted"
+          ]
         },
         "taxonomies": {
           "product_category": [
@@ -4377,7 +4410,8 @@
             }
           ],
           "highlights": "大幅面输出，色彩还原稳定\n适用于围挡、活动与临时广告\n材质、尺寸与覆膜可选\n支持按数量与工期报价",
-          "usage_scenarios": "工地围挡，活动现场，展会布置，门店促销"
+          "usage_scenarios": "工地围挡，活动现场，展会布置，门店促销",
+          "manufacturing_process": "large_format_printing"
         },
         "taxonomies": {
           "product_category": [
@@ -6120,7 +6154,11 @@
             "height": 900,
             "alt": "发光字与灯箱案例与工艺展示",
             "caption": "资料图片 · 本地转存自 best2006.cn"
-          }
+          },
+          "related_processes": [
+            "welding",
+            "laser_cutting"
+          ]
         },
         "taxonomies": {
           "knowledge_category": [
@@ -6186,7 +6224,11 @@
             "height": 900,
             "alt": "楼体亮化与夜间照明",
             "caption": "资料图片 · 本地转存自 best2006.cn"
-          }
+          },
+          "related_processes": [
+            "bending",
+            "thermoforming"
+          ]
         },
         "taxonomies": {
           "knowledge_category": [
@@ -6319,7 +6361,11 @@
             "height": 900,
             "alt": "楼体亮化与夜间照明",
             "caption": "资料图片 · 本地转存自 best2006.cn"
-          }
+          },
+          "related_processes": [
+            "bending",
+            "large_format_printing"
+          ]
         },
         "taxonomies": {
           "knowledge_category": [
@@ -6386,7 +6432,11 @@
             "height": 900,
             "alt": "写字楼楼顶发光大字夜景",
             "caption": "资料图片 · 本地转存自 best2006.cn"
-          }
+          },
+          "related_processes": [
+            "welding",
+            "bending"
+          ]
         },
         "taxonomies": {
           "knowledge_category": [
